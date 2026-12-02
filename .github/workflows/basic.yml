@@ -49,7 +49,8 @@ jobs:
           path: baseline
 
       - name: Configure Baseline Build
-        run: cmake --preset shared
+        # Releases before the non-target-directive fix fail under dev errors.
+        run: cmake --preset shared -Wno-error=dev
         working-directory: baseline
 
       - name: Build Baseline Library
