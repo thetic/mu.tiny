@@ -219,7 +219,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - uses: hendrikmuhs/ccache-action@v1.2.24
+      - uses: hendrikmuhs/ccache-action@v1.2.26
         with:
           key: ${{ matrix.name }}
           variant: ccache
@@ -290,7 +290,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - uses: hendrikmuhs/ccache-action@v1.2.24
+      - uses: hendrikmuhs/ccache-action@v1.2.26
         with:
           key: test_report
           variant: ccache
@@ -317,7 +317,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - uses: hendrikmuhs/ccache-action@v1.2.24
+      - uses: hendrikmuhs/ccache-action@v1.2.26
         with:
           key: tap_validate
           variant: ccache
@@ -358,7 +358,7 @@ jobs:
             ${{ matrix.prefix }}-make
             ${{ matrix.prefix }}-ccache
       - name: ccache
-        uses: hendrikmuhs/ccache-action@v1.2.24
+        uses: hendrikmuhs/ccache-action@v1.2.26
         with:
           key: msys-${{ matrix.msystem }}
           variant: ccache
@@ -395,7 +395,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - uses: hendrikmuhs/ccache-action@v1.2.24
+      - uses: hendrikmuhs/ccache-action@v1.2.26
         with:
           key: source_archive
           variant: ccache
