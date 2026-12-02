@@ -5,6 +5,10 @@ name: Basic builds
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # Weekly (Mondays 06:00 UTC) to catch toolchain/runner drift on main.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -45,7 +49,8 @@ jobs:
           path: baseline
 
       - name: Configure Baseline Build
-        run: cmake --preset shared
+        # Releases before the non-target-directive fix fail under dev errors.
+        run: cmake --preset shared -Wno-error=dev
         working-directory: baseline
 
       - name: Build Baseline Library

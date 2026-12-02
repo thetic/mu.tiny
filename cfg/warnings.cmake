@@ -46,7 +46,10 @@ function(_add_checked_warning_flags lang flags)
 
     list(POP_BACK CMAKE_MESSAGE_INDENT)
     message(CHECK_PASS "${_supported}")
-    add_compile_options("$<$<COMPILE_LANGUAGE:${lang}>:${_supported}>")
+    # Append to CMAKE_<LANG>_FLAGS rather than add_compile_options(), which
+    # newer CMake flags as a non-target directive (an error with dev=true).
+    list(JOIN _supported " " _supported_str)
+    set(CMAKE_${lang}_FLAGS "${CMAKE_${lang}_FLAGS} ${_supported_str}" PARENT_SCOPE)
 endfunction()
 
 _add_checked_warning_flags(C   "${_warning_c_flags}")
