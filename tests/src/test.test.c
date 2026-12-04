@@ -292,18 +292,35 @@ TEST(TestC, genericPointer)
   CHECK_EQUAL(actual, actual);
 }
 
-XFAIL_TEST(TestC, genericIntFail)
+static void expect_one_failure(void (*body)(void))
+{
+  struct MutinyCFixtureResult result;
+  mutiny_c_fixture_run(body, &result);
+  CHECK_EQUAL_UINT(1U, result.failure_count);
+}
+
+static void genericIntFailBody(void)
 {
   int actual = 3;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2, actual);
 }
 
-XFAIL_TEST(TestC, genericStringFail)
+TEST(TestC, genericIntFail)
+{
+  expect_one_failure(genericIntFailBody);
+}
+
+static void genericStringFailBody(void)
 {
   const char* actual = "World";
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL("Hello", actual);
+}
+
+TEST(TestC, genericStringFail)
+{
+  expect_one_failure(genericStringFailBody);
 }
 
 TEST(TestC, check)
@@ -318,198 +335,358 @@ TEST(TestC, checkText)
   CHECK_TEXT(true, "Text");
 }
 
-XFAIL_TEST(TestC, boolFail)
+static void boolFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_BOOL(1, 0);
 }
 
-XFAIL_TEST(TestC, boolTextFail)
+TEST(TestC, boolFail)
+{
+  expect_one_failure(boolFailBody);
+}
+
+static void boolTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_BOOL_TEXT(1, 0, "Text");
 }
 
-XFAIL_TEST(TestC, intFail)
+TEST(TestC, boolTextFail)
+{
+  expect_one_failure(boolTextFailBody);
+}
+
+static void intFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_INT(2, 3);
 }
 
-XFAIL_TEST(TestC, intTextFail)
+TEST(TestC, intFail)
+{
+  expect_one_failure(intFailBody);
+}
+
+static void intTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_INT_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(TestC, unsignedIntFail)
+TEST(TestC, intTextFail)
+{
+  expect_one_failure(intTextFailBody);
+}
+
+static void unsignedIntFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UINT(2, 3);
 }
 
-XFAIL_TEST(TestC, unsignedIntTextFail)
+TEST(TestC, unsignedIntFail)
+{
+  expect_one_failure(unsignedIntFailBody);
+}
+
+static void unsignedIntTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UINT_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(TestC, longFail)
+TEST(TestC, unsignedIntTextFail)
+{
+  expect_one_failure(unsignedIntTextFailBody);
+}
+
+static void longFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONG(2, 3);
 }
 
-XFAIL_TEST(TestC, longTextFail)
+TEST(TestC, longFail)
+{
+  expect_one_failure(longFailBody);
+}
+
+static void longTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(TestC, ulongFail)
+TEST(TestC, longTextFail)
+{
+  expect_one_failure(longTextFailBody);
+}
+
+static void ulongFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONG(2, 3);
 }
 
-XFAIL_TEST(TestC, ulongTextFail)
+TEST(TestC, ulongFail)
+{
+  expect_one_failure(ulongFailBody);
+}
+
+static void ulongTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(TestC, longLongFail)
+TEST(TestC, ulongTextFail)
+{
+  expect_one_failure(ulongTextFailBody);
+}
+
+static void longLongFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONGLONG(2, 3);
 }
 
-XFAIL_TEST(TestC, longLongTextFail)
+TEST(TestC, longLongFail)
+{
+  expect_one_failure(longLongFailBody);
+}
+
+static void longLongTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONGLONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(TestC, uLongLongFail)
+TEST(TestC, longLongTextFail)
+{
+  expect_one_failure(longLongTextFailBody);
+}
+
+static void uLongLongFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONGLONG(2, 3);
 }
 
-XFAIL_TEST(TestC, uLongLongTextFail)
+TEST(TestC, uLongLongFail)
+{
+  expect_one_failure(uLongLongFailBody);
+}
+
+static void uLongLongTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONGLONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(TestC, realFail)
+TEST(TestC, uLongLongTextFail)
+{
+  expect_one_failure(uLongLongTextFailBody);
+}
+
+static void realFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_DOUBLE(1.0, 3.0, 0.5);
 }
 
-XFAIL_TEST(TestC, realTextFail)
+TEST(TestC, realFail)
+{
+  expect_one_failure(realFailBody);
+}
+
+static void realTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_DOUBLE_TEXT(1.0, 3.0, 0.5, "Text");
 }
 
-XFAIL_TEST(TestC, charFail)
+TEST(TestC, realTextFail)
+{
+  expect_one_failure(realTextFailBody);
+}
+
+static void charFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_CHAR('a', 'b');
 }
 
-XFAIL_TEST(TestC, charTextFail)
+TEST(TestC, charFail)
+{
+  expect_one_failure(charFailBody);
+}
+
+static void charTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_CHAR_TEXT('a', 'b', "Text");
 }
 
-XFAIL_TEST(TestC, uByteFail)
+TEST(TestC, charTextFail)
+{
+  expect_one_failure(charTextFailBody);
+}
+
+static void uByteFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UBYTE(254, 253);
 }
 
-XFAIL_TEST(TestC, uByteTextFail)
+TEST(TestC, uByteFail)
+{
+  expect_one_failure(uByteFailBody);
+}
+
+static void uByteTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UBYTE_TEXT(254, 253, "Text");
 }
 
-XFAIL_TEST(TestC, sByteFail)
+TEST(TestC, uByteTextFail)
+{
+  expect_one_failure(uByteTextFailBody);
+}
+
+static void sByteFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_SBYTE(-3, -4);
 }
 
-XFAIL_TEST(TestC, sbyteTextFail)
+TEST(TestC, sByteFail)
+{
+  expect_one_failure(sByteFailBody);
+}
+
+static void sbyteTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_SBYTE_TEXT(-3, -4, "Text");
 }
 
-XFAIL_TEST(TestC, stringFail)
+TEST(TestC, sbyteTextFail)
+{
+  expect_one_failure(sbyteTextFailBody);
+}
+
+static void stringFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_STRING("Hello", "World");
 }
 
-XFAIL_TEST(TestC, stringTextFail)
+TEST(TestC, stringFail)
+{
+  expect_one_failure(stringFailBody);
+}
+
+static void stringTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_STRING_TEXT("Hello", "World", "Text");
 }
 
-XFAIL_TEST(TestC, pointerFail)
+TEST(TestC, stringTextFail)
+{
+  expect_one_failure(stringTextFailBody);
+}
+
+static void pointerFailBody(void)
 {
   int x = 0;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_POINTER(NULL, &x);
 }
 
-XFAIL_TEST(TestC, pointerTextFail)
+TEST(TestC, pointerFail)
+{
+  expect_one_failure(pointerFailBody);
+}
+
+static void pointerTextFailBody(void)
 {
   int x = 0;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_POINTER_TEXT(NULL, &x, "Text");
 }
 
-XFAIL_TEST(TestC, memcmpFail)
+TEST(TestC, pointerTextFail)
+{
+  expect_one_failure(pointerTextFailBody);
+}
+
+static void memcmpFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_MEMCMP("ABCD", "TEST", 4);
 }
 
-XFAIL_TEST(TestC, memcmpTextFail)
+TEST(TestC, memcmpFail)
+{
+  expect_one_failure(memcmpFailBody);
+}
+
+static void memcmpTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_MEMCMP_TEXT("ABCD", "TEST", 4, "Text");
 }
 
-XFAIL_TEST(TestC, failText)
+TEST(TestC, memcmpTextFail)
+{
+  expect_one_failure(memcmpTextFailBody);
+}
+
+static void failTextBody(void)
 {
   test_was_called_in_test_group_in_c++;
   FAIL_TEST("expected failure");
 }
 
-XFAIL_TEST(TestC, fail)
+TEST(TestC, failText)
+{
+  expect_one_failure(failTextBody);
+}
+
+static void failBody(void)
 {
   test_was_called_in_test_group_in_c++;
   FAIL_TEST("");
 }
 
-XFAIL_TEST(TestC, checkFail)
+TEST(TestC, fail)
+{
+  expect_one_failure(failBody);
+}
+
+static void checkFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK(false);
 }
 
-XFAIL_TEST(TestC, checkTextFail)
+TEST(TestC, checkFail)
+{
+  expect_one_failure(checkFailBody);
+}
+
+static void checkTextFailBody(void)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_TEXT(false, "Text");
+}
+
+TEST(TestC, checkTextFail)
+{
+  expect_one_failure(checkTextFailBody);
 }
 
 TEST(OrderedTestC, Test7)
@@ -540,4 +717,10 @@ TEST(TestC, testPropertyRecordsNameAndValue)
   CHECK_EQUAL_UINT(1U, result.property_count);
   CHECK_EQUAL_STRING("ticket", result.property_name);
   CHECK_EQUAL_STRING("123", result.property_value);
+}
+
+XFAIL_TEST(TestC, xfailTestExpectsFailure)
+{
+  test_was_called_in_test_group_in_c++;
+  FAIL_TEST("expected");
 }
