@@ -254,7 +254,6 @@ jobs:
             --no-default-config --target=$triple --gcc-install-dir=$gcc_dir "\$@"
           EOF
           chmod +x "$HOME/iwyu-bin/include-what-you-use"
-          cat "$HOME/iwyu-bin/include-what-you-use"
           echo "$HOME/iwyu-bin" >> "$GITHUB_PATH"
           "$HOME/iwyu-bin/include-what-you-use" --version
         if: ${{ matrix.preset == 'iwyu' }}
@@ -264,11 +263,6 @@ jobs:
       - name: Workflow
         run: cmake --workflow --preset ${{ matrix.preset }}
         if: ${{ !matrix.cmake_args }}
-      - name: Diagnose include-what-you-use
-        run: |
-          printf '#include <stdint.h>\n#include <string>\nint main() {}\n' > /tmp/t.cpp
-          include-what-you-use -Xiwyu --use_c_headers -std=c++17 -v -c /tmp/t.cpp -o /dev/null || true
-        if: ${{ failure() && matrix.preset == 'iwyu' }}
       - name: Configure
         run: cmake --preset ${{ matrix.preset }} ${{ matrix.cmake_args }}
         if: ${{ matrix.cmake_args }}
