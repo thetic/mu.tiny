@@ -5,18 +5,11 @@
 #define MUTINY_HAVE_FENV 0
 #endif
 
-#include "mu/tiny/test/Plugin.hpp"
-
 #include "mu/tiny/String.hpp"
+#include "mu/tiny/test.hpp"
 
-namespace mu {
-namespace tiny {
-namespace test {
-class Result;
-class Shell;
-} // namespace test
-} // namespace tiny
-} // namespace mu
+// IWYU pragma: no_forward_declare mu::tiny::test::Result
+// IWYU pragma: no_forward_declare mu::tiny::test::Shell
 
 class IEEE754ExceptionsPlugin : public mu::tiny::test::Plugin
 {
