@@ -3,8 +3,6 @@
 #include "mu/tiny/test/GroupLocation.hpp"
 #include "mu/tiny/test/NullPlugin.hpp"
 #include "mu/tiny/test/Plugin.hpp"
-#include "mu/tiny/test/Result.hpp"
-#include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/ShellPointerArray.hpp"
 
 #include <inttypes.h>

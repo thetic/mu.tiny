@@ -4,8 +4,6 @@
 #include "mu/tiny/test/ConsoleOutput.hpp"
 #include "mu/tiny/test/Plugin.hpp"
 
-#include "mu/tiny/String.hpp"
-
 class TeamCityTestOutput : public mu::tiny::test::ConsoleOutput
 {
 public:

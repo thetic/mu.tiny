@@ -14,16 +14,17 @@
 #ifndef INCLUDED_MU_TINY_TEST_PLUGIN_HPP
 #define INCLUDED_MU_TINY_TEST_PLUGIN_HPP
 
-#include "mu/tiny/String.hpp"
+#include "mu/tiny/test/Failure.hpp" // IWYU pragma: export
+#include "mu/tiny/test/Output.hpp"  // IWYU pragma: export
+#include "mu/tiny/test/Result.hpp"  // IWYU pragma: export
+#include "mu/tiny/test/Shell.hpp"   // IWYU pragma: export
+
+#include "mu/tiny/String.hpp" // IWYU pragma: export
 #include "mu/tiny/export.h"
 
 namespace mu {
 namespace tiny {
 namespace test {
-
-class Output;
-class Shell;
-class Result;
 
 /**
  * @brief Base class for test lifecycle extensions.

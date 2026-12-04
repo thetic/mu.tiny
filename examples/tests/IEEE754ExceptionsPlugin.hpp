@@ -7,8 +7,6 @@
 
 #include "mu/tiny/test/Plugin.hpp"
 
-#include "mu/tiny/String.hpp"
-
 class IEEE754ExceptionsPlugin : public mu::tiny::test::Plugin
 {
 public:

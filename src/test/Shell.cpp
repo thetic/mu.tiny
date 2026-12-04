@@ -4,7 +4,6 @@
 #include "mu/tiny/test/Failure.hpp"
 #include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/Plugin.hpp"
-#include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Test.hpp"
 #include "mu/tiny/test/jump_buffer.hpp"
 

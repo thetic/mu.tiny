@@ -2,9 +2,6 @@
 
 #include "mu/tiny/mock/Failure.hpp"
 
-#include "mu/tiny/test/Result.hpp"
-#include "mu/tiny/test/Shell.hpp"
-
 #include "mu/tiny/mock.hpp"
 
 namespace mu {

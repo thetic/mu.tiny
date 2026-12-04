@@ -1,5 +1,4 @@
 #include "mu/tiny/test/ExecFunction.hpp"
-#include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
