@@ -258,6 +258,11 @@ jobs:
       - name: Workflow
         run: cmake --workflow --preset ${{ matrix.preset }}
         if: ${{ !matrix.cmake_args }}
+      - name: Diagnose include-what-you-use
+        run: |
+          printf '#include <stdint.h>\n#include <string>\nint main() {}\n' > /tmp/t.cpp
+          include-what-you-use -Xiwyu --use_c_headers -std=c++17 -v -c /tmp/t.cpp -o /dev/null || true
+        if: ${{ failure() && matrix.preset == 'iwyu' }}
       - name: Configure
         run: cmake --preset ${{ matrix.preset }} ${{ matrix.cmake_args }}
         if: ${{ matrix.cmake_args }}
