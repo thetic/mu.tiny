@@ -1,5 +1,7 @@
 #include "mu/tiny/test.h"
 
+#include "OrderedTest.h"
+
 #include <stdbool.h>
 
 static int setup_teardown_was_called_in_test_group_in_c = 0;
@@ -507,4 +509,19 @@ XFAIL_TEST(MutinyC, checkTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_TEXT(false, "Text");
+}
+
+TEST(OrderedTestC, Test7)
+{
+  CHECK(mutiny_ordered_test_fixture_c_wrapper() == 9);
+}
+
+TEST(OrderedTestC, Test9)
+{
+  CHECK(mutiny_ordered_test_fixture_c_wrapper() == 11);
+}
+
+TEST(OrderedTestC, Test11)
+{
+  CHECK(mutiny_ordered_test_fixture_c_wrapper() == 13);
 }

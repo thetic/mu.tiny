@@ -4,8 +4,6 @@ add_executable(mutiny_test
     src/CommandLineTestRunner.test.cpp
     src/Compatibility.test.cpp
     src/CompositeOutput.test.cpp
-    src/mutiny_c.test.c
-    src/mutiny_c.test.cpp
     src/mutiny_c_fixture.test.cpp
     src/fail_method_c_body.c
     src/ExpectFailTestShell.test.cpp
@@ -21,12 +19,12 @@ add_executable(mutiny_test
     src/MockStrictOrder.test.cpp
     src/MockSupport.test.cpp
     src/MockSupport.c
+    src/test.test.c
+    src/c.test.cpp
     src/mock.test.c
-    src/mock.test.cpp
     src/MockSupportPlugin.test.cpp
     src/MockSupportWithFixture.test.cpp
     src/MockSupport_c.test.cpp
-    src/OrderedTestC.test.c
     src/Ordered.test.cpp
     src/OrderedTestC.test.cpp
     src/Preprocessor.test.cpp
