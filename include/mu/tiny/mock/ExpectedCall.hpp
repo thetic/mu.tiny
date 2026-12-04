@@ -17,6 +17,7 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/export.h"
+// IWYU pragma: no_include <cstddef>
 
 namespace mu {
 namespace tiny {

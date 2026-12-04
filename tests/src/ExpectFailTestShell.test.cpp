@@ -1,6 +1,7 @@
 #include "mu/tiny/test/TestingFixture.hpp"
 
 #include "mu/tiny/test.hpp"
+// IWYU pragma: no_include <string>
 
 namespace {
 

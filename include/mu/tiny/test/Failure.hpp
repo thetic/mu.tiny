@@ -11,14 +11,17 @@
 #ifndef INCLUDED_MU_TINY_TEST_FAILURE_HPP
 #define INCLUDED_MU_TINY_TEST_FAILURE_HPP
 
+// IWYU pragma: no_include <cstddef>
+// IWYU pragma: no_include <cstdint>
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 #include "mu/tiny/features.hpp"
 
-#include <stdint.h>
+#include <stdint.h> // IWYU pragma: keep
 
 #if MUTINY_USE_STD_CPP_LIB
-#include <stdexcept>
+// IWYU pragma: no_include <exception>
+#include <stdexcept> // IWYU pragma: keep
 #endif
 
 namespace mu {
@@ -26,7 +29,6 @@ namespace tiny {
 namespace test {
 
 class Shell;
-class Output;
 
 /**
  * @brief Holds location and message information for a single test failure.

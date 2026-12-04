@@ -5,7 +5,8 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 
-#include <stdint.h>
+// IWYU pragma: no_include <cstdint>
+#include <stdint.h> // IWYU pragma: keep
 
 namespace {
 class DummyPluginWhichCountsThePlugins : public mu::tiny::test::Plugin

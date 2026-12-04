@@ -3,6 +3,8 @@
 
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
+// IWYU pragma: no_include <string>
+// IWYU pragma: no_include <cstdint>
 
 namespace {
 uint_least64_t millis_time;

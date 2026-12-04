@@ -3,10 +3,15 @@
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
-#include <limits.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
+// IWYU pragma: no_include <cmath>
+// IWYU pragma: no_include <cstdint>
+// IWYU pragma: no_include <cstdio>
+#include <limits.h> // IWYU pragma: keep
+#include <math.h>   // IWYU pragma: keep
+#include <stdint.h> // IWYU pragma: keep
+#include <stdio.h>  // IWYU pragma: keep
+// IWYU pragma: no_include <stdexcept>
+// IWYU pragma: no_include <string>
 
 namespace {
 

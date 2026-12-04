@@ -17,10 +17,13 @@
 #include <cstring>
 #endif
 
-#include <inttypes.h>
-#include <limits.h>
-#include <stdint.h>
-#include <stdio.h>
+// IWYU pragma: no_include <cinttypes>
+// IWYU pragma: no_include <climits>
+// IWYU pragma: no_include <cstdio>
+#include <inttypes.h> // IWYU pragma: keep
+#include <limits.h>   // IWYU pragma: keep
+#include <stdint.h>   // IWYU pragma: keep
+#include <stdio.h>    // IWYU pragma: keep
 
 namespace mu {
 namespace tiny {

@@ -5,6 +5,7 @@
 #include "mu/tiny/test/jump_buffer.hpp"
 
 #include "mu/tiny/features.hpp"
+// IWYU pragma: no_include <exception>
 
 namespace mu {
 namespace tiny {

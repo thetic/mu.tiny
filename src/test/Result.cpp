@@ -4,7 +4,7 @@
 
 #include "mu/tiny/time.hpp"
 
-#include <stdint.h>
+#include <stdint.h> // IWYU pragma: keep
 
 namespace mu {
 namespace tiny {

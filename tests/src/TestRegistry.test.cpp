@@ -4,6 +4,14 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 
+namespace mu {
+namespace tiny {
+namespace test {
+class Output;
+} // namespace test
+} // namespace tiny
+} // namespace mu
+
 namespace {
 const int test_line_number = 1;
 

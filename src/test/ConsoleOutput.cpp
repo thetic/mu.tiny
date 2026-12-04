@@ -1,6 +1,7 @@
 #include "mu/tiny/test/ConsoleOutput.hpp"
 
-#include <stdio.h>
+// IWYU pragma: no_include <cstdio>
+#include <stdio.h> // IWYU pragma: keep
 
 namespace mu {
 namespace tiny {

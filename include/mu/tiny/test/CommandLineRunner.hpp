@@ -25,8 +25,6 @@ namespace test {
 
 class Plugin;
 class Registry;
-class CommandLineArguments;
-class Output;
 
 /**
  * @brief Parses command-line arguments and drives the test run.

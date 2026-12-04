@@ -11,8 +11,10 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/math.hpp"
 
-#include <math.h>
-#include <stdlib.h>
+// IWYU pragma: no_include <cmath>
+// IWYU pragma: no_include <cstdlib>
+#include <math.h>   // IWYU pragma: keep
+#include <stdlib.h> // IWYU pragma: keep
 
 namespace mu {
 namespace tiny {

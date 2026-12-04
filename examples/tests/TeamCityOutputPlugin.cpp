@@ -3,6 +3,7 @@
 #include "mu/tiny/test/Failure.hpp"
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Shell.hpp"
+// IWYU pragma: no_include <string>
 
 void TeamCityTestOutput::print_current_test_started(
     const mu::tiny::test::Shell& test

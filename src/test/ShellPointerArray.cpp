@@ -2,7 +2,8 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
-#include <stdlib.h>
+// IWYU pragma: no_include <cstdlib>
+#include <stdlib.h> // IWYU pragma: keep
 
 namespace mu {
 namespace tiny {
@@ -11,7 +12,6 @@ namespace test {
 int (*rand)() = ::rand;
 
 ShellPointerArray::ShellPointerArray(Shell* first_test)
-
 {
   count_ = (first_test != nullptr) ? first_test->count_tests() : 0;
   if (count_ == 0) {

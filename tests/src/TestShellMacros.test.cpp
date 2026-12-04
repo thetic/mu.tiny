@@ -3,8 +3,10 @@
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
-#include <limits.h>
-#include <math.h>
+// IWYU pragma: no_include <cstddef>
+#include <limits.h> // IWYU pragma: keep
+#include <math.h>   // IWYU pragma: keep
+// IWYU pragma: no_include <string>
 
 #define CHECK_TEST_FAILS_PROPER_WITH_TEXT(text)                                \
   fixture.check_test_fails_with_proper_test_location(text, __FILE__, __LINE__)

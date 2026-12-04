@@ -21,7 +21,6 @@ namespace tiny {
 namespace test {
 
 class Plugin;
-class Filter;
 
 /**
  * @brief Parses and stores the mutiny command-line options.

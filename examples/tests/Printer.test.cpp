@@ -3,6 +3,7 @@
 #include "MockPrinter.hpp"
 
 #include "mu/tiny/test.hpp"
+// IWYU pragma: no_include <string>
 
 TEST_GROUP(Printer)
 {

@@ -2,7 +2,8 @@
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
-#include <limits.h>
+#include <limits.h> // IWYU pragma: keep
+// IWYU pragma: no_include <stdexcept>
 
 namespace {
 const int fail_line_number = 2;

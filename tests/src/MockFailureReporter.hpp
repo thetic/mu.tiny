@@ -1,11 +1,20 @@
 #ifndef INCLUDED_MU_TINY_MOCKFAILUREREPORTER_HPP
 #define INCLUDED_MU_TINY_MOCKFAILUREREPORTER_HPP
 
+// IWYU pragma: no_include <cstdint>
 #include "mu/tiny/mock/Failure.hpp"
 
 #include "mu/tiny/String.hpp"
 
-#include <stdint.h>
+#include <stdint.h> // IWYU pragma: keep
+
+namespace mu {
+namespace tiny {
+namespace test {
+class Shell;
+} // namespace test
+} // namespace tiny
+} // namespace mu
 
 #define CHECK_EXPECTED_MOCK_FAILURE(expectedFailure)                           \
   check_expected_mock_failure_location(expectedFailure, __FILE__, __LINE__)

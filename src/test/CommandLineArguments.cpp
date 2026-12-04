@@ -8,7 +8,9 @@
 #include "mu/tiny/time.hpp"
 #include "mu/tiny/version.h"
 
-#include <stddef.h>
+// IWYU pragma: no_include <cstddef>
+#include <stddef.h> // IWYU pragma: keep
+// IWYU pragma: no_include <string>
 
 namespace mu {
 namespace tiny {
@@ -65,7 +67,6 @@ String sub_string_from_till(
 CommandLineArguments::CommandLineArguments(int argc, const char* const* argv)
   : ac_(argc)
   , av_(argv)
-
 {
 }
 

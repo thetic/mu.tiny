@@ -1,7 +1,9 @@
 #include "mu/tiny/test/jump_buffer.hpp"
 
-#include <setjmp.h>
-#include <stddef.h>
+// IWYU pragma: no_include <csetjmp>
+// IWYU pragma: no_include <cstddef>
+#include <setjmp.h> // IWYU pragma: keep
+#include <stddef.h> // IWYU pragma: keep
 
 namespace mu {
 namespace tiny {

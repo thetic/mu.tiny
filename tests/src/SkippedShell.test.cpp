@@ -1,6 +1,8 @@
 #include "mu/tiny/test.hpp"
+// IWYU pragma: no_include <string>
 
-TEST_GROUP(SkippedShell){};
+TEST_GROUP(SkippedShell)
+{};
 
 TEST(SkippedShell, getFormattedName_whenRunSkipped_showsTEST)
 {

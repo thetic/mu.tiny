@@ -5,7 +5,8 @@
 #include "mu/tiny/test/Shell.hpp"
 
 #if MUTINY_HAVE_FENV
-#include <fenv.h>
+// IWYU pragma: no_include <cfenv>
+#include <fenv.h> // IWYU pragma: keep
 #endif
 
 #define IEEE754_CHECK_CLEAR(test, result, flag)                                \

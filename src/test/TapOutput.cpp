@@ -5,7 +5,8 @@
 
 #include "mu/tiny/String.hpp"
 
-#include <inttypes.h>
+// IWYU pragma: no_include <cinttypes>
+#include <inttypes.h> // IWYU pragma: keep
 
 namespace mu {
 namespace tiny {

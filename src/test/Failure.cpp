@@ -4,7 +4,8 @@
 
 #include "mu/tiny/String.hpp"
 
-#include <stdlib.h>
+// IWYU pragma: no_include <cstdlib>
+#include <stdlib.h> // IWYU pragma: keep
 
 #if MUTINY_USE_STD_CPP_LIB
 #include <typeinfo>
@@ -12,6 +13,7 @@
 #include <memory>
 
 #include <cxxabi.h>
+// IWYU pragma: no_include <string>
 #endif
 #endif
 

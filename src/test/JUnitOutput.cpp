@@ -7,7 +7,9 @@
 
 #include "mu/tiny/time.hpp"
 
-#include <inttypes.h>
+// IWYU pragma: no_include <cinttypes>
+#include <inttypes.h> // IWYU pragma: keep
+// IWYU pragma: no_include <string>
 
 namespace mu {
 namespace tiny {

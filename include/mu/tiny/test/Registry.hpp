@@ -11,12 +11,13 @@
 #ifndef INCLUDED_MU_TINY_TEST_REGISTRY_HPP
 #define INCLUDED_MU_TINY_TEST_REGISTRY_HPP
 
+// IWYU pragma: no_include <cstddef>
 #include "mu/tiny/test/Filter.hpp" // IWYU pragma: export
 
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
-#include <stddef.h>
+#include <stddef.h> // IWYU pragma: keep
 
 namespace mu {
 namespace tiny {
@@ -25,7 +26,6 @@ namespace test {
 class Shell;
 class Result;
 class Plugin;
-class Filter;
 
 /**
  * @brief Central repository of all registered tests.

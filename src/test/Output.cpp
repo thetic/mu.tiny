@@ -4,7 +4,8 @@
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Shell.hpp"
 
-#include <stdio.h>
+// IWYU pragma: no_include <cstdio>
+#include <stdio.h> // IWYU pragma: keep
 
 namespace mu {
 namespace tiny {

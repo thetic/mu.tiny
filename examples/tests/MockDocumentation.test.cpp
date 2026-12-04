@@ -5,7 +5,8 @@
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 
-#include <stdint.h>
+// IWYU pragma: no_include <cstdint>
+#include <stdint.h> // IWYU pragma: keep
 
 TEST_GROUP_C_WRAPPER(MockDocumentation_C)
 {};

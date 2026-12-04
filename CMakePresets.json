@@ -54,8 +54,7 @@
       "name": "iwyu",
       "inherits": ["Clang"],
       "cacheVariables": {
-        "CMAKE_CXX_INCLUDE_WHAT_YOU_USE": "python3;${sourceDir}/cfg/iwyu.py;-Xiwyu;--error;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp",
-        "CMAKE_C_INCLUDE_WHAT_YOU_USE": "python3;${sourceDir}/cfg/iwyu.py;-Xiwyu;--error;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp"
+        "CMAKE_PROJECT_INCLUDE": "${sourceDir}/cfg/warnings.cmake;${sourceDir}/cfg/iwyu.cmake"
       }
     },
     {

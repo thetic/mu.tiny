@@ -1,4 +1,5 @@
 #include "mu/tiny/test/Filter.hpp"
+// IWYU pragma: no_include <string>
 
 namespace mu {
 namespace tiny {

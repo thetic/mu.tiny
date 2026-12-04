@@ -1,6 +1,7 @@
 #include "mu/tiny/math.hpp"
 
-#include <math.h>
+// IWYU pragma: no_include <cmath>
+#include <math.h> // IWYU pragma: keep
 
 #ifdef _WIN32
 #include <float.h>

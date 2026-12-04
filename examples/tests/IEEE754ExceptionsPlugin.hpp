@@ -9,6 +9,15 @@
 
 #include "mu/tiny/String.hpp"
 
+namespace mu {
+namespace tiny {
+namespace test {
+class Result;
+class Shell;
+} // namespace test
+} // namespace tiny
+} // namespace mu
+
 class IEEE754ExceptionsPlugin : public mu::tiny::test::Plugin
 {
 public:

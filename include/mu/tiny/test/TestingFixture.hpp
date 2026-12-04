@@ -11,6 +11,7 @@
 #ifndef INCLUDED_MU_TINY_TEST_TESTINGFIXTURE_HPP
 #define INCLUDED_MU_TINY_TEST_TESTINGFIXTURE_HPP
 
+// IWYU pragma: no_include <cstdint>
 #include "mu/tiny/test/ExecFunction.hpp"       // IWYU pragma: export
 #include "mu/tiny/test/Registry.hpp"           // IWYU pragma: export
 #include "mu/tiny/test/Shell.hpp"              // IWYU pragma: export
@@ -19,19 +20,15 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
-#include <stdint.h>
+#include <stdint.h> // IWYU pragma: keep
 
 namespace mu {
 namespace tiny {
 namespace test {
 
 class ExecFunctionShell;
-class ExecFunction;
 class Plugin;
-class Registry;
 class Result;
-class Shell;
-class StringBufferOutput;
 
 /**
  * @brief Encapsulates an isolated @ref Registry, @ref Output, and @ref Result

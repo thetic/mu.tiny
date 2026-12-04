@@ -12,7 +12,8 @@
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/mock.hpp"
 
-#include <stddef.h>
+// IWYU pragma: no_include <cstddef>
+#include <stddef.h> // IWYU pragma: keep
 
 namespace {
 

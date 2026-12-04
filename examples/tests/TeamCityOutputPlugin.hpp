@@ -6,6 +6,14 @@
 
 #include "mu/tiny/String.hpp"
 
+namespace mu {
+namespace tiny {
+namespace test {
+class Shell;
+} // namespace test
+} // namespace tiny
+} // namespace mu
+
 class TeamCityTestOutput : public mu::tiny::test::ConsoleOutput
 {
 public:

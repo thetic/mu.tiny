@@ -4,6 +4,7 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
+// IWYU pragma: no_include <cstdint>
 
 namespace {
 uint_least64_t mock_get_time_in_millis()

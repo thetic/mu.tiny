@@ -2,11 +2,10 @@
 
 #include "Printer.hpp"
 
-#include <stddef.h>
+#include <stddef.h> // IWYU pragma: keep
 
 CircularBuffer::CircularBuffer(size_t capacity)
   : capacity_(capacity)
-
 {
   buffer_ = new int[this->capacity_];
 }

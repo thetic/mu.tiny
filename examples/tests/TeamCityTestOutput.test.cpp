@@ -3,6 +3,7 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
+// IWYU pragma: no_include <cstdint>
 
 namespace {
 class TeamCityOutputToBuffer : public TeamCityTestOutput

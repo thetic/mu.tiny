@@ -17,9 +17,11 @@
 
 #include "mu/tiny/export.h"
 
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
+// IWYU pragma: no_include <cstddef>
+// IWYU pragma: no_include <cstdint>
+#include <stdbool.h> // IWYU pragma: keep
+#include <stddef.h>  // IWYU pragma: keep
+#include <stdint.h>  // IWYU pragma: keep
 
 #ifdef __cplusplus
 extern "C"

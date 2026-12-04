@@ -1,6 +1,7 @@
 #include "mu/tiny/mock/ExpectedCallsList.hpp"
 
 #include "mu/tiny/mock/CheckedExpectedCall.hpp"
+// IWYU pragma: no_include <string>
 
 namespace mu {
 namespace tiny {

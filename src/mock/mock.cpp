@@ -11,15 +11,7 @@
 #include "mu/tiny/mock/NamedValueList.hpp"
 
 #include "mu/tiny/test/Shell.hpp"
-
-namespace mu {
-namespace tiny {
-namespace mock {
-class NamedValueComparator;
-class NamedValueCopier;
-} // namespace mock
-} // namespace tiny
-} // namespace mu
+// IWYU pragma: no_include <string>
 
 #define MOCK_SUPPORT_SCOPE_PREFIX "!!!$$$MockingSupportScope$$$!!!"
 

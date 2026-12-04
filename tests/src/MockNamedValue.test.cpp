@@ -4,6 +4,7 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/test.hpp"
+// IWYU pragma: no_include <cstddef>
 
 namespace {
 

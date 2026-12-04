@@ -4,7 +4,9 @@
 #include "mu/tiny/mock/Failure.hpp"
 #include "mu/tiny/mock/NamedValueCopier.hpp"
 
-#include <string.h>
+// IWYU pragma: no_include <cstring>
+#include <string.h> // IWYU pragma: keep
+// IWYU pragma: no_include <string>
 
 namespace mu {
 namespace tiny {
@@ -27,7 +29,6 @@ CheckedActualCall::CheckedActualCall(
   : call_order_(call_order)
   , reporter_(reporter)
   , all_expectations_(all_expectations)
-
 {
   potentially_matching_expectations_.add_potentially_matching_expectations(
       all_expectations

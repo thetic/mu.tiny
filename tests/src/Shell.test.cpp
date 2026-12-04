@@ -4,8 +4,13 @@
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
-#include <limits.h>
-#include <math.h>
+// IWYU pragma: no_include <cmath>
+// IWYU pragma: no_include <cstddef>
+#include <limits.h> // IWYU pragma: keep
+#include <math.h>   // IWYU pragma: keep
+// IWYU pragma: no_include <exception>
+// IWYU pragma: no_include <stdexcept>
+// IWYU pragma: no_include <string>
 
 namespace {
 class MockPlugin : public mu::tiny::test::Plugin

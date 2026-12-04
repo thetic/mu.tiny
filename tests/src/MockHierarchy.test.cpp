@@ -2,6 +2,7 @@
 
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
+// IWYU pragma: no_include <string>
 
 using mu::tiny::mock::mock;
 

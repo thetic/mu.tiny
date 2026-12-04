@@ -1,6 +1,8 @@
 #include "mu/tiny/test.hpp"
 
-#include <math.h>
+// IWYU pragma: no_include <cmath>
+#include <math.h> // IWYU pragma: keep
+// IWYU pragma: no_include <string>
 
 #if defined(NAN) && defined(INFINITY)
 

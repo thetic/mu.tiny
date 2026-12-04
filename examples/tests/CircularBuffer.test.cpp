@@ -4,6 +4,10 @@
 
 #include "mu/tiny/test.hpp"
 
+class Printer;
+// IWYU pragma: no_include <string>
+// IWYU pragma: no_include <cstddef>
+
 TEST_GROUP(CircularBuffer)
 {
   CircularBuffer* buffer;

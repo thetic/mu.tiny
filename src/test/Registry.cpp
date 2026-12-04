@@ -1,5 +1,6 @@
 #include "mu/tiny/test/Registry.hpp"
 
+// IWYU pragma: no_include <cinttypes>
 #include "mu/tiny/test/GroupLocation.hpp"
 #include "mu/tiny/test/NullPlugin.hpp"
 #include "mu/tiny/test/Plugin.hpp"
@@ -7,12 +8,12 @@
 #include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/ShellPointerArray.hpp"
 
-#include <inttypes.h>
+#include <inttypes.h> // IWYU pragma: keep
+// IWYU pragma: no_include <string>
 
 namespace mu {
 namespace tiny {
 namespace test {
-class Filter;
 
 namespace {
 bool end_of_group(Shell* test)
@@ -26,7 +27,6 @@ bool end_of_group(Shell* test)
 
 Registry::Registry()
   : first_plugin_(NullPlugin::instance())
-
 {
 }
 
