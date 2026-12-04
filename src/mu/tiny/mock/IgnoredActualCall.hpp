@@ -2,6 +2,7 @@
 #define INCLUDED_MU_TINY_MOCK_IGNOREDACTUALCALL_HPP
 
 #include "mu/tiny/mock/ActualCall.hpp"
+#include "mu/tiny/mock/NamedValue.hpp"
 
 #include "mu/tiny/StringView.hpp"
 

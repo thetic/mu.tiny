@@ -2,8 +2,7 @@
 #define EVENTDISPATCHER_H
 
 #include <list>
-// IWYU pragma: no_include <iterator>
-#include <utility> // IWYU pragma: keep
+#include <utility>
 
 enum EventType
 {

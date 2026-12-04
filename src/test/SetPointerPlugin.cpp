@@ -3,8 +3,6 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
-#include "mu/tiny/String.hpp" // IWYU pragma: keep
-
 namespace mu {
 namespace tiny {
 namespace test {

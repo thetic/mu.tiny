@@ -12,8 +12,6 @@
 
 #include "mu/tiny/String.hpp"
 
-#include <stdlib.h>
-
 class MockPrinter : public Printer
 {
 public:
