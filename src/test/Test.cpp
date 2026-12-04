@@ -4,6 +4,8 @@
 #include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/jump_buffer.hpp"
 
+#include "mu/tiny/features.hpp"
+
 namespace mu {
 namespace tiny {
 namespace test {

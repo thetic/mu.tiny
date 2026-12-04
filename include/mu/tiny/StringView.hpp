@@ -12,6 +12,9 @@
 #define INCLUDED_MU_TINY_STRING_VIEW_HPP
 
 #include "mu/tiny/String.hpp"
+#include "mu/tiny/export.h"
+
+#include <stddef.h>
 
 namespace mu {
 namespace tiny {

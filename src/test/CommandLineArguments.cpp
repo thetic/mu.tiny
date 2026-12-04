@@ -1,11 +1,14 @@
 #include "mu/tiny/test/CommandLineArguments.hpp"
 
+#include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Registry.hpp"
 
 #include "mu/tiny/StringCollection.hpp"
 #include "mu/tiny/time.hpp"
 #include "mu/tiny/version.h"
+
+#include <stddef.h>
 
 namespace mu {
 namespace tiny {

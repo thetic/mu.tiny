@@ -3,7 +3,6 @@
 #include "mu/tiny/mock/ActualCallTrace.hpp"
 #include "mu/tiny/mock/CheckedActualCall.hpp"
 #include "mu/tiny/mock/CheckedExpectedCall.hpp"
-#include "mu/tiny/mock/ExpectedCall.hpp"
 #include "mu/tiny/mock/ExpectedCallsList.hpp"
 #include "mu/tiny/mock/Failure.hpp"
 #include "mu/tiny/mock/IgnoredActualCall.hpp"
@@ -12,6 +11,15 @@
 #include "mu/tiny/mock/NamedValueList.hpp"
 
 #include "mu/tiny/test/Shell.hpp"
+
+namespace mu {
+namespace tiny {
+namespace mock {
+class NamedValueComparator;
+class NamedValueCopier;
+} // namespace mock
+} // namespace tiny
+} // namespace mu
 
 #define MOCK_SUPPORT_SCOPE_PREFIX "!!!$$$MockingSupportScope$$$!!!"
 

@@ -1,12 +1,17 @@
 #include "mu/tiny/test/TestingFixture.hpp"
 
+#include "mu/tiny/test/ExecFunction.hpp"
 #include "mu/tiny/test/ExecFunctionShell.hpp"
+#include "mu/tiny/test/Output.hpp"
+#include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Shell.hpp"
+#include "mu/tiny/test/StringBufferOutput.hpp"
 
 namespace mu {
 namespace tiny {
 namespace test {
+class Plugin;
 
 bool TestingFixture::line_of_code_executed_after_check_ = false;
 

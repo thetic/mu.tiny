@@ -1,8 +1,12 @@
 #include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
 
+#include "mu/tiny/String.hpp"
+
 namespace mu {
 namespace tiny {
 namespace mock {
+class NamedValueComparator;
+class NamedValueCopier;
 
 class NamedValueComparatorsAndCopiersRepositoryNode
 {

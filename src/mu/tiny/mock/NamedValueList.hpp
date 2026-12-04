@@ -1,13 +1,13 @@
 #ifndef INCLUDED_MU_TINY_MOCK_NAMEDVALUELIST_HPP
 #define INCLUDED_MU_TINY_MOCK_NAMEDVALUELIST_HPP
 
-#include "mu/tiny/mock/NamedValue.hpp"
-
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/StringView.hpp"
 
 namespace mu {
 namespace tiny {
 namespace mock {
+class NamedValue;
 
 class NamedValueListNode
 {

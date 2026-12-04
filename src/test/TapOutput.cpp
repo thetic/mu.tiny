@@ -1,9 +1,9 @@
 #include "mu/tiny/test/TapOutput.hpp"
 
 #include "mu/tiny/test/Failure.hpp"
-#include "mu/tiny/test/Output.hpp"
-#include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Shell.hpp"
+
+#include "mu/tiny/String.hpp"
 
 #include <inttypes.h>
 

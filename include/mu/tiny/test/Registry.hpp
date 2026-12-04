@@ -11,7 +11,7 @@
 #ifndef INCLUDED_MU_TINY_TEST_REGISTRY_HPP
 #define INCLUDED_MU_TINY_TEST_REGISTRY_HPP
 
-#include "mu/tiny/test/Filter.hpp"
+#include "mu/tiny/test/Filter.hpp" // IWYU pragma: export
 
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
@@ -25,6 +25,7 @@ namespace test {
 class Shell;
 class Result;
 class Plugin;
+class Filter;
 
 /**
  * @brief Central repository of all registered tests.

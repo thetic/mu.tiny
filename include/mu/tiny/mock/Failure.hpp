@@ -13,14 +13,18 @@
 
 #include "mu/tiny/test/Failure.hpp"
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
 namespace mu {
 namespace tiny {
+namespace test {
+class Shell;
+} // namespace test
+
 namespace mock {
 
 class ExpectedCallsList;
-class CheckedActualCall;
 class NamedValue;
 class Failure;
 

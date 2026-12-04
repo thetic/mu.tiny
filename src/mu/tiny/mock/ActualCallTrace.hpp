@@ -3,6 +3,7 @@
 
 #include "mu/tiny/mock/ActualCall.hpp"
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/StringView.hpp"
 
 namespace mu {

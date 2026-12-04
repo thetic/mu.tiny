@@ -18,6 +18,7 @@
 #include "mu/tiny/export.h"
 #include "mu/tiny/features.hpp"
 
+#include <stddef.h>
 #include <stdint.h>
 
 namespace mu {
@@ -26,7 +27,6 @@ namespace test {
 
 class Result;
 class Plugin;
-class Failure;
 class Filter;
 
 /**

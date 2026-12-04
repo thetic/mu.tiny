@@ -4,12 +4,19 @@
 #include "mu/tiny/mock/ActualCall.hpp"
 #include "mu/tiny/mock/ExpectedCallsList.hpp"
 #include "mu/tiny/mock/Failure.hpp"
+#include "mu/tiny/mock/NamedValue.hpp"
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/StringView.hpp"
 
 namespace mu {
 namespace tiny {
+namespace test {
+class Shell;
+} // namespace test
+
 namespace mock {
+class CheckedExpectedCall;
 
 class CheckedActualCall : public ActualCall
 {

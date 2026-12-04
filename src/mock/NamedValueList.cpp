@@ -1,5 +1,7 @@
 #include "mu/tiny/mock/NamedValueList.hpp"
 
+#include "mu/tiny/mock/NamedValue.hpp"
+
 #include "mu/tiny/StringView.hpp"
 
 namespace mu {

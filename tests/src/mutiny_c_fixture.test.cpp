@@ -4,6 +4,8 @@
 
 #include "mu/tiny/test.hpp"
 
+#include <stddef.h>
+
 /*
  * These tests verify that the C failure path (longjmp-based) does not trigger
  * C++ stack unwinding, so destructors of locals in the call stack are not
@@ -51,6 +53,7 @@ TEST_GROUP(MutinyCFixture)
 };
 
 TEST(MutinyCFixture, checkFail)
+
 {
   fixture->set_test_function(fail_method);
   fixture->run_all_tests();
@@ -61,6 +64,7 @@ TEST(MutinyCFixture, checkFail)
 }
 
 TEST(MutinyCFixture, doesNotCrashIfNotSetToCrash)
+
 {
   mutiny_has_crashed = false;
   mu::tiny::test::Shell::set_crash_method(crash_method);
@@ -76,6 +80,7 @@ TEST(MutinyCFixture, doesNotCrashIfNotSetToCrash)
 }
 
 TEST(MutinyCFixture, doesCrashIfSetToCrash)
+
 {
   mutiny_has_crashed = false;
   mu::tiny::test::Shell::set_crash_on_fail();

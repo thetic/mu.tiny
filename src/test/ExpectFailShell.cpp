@@ -1,7 +1,6 @@
 #include "mu/tiny/test/ExpectFailShell.hpp"
 
 #include "mu/tiny/test/Failure.hpp"
-#include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 

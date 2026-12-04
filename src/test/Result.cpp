@@ -1,6 +1,5 @@
 #include "mu/tiny/test/Result.hpp"
 
-#include "mu/tiny/test/Failure.hpp"
 #include "mu/tiny/test/Output.hpp"
 
 #include "mu/tiny/time.hpp"

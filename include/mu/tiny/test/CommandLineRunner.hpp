@@ -13,9 +13,10 @@
 #ifndef INCLUDED_MU_TINY_TEST_COMMANDLINERUNNER_HPP
 #define INCLUDED_MU_TINY_TEST_COMMANDLINERUNNER_HPP
 
-#include "mu/tiny/test/CommandLineArguments.hpp"
-#include "mu/tiny/test/Output.hpp"
+#include "mu/tiny/test/CommandLineArguments.hpp" // IWYU pragma: export
+#include "mu/tiny/test/Output.hpp"               // IWYU pragma: export
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
 namespace mu {
@@ -24,6 +25,8 @@ namespace test {
 
 class Plugin;
 class Registry;
+class CommandLineArguments;
+class Output;
 
 /**
  * @brief Parses command-line arguments and drives the test run.

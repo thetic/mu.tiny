@@ -13,7 +13,10 @@
 
 #include "mu/tiny/mock/ActualCall.hpp"   // IWYU pragma: export
 #include "mu/tiny/mock/ExpectedCall.hpp" // IWYU pragma: export
+#include "mu/tiny/mock/NamedValue.hpp"
 
+#include "mu/tiny/String.hpp"
+#include "mu/tiny/StringView.hpp"
 #include "mu/tiny/export.h"
 
 namespace mu {
@@ -25,6 +28,8 @@ class Failure;
 class FailureReporter;
 class NamedValueComparatorsAndCopiersRepository;
 class NamedValueListNode;
+class NamedValueComparator;
+class NamedValueCopier;
 
 /**
  * @brief Central mock-support object for expectation recording and
@@ -415,6 +420,7 @@ protected:
 
 private:
   class Impl;
+
   Impl* impl_;
 
   unsigned int actual_call_order_{ 0 };

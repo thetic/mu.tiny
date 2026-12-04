@@ -10,7 +10,10 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
+
+#include <stdint.h>
 
 namespace mu {
 namespace tiny {

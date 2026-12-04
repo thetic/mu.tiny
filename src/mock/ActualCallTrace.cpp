@@ -1,5 +1,7 @@
 #include "mu/tiny/mock/ActualCallTrace.hpp"
 
+#include "mu/tiny/mock/NamedValue.hpp"
+
 namespace mu {
 namespace tiny {
 namespace mock {

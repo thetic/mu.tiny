@@ -12,8 +12,8 @@
 #ifndef INCLUDED_MU_TINY_MOCK_NAMEDVALUECOMPARATORSANDCOPIERSREPOSITORY_HPP
 #define INCLUDED_MU_TINY_MOCK_NAMEDVALUECOMPARATORSANDCOPIERSREPOSITORY_HPP
 
-#include "mu/tiny/mock/NamedValueComparator.hpp"
-#include "mu/tiny/mock/NamedValueCopier.hpp"
+#include "mu/tiny/mock/NamedValueComparator.hpp" // IWYU pragma: export
+#include "mu/tiny/mock/NamedValueCopier.hpp"     // IWYU pragma: export
 
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/export.h"

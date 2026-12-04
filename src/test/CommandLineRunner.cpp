@@ -1,9 +1,11 @@
 #include "mu/tiny/test/CommandLineRunner.hpp"
 
+#include "mu/tiny/test/CommandLineArguments.hpp"
 #include "mu/tiny/test/CompositeOutput.hpp"
 #include "mu/tiny/test/ConsoleOutput.hpp"
 #include "mu/tiny/test/JUnitOutputPlugin.hpp"
 #include "mu/tiny/test/Output.hpp"
+#include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/SetPointerPlugin.hpp"

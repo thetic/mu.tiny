@@ -4,12 +4,14 @@
 #include "mu/tiny/mock/Failure.hpp"
 #include "mu/tiny/mock/NamedValueCopier.hpp"
 
-#include "mu/tiny/test/Shell.hpp"
-
 #include <string.h>
 
 namespace mu {
 namespace tiny {
+namespace test {
+class Shell;
+} // namespace test
+
 namespace mock {
 
 const String& CheckedActualCall::get_name() const

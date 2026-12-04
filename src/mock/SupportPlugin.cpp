@@ -10,6 +10,8 @@
 namespace mu {
 namespace tiny {
 namespace mock {
+class NamedValueComparator;
+class NamedValueCopier;
 
 namespace {
 class MockSupportPluginReporter : public FailureReporter

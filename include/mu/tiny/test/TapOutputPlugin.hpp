@@ -8,13 +8,12 @@
 
 #include "mu/tiny/test/Plugin.hpp"
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
 namespace mu {
 namespace tiny {
 namespace test {
-
-class Output;
 
 /**
  * @brief @ref Plugin that produces TAP version 13 output on stdout.

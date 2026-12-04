@@ -2,8 +2,11 @@
 #define INCLUDED_MU_TINY_MOCK_IGNOREDEXPECTEDCALL_HPP
 
 #include "mu/tiny/mock/ExpectedCall.hpp"
+#include "mu/tiny/mock/NamedValue.hpp"
 
 #include "mu/tiny/StringView.hpp"
+
+#include <stddef.h>
 
 namespace mu {
 namespace tiny {
