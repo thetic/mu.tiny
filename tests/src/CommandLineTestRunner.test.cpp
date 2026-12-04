@@ -1,5 +1,4 @@
 #include "mu/tiny/test/CommandLineRunner.hpp"
-#include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
@@ -140,7 +139,6 @@ TEST_GROUP(CommandLineRunner)
 };
 
 TEST(CommandLineRunner, ThreeBuiltinPluginsAreInstalledDuringTheRunningTheTests)
-
 {
   const char* argv[] = { "tests.exe", "-psomething" };
 
@@ -157,7 +155,6 @@ TEST(CommandLineRunner, ThreeBuiltinPluginsAreInstalledDuringTheRunningTheTests)
 }
 
 TEST(CommandLineRunner, NoPluginsAreInstalledAtTheEndOfARunWhenTheArgumentsAreInvalid)
-
 {
   const char* argv[] = { "tests.exe", "-fdskjnfkds" };
 
@@ -170,7 +167,6 @@ TEST(CommandLineRunner, NoPluginsAreInstalledAtTheEndOfARunWhenTheArgumentsAreIn
 }
 
 TEST(CommandLineRunner, ReturnsOneWhenTheArgumentsAreInvalid)
-
 {
   const char* argv[] = { "tests.exe", "-some-invalid=parameter" };
 
@@ -183,7 +179,6 @@ TEST(CommandLineRunner, ReturnsOneWhenTheArgumentsAreInvalid)
 }
 
 TEST(CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
-
 {
   const char* argv[] = { "tests.exe", "-h" };
   TestExecutionVerifierShell verifier_test;
@@ -206,7 +201,6 @@ TEST(CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
 }
 
 TEST(CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
-
 {
   const char* argv[] = { "tests.exe", "-h", "-invalid" };
   TestExecutionVerifierShell verifier_test;
@@ -229,7 +223,6 @@ TEST(CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
 }
 
 TEST(CommandLineRunner, ReturnsZeroWhenNoErrors)
-
 {
   const char* argv[] = { "tests.exe" };
 
@@ -242,7 +235,6 @@ TEST(CommandLineRunner, ReturnsZeroWhenNoErrors)
 }
 
 TEST(CommandLineRunner, ReturnsOneWhenNoTestsMatchProvidedFilter)
-
 {
   const char* argv[] = { "tests.exe", "-g", "NoSuchGroup" };
 
@@ -255,7 +247,6 @@ TEST(CommandLineRunner, ReturnsOneWhenNoTestsMatchProvidedFilter)
 }
 
 TEST(CommandLineRunner, veryVerboseSetOnOutput)
-
 {
   const char* argv[] = { "tests.exe", "-vv" };
 
@@ -278,7 +269,6 @@ TEST(CommandLineRunner, veryVerboseSetOnOutput)
 }
 
 TEST(CommandLineRunner, defaultTestsAreRunInOrderTheyAreInRepository)
-
 {
   const char* argv[] = { "tests.exe", "-v" };
 
@@ -295,7 +285,6 @@ TEST(CommandLineRunner, defaultTestsAreRunInOrderTheyAreInRepository)
 }
 
 TEST(CommandLineRunner, testsCanBeRunInReverseOrder)
-
 {
   const char* argv[] = { "tests.exe", "-v", "-b" };
 
@@ -312,7 +301,6 @@ TEST(CommandLineRunner, testsCanBeRunInReverseOrder)
 }
 
 TEST(CommandLineRunner, listTestGroupNamesShouldWorkProperly)
-
 {
   const char* argv[] = { "tests.exe", "-lg" };
 
@@ -330,7 +318,6 @@ TEST(CommandLineRunner, listTestGroupNamesShouldWorkProperly)
 }
 
 TEST(CommandLineRunner, listTestGroupAndCaseNamesShouldWorkProperly)
-
 {
   const char* argv[] = { "tests.exe", "-ln" };
 
@@ -348,7 +335,6 @@ TEST(CommandLineRunner, listTestGroupAndCaseNamesShouldWorkProperly)
 }
 
 TEST(CommandLineRunner, listTestLocationsShouldWorkProperly)
-
 {
   const char* argv[] = { "tests.exe", "-ll" };
 
@@ -366,7 +352,6 @@ TEST(CommandLineRunner, listTestLocationsShouldWorkProperly)
 }
 
 TEST(CommandLineRunner, randomShuffleSeedIsPrintedAndRandFuncIsExercised)
-
 {
   // more than 1 item in test list ensures that shuffle algorithm calls rand_()
   auto* another_test = new mu::tiny::test::Shell("group", "test2", "file", 1);
@@ -380,7 +365,6 @@ TEST(CommandLineRunner, randomShuffleSeedIsPrintedAndRandFuncIsExercised)
 }
 
 TEST(CommandLineRunner, specificShuffleSeedIsPrintedVerbose)
-
 {
   const char* argv[] = { "tests.exe", "-s2", "-v" };
   mu::tiny::String text = run_and_get_output(3, argv);
@@ -457,7 +441,6 @@ FakeOutput* FakeOutput::current_fake_ = nullptr;
 } // namespace
 
 TEST(CommandLineRunner, realJunitOutputShouldBeCreatedAndWorkProperly)
-
 {
   const char* argv[] = {
     "tests.exe",
@@ -482,7 +465,6 @@ TEST(CommandLineRunner, realJunitOutputShouldBeCreatedAndWorkProperly)
 }
 
 TEST(CommandLineRunner, junitPackageNameEmptyWhenArgvZeroIsEmpty)
-
 {
   const char* argv[] = {
     "",
@@ -504,7 +486,6 @@ TEST(CommandLineRunner, junitPackageNameEmptyWhenArgvZeroIsEmpty)
 }
 
 TEST(CommandLineRunner, SkippedTestWillBeSkippedIfNoOptionSpecified)
-
 {
   mu::tiny::test::Registry skipped_registry;
   RunSkippedShell run_skipped_test("group", "test", "file", 1);
@@ -524,7 +505,6 @@ TEST(CommandLineRunner, SkippedTestWillBeSkippedIfNoOptionSpecified)
 }
 
 TEST(CommandLineRunner, listOrderedTestLocations)
-
 {
   const char* argv[] = { "tests.exe", "-lo" };
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
@@ -534,7 +514,6 @@ TEST(CommandLineRunner, listOrderedTestLocations)
 }
 
 TEST(CommandLineRunner, SkippedTestWillGetRunIfOptionSpecified)
-
 {
   mu::tiny::test::Registry skipped_registry;
   RunSkippedShell run_skipped_test("group", "test", "file", 1);
@@ -554,7 +533,6 @@ TEST(CommandLineRunner, SkippedTestWillGetRunIfOptionSpecified)
 }
 
 TEST(CommandLineRunner, StaticInstallPluginAddsPluginToCurrentRegistry)
-
 {
   registry.set_current_registry(&registry);
   mu::tiny::test::CommandLineRunner::install_plugin(*plugin_counting_plugin);

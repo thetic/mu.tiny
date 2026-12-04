@@ -1,8 +1,6 @@
-#include "mu/tiny/test/Output.hpp"
-#include "mu/tiny/test/Plugin.hpp"
-#include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 
 #define GENERIC_PLUGIN "GenericPlugin"

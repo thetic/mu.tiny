@@ -1,7 +1,10 @@
 #include "MockFailureReporter.hpp"
 
+#include "mu/tiny/mock/Failure.hpp"
 #include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
 
+#include "mu/tiny/String.hpp"
+#include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 
 using mu::tiny::mock::mock;

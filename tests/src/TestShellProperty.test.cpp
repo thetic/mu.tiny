@@ -1,6 +1,3 @@
-#include "mu/tiny/test/Result.hpp"
-#include "mu/tiny/test/Shell.hpp"
-#include "mu/tiny/test/StringBufferOutput.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
 #include "mu/tiny/test.h"

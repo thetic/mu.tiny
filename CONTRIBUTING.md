@@ -16,7 +16,7 @@ Or run the full configure → build → test cycle in one command:
 cmake --workflow --preset GNU
 ```
 
-Other useful presets: `Clang`, `asan`, `coverage`, `clang-tidy`, `no-std-cpp`, `no-rtti`, `no-exceptions`.
+Other useful presets: `Clang`, `asan`, `coverage`, `clang-tidy`, `iwyu`, `no-std-cpp`, `no-rtti`, `no-exceptions`.
 
 Running a single test binary directly (supports `-v`, `-g`, `-n`):
 
@@ -43,6 +43,7 @@ These are enforced by CI via `clang-tidy` and code review:
 - **`using`** instead of `typedef` ([T.43](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rt-using)). Function pointer form: `using F = void (*)()`.
 - **`auto`** to avoid repeating the type when the LHS type equals the RHS constructed type ([ES.11](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#res-auto)). Use `auto*` for pointer types; bare `auto` for function pointer casts. Skip the polymorphic base-pointer pattern (`Base* p = new Derived(...)`) — that is intentional.
 - **Include guards**: `INCLUDED_MU_TINY_<NAME>_HPP` / `INCLUDED_MU_TINY_<NAME>_H`.
+- **Include what you use**: enforced by the `iwyu` preset (`cfg/iwyu.py`). Use the C headers (`<stdint.h>`, not `<cstdint>`) because the library builds without the C++ standard library. Umbrella headers re-export with `// IWYU pragma: export`, and includes only needed under a preprocessor condition use `// IWYU pragma: keep`. Apply fixes by piping the build output to `iwyu-fix-includes --nosafe_headers --nocomments --noreorder`, then run `clang-format` and check for stray blank lines after `TEST()` macros.
 
 ## C++ Standard
 

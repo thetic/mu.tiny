@@ -1,7 +1,7 @@
-#include "mu/tiny/test/Failure.hpp"
 #include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
 

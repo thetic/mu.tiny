@@ -2,6 +2,7 @@
 
 #include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 
 class TypeForTestingExpectedFunctionCall

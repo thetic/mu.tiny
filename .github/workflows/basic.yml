@@ -103,6 +103,10 @@ jobs:
           - name: Clang-Tidy
             os: ubuntu-latest
             preset: clang-tidy
+          - name: Include What You Use
+            os: ubuntu-latest
+            preset: iwyu
+            apt_packages: iwyu
           - name: Linux Clang 11
             os: ubuntu-latest
             cmake_args: -DCMAKE_CXX_STANDARD=11

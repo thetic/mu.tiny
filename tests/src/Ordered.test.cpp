@@ -1,7 +1,3 @@
-#include "mu/tiny/test/Ordered.hpp"
-
-#include "mu/tiny/test/Output.hpp"
-#include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
 #include "mu/tiny/test.hpp"

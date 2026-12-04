@@ -1,6 +1,5 @@
 #include "OrderedTest.h"
 
-#include "mu/tiny/test/Ordered.hpp"
 #include "mu/tiny/test/Registry.hpp"
 
 #include "mu/tiny/test.hpp"
@@ -85,7 +84,6 @@ TEST_ORDERED(OrderedTestC, Test6_1, 6)
 }
 
 TEST_ORDERED_C_WRAPPER(OrderedTestC, Test7, 7)
-
 TEST_ORDERED(OrderedTestC, Test6_2, 6)
 {
   CHECK(OrderedTestTestingFixture::count() == 8);
@@ -97,7 +95,6 @@ TEST_ORDERED(OrderedTestC, Test8, 8)
 }
 
 TEST_ORDERED_C_WRAPPER(OrderedTestC, Test9, 9)
-
 TEST_ORDERED(OrderedTestC, Test10, 10)
 {
   CHECK(OrderedTestTestingFixture::count() == 12);

@@ -2,6 +2,7 @@
 
 #include "mu/tiny/test/TestingFixture.hpp"
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 

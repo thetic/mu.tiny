@@ -1,5 +1,4 @@
 #include "mu/tiny/test/CommandLineRunner.hpp"
-#include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
@@ -109,13 +108,11 @@ TEST_GROUP(CompositeOutput)
  * The test body confirms the composite was actually created.
  */
 TEST(CompositeOutput, verboseAndColorCoveredByRunner)
-
 {
   CHECK(runner->composite != nullptr);
 }
 
 TEST(CompositeOutput, printBuffer)
-
 {
   runner->console->flush();
   runner->composite->print_buffer("hello");
@@ -123,7 +120,6 @@ TEST(CompositeOutput, printBuffer)
 }
 
 TEST(CompositeOutput, printString)
-
 {
   runner->console->flush();
   runner->composite->print("world");
@@ -131,7 +127,6 @@ TEST(CompositeOutput, printString)
 }
 
 TEST(CompositeOutput, printLong)
-
 {
   runner->console->flush();
   runner->composite->print(42L);
@@ -139,7 +134,6 @@ TEST(CompositeOutput, printLong)
 }
 
 TEST(CompositeOutput, printInt)
-
 {
   runner->console->flush();
   runner->composite->print(7);
@@ -147,7 +141,6 @@ TEST(CompositeOutput, printInt)
 }
 
 TEST(CompositeOutput, printUnsigned)
-
 {
   runner->console->flush();
   runner->composite->print(7U);
@@ -155,7 +148,6 @@ TEST(CompositeOutput, printUnsigned)
 }
 
 TEST(CompositeOutput, printDouble)
-
 {
   runner->console->flush();
   runner->composite->print(2.5);
@@ -163,7 +155,6 @@ TEST(CompositeOutput, printDouble)
 }
 
 TEST(CompositeOutput, printFailure)
-
 {
   mu::tiny::test::Shell fail_shell("FG", "FT", "fail.cpp", 1);
   mu::tiny::test::Failure failure(&fail_shell, "fail.cpp", 1, "the message");
@@ -173,7 +164,6 @@ TEST(CompositeOutput, printFailure)
 }
 
 TEST(CompositeOutput, setProgressIndicator)
-
 {
   runner->composite->set_progress_indicator("?");
   /* Verify the indicator propagated to both children by printing it. */
@@ -189,7 +179,6 @@ TEST(CompositeOutput, setProgressIndicator)
  * self-contained.
  */
 TEST(CompositeOutput, printVeryVerbose)
-
 {
   runner->console->flush();
   runner->composite->print_very_verbose("vv-line");
@@ -197,7 +186,6 @@ TEST(CompositeOutput, printVeryVerbose)
 }
 
 TEST(CompositeOutput, flush)
-
 {
   /* Ensure the console has accumulated output before flushing. */
   runner->composite->print_buffer("pre-flush");

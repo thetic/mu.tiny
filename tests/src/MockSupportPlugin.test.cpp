@@ -1,12 +1,11 @@
 #include "MockFailureReporter.hpp"
 
+#include "mu/tiny/mock/Failure.hpp"
 #include "mu/tiny/mock/SupportPlugin.hpp"
 
-#include "mu/tiny/test/Output.hpp"
-#include "mu/tiny/test/Shell.hpp"
-#include "mu/tiny/test/StringBufferOutput.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 

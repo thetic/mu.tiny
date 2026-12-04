@@ -2,6 +2,8 @@
 
 #include "mu/tiny/test.h"
 
+#include <stddef.h>
+
 static const char* output_ptr;
 static int (*saved_print)(const char*, ...);
 

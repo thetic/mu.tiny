@@ -54,8 +54,8 @@
       "name": "iwyu",
       "inherits": ["Clang"],
       "cacheVariables": {
-        "CMAKE_CXX_INCLUDE_WHAT_YOU_USE": "include-what-you-use;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp;-Xiwyu;--error=0",
-        "CMAKE_C_INCLUDE_WHAT_YOU_USE": "include-what-you-use;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp;-Xiwyu;--error=0"
+        "CMAKE_CXX_INCLUDE_WHAT_YOU_USE": "python3;${sourceDir}/cfg/iwyu.py;-Xiwyu;--error;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp",
+        "CMAKE_C_INCLUDE_WHAT_YOU_USE": "python3;${sourceDir}/cfg/iwyu.py;-Xiwyu;--error;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp"
       }
     },
     {
@@ -299,6 +299,13 @@
       "steps": [
         { "type": "configure", "name": "clang-tidy" },
         { "type": "build",     "name": "clang-tidy" }
+      ]
+    },
+    {
+      "name": "iwyu",
+      "steps": [
+        { "type": "configure", "name": "iwyu" },
+        { "type": "build",     "name": "iwyu" }
       ]
     },
     {

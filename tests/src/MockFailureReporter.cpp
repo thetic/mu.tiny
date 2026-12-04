@@ -2,6 +2,8 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
+#include "mu/tiny/mock.hpp"
+
 using mu::tiny::mock::mock;
 
 void FailureReporterForTest::fail_test(mu::tiny::mock::Failure failure)

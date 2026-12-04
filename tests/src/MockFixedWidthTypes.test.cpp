@@ -1,3 +1,6 @@
+#include "mu/tiny/mock/NamedValue.hpp"
+
+#include "mu/tiny/StringView.hpp"
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 

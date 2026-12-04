@@ -1,5 +1,3 @@
-#include "mu/tiny/test/SkippedShell.hpp"
-
 #include "mu/tiny/test.hpp"
 
 TEST_GROUP(SkippedShell){};

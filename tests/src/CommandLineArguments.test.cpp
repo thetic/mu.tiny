@@ -1,6 +1,5 @@
 #include "mu/tiny/test/CommandLineArguments.hpp"
 
-#include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/Registry.hpp"
 
 #include "mu/tiny/String.hpp"
@@ -60,7 +59,6 @@ TEST_GROUP(CommandLineArguments)
 
 TEST(CommandLineArguments, Create) {}
 TEST(CommandLineArguments, verboseSetMultipleParameters)
-
 {
   const char* argv[] = { "tests.exe", "-v" };
   CHECK(new_argument_parser(2, argv));
@@ -68,7 +66,6 @@ TEST(CommandLineArguments, verboseSetMultipleParameters)
 }
 
 TEST(CommandLineArguments, veryVerbose)
-
 {
   const char* argv[] = { "tests.exe", "-vv" };
   CHECK(new_argument_parser(2, argv));
@@ -76,7 +73,6 @@ TEST(CommandLineArguments, veryVerbose)
 }
 
 TEST(CommandLineArguments, setColor)
-
 {
   const char* argv[] = { "tests.exe", "-c" };
   CHECK(new_argument_parser(2, argv));
@@ -84,7 +80,6 @@ TEST(CommandLineArguments, setColor)
 }
 
 TEST(CommandLineArguments, repeatSet)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-r3" };
@@ -93,7 +88,6 @@ TEST(CommandLineArguments, repeatSet)
 }
 
 TEST(CommandLineArguments, repeatSetDifferentParameter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-r", "4" };
@@ -102,7 +96,6 @@ TEST(CommandLineArguments, repeatSetDifferentParameter)
 }
 
 TEST(CommandLineArguments, repeatSetDefaultsToTwoAndShuffleDisabled)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-r" };
@@ -111,7 +104,6 @@ TEST(CommandLineArguments, repeatSetDefaultsToTwoAndShuffleDisabled)
 }
 
 TEST(CommandLineArguments, reverseEnabled)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-b" };
@@ -120,7 +112,6 @@ TEST(CommandLineArguments, reverseEnabled)
 }
 
 TEST(CommandLineArguments, shuffleDisabledByDefault)
-
 {
   int argc = 1;
   const char* argv[] = { "tests.exe" };
@@ -129,7 +120,6 @@ TEST(CommandLineArguments, shuffleDisabledByDefault)
 }
 
 TEST(CommandLineArguments, shuffleEnabled)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-s" };
@@ -138,7 +128,6 @@ TEST(CommandLineArguments, shuffleEnabled)
 }
 
 TEST(CommandLineArguments, shuffleWithSeedZeroIsOk)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-s0" };
@@ -147,7 +136,6 @@ TEST(CommandLineArguments, shuffleWithSeedZeroIsOk)
 }
 
 TEST(CommandLineArguments, shuffleEnabledSpecificSeedCase1)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-s999" };
@@ -156,7 +144,6 @@ TEST(CommandLineArguments, shuffleEnabledSpecificSeedCase1)
 }
 
 TEST(CommandLineArguments, shuffleEnabledSpecificSeedCase2)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-s 888" };
@@ -165,7 +152,6 @@ TEST(CommandLineArguments, shuffleEnabledSpecificSeedCase2)
 }
 
 TEST(CommandLineArguments, shuffleEnabledSpecificSeedCase3)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-s", "777" };
@@ -174,7 +160,6 @@ TEST(CommandLineArguments, shuffleEnabledSpecificSeedCase3)
 }
 
 TEST(CommandLineArguments, shuffleBeforeDoesNotDisturbOtherSwitch)
-
 {
   int argc = 4;
   const char* argv[] = { "tests.exe", "-s", "-sg", "group" };
@@ -186,7 +171,6 @@ TEST(CommandLineArguments, shuffleBeforeDoesNotDisturbOtherSwitch)
 }
 
 TEST(CommandLineArguments, setGroupFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-g", "group" };
@@ -195,7 +179,6 @@ TEST(CommandLineArguments, setGroupFilter)
 }
 
 TEST(CommandLineArguments, setGroupFilterWithNoValueUsesEmptyFilter)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-g" };
@@ -204,7 +187,6 @@ TEST(CommandLineArguments, setGroupFilterWithNoValueUsesEmptyFilter)
 }
 
 TEST(CommandLineArguments, setCompleteGroupDotNameFilterInvalidArgument)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-t", "groupname" };
@@ -212,7 +194,6 @@ TEST(CommandLineArguments, setCompleteGroupDotNameFilterInvalidArgument)
 }
 
 TEST(CommandLineArguments, setCompleteGroupDotNameFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-t", "group.name" };
@@ -222,7 +203,6 @@ TEST(CommandLineArguments, setCompleteGroupDotNameFilter)
 }
 
 TEST(CommandLineArguments, setCompleteStrictGroupDotNameFilterInvalidArgument)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-st", "groupname" };
@@ -230,7 +210,6 @@ TEST(CommandLineArguments, setCompleteStrictGroupDotNameFilterInvalidArgument)
 }
 
 TEST(CommandLineArguments, setCompleteStrictGroupDotNameFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-st", "group.name" };
@@ -244,7 +223,6 @@ TEST(CommandLineArguments, setCompleteStrictGroupDotNameFilter)
 }
 
 TEST(CommandLineArguments, setCompleteExcludeGroupDotNameFilterInvalidArgument)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xt", "groupname" };
@@ -252,7 +230,6 @@ TEST(CommandLineArguments, setCompleteExcludeGroupDotNameFilterInvalidArgument)
 }
 
 TEST(CommandLineArguments, setCompleteExcludeGroupDotNameFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xt", "group.name" };
@@ -266,7 +243,6 @@ TEST(CommandLineArguments, setCompleteExcludeGroupDotNameFilter)
 }
 
 TEST(CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilterInvalidArgument)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xst", "groupname" };
@@ -274,7 +250,6 @@ TEST(CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilterInvalidArgu
 }
 
 TEST(CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xst", "group.name" };
@@ -290,7 +265,6 @@ TEST(CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilter)
 }
 
 TEST(CommandLineArguments, setGroupFilterSameParameter)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-ggroup" };
@@ -299,7 +273,6 @@ TEST(CommandLineArguments, setGroupFilterSameParameter)
 }
 
 TEST(CommandLineArguments, setStrictGroupFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-sg", "group" };
@@ -310,7 +283,6 @@ TEST(CommandLineArguments, setStrictGroupFilter)
 }
 
 TEST(CommandLineArguments, setStrictGroupFilterSameParameter)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-sggroup" };
@@ -321,7 +293,6 @@ TEST(CommandLineArguments, setStrictGroupFilterSameParameter)
 }
 
 TEST(CommandLineArguments, setExcludeGroupFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xg", "group" };
@@ -332,7 +303,6 @@ TEST(CommandLineArguments, setExcludeGroupFilter)
 }
 
 TEST(CommandLineArguments, setExcludeGroupFilterSameParameter)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-xggroup" };
@@ -343,7 +313,6 @@ TEST(CommandLineArguments, setExcludeGroupFilterSameParameter)
 }
 
 TEST(CommandLineArguments, setExcludeStrictGroupFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xsg", "group" };
@@ -355,7 +324,6 @@ TEST(CommandLineArguments, setExcludeStrictGroupFilter)
 }
 
 TEST(CommandLineArguments, setExcludeStrictGroupFilterSameParameter)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-xsggroup" };
@@ -367,7 +335,6 @@ TEST(CommandLineArguments, setExcludeStrictGroupFilterSameParameter)
 }
 
 TEST(CommandLineArguments, setNameFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-n", "name" };
@@ -376,7 +343,6 @@ TEST(CommandLineArguments, setNameFilter)
 }
 
 TEST(CommandLineArguments, setNameFilterSameParameter)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-nname" };
@@ -385,7 +351,6 @@ TEST(CommandLineArguments, setNameFilterSameParameter)
 }
 
 TEST(CommandLineArguments, setStrictNameFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-sn", "name" };
@@ -396,7 +361,6 @@ TEST(CommandLineArguments, setStrictNameFilter)
 }
 
 TEST(CommandLineArguments, setStrictNameFilterSameParameter)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-snname" };
@@ -407,7 +371,6 @@ TEST(CommandLineArguments, setStrictNameFilterSameParameter)
 }
 
 TEST(CommandLineArguments, setExcludeNameFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xn", "name" };
@@ -418,7 +381,6 @@ TEST(CommandLineArguments, setExcludeNameFilter)
 }
 
 TEST(CommandLineArguments, setExcludeNameFilterSameParameter)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-xnname" };
@@ -429,7 +391,6 @@ TEST(CommandLineArguments, setExcludeNameFilterSameParameter)
 }
 
 TEST(CommandLineArguments, setExcludeStrictNameFilter)
-
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xsn", "name" };
@@ -441,7 +402,6 @@ TEST(CommandLineArguments, setExcludeStrictNameFilter)
 }
 
 TEST(CommandLineArguments, setExcludeStrictNameFilterSameParameter)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-xsnname" };
@@ -453,7 +413,6 @@ TEST(CommandLineArguments, setExcludeStrictNameFilterSameParameter)
 }
 
 TEST(CommandLineArguments, setTestToRunUsingVerboseOutput)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "TEST(testgroup, testname) - stuff" };
@@ -468,7 +427,6 @@ TEST(CommandLineArguments, setTestToRunUsingVerboseOutput)
 }
 
 TEST(CommandLineArguments, setTestToRunUsingVerboseOutputOfIgnoreTest)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe",
@@ -484,7 +442,6 @@ TEST(CommandLineArguments, setTestToRunUsingVerboseOutputOfIgnoreTest)
 }
 
 TEST(CommandLineArguments, setPrintGroups)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-lg" };
@@ -493,7 +450,6 @@ TEST(CommandLineArguments, setPrintGroups)
 }
 
 TEST(CommandLineArguments, setPrintGroupsAndNames)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-ln" };
@@ -502,7 +458,6 @@ TEST(CommandLineArguments, setPrintGroupsAndNames)
 }
 
 TEST(CommandLineArguments, setPrintGroupLocations)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-lgl" };
@@ -511,7 +466,6 @@ TEST(CommandLineArguments, setPrintGroupLocations)
 }
 
 TEST(CommandLineArguments, weirdParamatersReturnsFalse)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-SomethingWeird" };
@@ -519,7 +473,6 @@ TEST(CommandLineArguments, weirdParamatersReturnsFalse)
 }
 
 TEST(CommandLineArguments, helpPrintsTheHelp)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-h" };
@@ -528,7 +481,6 @@ TEST(CommandLineArguments, helpPrintsTheHelp)
 }
 
 TEST(CommandLineArguments, pluginHelp)
-
 {
   mu::tiny::test::Registry local_reg;
   local_reg.set_current_registry(&local_reg);
@@ -546,7 +498,6 @@ TEST(CommandLineArguments, pluginHelp)
 }
 
 TEST(CommandLineArguments, pluginKnowsOption)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-pPluginOption" };
@@ -554,7 +505,6 @@ TEST(CommandLineArguments, pluginKnowsOption)
 }
 
 TEST(CommandLineArguments, checkDefaultArguments)
-
 {
   int argc = 1;
   const char* argv[] = { "tests.exe" };
@@ -568,7 +518,6 @@ TEST(CommandLineArguments, checkDefaultArguments)
 }
 
 TEST(CommandLineArguments, lotsOfGroupsAndTests)
-
 {
   int argc = 10;
   const char* argv[] = { "tests.exe", "-sggroup1", "-xntest1",  "-sggroup2",
@@ -590,7 +539,6 @@ TEST(CommandLineArguments, lotsOfGroupsAndTests)
 }
 
 TEST(CommandLineArguments, setOptRun)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-rs" };
@@ -599,7 +547,6 @@ TEST(CommandLineArguments, setOptRun)
 }
 
 TEST(CommandLineArguments, setOptCrashOnFail)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-f" };
@@ -608,7 +555,6 @@ TEST(CommandLineArguments, setOptCrashOnFail)
 }
 
 TEST(CommandLineArguments, testVerboseOutputMissingClosingBracketSucceeds)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "TEST(Group, Name" };
@@ -616,7 +562,6 @@ TEST(CommandLineArguments, testVerboseOutputMissingClosingBracketSucceeds)
 }
 
 TEST(CommandLineArguments, setOptRethrowExceptions)
-
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-e" };
