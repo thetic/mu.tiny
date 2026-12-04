@@ -21,7 +21,8 @@
 // IWYU pragma: no_include <cstdint>
 #include <stdbool.h> // IWYU pragma: keep
 #include <stddef.h>  // IWYU pragma: keep
-#include <stdint.h>  // IWYU pragma: keep
+// IWYU pragma: no_include <bits/stdint-least.h>
+#include <stdint.h> // IWYU pragma: keep
 
 #ifdef __cplusplus
 extern "C"

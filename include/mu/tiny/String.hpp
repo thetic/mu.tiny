@@ -20,6 +20,7 @@
 #ifndef INCLUDED_MU_TINY_STRING_HPP
 #define INCLUDED_MU_TINY_STRING_HPP
 
+// IWYU pragma: no_include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 #include "mu/tiny/features.hpp" // IWYU pragma: keep
 
