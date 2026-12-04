@@ -16,7 +16,7 @@ Or run the full configure → build → test cycle in one command:
 cmake --workflow --preset GNU
 ```
 
-Other useful presets: `Clang`, `asan`, `coverage`, `clang-tidy`, `iwyu`, `no-std-cpp`, `no-rtti`, `no-exceptions`.
+Other useful presets: `Clang`, `asan`, `coverage`, `clang-tidy`, `iwyu` (also `iwyu-no-std-cpp` and `iwyu-no-exceptions`), `no-std-cpp`, `no-rtti`, `no-exceptions`.
 
 Running a single test binary directly (supports `-v`, `-g`, `-n`):
 

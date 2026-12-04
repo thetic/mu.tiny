@@ -106,6 +106,12 @@ jobs:
           - name: Include What You Use
             os: ubuntu-latest
             preset: iwyu
+          - name: Include What You Use (No C++ Standard Library)
+            os: ubuntu-latest
+            preset: iwyu-no-std-cpp
+          - name: Include What You Use (No Exceptions)
+            os: ubuntu-latest
+            preset: iwyu-no-exceptions
           - name: Linux Clang 11
             os: ubuntu-latest
             cmake_args: -DCMAKE_CXX_STANDARD=11
@@ -242,7 +248,7 @@ jobs:
             include-what-you-use=0.27
             clang=23
           cache-environment: true
-        if: ${{ matrix.preset == 'iwyu' }}
+        if: ${{ startsWith(matrix.preset, 'iwyu') }}
       - name: Use include-what-you-use from conda-forge
         run: |
           mkdir -p "$HOME/iwyu-bin"
@@ -256,7 +262,7 @@ jobs:
           chmod +x "$HOME/iwyu-bin/include-what-you-use"
           echo "$HOME/iwyu-bin" >> "$GITHUB_PATH"
           "$HOME/iwyu-bin/include-what-you-use" --version
-        if: ${{ matrix.preset == 'iwyu' }}
+        if: ${{ startsWith(matrix.preset, 'iwyu') }}
 
       ## BUILD AND TEST
 

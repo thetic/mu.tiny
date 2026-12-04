@@ -59,6 +59,23 @@
       }
     },
     {
+      "name": "iwyu-no-std-cpp",
+      "inherits": ["iwyu"],
+      "environment": {
+        "CXXFLAGS": "-nostdinc++"
+      },
+      "cacheVariables": {
+        "MUTINY_USE_STD_CPP_LIB": false
+      }
+    },
+    {
+      "name": "iwyu-no-exceptions",
+      "inherits": ["iwyu"],
+      "environment": {
+        "CXXFLAGS": "-fno-exceptions"
+      }
+    },
+    {
       "name": "MSVC",
       "inherits": ["defaults"]
     },
@@ -194,6 +211,8 @@
     { "name": "Clang",         "inherits": "base", "configurePreset": "Clang" },
     { "name": "clang-tidy",    "inherits": "base", "configurePreset": "clang-tidy" },
     { "name": "iwyu",          "inherits": "base", "configurePreset": "iwyu" },
+    { "name": "iwyu-no-std-cpp",   "inherits": "base", "configurePreset": "iwyu-no-std-cpp" },
+    { "name": "iwyu-no-exceptions", "inherits": "base", "configurePreset": "iwyu-no-exceptions" },
     { "name": "MSVC",          "inherits": "base", "configurePreset": "MSVC",          "configuration": "Debug", "targets": ["ALL_BUILD", "all_verify_interface_header_sets"] },
     { "name": "ClangCL",       "inherits": "base", "configurePreset": "ClangCL",       "configuration": "Debug", "targets": ["ALL_BUILD", "all_verify_interface_header_sets"] },
     { "name": "MinGW",         "inherits": "base", "configurePreset": "MinGW" },
@@ -306,6 +325,20 @@
       "steps": [
         { "type": "configure", "name": "iwyu" },
         { "type": "build",     "name": "iwyu" }
+      ]
+    },
+    {
+      "name": "iwyu-no-std-cpp",
+      "steps": [
+        { "type": "configure", "name": "iwyu-no-std-cpp" },
+        { "type": "build",     "name": "iwyu-no-std-cpp" }
+      ]
+    },
+    {
+      "name": "iwyu-no-exceptions",
+      "steps": [
+        { "type": "configure", "name": "iwyu-no-exceptions" },
+        { "type": "build",     "name": "iwyu-no-exceptions" }
       ]
     },
     {
