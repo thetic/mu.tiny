@@ -12,18 +12,18 @@
 #ifndef INCLUDED_MU_TINY_TEST_HPP
 #define INCLUDED_MU_TINY_TEST_HPP
 
-#include "mu/tiny/test/ExpectFailShell.hpp"
-#include "mu/tiny/test/Failure.hpp"
-#include "mu/tiny/test/GroupLocation.hpp"
-#include "mu/tiny/test/Installer.hpp"
-#include "mu/tiny/test/Ordered.hpp"
-#include "mu/tiny/test/Plugin.hpp"
-#include "mu/tiny/test/Result.hpp"
-#include "mu/tiny/test/SetPointerPlugin.hpp"
-#include "mu/tiny/test/Shell.hpp"
-#include "mu/tiny/test/ShellPointerArray.hpp"
-#include "mu/tiny/test/SkippedShell.hpp"
-#include "mu/tiny/test/Test.hpp"
+#include "mu/tiny/test/ExpectFailShell.hpp"   // IWYU pragma: export
+#include "mu/tiny/test/Failure.hpp"           // IWYU pragma: export
+#include "mu/tiny/test/GroupLocation.hpp"     // IWYU pragma: export
+#include "mu/tiny/test/Installer.hpp"         // IWYU pragma: export
+#include "mu/tiny/test/Ordered.hpp"           // IWYU pragma: export
+#include "mu/tiny/test/Plugin.hpp"            // IWYU pragma: export
+#include "mu/tiny/test/Result.hpp"            // IWYU pragma: export
+#include "mu/tiny/test/SetPointerPlugin.hpp"  // IWYU pragma: export
+#include "mu/tiny/test/Shell.hpp"             // IWYU pragma: export
+#include "mu/tiny/test/ShellPointerArray.hpp" // IWYU pragma: export
+#include "mu/tiny/test/SkippedShell.hpp"      // IWYU pragma: export
+#include "mu/tiny/test/Test.hpp"              // IWYU pragma: export
 
 /**
  * @brief Define a named test group using mu::tiny::test::Test as the base

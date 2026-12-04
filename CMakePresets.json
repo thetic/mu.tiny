@@ -51,6 +51,14 @@
       }
     },
     {
+      "name": "iwyu",
+      "inherits": ["Clang"],
+      "cacheVariables": {
+        "CMAKE_CXX_INCLUDE_WHAT_YOU_USE": "include-what-you-use;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp;-Xiwyu;--error=0",
+        "CMAKE_C_INCLUDE_WHAT_YOU_USE": "include-what-you-use;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp;-Xiwyu;--error=0"
+      }
+    },
+    {
       "name": "MSVC",
       "inherits": ["defaults"]
     },
@@ -185,6 +193,7 @@
     { "name": "GNU",           "inherits": "base", "configurePreset": "GNU" },
     { "name": "Clang",         "inherits": "base", "configurePreset": "Clang" },
     { "name": "clang-tidy",    "inherits": "base", "configurePreset": "clang-tidy" },
+    { "name": "iwyu",          "inherits": "base", "configurePreset": "iwyu" },
     { "name": "MSVC",          "inherits": "base", "configurePreset": "MSVC",          "configuration": "Debug", "targets": ["ALL_BUILD", "all_verify_interface_header_sets"] },
     { "name": "ClangCL",       "inherits": "base", "configurePreset": "ClangCL",       "configuration": "Debug", "targets": ["ALL_BUILD", "all_verify_interface_header_sets"] },
     { "name": "MinGW",         "inherits": "base", "configurePreset": "MinGW" },
@@ -214,6 +223,7 @@
     { "name": "GNU",           "inherits": "base", "configurePreset": "GNU" },
     { "name": "Clang",         "inherits": "base", "configurePreset": "Clang" },
     { "name": "clang-tidy",    "inherits": "base", "configurePreset": "clang-tidy" },
+    { "name": "iwyu",          "inherits": "base", "configurePreset": "iwyu" },
     { "name": "MSVC",          "inherits": "base", "configurePreset": "MSVC",          "configuration": "Debug" },
     { "name": "ClangCL",       "inherits": "base", "configurePreset": "ClangCL",       "configuration": "Debug" },
     { "name": "MinGW",         "inherits": "base", "configurePreset": "MinGW" },
