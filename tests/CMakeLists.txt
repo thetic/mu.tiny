@@ -21,6 +21,8 @@ add_executable(mutiny_test
     src/MockStrictOrder.test.cpp
     src/MockSupport.test.cpp
     src/MockSupport.c
+    src/MockSupportC.test.c
+    src/MockSupportC.test.cpp
     src/MockSupportPlugin.test.cpp
     src/MockSupportWithFixture.test.cpp
     src/MockSupport_c.test.cpp
