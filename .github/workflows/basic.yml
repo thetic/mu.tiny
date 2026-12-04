@@ -233,6 +233,8 @@ jobs:
       # The distribution's include-what-you-use is too old for --use_c_headers
       # (added in 0.27). conda-forge ships it with the clang resource headers
       # it needs, which stay out of PATH so the system compilers are used.
+      # Its clang defaults to conda's own toolchain and sysroot, so point it
+      # at the system's.
       - uses: mamba-org/setup-micromamba@v3.2.1
         with:
           environment-name: iwyu
@@ -244,11 +246,15 @@ jobs:
       - name: Use include-what-you-use from conda-forge
         run: |
           mkdir -p "$HOME/iwyu-bin"
+          triple="$(gcc -dumpmachine)"
+          gcc_dir="$(dirname "$(gcc -print-libgcc-file-name)")"
           cat > "$HOME/iwyu-bin/include-what-you-use" <<EOF
           #!/bin/sh
-          exec "$MAMBA_ROOT_PREFIX/envs/iwyu/bin/include-what-you-use" "\$@"
+          exec "$MAMBA_ROOT_PREFIX/envs/iwyu/bin/include-what-you-use" \\
+            --no-default-config --target=$triple --gcc-install-dir=$gcc_dir "\$@"
           EOF
           chmod +x "$HOME/iwyu-bin/include-what-you-use"
+          cat "$HOME/iwyu-bin/include-what-you-use"
           echo "$HOME/iwyu-bin" >> "$GITHUB_PATH"
           "$HOME/iwyu-bin/include-what-you-use" --version
         if: ${{ matrix.preset == 'iwyu' }}
