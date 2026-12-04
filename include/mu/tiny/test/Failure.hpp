@@ -18,6 +18,7 @@
 #include "mu/tiny/features.hpp"
 
 // IWYU pragma: no_include <bits/stdint-least.h>
+#include <stddef.h> // IWYU pragma: keep
 #include <stdint.h> // IWYU pragma: keep
 
 #if MUTINY_USE_STD_CPP_LIB
