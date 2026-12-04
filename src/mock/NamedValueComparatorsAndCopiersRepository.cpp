@@ -5,6 +5,8 @@
 namespace mu {
 namespace tiny {
 namespace mock {
+class NamedValueComparator;
+class NamedValueCopier;
 
 class NamedValueComparatorsAndCopiersRepositoryNode
 {

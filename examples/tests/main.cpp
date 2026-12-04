@@ -1,6 +1,7 @@
 #include "IEEE754ExceptionsPlugin.hpp"
 #include "TeamCityOutputPlugin.hpp"
 
+#include "mu/tiny/mock/NamedValueComparator.hpp"
 #include "mu/tiny/mock/SupportPlugin.hpp"
 
 #include "mu/tiny/test/CommandLineRunner.hpp"

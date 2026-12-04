@@ -10,9 +10,6 @@
 #ifndef INCLUDED_MU_TINY_TEST_COMMANDLINEARGUMENTS_HPP
 #define INCLUDED_MU_TINY_TEST_COMMANDLINEARGUMENTS_HPP
 
-#include "mu/tiny/test/Filter.hpp" // IWYU pragma: export
-#include "mu/tiny/test/Output.hpp" // IWYU pragma: export
-
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
@@ -21,6 +18,7 @@ namespace tiny {
 namespace test {
 
 class Plugin;
+class Filter;
 
 /**
  * @brief Parses and stores the mutiny command-line options.

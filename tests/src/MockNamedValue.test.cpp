@@ -1,5 +1,7 @@
 #include "mu/tiny/mock/NamedValue.hpp"
+#include "mu/tiny/mock/NamedValueComparator.hpp"
 #include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
+#include "mu/tiny/mock/NamedValueCopier.hpp"
 
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/test.hpp"

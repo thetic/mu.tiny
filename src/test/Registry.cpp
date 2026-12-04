@@ -12,6 +12,7 @@
 namespace mu {
 namespace tiny {
 namespace test {
+class Filter;
 
 namespace {
 bool end_of_group(Shell* test)

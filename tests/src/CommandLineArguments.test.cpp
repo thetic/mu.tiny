@@ -1,5 +1,6 @@
 #include "mu/tiny/test/CommandLineArguments.hpp"
 
+#include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/Registry.hpp"
 
 #include "mu/tiny/test.hpp"

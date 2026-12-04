@@ -3,6 +3,7 @@
 #include "mu/tiny/mock/Failure.hpp"
 #include "mu/tiny/mock/SupportPlugin.hpp"
 
+#include "mu/tiny/test/StringBufferOutput.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
 #include "mu/tiny/mock.hpp"

@@ -18,9 +18,7 @@
 #ifndef INCLUDED_MU_TINY_MOCK_SUPPORTPLUGIN_HPP
 #define INCLUDED_MU_TINY_MOCK_SUPPORTPLUGIN_HPP
 
-#include "mu/tiny/mock/NamedValueComparator.hpp" // IWYU pragma: export
 #include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
-#include "mu/tiny/mock/NamedValueCopier.hpp" // IWYU pragma: export
 
 #include "mu/tiny/test/Plugin.hpp"
 
@@ -31,6 +29,8 @@
 namespace mu {
 namespace tiny {
 namespace mock {
+class NamedValueComparator;
+class NamedValueCopier;
 
 /**
  * @brief @ref Plugin that manages mock lifecycle and comparator/copier

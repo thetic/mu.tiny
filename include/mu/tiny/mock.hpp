@@ -11,9 +11,11 @@
 #ifndef INCLUDED_MU_TINY_MOCK_HPP
 #define INCLUDED_MU_TINY_MOCK_HPP
 
-#include "mu/tiny/mock/ActualCall.hpp"   // IWYU pragma: export
-#include "mu/tiny/mock/ExpectedCall.hpp" // IWYU pragma: export
-#include "mu/tiny/mock/NamedValue.hpp"
+#include "mu/tiny/mock/ActualCall.hpp"           // IWYU pragma: export
+#include "mu/tiny/mock/ExpectedCall.hpp"         // IWYU pragma: export
+#include "mu/tiny/mock/NamedValue.hpp"           // IWYU pragma: export
+#include "mu/tiny/mock/NamedValueComparator.hpp" // IWYU pragma: export
+#include "mu/tiny/mock/NamedValueCopier.hpp"     // IWYU pragma: export
 
 #include "mu/tiny/String.hpp" // IWYU pragma: export
 #include "mu/tiny/StringView.hpp"
@@ -28,8 +30,6 @@ class Failure;
 class FailureReporter;
 class NamedValueComparatorsAndCopiersRepository;
 class NamedValueListNode;
-class NamedValueComparator;
-class NamedValueCopier;
 
 /**
  * @brief Central mock-support object for expectation recording and
