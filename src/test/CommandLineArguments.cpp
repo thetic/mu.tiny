@@ -1,4 +1,5 @@
 #include "mu/tiny/test/CommandLineArguments.hpp"
+// IWYU pragma: no_include <string>
 
 #include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/Plugin.hpp"
@@ -8,9 +9,7 @@
 #include "mu/tiny/time.hpp"
 #include "mu/tiny/version.h"
 
-// IWYU pragma: no_include <cstddef>
-#include <stddef.h> // IWYU pragma: keep
-// IWYU pragma: no_include <string>
+#include <stddef.h>
 
 namespace mu {
 namespace tiny {

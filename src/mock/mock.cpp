@@ -1,4 +1,5 @@
 #include "mu/tiny/mock.hpp"
+// IWYU pragma: no_include <string>
 
 #include "mu/tiny/mock/ActualCallTrace.hpp"
 #include "mu/tiny/mock/CheckedActualCall.hpp"
@@ -11,7 +12,6 @@
 #include "mu/tiny/mock/NamedValueList.hpp"
 
 #include "mu/tiny/test/Shell.hpp"
-// IWYU pragma: no_include <string>
 
 #define MOCK_SUPPORT_SCOPE_PREFIX "!!!$$$MockingSupportScope$$$!!!"
 

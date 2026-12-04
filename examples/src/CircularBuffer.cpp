@@ -2,7 +2,7 @@
 
 #include "Printer.hpp"
 
-#include <stddef.h> // IWYU pragma: keep
+#include <stddef.h>
 
 CircularBuffer::CircularBuffer(size_t capacity)
   : capacity_(capacity)

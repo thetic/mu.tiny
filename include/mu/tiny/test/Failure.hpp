@@ -11,15 +11,12 @@
 #ifndef INCLUDED_MU_TINY_TEST_FAILURE_HPP
 #define INCLUDED_MU_TINY_TEST_FAILURE_HPP
 
-// IWYU pragma: no_include <cstddef>
-// IWYU pragma: no_include <cstdint>
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 #include "mu/tiny/features.hpp"
 
-// IWYU pragma: no_include <bits/stdint-least.h>
-#include <stddef.h> // IWYU pragma: keep
-#include <stdint.h> // IWYU pragma: keep
+#include <stddef.h>
+#include <stdint.h>
 
 #if MUTINY_USE_STD_CPP_LIB
 // IWYU pragma: no_include <exception>

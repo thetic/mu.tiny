@@ -1,12 +1,11 @@
 #include "mu/tiny/mock/CheckedActualCall.hpp"
+// IWYU pragma: no_include <string>
 
 #include "mu/tiny/mock/CheckedExpectedCall.hpp"
 #include "mu/tiny/mock/Failure.hpp"
 #include "mu/tiny/mock/NamedValueCopier.hpp"
 
-// IWYU pragma: no_include <cstring>
-#include <string.h> // IWYU pragma: keep
-// IWYU pragma: no_include <string>
+#include <string.h>
 
 namespace mu {
 namespace tiny {

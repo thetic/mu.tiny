@@ -1,8 +1,6 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
-
-#include <limits.h> // IWYU pragma: keep
 // IWYU pragma: no_include <stdexcept>
 
 namespace {

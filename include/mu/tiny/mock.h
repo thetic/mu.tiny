@@ -16,8 +16,7 @@
 
 #include "mu/tiny/export.h"
 
-// IWYU pragma: no_include <cstddef>
-#include <stddef.h> // IWYU pragma: keep
+#include <stddef.h>
 
 #ifdef __cplusplus
 extern "C"

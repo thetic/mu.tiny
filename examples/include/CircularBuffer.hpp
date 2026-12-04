@@ -1,8 +1,7 @@
 #ifndef INCLUDED_CIRCULARBUFFER_HPP
 #define INCLUDED_CIRCULARBUFFER_HPP
 
-// IWYU pragma: no_include <cstddef>
-#include <stddef.h> // IWYU pragma: keep
+#include <stddef.h>
 
 class Printer;
 

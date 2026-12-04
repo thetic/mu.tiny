@@ -1,14 +1,12 @@
 #include "mu/tiny/test/Output.hpp"
-// IWYU pragma: no_include <bits/stdint-least.h>
 #include "mu/tiny/test/TapOutputPlugin.hpp"
 
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
-#include <stddef.h> // IWYU pragma: keep
-// IWYU pragma: no_include <cstddef>
-// IWYU pragma: no_include <cstdint>
+#include <stddef.h>
+#include <stdint.h>
 
 namespace {
 

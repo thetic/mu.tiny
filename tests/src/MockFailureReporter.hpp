@@ -1,13 +1,11 @@
 #ifndef INCLUDED_MU_TINY_MOCKFAILUREREPORTER_HPP
 #define INCLUDED_MU_TINY_MOCKFAILUREREPORTER_HPP
 
-// IWYU pragma: no_include <cstdint>
 #include "mu/tiny/mock/Failure.hpp"
 
 #include "mu/tiny/String.hpp"
 
-// IWYU pragma: no_include <bits/stdint-least.h>
-#include <stdint.h> // IWYU pragma: keep
+#include <stdint.h>
 
 namespace mu {
 namespace tiny {

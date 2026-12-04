@@ -18,11 +18,8 @@
 #include "mu/tiny/export.h"
 #include "mu/tiny/features.hpp"
 
-// IWYU pragma: no_include <cstddef>
-// IWYU pragma: no_include <cstdint>
-// IWYU pragma: no_include <bits/stdint-least.h>
-#include <stddef.h> // IWYU pragma: keep
-#include <stdint.h> // IWYU pragma: keep
+#include <stddef.h>
+#include <stdint.h>
 
 namespace mu {
 namespace tiny {

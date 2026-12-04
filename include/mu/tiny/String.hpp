@@ -24,10 +24,8 @@
 #include "mu/tiny/export.h"
 #include "mu/tiny/features.hpp" // IWYU pragma: keep
 
-// IWYU pragma: no_include <cstdarg>
-// IWYU pragma: no_include <cstddef>
-#include <stdarg.h> // IWYU pragma: keep
-#include <stddef.h> // IWYU pragma: keep
+#include <stdarg.h>
+#include <stddef.h>
 
 #if MUTINY_USE_STD_CPP_LIB
 #include <string> // IWYU pragma: keep

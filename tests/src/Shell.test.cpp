@@ -1,19 +1,15 @@
 #include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
+// IWYU pragma: no_include <string>
 
+#include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
-// IWYU pragma: no_include <cmath>
-// IWYU pragma: no_include <cstddef>
-#include "mu/tiny/String.hpp" // IWYU pragma: keep
-
-#include <limits.h> // IWYU pragma: keep
-#include <math.h>   // IWYU pragma: keep
-#include <stddef.h> // IWYU pragma: keep
+#include <math.h>
+#include <stddef.h>
 // IWYU pragma: no_include <exception>
 // IWYU pragma: no_include <stdexcept>
-// IWYU pragma: no_include <string>
 
 namespace {
 class MockPlugin : public mu::tiny::test::Plugin

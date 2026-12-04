@@ -4,8 +4,7 @@
 
 #include "mu/tiny/time.hpp"
 
-// IWYU pragma: no_include <bits/stdint-least.h>
-#include <stdint.h> // IWYU pragma: keep
+#include <stdint.h>
 
 namespace mu {
 namespace tiny {

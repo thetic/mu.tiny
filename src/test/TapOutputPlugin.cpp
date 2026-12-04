@@ -1,7 +1,7 @@
 #include "mu/tiny/test/TapOutputPlugin.hpp"
+// IWYU pragma: no_include <string>
 
 #include "mu/tiny/test/TapOutput.hpp"
-// IWYU pragma: no_include <string>
 
 namespace mu {
 namespace tiny {

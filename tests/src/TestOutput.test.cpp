@@ -1,12 +1,12 @@
 #include "mu/tiny/test/Output.hpp"
-// IWYU pragma: no_include <bits/stdint-least.h>
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
 #include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
+
 // IWYU pragma: no_include <string>
-// IWYU pragma: no_include <cstdint>
+#include <stdint.h>
 
 namespace {
 uint_least64_t millis_time;

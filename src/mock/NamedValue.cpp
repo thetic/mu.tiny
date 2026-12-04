@@ -1,9 +1,9 @@
 #include "mu/tiny/mock/NamedValue.hpp"
+// IWYU pragma: no_include <string>
 
 #include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
 
 #include "mu/tiny/test/Shell.hpp"
-// IWYU pragma: no_include <string>
 
 namespace mu {
 namespace tiny {

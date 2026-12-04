@@ -3,8 +3,7 @@
 
 #include "mu/tiny/test.hpp"
 
-#include <stddef.h> // IWYU pragma: keep
-// IWYU pragma: no_include <cstddef>
+#include <stddef.h>
 
 namespace {
 void orig_func1() {}

@@ -4,8 +4,7 @@
 
 #if MUTINY_HAVE_FENV
 
-// IWYU pragma: no_include <cmath>
-#include <math.h> // IWYU pragma: keep
+#include <math.h>
 
 /*
  * To see a demonstration of tests failing as a result of

@@ -12,18 +12,18 @@
 #endif
 
 #if MUTINY_USE_STD_STRING
-#include <cctype>
-#include <cstdlib>
-#include <cstring>
+// IWYU pragma: no_include <ctype.h>
+// IWYU pragma: no_include <stdlib.h>
+// IWYU pragma: no_include <string.h>
+#include <cctype>  // IWYU pragma: keep
+#include <cstdlib> // IWYU pragma: keep
+#include <cstring> // IWYU pragma: keep
 #endif
 
-// IWYU pragma: no_include <cinttypes>
-// IWYU pragma: no_include <climits>
-// IWYU pragma: no_include <cstdio>
-#include <inttypes.h> // IWYU pragma: keep
-#include <limits.h>   // IWYU pragma: keep
-#include <stdint.h>   // IWYU pragma: keep
-#include <stdio.h>    // IWYU pragma: keep
+#include <inttypes.h>
+#include <limits.h>
+#include <stdint.h> // IWYU pragma: keep
+#include <stdio.h>
 
 namespace mu {
 namespace tiny {

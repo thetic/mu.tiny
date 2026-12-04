@@ -1,4 +1,5 @@
 #include "mu/tiny/test/JUnitOutput.hpp"
+// IWYU pragma: no_include <string>
 
 #include "mu/tiny/test/Failure.hpp"
 #include "mu/tiny/test/Output.hpp"
@@ -7,10 +8,7 @@
 
 #include "mu/tiny/time.hpp"
 
-// IWYU pragma: no_include <cinttypes>
-// IWYU pragma: no_include <bits/stdint-least.h>
-#include <inttypes.h> // IWYU pragma: keep
-// IWYU pragma: no_include <string>
+#include <inttypes.h>
 
 namespace mu {
 namespace tiny {

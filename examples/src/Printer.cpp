@@ -1,7 +1,6 @@
 #include "Printer.hpp"
 
-// IWYU pragma: no_include <cstdio>
-#include <stdio.h> // IWYU pragma: keep
+#include <stdio.h>
 
 void Printer::print(const char* s)
 {

@@ -1,14 +1,12 @@
 #include "fail_method_c_body.h"
+// IWYU pragma: no_include <string>
 
 #include "mu/tiny/test/TestingFixture.hpp"
 
+#include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/test.hpp"
 
-// IWYU pragma: no_include <cstddef>
-#include "mu/tiny/String.hpp" // IWYU pragma: keep
-
-#include <stddef.h> // IWYU pragma: keep
-// IWYU pragma: no_include <string>
+#include <stddef.h>
 
 /*
  * These tests verify that the C failure path (longjmp-based) does not trigger

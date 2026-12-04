@@ -3,8 +3,7 @@
 
 #include "mu/tiny/String.hpp"
 
-// IWYU pragma: no_include <cstddef>
-#include <stddef.h> // IWYU pragma: keep
+#include <stddef.h>
 
 namespace mu {
 namespace tiny {

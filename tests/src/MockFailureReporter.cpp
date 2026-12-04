@@ -1,10 +1,9 @@
 #include "MockFailureReporter.hpp"
-// IWYU pragma: no_include <bits/stdint-least.h>
+// IWYU pragma: no_include <string>
 
 #include "mu/tiny/test/Shell.hpp"
 
 #include "mu/tiny/mock.hpp"
-// IWYU pragma: no_include <string>
 
 using mu::tiny::mock::mock;
 

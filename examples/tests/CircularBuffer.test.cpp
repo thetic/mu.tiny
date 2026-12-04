@@ -5,11 +5,10 @@
 #include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/test.hpp"
 
-#include <stddef.h> // IWYU pragma: keep
+// IWYU pragma: no_include <string>
+#include <stddef.h>
 
 class Printer;
-// IWYU pragma: no_include <string>
-// IWYU pragma: no_include <cstddef>
 
 TEST_GROUP(CircularBuffer)
 {

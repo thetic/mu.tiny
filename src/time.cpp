@@ -1,10 +1,7 @@
 #include "mu/tiny/time.hpp"
 
-// IWYU pragma: no_include <ctime>
-// IWYU pragma: no_include <bits/stdint-least.h>
-#include <stddef.h> // IWYU pragma: keep
-#include <stdint.h> // IWYU pragma: keep
-#include <time.h>   // IWYU pragma: keep
+#include <stdint.h>
+#include <time.h>
 
 #ifdef _WIN32
 #include <windows.h>

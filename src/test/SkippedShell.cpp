@@ -1,5 +1,4 @@
 #include "mu/tiny/test/SkippedShell.hpp"
-// IWYU pragma: no_include <bits/stdint-least.h>
 
 #include "mu/tiny/test/Result.hpp"
 

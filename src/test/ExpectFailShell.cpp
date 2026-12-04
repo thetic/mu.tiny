@@ -1,5 +1,4 @@
 #include "mu/tiny/test/ExpectFailShell.hpp"
-// IWYU pragma: no_include <bits/stdint-least.h>
 
 #include "mu/tiny/test/Failure.hpp"
 #include "mu/tiny/test/Result.hpp"

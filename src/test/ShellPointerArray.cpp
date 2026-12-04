@@ -2,8 +2,7 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
-// IWYU pragma: no_include <cstdlib>
-#include <stdlib.h> // IWYU pragma: keep
+#include <stdlib.h>
 
 namespace mu {
 namespace tiny {

@@ -1,5 +1,4 @@
 #include "mu/tiny/test/TestingFixture.hpp"
-// IWYU pragma: no_include <bits/stdint-least.h>
 
 #include "mu/tiny/test/ExecFunction.hpp"
 #include "mu/tiny/test/ExecFunctionShell.hpp"

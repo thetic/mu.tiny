@@ -54,8 +54,8 @@
       "name": "iwyu",
       "inherits": ["Clang"],
       "cacheVariables": {
-        "CMAKE_CXX_INCLUDE_WHAT_YOU_USE": "include-what-you-use;-Xiwyu;--error;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp",
-        "CMAKE_C_INCLUDE_WHAT_YOU_USE": "include-what-you-use;-Xiwyu;--error;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp"
+        "CMAKE_CXX_INCLUDE_WHAT_YOU_USE": "include-what-you-use;-Xiwyu;--error;-Xiwyu;--use_c_headers;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp",
+        "CMAKE_C_INCLUDE_WHAT_YOU_USE": "include-what-you-use;-Xiwyu;--error;-Xiwyu;--use_c_headers;-Xiwyu;--mapping_file=${sourceDir}/cfg/iwyu.imp"
       }
     },
     {

@@ -1,10 +1,10 @@
 #include "TeamCityOutputPlugin.hpp"
-// IWYU pragma: no_include <bits/stdint-least.h>
 
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
-// IWYU pragma: no_include <cstdint>
+
+#include <stdint.h>
 
 namespace {
 class TeamCityOutputToBuffer : public TeamCityTestOutput

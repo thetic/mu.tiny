@@ -11,7 +11,6 @@
 #ifndef INCLUDED_MU_TINY_TEST_TESTINGFIXTURE_HPP
 #define INCLUDED_MU_TINY_TEST_TESTINGFIXTURE_HPP
 
-// IWYU pragma: no_include <cstdint>
 #include "mu/tiny/test/ExecFunction.hpp"       // IWYU pragma: export
 #include "mu/tiny/test/Registry.hpp"           // IWYU pragma: export
 #include "mu/tiny/test/Shell.hpp"              // IWYU pragma: export
@@ -20,8 +19,7 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
-// IWYU pragma: no_include <bits/stdint-least.h>
-#include <stdint.h> // IWYU pragma: keep
+#include <stdint.h>
 
 namespace mu {
 namespace tiny {

@@ -1,5 +1,4 @@
 #include "mu/tiny/test/Ordered.hpp"
-// IWYU pragma: no_include <bits/stdint-least.h>
 
 #include "mu/tiny/test/Registry.hpp"
 

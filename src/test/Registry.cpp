@@ -1,6 +1,6 @@
 #include "mu/tiny/test/Registry.hpp"
+// IWYU pragma: no_include <string>
 
-// IWYU pragma: no_include <cinttypes>
 #include "mu/tiny/test/GroupLocation.hpp"
 #include "mu/tiny/test/NullPlugin.hpp"
 #include "mu/tiny/test/Plugin.hpp"
@@ -8,8 +8,7 @@
 #include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/ShellPointerArray.hpp"
 
-#include <inttypes.h> // IWYU pragma: keep
-// IWYU pragma: no_include <string>
+#include <inttypes.h>
 
 namespace mu {
 namespace tiny {

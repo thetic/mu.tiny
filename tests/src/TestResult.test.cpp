@@ -1,11 +1,11 @@
 #include "mu/tiny/test/Output.hpp"
-// IWYU pragma: no_include <bits/stdint-least.h>
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
-// IWYU pragma: no_include <cstdint>
+
+#include <stdint.h>
 
 namespace {
 uint_least64_t mock_get_time_in_millis()
