@@ -12,6 +12,7 @@ TEST_GROUP_SETUP(MutinyC)
 
 TEST_GROUP_TEARDOWN(MutinyC)
 {
+  CHECK(setup_teardown_was_called_in_test_group_in_c == 1);
   setup_teardown_was_called_in_test_group_in_c--;
   CHECK(test_was_called_in_test_group_in_c == 1);
   test_was_called_in_test_group_in_c--;
