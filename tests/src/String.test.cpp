@@ -5,7 +5,10 @@
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
-// IWYU pragma: no_include <stdexcept>
+
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
+#include <stdexcept>
+#endif
 
 namespace {
 

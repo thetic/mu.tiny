@@ -1,6 +1,9 @@
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
-// IWYU pragma: no_include <stdexcept>
+
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
+#include <stdexcept>
+#endif
 
 namespace {
 const int fail_line_number = 2;

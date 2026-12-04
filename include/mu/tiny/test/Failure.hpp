@@ -18,9 +18,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#if MUTINY_USE_STD_CPP_LIB
-// IWYU pragma: no_include <exception>
-#include <stdexcept> // IWYU pragma: keep
+#if MUTINY_USE_STD_CPP_LIB && MUTINY_HAVE_EXCEPTIONS
+#include <exception>
 #endif
 
 namespace mu {

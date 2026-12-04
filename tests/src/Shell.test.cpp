@@ -8,8 +8,11 @@
 
 #include <math.h>
 #include <stddef.h>
+
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
+#include <stdexcept>
+#endif
 // IWYU pragma: no_include <exception>
-// IWYU pragma: no_include <stdexcept>
 
 namespace {
 class MockPlugin : public mu::tiny::test::Plugin
