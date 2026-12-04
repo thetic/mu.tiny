@@ -20,6 +20,7 @@ add_executable(mutiny_test
     src/MockSupport.test.cpp
     src/MockSupport.c
     src/test.test.c
+    src/CFixture.cpp
     src/c.test.cpp
     src/mock.test.c
     src/MockSupportPlugin.test.cpp

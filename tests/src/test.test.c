@@ -1,5 +1,6 @@
 #include "mu/tiny/test.h"
 
+#include "CFixture.h"
 #include "OrderedTest.h"
 
 #include <stdbool.h>
@@ -526,9 +527,17 @@ TEST(OrderedTestC, Test11)
   CHECK(mutiny_ordered_test_fixture_c_wrapper() == 13);
 }
 
-void mutiny_test_property_macro_c_body(void);
-
-void mutiny_test_property_macro_c_body(void)
+static void add_test_property(void)
 {
   TEST_PROPERTY("ticket", "123");
+}
+
+TEST(TestC, testPropertyRecordsNameAndValue)
+{
+  struct MutinyCFixtureResult result;
+  test_was_called_in_test_group_in_c++;
+  mutiny_c_fixture_run(add_test_property, &result);
+  CHECK_EQUAL_UINT(1U, result.property_count);
+  CHECK_EQUAL_STRING("ticket", result.property_name);
+  CHECK_EQUAL_STRING("123", result.property_value);
 }
