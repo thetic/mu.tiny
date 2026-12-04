@@ -4,6 +4,7 @@
 #include "OrderedTest.h"
 
 #include <stdbool.h>
+#include <string.h>
 
 static int setup_teardown_was_called_in_test_group_in_c = 0;
 static int test_was_called_in_test_group_in_c = 0;
@@ -292,11 +293,12 @@ TEST(TestC, genericPointer)
   CHECK_EQUAL(actual, actual);
 }
 
-static void expect_one_failure(void (*body)(void))
+static void expect_one_failure(void (*body)(void), const char* expected)
 {
   struct MutinyCFixtureResult result;
   mutiny_c_fixture_run(body, &result);
   CHECK_EQUAL_UINT(1U, result.failure_count);
+  CHECK_TEXT(strstr(result.output, expected) != NULL, result.output);
 }
 
 static void genericIntFailBody(void)
@@ -308,7 +310,9 @@ static void genericIntFailBody(void)
 
 TEST(TestC, genericIntFail)
 {
-  expect_one_failure(genericIntFailBody);
+  expect_one_failure(
+      genericIntFailBody, "expected <2 (0x2)>\n\tbut was  <3 (0x3)>"
+  );
 }
 
 static void genericStringFailBody(void)
@@ -320,7 +324,9 @@ static void genericStringFailBody(void)
 
 TEST(TestC, genericStringFail)
 {
-  expect_one_failure(genericStringFailBody);
+  expect_one_failure(
+      genericStringFailBody, "expected <Hello>\n\tbut was  <World>"
+  );
 }
 
 TEST(TestC, check)
@@ -343,7 +349,7 @@ static void boolFailBody(void)
 
 TEST(TestC, boolFail)
 {
-  expect_one_failure(boolFailBody);
+  expect_one_failure(boolFailBody, "expected <true>\n\tbut was  <false>");
 }
 
 static void boolTextFailBody(void)
@@ -354,7 +360,9 @@ static void boolTextFailBody(void)
 
 TEST(TestC, boolTextFail)
 {
-  expect_one_failure(boolTextFailBody);
+  expect_one_failure(
+      boolTextFailBody, "Message: Text\n\texpected <true>\n\tbut was  <false>"
+  );
 }
 
 static void intFailBody(void)
@@ -365,7 +373,7 @@ static void intFailBody(void)
 
 TEST(TestC, intFail)
 {
-  expect_one_failure(intFailBody);
+  expect_one_failure(intFailBody, "expected <2 (0x2)>\n\tbut was  <3 (0x3)>");
 }
 
 static void intTextFailBody(void)
@@ -376,7 +384,10 @@ static void intTextFailBody(void)
 
 TEST(TestC, intTextFail)
 {
-  expect_one_failure(intTextFailBody);
+  expect_one_failure(
+      intTextFailBody,
+      "Message: Text\n\texpected <2 (0x2)>\n\tbut was  <3 (0x3)>"
+  );
 }
 
 static void unsignedIntFailBody(void)
@@ -387,7 +398,9 @@ static void unsignedIntFailBody(void)
 
 TEST(TestC, unsignedIntFail)
 {
-  expect_one_failure(unsignedIntFailBody);
+  expect_one_failure(
+      unsignedIntFailBody, "expected <2 (0x2)>\n\tbut was  <3 (0x3)>"
+  );
 }
 
 static void unsignedIntTextFailBody(void)
@@ -398,7 +411,10 @@ static void unsignedIntTextFailBody(void)
 
 TEST(TestC, unsignedIntTextFail)
 {
-  expect_one_failure(unsignedIntTextFailBody);
+  expect_one_failure(
+      unsignedIntTextFailBody,
+      "Message: Text\n\texpected <2 (0x2)>\n\tbut was  <3 (0x3)>"
+  );
 }
 
 static void longFailBody(void)
@@ -409,7 +425,7 @@ static void longFailBody(void)
 
 TEST(TestC, longFail)
 {
-  expect_one_failure(longFailBody);
+  expect_one_failure(longFailBody, "expected <2 (0x2)>\n\tbut was  <3 (0x3)>");
 }
 
 static void longTextFailBody(void)
@@ -420,7 +436,10 @@ static void longTextFailBody(void)
 
 TEST(TestC, longTextFail)
 {
-  expect_one_failure(longTextFailBody);
+  expect_one_failure(
+      longTextFailBody,
+      "Message: Text\n\texpected <2 (0x2)>\n\tbut was  <3 (0x3)>"
+  );
 }
 
 static void ulongFailBody(void)
@@ -431,7 +450,7 @@ static void ulongFailBody(void)
 
 TEST(TestC, ulongFail)
 {
-  expect_one_failure(ulongFailBody);
+  expect_one_failure(ulongFailBody, "expected <2 (0x2)>\n\tbut was  <3 (0x3)>");
 }
 
 static void ulongTextFailBody(void)
@@ -442,7 +461,10 @@ static void ulongTextFailBody(void)
 
 TEST(TestC, ulongTextFail)
 {
-  expect_one_failure(ulongTextFailBody);
+  expect_one_failure(
+      ulongTextFailBody,
+      "Message: Text\n\texpected <2 (0x2)>\n\tbut was  <3 (0x3)>"
+  );
 }
 
 static void longLongFailBody(void)
@@ -453,7 +475,9 @@ static void longLongFailBody(void)
 
 TEST(TestC, longLongFail)
 {
-  expect_one_failure(longLongFailBody);
+  expect_one_failure(
+      longLongFailBody, "expected <2 (0x2)>\n\tbut was  <3 (0x3)>"
+  );
 }
 
 static void longLongTextFailBody(void)
@@ -464,7 +488,10 @@ static void longLongTextFailBody(void)
 
 TEST(TestC, longLongTextFail)
 {
-  expect_one_failure(longLongTextFailBody);
+  expect_one_failure(
+      longLongTextFailBody,
+      "Message: Text\n\texpected <2 (0x2)>\n\tbut was  <3 (0x3)>"
+  );
 }
 
 static void uLongLongFailBody(void)
@@ -475,7 +502,9 @@ static void uLongLongFailBody(void)
 
 TEST(TestC, uLongLongFail)
 {
-  expect_one_failure(uLongLongFailBody);
+  expect_one_failure(
+      uLongLongFailBody, "expected <2 (0x2)>\n\tbut was  <3 (0x3)>"
+  );
 }
 
 static void uLongLongTextFailBody(void)
@@ -486,7 +515,10 @@ static void uLongLongTextFailBody(void)
 
 TEST(TestC, uLongLongTextFail)
 {
-  expect_one_failure(uLongLongTextFailBody);
+  expect_one_failure(
+      uLongLongTextFailBody,
+      "Message: Text\n\texpected <2 (0x2)>\n\tbut was  <3 (0x3)>"
+  );
 }
 
 static void realFailBody(void)
@@ -497,7 +529,9 @@ static void realFailBody(void)
 
 TEST(TestC, realFail)
 {
-  expect_one_failure(realFailBody);
+  expect_one_failure(
+      realFailBody, "expected <1>\n\tbut was  <3> threshold used was <0.5>"
+  );
 }
 
 static void realTextFailBody(void)
@@ -508,7 +542,10 @@ static void realTextFailBody(void)
 
 TEST(TestC, realTextFail)
 {
-  expect_one_failure(realTextFailBody);
+  expect_one_failure(
+      realTextFailBody,
+      "Message: Text\n\texpected <1>\n\tbut was  <3> threshold used was <0.5>"
+  );
 }
 
 static void charFailBody(void)
@@ -519,7 +556,7 @@ static void charFailBody(void)
 
 TEST(TestC, charFail)
 {
-  expect_one_failure(charFailBody);
+  expect_one_failure(charFailBody, "expected <a>\n\tbut was  <b>");
 }
 
 static void charTextFailBody(void)
@@ -530,7 +567,9 @@ static void charTextFailBody(void)
 
 TEST(TestC, charTextFail)
 {
-  expect_one_failure(charTextFailBody);
+  expect_one_failure(
+      charTextFailBody, "Message: Text\n\texpected <a>\n\tbut was  <b>"
+  );
 }
 
 static void uByteFailBody(void)
@@ -541,7 +580,7 @@ static void uByteFailBody(void)
 
 TEST(TestC, uByteFail)
 {
-  expect_one_failure(uByteFailBody);
+  expect_one_failure(uByteFailBody, "expected <254>\n\tbut was  <253>");
 }
 
 static void uByteTextFailBody(void)
@@ -552,7 +591,9 @@ static void uByteTextFailBody(void)
 
 TEST(TestC, uByteTextFail)
 {
-  expect_one_failure(uByteTextFailBody);
+  expect_one_failure(
+      uByteTextFailBody, "Message: Text\n\texpected <254>\n\tbut was  <253>"
+  );
 }
 
 static void sByteFailBody(void)
@@ -563,7 +604,7 @@ static void sByteFailBody(void)
 
 TEST(TestC, sByteFail)
 {
-  expect_one_failure(sByteFailBody);
+  expect_one_failure(sByteFailBody, "expected <-3>\n\tbut was  <-4>");
 }
 
 static void sbyteTextFailBody(void)
@@ -574,7 +615,9 @@ static void sbyteTextFailBody(void)
 
 TEST(TestC, sbyteTextFail)
 {
-  expect_one_failure(sbyteTextFailBody);
+  expect_one_failure(
+      sbyteTextFailBody, "Message: Text\n\texpected <-3>\n\tbut was  <-4>"
+  );
 }
 
 static void stringFailBody(void)
@@ -585,7 +628,7 @@ static void stringFailBody(void)
 
 TEST(TestC, stringFail)
 {
-  expect_one_failure(stringFailBody);
+  expect_one_failure(stringFailBody, "expected <Hello>\n\tbut was  <World>");
 }
 
 static void stringTextFailBody(void)
@@ -596,7 +639,10 @@ static void stringTextFailBody(void)
 
 TEST(TestC, stringTextFail)
 {
-  expect_one_failure(stringTextFailBody);
+  expect_one_failure(
+      stringTextFailBody,
+      "Message: Text\n\texpected <Hello>\n\tbut was  <World>"
+  );
 }
 
 static void pointerFailBody(void)
@@ -608,7 +654,7 @@ static void pointerFailBody(void)
 
 TEST(TestC, pointerFail)
 {
-  expect_one_failure(pointerFailBody);
+  expect_one_failure(pointerFailBody, "expected <0x0>\n\tbut was  <0x");
 }
 
 static void pointerTextFailBody(void)
@@ -620,7 +666,9 @@ static void pointerTextFailBody(void)
 
 TEST(TestC, pointerTextFail)
 {
-  expect_one_failure(pointerTextFailBody);
+  expect_one_failure(
+      pointerTextFailBody, "Message: Text\n\texpected <0x0>\n\tbut was  <0x"
+  );
 }
 
 static void memcmpFailBody(void)
@@ -631,7 +679,9 @@ static void memcmpFailBody(void)
 
 TEST(TestC, memcmpFail)
 {
-  expect_one_failure(memcmpFailBody);
+  expect_one_failure(
+      memcmpFailBody, "expected <41 42 43 44>\n\tbut was  <54 45 53 54>"
+  );
 }
 
 static void memcmpTextFailBody(void)
@@ -642,7 +692,10 @@ static void memcmpTextFailBody(void)
 
 TEST(TestC, memcmpTextFail)
 {
-  expect_one_failure(memcmpTextFailBody);
+  expect_one_failure(
+      memcmpTextFailBody,
+      "Message: Text\n\texpected <41 42 43 44>\n\tbut was  <54 45 53 54>"
+  );
 }
 
 static void failTextBody(void)
@@ -653,7 +706,7 @@ static void failTextBody(void)
 
 TEST(TestC, failText)
 {
-  expect_one_failure(failTextBody);
+  expect_one_failure(failTextBody, "expected failure");
 }
 
 static void failBody(void)
@@ -664,7 +717,7 @@ static void failBody(void)
 
 TEST(TestC, fail)
 {
-  expect_one_failure(failBody);
+  expect_one_failure(failBody, "");
 }
 
 static void checkFailBody(void)
@@ -675,7 +728,7 @@ static void checkFailBody(void)
 
 TEST(TestC, checkFail)
 {
-  expect_one_failure(checkFailBody);
+  expect_one_failure(checkFailBody, "CHECK(false) failed");
 }
 
 static void checkTextFailBody(void)
@@ -686,7 +739,7 @@ static void checkTextFailBody(void)
 
 TEST(TestC, checkTextFail)
 {
-  expect_one_failure(checkTextFailBody);
+  expect_one_failure(checkTextFailBody, "Message: Text\n\tCHECK(false) failed");
 }
 
 TEST(OrderedTestC, Test7)

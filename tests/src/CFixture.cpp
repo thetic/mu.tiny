@@ -17,6 +17,9 @@ extern "C" void mutiny_c_fixture_run(
   result->failure_count = fixture.get_failure_count();
   result->property_count =
       static_cast<unsigned int>(fixture.capture->call_count);
+  strncpy(
+      result->output, fixture.get_output().c_str(), sizeof(result->output) - 1
+  );
   if (fixture.capture->recorded_name != nullptr) {
     strncpy(
         result->property_name,

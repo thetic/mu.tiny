@@ -12,6 +12,7 @@ extern "C"
     unsigned int property_count;
     char property_name[64];
     char property_value[64];
+    char output[1024];
   };
 
   /**
