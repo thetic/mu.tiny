@@ -268,7 +268,7 @@ extern "C"
  * @param name   Property name.
  * @param value  Property value.
  */
-#define TEST_PROPERTY(name, value) mutiny_add_test_property_c((name), (value))
+#define TEST_PROPERTY(name, value) mutiny_add_test_property((name), (value))
 
 /**
  * @brief Define the C setup function for a group declared with

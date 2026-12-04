@@ -37,6 +37,9 @@ public:
 
 } // namespace
 
+// Defined in test.test.c so the macro is expanded by a C compiler.
+extern "C" void mutiny_test_property_macro_c_body(void);
+
 TEST_GROUP(TestShellProperty)
 {};
 
@@ -74,6 +77,17 @@ TEST(TestShellProperty, addTestPropertyCRoutesGetCurrentToOutput)
 {
   PropertyCapturingFixture fixture;
   fixture.set_test_function([] { mutiny_add_test_property("ticket", "123"); });
+  fixture.run_all_tests();
+
+  CHECK_EQUAL(1, fixture.capture->call_count);
+  STRCMP_EQUAL("ticket", fixture.capture->recorded_name);
+  STRCMP_EQUAL("123", fixture.capture->recorded_value);
+}
+
+TEST(TestShellProperty, testPropertyMacroInCRoutesToOutput)
+{
+  PropertyCapturingFixture fixture;
+  fixture.set_test_function(mutiny_test_property_macro_c_body);
   fixture.run_all_tests();
 
   CHECK_EQUAL(1, fixture.capture->call_count);

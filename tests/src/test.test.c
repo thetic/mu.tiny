@@ -525,3 +525,10 @@ TEST(OrderedTestC, Test11)
 {
   CHECK(mutiny_ordered_test_fixture_c_wrapper() == 13);
 }
+
+void mutiny_test_property_macro_c_body(void);
+
+void mutiny_test_property_macro_c_body(void)
+{
+  TEST_PROPERTY("ticket", "123");
+}
