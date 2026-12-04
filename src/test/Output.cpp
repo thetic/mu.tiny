@@ -5,6 +5,7 @@
 #include "mu/tiny/test/Shell.hpp"
 
 // IWYU pragma: no_include <cstdio>
+// IWYU pragma: no_include <bits/stdint-least.h>
 #include <stdio.h> // IWYU pragma: keep
 
 namespace mu {

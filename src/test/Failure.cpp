@@ -5,6 +5,7 @@
 #include "mu/tiny/String.hpp"
 
 // IWYU pragma: no_include <cstdlib>
+// IWYU pragma: no_include <bits/stdint-least.h>
 #include <stdlib.h> // IWYU pragma: keep
 
 #if MUTINY_USE_STD_CPP_LIB

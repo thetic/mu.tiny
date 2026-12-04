@@ -20,6 +20,7 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
+// IWYU pragma: no_include <bits/stdint-least.h>
 #include <stdint.h> // IWYU pragma: keep
 
 namespace mu {

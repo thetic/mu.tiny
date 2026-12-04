@@ -1,4 +1,5 @@
 #include "mu/tiny/test/Installer.hpp"
+// IWYU pragma: no_include <bits/stdint-least.h>
 
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/Shell.hpp"

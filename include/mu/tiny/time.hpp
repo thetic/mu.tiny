@@ -12,6 +12,7 @@
 #include "mu/tiny/export.h"
 
 // IWYU pragma: no_include <cstdint>
+// IWYU pragma: no_include <bits/stdint-least.h>
 #include <stdint.h> // IWYU pragma: keep
 
 namespace mu {

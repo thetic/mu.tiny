@@ -8,6 +8,7 @@
 #include "mu/tiny/time.hpp"
 
 // IWYU pragma: no_include <cinttypes>
+// IWYU pragma: no_include <bits/stdint-least.h>
 #include <inttypes.h> // IWYU pragma: keep
 // IWYU pragma: no_include <string>
 

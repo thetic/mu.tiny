@@ -1,4 +1,5 @@
 #include "mu/tiny/test/Output.hpp"
+// IWYU pragma: no_include <bits/stdint-least.h>
 #include "mu/tiny/test/TapOutputPlugin.hpp"
 
 #include "mu/tiny/String.hpp"

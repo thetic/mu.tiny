@@ -1,4 +1,5 @@
 #include "mu/tiny/test/GroupLocation.hpp"
+// IWYU pragma: no_include <bits/stdint-least.h>
 
 namespace mu {
 namespace tiny {

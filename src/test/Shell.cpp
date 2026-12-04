@@ -13,6 +13,7 @@
 
 // IWYU pragma: no_include <cmath>
 // IWYU pragma: no_include <cstdlib>
+// IWYU pragma: no_include <bits/stdint-least.h>
 #include <math.h>   // IWYU pragma: keep
 #include <stdlib.h> // IWYU pragma: keep
 

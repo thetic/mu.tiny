@@ -1,4 +1,5 @@
 #include "mu/tiny/test/Output.hpp"
+// IWYU pragma: no_include <bits/stdint-least.h>
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
 #include "mu/tiny/test.hpp"
