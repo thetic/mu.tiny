@@ -10,9 +10,9 @@
 #include <stddef.h>
 
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
+#include <exception>
 #include <stdexcept>
 #endif
-// IWYU pragma: no_include <exception>
 
 namespace {
 class MockPlugin : public mu::tiny::test::Plugin

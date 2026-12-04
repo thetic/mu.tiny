@@ -1,5 +1,7 @@
 #include "mu/tiny/math.hpp"
 
+// <cmath> does not exist without the C++ standard library, and isnan and
+// isinf are called unqualified.
 // IWYU pragma: no_include <cmath>
 #include <math.h> // IWYU pragma: keep
 

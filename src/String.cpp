@@ -12,6 +12,8 @@
 #endif
 
 #if MUTINY_USE_STD_STRING
+// These call std::strlen and friends, which only <cstring> and the other <c...>
+// headers guarantee, so IWYU's suggestion of the C headers does not apply.
 // IWYU pragma: no_include <ctype.h>
 // IWYU pragma: no_include <stdlib.h>
 // IWYU pragma: no_include <string.h>

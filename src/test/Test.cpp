@@ -5,7 +5,10 @@
 #include "mu/tiny/test/jump_buffer.hpp"
 
 #include "mu/tiny/features.hpp"
-// IWYU pragma: no_include <exception>
+
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
+#include <exception>
+#endif
 
 namespace mu {
 namespace tiny {
