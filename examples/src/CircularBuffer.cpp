@@ -6,6 +6,7 @@
 
 CircularBuffer::CircularBuffer(size_t capacity)
   : capacity_(capacity)
+
 {
   buffer_ = new int[this->capacity_];
 }

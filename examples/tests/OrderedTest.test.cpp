@@ -4,6 +4,8 @@
 // be initialized before use and flushed on shutdown. Ordered tests let each
 // phase be a separate, named test rather than one monolithic test body.
 
+#include "mu/tiny/test/Ordered.hpp"
+
 #include "mu/tiny/test.hpp"
 
 namespace {

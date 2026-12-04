@@ -191,7 +191,13 @@ if (MUTINY_BUILD_TESTING)
 endif ()
 
 if (MUTINY_EXAMPLES)
-    add_subdirectory(examples)
+    # The examples are written the way a user's code would be, without
+    # include-what-you-use annotations.
+    block(SCOPE_FOR VARIABLES)
+        set(CMAKE_C_INCLUDE_WHAT_YOU_USE "")
+        set(CMAKE_CXX_INCLUDE_WHAT_YOU_USE "")
+        add_subdirectory(examples)
+    endblock()
 endif()
 
 if(PROJECT_IS_TOP_LEVEL)

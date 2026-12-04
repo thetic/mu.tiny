@@ -2,11 +2,7 @@
 #define INCLUDED_TEAMCITYOUTPUTPLUGIN_HPP
 
 #include "mu/tiny/test/ConsoleOutput.hpp"
-
-#include "mu/tiny/String.hpp"
-#include "mu/tiny/test.hpp"
-
-// IWYU pragma: no_forward_declare mu::tiny::test::Shell
+#include "mu/tiny/test/Plugin.hpp"
 
 class TeamCityTestOutput : public mu::tiny::test::ConsoleOutput
 {

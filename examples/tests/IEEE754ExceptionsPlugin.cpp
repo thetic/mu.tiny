@@ -1,5 +1,8 @@
 #include "IEEE754ExceptionsPlugin.hpp"
 
+#include "mu/tiny/test/Result.hpp"
+#include "mu/tiny/test/Shell.hpp"
+
 #if MUTINY_HAVE_FENV
 #include <fenv.h>
 #endif

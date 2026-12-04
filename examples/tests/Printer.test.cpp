@@ -1,9 +1,7 @@
 #include "Printer.hpp"
-// IWYU pragma: no_include <string>
 
 #include "MockPrinter.hpp"
 
-#include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/test.hpp"
 
 TEST_GROUP(Printer)
