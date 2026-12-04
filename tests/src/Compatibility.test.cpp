@@ -1,5 +1,5 @@
 
-#include "mu/tiny/test.hpp"
+#include "mu/tiny/test.hpp" // IWYU pragma: keep
 
 #if MUTINY_USE_STD_CPP_LIB
 

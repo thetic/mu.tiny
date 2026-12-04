@@ -1,7 +1,7 @@
 #include "mu/tiny/test/Test.hpp"
 
-#include "mu/tiny/test/Failure.hpp"
-#include "mu/tiny/test/Shell.hpp"
+#include "mu/tiny/test/Failure.hpp" // IWYU pragma: keep
+#include "mu/tiny/test/Shell.hpp"   // IWYU pragma: keep
 #include "mu/tiny/test/jump_buffer.hpp"
 
 #include "mu/tiny/features.hpp"

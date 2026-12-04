@@ -10,7 +10,7 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
-#include "mu/tiny/String.hpp"
+#include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/export.h"
 
 #include <stdint.h>

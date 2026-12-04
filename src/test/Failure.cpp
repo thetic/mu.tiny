@@ -4,14 +4,14 @@
 
 #include "mu/tiny/String.hpp"
 
-#include <stdlib.h>
+#include <stdlib.h> // IWYU pragma: keep
 
 #if MUTINY_USE_STD_CPP_LIB
-#include <typeinfo>
+#include <typeinfo> // IWYU pragma: keep
 #ifdef __GNUC__
 #include <memory>
 
-#include <cxxabi.h>
+#include <cxxabi.h> // IWYU pragma: keep
 // IWYU pragma: no_include <string>
 #endif
 #endif
