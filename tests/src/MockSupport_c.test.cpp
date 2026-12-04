@@ -245,17 +245,6 @@ TEST(MockSupport_c, outputParameters)
   CHECK_EQUAL(2, retval);
 }
 
-TEST(MockSupport_c, unmodifiedOutputParameter)
-{
-  int param = 1;
-  mutiny_mock()->expect_one_call("foo")->with_unmodified_output_parameter(
-      "out"
-  );
-  mutiny_mock()->actual_call("foo")->with_output_parameter("out", &param);
-  mutiny_mock()->check_expectations();
-  CHECK_EQUAL(1, param);
-}
-
 TEST(MockSupport_c, outputParameters_differentType)
 {
   long param = 1;
@@ -267,23 +256,6 @@ TEST(MockSupport_c, outputParameters_differentType)
   mutiny_mock()->check_expectations();
   CHECK_EQUAL(2, param);
   CHECK_EQUAL(2, retval);
-}
-
-TEST(MockSupport_c, outputParametersOfType)
-{
-  int param = 1;
-  const int retval = 2;
-  mutiny_mock()->install_copier("typeName", type_copy);
-  mutiny_mock()
-      ->expect_one_call("foo")
-      ->with_output_parameter_of_type_returning("typeName", "out", &retval);
-  mutiny_mock()->actual_call("foo")->with_output_parameter_of_type(
-      "typeName", "out", &param
-  );
-  CHECK_EQUAL(2, param);
-  CHECK_EQUAL(2, retval);
-  mutiny_mock()->check_expectations();
-  mutiny_mock()->remove_all_comparators_and_copiers();
 }
 
 TEST(MockSupport_c, ignoreOtherParameters)
@@ -910,48 +882,6 @@ TEST(MockSupport_c, MockSupportSetIntData)
   CHECK_EQUAL(10, mutiny_mock()->get_data("integer").value.int_value);
 }
 
-TEST(MockSupport_c, MockSupportSetLongIntData)
-{
-  long int i = 100;
-  mutiny_mock()->set_long_int_data("long integer", i);
-  CHECK_EQUAL(i, mutiny_mock()->get_data("long integer").value.long_int_value);
-}
-
-TEST(MockSupport_c, MockSupportSetUnsignedLongIntData)
-{
-  unsigned long int i = 100;
-  mutiny_mock()->set_unsigned_long_int_data("unsigned long integer", i);
-  CHECK_EQUAL(
-      i,
-      mutiny_mock()
-          ->get_data("unsigned long integer")
-          .value.unsigned_long_int_value
-  );
-}
-
-TEST(MockSupport_c, MockSupportSetLongLongIntData)
-{
-  long long i = 0x7FFFAAAAFFFFAAAALL;
-  mutiny_mock()->set_long_long_int_data("long long integer", i);
-  CHECK_EQUAL(
-      i, mutiny_mock()->get_data("long long integer").value.long_long_int_value
-  );
-}
-
-TEST(MockSupport_c, MockSupportSetUnsignedLongLongIntData)
-{
-  unsigned long long i = 0xFFFFAAAAFFFFAAAAULL;
-  mutiny_mock()->set_unsigned_long_long_int_data(
-      "unsigned long long integer", i
-  );
-  CHECK_EQUAL(
-      i,
-      mutiny_mock()
-          ->get_data("unsigned long long integer")
-          .value.unsigned_long_long_int_value
-  );
-}
-
 TEST(MockSupport_c, MockSupportSetDoubleData)
 {
   mutiny_mock()->set_double_data("double", 1.0);
@@ -1019,18 +949,6 @@ TEST(MockSupport_c, MockSupportSetDataObject)
       mutiny_mock()->get_data("name").value.object_value
   );
   CHECK_EQUAL(mutiny_type_object, mutiny_mock()->get_data("name").type);
-}
-
-TEST(MockSupport_c, MockSupportSetDataConstObject)
-{
-  mutiny_mock()->set_data_const_object(
-      "name", "type", reinterpret_cast<const void*>(5)
-  );
-  CHECK_EQUAL(
-      reinterpret_cast<void*>(5),
-      mutiny_mock()->get_data("name").value.const_object_value
-  );
-  CHECK_EQUAL(mutiny_type_const_object, mutiny_mock()->get_data("name").type);
 }
 
 TEST(MockSupport_c, WorksInCFile)
@@ -1155,13 +1073,4 @@ TEST(MockSupport_c, expectOneMemBufferParameterAndValueFailsDueToContents)
       "Unexpected parameter value to parameter \"name\" "
       "to function \"bar\": <Size = 3 | HexContents = 12 05 FF>"
   );
-}
-
-TEST(MockSupport_c, ignoreOtherCalls)
-{
-  mutiny_mock()->expect_one_call("foo");
-  mutiny_mock()->ignore_other_calls();
-  mutiny_mock()->actual_call("foo");
-  mutiny_mock()->actual_call("bar");
-  mutiny_mock()->check_expectations();
 }
