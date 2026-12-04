@@ -1,8 +1,11 @@
 #include "CircularBuffer.hpp"
 
 #include "MockPrinter.hpp"
+#include "Printer.hpp"
 
 #include "mu/tiny/test.hpp"
+
+#include <stddef.h>
 
 TEST_GROUP(CircularBuffer)
 {

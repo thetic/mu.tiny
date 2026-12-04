@@ -25,6 +25,8 @@
 #include "mu/tiny/test/SkippedShell.hpp"      // IWYU pragma: export
 #include "mu/tiny/test/Test.hpp"              // IWYU pragma: export
 
+#include "mu/tiny/String.hpp" // IWYU pragma: export
+
 /**
  * @brief Define a named test group using mu::tiny::test::Test as the base
  * class.

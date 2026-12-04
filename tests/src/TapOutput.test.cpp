@@ -1,7 +1,6 @@
 #include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/TapOutputPlugin.hpp"
 
-#include "mu/tiny/String.hpp"
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 

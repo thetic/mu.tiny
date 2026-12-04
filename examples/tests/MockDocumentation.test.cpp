@@ -1,7 +1,7 @@
+#include "mu/tiny/mock/NamedValue.hpp"
 #include "mu/tiny/mock/NamedValueComparator.hpp"
 
 #include "mu/tiny/mock.hpp"
-#include "mu/tiny/test.h"
 #include "mu/tiny/test.hpp"
 
 #include <stdint.h>

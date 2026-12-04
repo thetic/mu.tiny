@@ -5,6 +5,8 @@
 
 #include "mu/tiny/test/CommandLineRunner.hpp"
 
+#include "mu/tiny/String.hpp"
+
 using mu::tiny::test::CommandLineRunner;
 
 class MyDummyComparator : public mu::tiny::mock::NamedValueComparator

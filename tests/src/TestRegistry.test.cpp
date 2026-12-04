@@ -1,7 +1,6 @@
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
-#include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 
 namespace mu {

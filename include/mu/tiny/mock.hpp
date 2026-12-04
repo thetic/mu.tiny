@@ -15,7 +15,7 @@
 #include "mu/tiny/mock/ExpectedCall.hpp" // IWYU pragma: export
 #include "mu/tiny/mock/NamedValue.hpp"
 
-#include "mu/tiny/String.hpp"
+#include "mu/tiny/String.hpp" // IWYU pragma: export
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/export.h"
 

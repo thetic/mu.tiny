@@ -8,7 +8,6 @@
 #include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/Terminator.hpp"
 
-#include "mu/tiny/String.hpp"
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/mock.hpp"
 

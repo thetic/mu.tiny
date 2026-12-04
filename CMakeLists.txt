@@ -191,11 +191,13 @@ if (MUTINY_BUILD_TESTING)
 endif ()
 
 if (MUTINY_EXAMPLES)
-    # The examples are written the way a user's code would be, without
-    # include-what-you-use annotations.
+    # The examples read like user code, which includes what it uses instead of
+    # forward declaring library types.
     block(SCOPE_FOR VARIABLES)
-        set(CMAKE_C_INCLUDE_WHAT_YOU_USE "")
-        set(CMAKE_CXX_INCLUDE_WHAT_YOU_USE "")
+        if(CMAKE_CXX_INCLUDE_WHAT_YOU_USE)
+            list(APPEND CMAKE_C_INCLUDE_WHAT_YOU_USE -Xiwyu --no_fwd_decls)
+            list(APPEND CMAKE_CXX_INCLUDE_WHAT_YOU_USE -Xiwyu --no_fwd_decls)
+        endif()
         add_subdirectory(examples)
     endblock()
 endif()

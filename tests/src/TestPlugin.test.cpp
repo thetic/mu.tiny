@@ -1,6 +1,5 @@
 #include "mu/tiny/test/TestingFixture.hpp"
 
-#include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 
 #define GENERIC_PLUGIN "GenericPlugin"
