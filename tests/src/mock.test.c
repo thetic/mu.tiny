@@ -1,4 +1,5 @@
 #include "mu/tiny/mock.h"
+
 #include "mu/tiny/test.h"
 
 static void type_copy(void* dst, const void* src)
@@ -6,18 +7,18 @@ static void type_copy(void* dst, const void* src)
   *(int*)dst = *(const int*)src;
 }
 
-TEST_GROUP_SETUP(MockSupportInC)
+TEST_GROUP_SETUP(MockC)
 {
   mutiny_mock()->clear();
 }
 
-TEST_GROUP_TEARDOWN(MockSupportInC)
+TEST_GROUP_TEARDOWN(MockC)
 {
   mutiny_mock()->clear();
   mutiny_mock()->remove_all_comparators_and_copiers();
 }
 
-TEST(MockSupportInC, setLongIntData)
+TEST(MockC, setLongIntData)
 {
   mutiny_mock()->set_long_int_data("data", -3L);
   CHECK_EQUAL_INT(
@@ -26,7 +27,7 @@ TEST(MockSupportInC, setLongIntData)
   CHECK_EQUAL_LONG(-3L, mutiny_mock()->get_data("data").value.long_int_value);
 }
 
-TEST(MockSupportInC, setUnsignedLongIntData)
+TEST(MockC, setUnsignedLongIntData)
 {
   mutiny_mock()->set_unsigned_long_int_data("data", 3UL);
   CHECK_EQUAL_INT(
@@ -37,7 +38,7 @@ TEST(MockSupportInC, setUnsignedLongIntData)
   );
 }
 
-TEST(MockSupportInC, setLongLongIntData)
+TEST(MockC, setLongLongIntData)
 {
   mutiny_mock()->set_long_long_int_data("data", -4LL);
   CHECK_EQUAL_INT(
@@ -48,7 +49,7 @@ TEST(MockSupportInC, setLongLongIntData)
   );
 }
 
-TEST(MockSupportInC, setUnsignedLongLongIntData)
+TEST(MockC, setUnsignedLongLongIntData)
 {
   mutiny_mock()->set_unsigned_long_long_int_data("data", 4ULL);
   CHECK_EQUAL_INT(
@@ -60,7 +61,7 @@ TEST(MockSupportInC, setUnsignedLongLongIntData)
   );
 }
 
-TEST(MockSupportInC, setDataConstObject)
+TEST(MockC, setDataConstObject)
 {
   int object = 0;
   mutiny_mock()->set_data_const_object("data", "type", &object);
@@ -72,7 +73,7 @@ TEST(MockSupportInC, setDataConstObject)
   );
 }
 
-TEST(MockSupportInC, installCopierIsUsedForOutputParameterOfType)
+TEST(MockC, installCopierIsUsedForOutputParameterOfType)
 {
   int param = 1;
   const int retval = 2;
@@ -87,7 +88,7 @@ TEST(MockSupportInC, installCopierIsUsedForOutputParameterOfType)
   CHECK_EQUAL_INT(2, param);
 }
 
-TEST(MockSupportInC, unmodifiedOutputParameterLeavesBufferAlone)
+TEST(MockC, unmodifiedOutputParameterLeavesBufferAlone)
 {
   int param = 1;
   mutiny_mock()->expect_one_call("foo")->with_unmodified_output_parameter(
@@ -98,7 +99,7 @@ TEST(MockSupportInC, unmodifiedOutputParameterLeavesBufferAlone)
   CHECK_EQUAL_INT(1, param);
 }
 
-TEST(MockSupportInC, ignoreOtherCallsAcceptsUnexpectedCalls)
+TEST(MockC, ignoreOtherCallsAcceptsUnexpectedCalls)
 {
   mutiny_mock()->expect_one_call("expected");
   mutiny_mock()->ignore_other_calls();

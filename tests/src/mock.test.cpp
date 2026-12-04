@@ -1,16 +1,16 @@
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP_C_WRAPPER(MockSupportInC)
+TEST_GROUP_C_WRAPPER(MockC)
 {
-  TEST_GROUP_C_SETUP_WRAPPER(MockSupportInC)
-  TEST_GROUP_C_TEARDOWN_WRAPPER(MockSupportInC)
+  TEST_GROUP_C_SETUP_WRAPPER(MockC)
+  TEST_GROUP_C_TEARDOWN_WRAPPER(MockC)
 };
 
-TEST_C_WRAPPER(MockSupportInC, setLongIntData)
-TEST_C_WRAPPER(MockSupportInC, setUnsignedLongIntData)
-TEST_C_WRAPPER(MockSupportInC, setLongLongIntData)
-TEST_C_WRAPPER(MockSupportInC, setUnsignedLongLongIntData)
-TEST_C_WRAPPER(MockSupportInC, setDataConstObject)
-TEST_C_WRAPPER(MockSupportInC, installCopierIsUsedForOutputParameterOfType)
-TEST_C_WRAPPER(MockSupportInC, unmodifiedOutputParameterLeavesBufferAlone)
-TEST_C_WRAPPER(MockSupportInC, ignoreOtherCallsAcceptsUnexpectedCalls)
+TEST_C_WRAPPER(MockC, setLongIntData)
+TEST_C_WRAPPER(MockC, setUnsignedLongIntData)
+TEST_C_WRAPPER(MockC, setLongLongIntData)
+TEST_C_WRAPPER(MockC, setUnsignedLongLongIntData)
+TEST_C_WRAPPER(MockC, setDataConstObject)
+TEST_C_WRAPPER(MockC, installCopierIsUsedForOutputParameterOfType)
+TEST_C_WRAPPER(MockC, unmodifiedOutputParameterLeavesBufferAlone)
+TEST_C_WRAPPER(MockC, ignoreOtherCallsAcceptsUnexpectedCalls)
