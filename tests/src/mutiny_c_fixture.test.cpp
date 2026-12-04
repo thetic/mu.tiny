@@ -5,6 +5,8 @@
 #include "mu/tiny/test.hpp"
 
 // IWYU pragma: no_include <cstddef>
+#include "mu/tiny/String.hpp" // IWYU pragma: keep
+
 #include <stddef.h> // IWYU pragma: keep
 // IWYU pragma: no_include <string>
 

@@ -1,5 +1,6 @@
 #include "MockFailureReporter.hpp"
 
+#include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 // IWYU pragma: no_include <string>

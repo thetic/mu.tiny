@@ -8,6 +8,7 @@
 // IWYU pragma: no_include <cstdio>
 #include <limits.h> // IWYU pragma: keep
 #include <math.h>   // IWYU pragma: keep
+#include <stdarg.h> // IWYU pragma: keep
 #include <stdint.h> // IWYU pragma: keep
 #include <stdio.h>  // IWYU pragma: keep
 // IWYU pragma: no_include <stdexcept>

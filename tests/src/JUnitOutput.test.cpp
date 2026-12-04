@@ -6,6 +6,8 @@
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
+
+#include <stddef.h> // IWYU pragma: keep
 // IWYU pragma: no_include <string>
 // IWYU pragma: no_include <cstddef>
 // IWYU pragma: no_include <cstdint>

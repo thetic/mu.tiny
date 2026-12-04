@@ -1,6 +1,8 @@
 #include "mu/tiny/test.hpp"
 
 // IWYU pragma: no_include <cmath>
+#include "mu/tiny/String.hpp" // IWYU pragma: keep
+
 #include <math.h> // IWYU pragma: keep
 // IWYU pragma: no_include <string>
 

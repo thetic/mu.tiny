@@ -6,8 +6,11 @@
 
 // IWYU pragma: no_include <cmath>
 // IWYU pragma: no_include <cstddef>
+#include "mu/tiny/String.hpp" // IWYU pragma: keep
+
 #include <limits.h> // IWYU pragma: keep
 #include <math.h>   // IWYU pragma: keep
+#include <stddef.h> // IWYU pragma: keep
 // IWYU pragma: no_include <exception>
 // IWYU pragma: no_include <stdexcept>
 // IWYU pragma: no_include <string>

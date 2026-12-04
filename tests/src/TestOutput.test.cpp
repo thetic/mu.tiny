@@ -2,6 +2,7 @@
 // IWYU pragma: no_include <bits/stdint-least.h>
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
+#include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
 // IWYU pragma: no_include <string>

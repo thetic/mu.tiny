@@ -2,7 +2,10 @@
 
 #include "MockPrinter.hpp"
 
+#include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/test.hpp"
+
+#include <stddef.h> // IWYU pragma: keep
 
 class Printer;
 // IWYU pragma: no_include <string>

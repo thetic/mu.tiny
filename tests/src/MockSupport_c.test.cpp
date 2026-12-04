@@ -2,8 +2,11 @@
 
 #include "mu/tiny/test/TestingFixture.hpp"
 
+#include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/mock.h"
 #include "mu/tiny/test.hpp"
+
+#include <stddef.h> // IWYU pragma: keep
 // IWYU pragma: no_include <string>
 // IWYU pragma: no_include <cstddef>
 
