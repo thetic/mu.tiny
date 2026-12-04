@@ -1,5 +1,4 @@
 #include "mu/tiny/test/CommandLineArguments.hpp"
-// IWYU pragma: no_include <string>
 
 #include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/Plugin.hpp"

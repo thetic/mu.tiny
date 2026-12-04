@@ -1,5 +1,4 @@
 #include "mu/tiny/mock/CheckedActualCall.hpp"
-// IWYU pragma: no_include <string>
 
 #include "mu/tiny/mock/CheckedExpectedCall.hpp"
 #include "mu/tiny/mock/Failure.hpp"

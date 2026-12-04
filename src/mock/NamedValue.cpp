@@ -1,5 +1,4 @@
 #include "mu/tiny/mock/NamedValue.hpp"
-// IWYU pragma: no_include <string>
 
 #include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
 

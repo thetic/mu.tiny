@@ -1,5 +1,4 @@
 #include "mu/tiny/test/JUnitOutput.hpp"
-// IWYU pragma: no_include <string>
 
 #include "mu/tiny/test/Failure.hpp"
 #include "mu/tiny/test/Output.hpp"

@@ -6,7 +6,6 @@
 #include "mu/tiny/mock.h"
 #include "mu/tiny/test.hpp"
 
-// IWYU pragma: no_include <string>
 #include <stddef.h>
 
 namespace {

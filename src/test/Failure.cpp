@@ -9,10 +9,9 @@
 #if MUTINY_USE_STD_CPP_LIB
 #include <typeinfo> // IWYU pragma: keep
 #ifdef __GNUC__
-#include <memory>
+#include <memory> // IWYU pragma: keep
 
 #include <cxxabi.h> // IWYU pragma: keep
-// IWYU pragma: no_include <string>
 #endif
 #endif
 

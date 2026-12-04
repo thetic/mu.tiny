@@ -5,7 +5,6 @@
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
 
-// IWYU pragma: no_include <string>
 #include <stdint.h>
 
 namespace {

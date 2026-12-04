@@ -1,5 +1,4 @@
 #include "fail_method_c_body.h"
-// IWYU pragma: no_include <string>
 
 #include "mu/tiny/test/TestingFixture.hpp"
 

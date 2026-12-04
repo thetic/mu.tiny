@@ -1,5 +1,4 @@
 #include "mu/tiny/test/Registry.hpp"
-// IWYU pragma: no_include <string>
 
 #include "mu/tiny/test/GroupLocation.hpp"
 #include "mu/tiny/test/NullPlugin.hpp"

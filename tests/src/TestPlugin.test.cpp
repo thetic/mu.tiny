@@ -1,5 +1,4 @@
 #include "mu/tiny/test/TestingFixture.hpp"
-// IWYU pragma: no_include <string>
 
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"

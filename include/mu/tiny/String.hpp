@@ -28,7 +28,7 @@
 #include <stddef.h>
 
 #if MUTINY_USE_STD_CPP_LIB
-#include <string> // IWYU pragma: keep
+#include <string> // IWYU pragma: export
 #include <type_traits>
 #endif
 

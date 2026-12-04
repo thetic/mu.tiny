@@ -1,5 +1,4 @@
 #include "MockFailureReporter.hpp"
-// IWYU pragma: no_include <string>
 
 #include "mu/tiny/test/Shell.hpp"
 

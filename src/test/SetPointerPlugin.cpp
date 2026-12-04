@@ -1,5 +1,4 @@
 #include "mu/tiny/test/SetPointerPlugin.hpp"
-// IWYU pragma: no_include <string>
 
 #include "mu/tiny/test/Shell.hpp"
 

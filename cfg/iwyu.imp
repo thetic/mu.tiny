@@ -1,6 +1,0 @@
-[
-  # mu::tiny::String is std::string in some configurations and a standalone
-  # class in others. Users of it should always include the project header.
-  { symbol: ["std::basic_string", "private", "\"mu/tiny/String.hpp\"", "public"] },
-  { symbol: ["std::string", "private", "\"mu/tiny/String.hpp\"", "public"] },
-]

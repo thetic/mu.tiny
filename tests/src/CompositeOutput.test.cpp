@@ -1,7 +1,6 @@
 #include "mu/tiny/test/CommandLineRunner.hpp"
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
-// IWYU pragma: no_include <string>
 
 #include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/test.hpp"
