@@ -14,7 +14,7 @@ public:
 };
 } // namespace
 
-TEST_GROUP(Ordered)
+TEST_GROUP(OrderedInstaller)
 {
   mu::tiny::test::TestingFixture* fixture;
 
@@ -69,7 +69,7 @@ TEST_GROUP(Ordered)
   }
 };
 
-TEST(Ordered, TestInstallerSetsFields)
+TEST(OrderedInstaller, TestInstallerSetsFields)
 {
   mu::tiny::test::OrderedInstaller installer(
       ordered_test, "testgroup", "testname", "this.cpp", 10, 5
@@ -81,13 +81,13 @@ TEST(Ordered, TestInstallerSetsFields)
   CHECK_EQUAL(5, ordered_test.get_level());
 }
 
-TEST(Ordered, InstallOneText)
+TEST(OrderedInstaller, InstallOneText)
 {
   install_ordered_test(ordered_test, 5);
   CHECK(first_test() == &ordered_test);
 }
 
-TEST(Ordered, OrderedTestsAreLast)
+TEST(OrderedInstaller, OrderedTestsAreLast)
 {
   install_normal_test(normal_test);
   install_ordered_test(ordered_test, 5);
@@ -95,7 +95,7 @@ TEST(Ordered, OrderedTestsAreLast)
   CHECK(second_test() == &ordered_test);
 }
 
-TEST(Ordered, TwoTestsAddedInReverseOrder)
+TEST(OrderedInstaller, TwoTestsAddedInReverseOrder)
 {
   install_ordered_test(ordered_test, 5);
   install_ordered_test(ordered_test2, 3);
@@ -103,7 +103,7 @@ TEST(Ordered, TwoTestsAddedInReverseOrder)
   CHECK(second_test() == &ordered_test);
 }
 
-TEST(Ordered, TwoTestsAddedInOrder)
+TEST(OrderedInstaller, TwoTestsAddedInOrder)
 {
   install_ordered_test(ordered_test2, 3);
   install_ordered_test(ordered_test, 5);
@@ -111,7 +111,7 @@ TEST(Ordered, TwoTestsAddedInOrder)
   CHECK(second_test() == &ordered_test);
 }
 
-TEST(Ordered, MultipleOrderedTests)
+TEST(OrderedInstaller, MultipleOrderedTests)
 {
   install_normal_test(normal_test);
   install_ordered_test(ordered_test2, 3);
@@ -127,7 +127,7 @@ TEST(Ordered, MultipleOrderedTests)
   CHECK(first_ordered_test->get_next()->get_next() == &ordered_test3);
 }
 
-TEST(Ordered, MultipleOrderedTests2)
+TEST(OrderedInstaller, MultipleOrderedTests2)
 {
   install_ordered_test(ordered_test, 3);
   install_ordered_test(ordered_test2, 1);
