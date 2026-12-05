@@ -72,7 +72,9 @@ When testing framework internals (behaviors that are supposed to fail), use `Tes
 - C++ headers: `.hpp`; C interface headers: `.h`
 - Test files: `X.test.cpp` / `X.test.c`
 - One class per header unless the class is very small
-- A single `.cpp` may implement both the C++ and C headers for the same module
+- PascalCase file names are for files that implement a PascalCase class and are named after it (`Shell.hpp`, `Shell.cpp`). Files that define no class (macros, free functions, C interfaces, helpers) use snake_case (`test.hpp`, `features.hpp`, `jump_buffer.hpp`).
+- Test files are named after the header or class they test. Tests of a C interface add a `_c` suffix (`test_c.test.cpp` tests `test.h`, `mock_c.test.cpp` tests `mock.h`).
+- A single `.cpp` may implement both the C++ and C headers for the same module; the repo instead implements the C interface of a module in a `.c.cpp` file (`test.c.cpp` implements `test.h`)
 
 ## Documentation
 
@@ -90,7 +92,7 @@ User-facing features must be documented in `docs/`. The docs are written in reSt
 ## Semantic Versioning
 
 This project follows [Semantic Versioning 2.0.0](https://semver.org/).
-The version is defined in the `cfg/VERSION` file and is used to generate the version header `mu/tiny/test/version.hpp`.
+The version is defined in the `cfg/VERSION` file and is used to generate the version header `mu/tiny/version.h` (from `include/mu/tiny/version.h.in`).
 
 ### Incrementing the Version
 

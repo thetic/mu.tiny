@@ -158,13 +158,15 @@ Execution Flags
 
 .. option:: -b
 
-   Run tests in reverse registration order.
+   Run tests in reverse registration order. :c:macro:`TEST_ORDERED` tests are
+   not reordered: they still run last, in level order.
 
 .. option:: -s [seed]
 
    Shuffle test execution order randomly. Optional ``seed`` (integer > 0)
    makes the order reproducible; if omitted, seed is time-based and
-   printed to console.
+   printed to console. :c:macro:`TEST_ORDERED` tests are not shuffled: they
+   still run last, in level order.
 
 .. option:: -r[#]
 
