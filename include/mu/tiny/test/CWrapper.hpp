@@ -13,6 +13,8 @@
 #ifndef INCLUDED_MU_TINY_TEST_CWRAPPER_HPP
 #define INCLUDED_MU_TINY_TEST_CWRAPPER_HPP
 
+#include "mu/tiny/test/TestMacros.hpp" // IWYU pragma: export
+
 /**
  * @brief Declare a test group that bridges C setup/teardown functions.
  *

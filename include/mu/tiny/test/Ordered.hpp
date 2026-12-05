@@ -12,6 +12,10 @@
 #ifndef INCLUDED_MU_TINY_TEST_ORDERED_HPP
 #define INCLUDED_MU_TINY_TEST_ORDERED_HPP
 
+#include "mu/tiny/test/OrderedInstaller.hpp" // IWYU pragma: export
+#include "mu/tiny/test/OrderedShell.hpp"     // IWYU pragma: export
+#include "mu/tiny/test/Test.hpp"             // IWYU pragma: export
+
 /**
  * @brief Define a test that runs at a specific position relative to other
  * ordered tests.
