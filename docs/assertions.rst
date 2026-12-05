@@ -143,12 +143,18 @@ Failure and Exit
    * - :c:macro:`SKIP_TEST(text) <SKIP_TEST>`
      - Marks the test as skipped and exits the body. The message appears in
        JUnit XML as ``<skipped message="..."/>``. Tests registered with
-       :c:macro:`SKIPPED_TEST` are also reported as skipped.
+       :c:macro:`SKIPPED_TEST` are also reported as skipped. Also available
+       in C.
+   * - :c:macro:`SKIP_TEST_IF(condition, text) <SKIP_TEST_IF>`
+     - Skips the test and exits the body only if ``condition`` is true.
+       Also available in C.
 
 .. code-block:: cpp
 
    if (unexpected_condition)
        FAIL_TEST("Should not reach this branch");
+
+   SKIP_TEST_IF(!has_network(), "requires network access");
 
 Exception
 ---------

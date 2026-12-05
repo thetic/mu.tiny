@@ -285,6 +285,20 @@ void mutiny_fail(
   );
 }
 
+void mutiny_skip(
+    const char* text,
+    const char* file_name,
+    int_least32_t line_number
+)
+{
+  mu::tiny::test::Shell::get_current()->skip_test(
+      text,
+      file_name,
+      line_number,
+      mu::tiny::test::Shell::get_current_test_terminator_without_exceptions()
+  );
+}
+
 void mutiny_check(
     int condition,
     const char* condition_string,

@@ -104,6 +104,20 @@ void skip_test_method()
   code_after_skip++;
 }
 
+int code_after_skip_if_true = 0;
+void skip_test_if_true_method()
+{
+  SKIP_TEST_IF(true, "skipping this test");
+  code_after_skip_if_true++;
+}
+
+int code_after_skip_if_false = 0;
+void skip_test_if_false_method()
+{
+  SKIP_TEST_IF(false, "not skipping this test");
+  code_after_skip_if_false++;
+}
+
 #if MUTINY_HAVE_EXCEPTIONS
 // Prevents -Wunreachable-code; should always be 'true'
 bool should_throw_exception = true;
@@ -316,6 +330,24 @@ TEST(Shell, SkipTestStopsExecutionWithNoFailure)
   fixture.run_all_tests();
   CHECK_EQUAL(size_t{ 0 }, fixture.get_failure_count());
   CHECK_EQUAL(0, code_after_skip);
+}
+
+TEST(Shell, SkipTestIfTrueStopsExecutionWithNoFailure)
+{
+  code_after_skip_if_true = 0;
+  fixture.set_test_function(skip_test_if_true_method);
+  fixture.run_all_tests();
+  CHECK_EQUAL(size_t{ 0 }, fixture.get_failure_count());
+  CHECK_EQUAL(0, code_after_skip_if_true);
+}
+
+TEST(Shell, SkipTestIfFalseContinuesExecution)
+{
+  code_after_skip_if_false = 0;
+  fixture.set_test_function(skip_test_if_false_method);
+  fixture.run_all_tests();
+  CHECK_EQUAL(size_t{ 0 }, fixture.get_failure_count());
+  CHECK_EQUAL(1, code_after_skip_if_false);
 }
 
 #if MUTINY_HAVE_EXCEPTIONS

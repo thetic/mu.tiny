@@ -886,6 +886,22 @@ void check_approx(
     mu::tiny::test::Shell::get_current()->skip_test(text, file, line);         \
   } while (0)
 
+/**
+ * @brief Skip the current test and exit the test body if @p condition is true.
+ *
+ * Equivalent to guarding @ref SKIP_TEST with an `if`, but usable as a single
+ * statement. Also available in C test files via `mu/tiny/test.h`.
+ *
+ * @param condition  Skip the test when this evaluates to true.
+ * @param text       Human-readable reason for skipping.
+ */
+#define SKIP_TEST_IF(condition, text)                                          \
+  do {                                                                         \
+    if (condition) {                                                           \
+      SKIP_TEST(text);                                                         \
+    }                                                                          \
+  } while (0)
+
 #if MUTINY_HAVE_EXCEPTIONS
 /**
  * @brief Fail if @p expression does not throw an exception of type @p expected.

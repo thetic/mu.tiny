@@ -29,6 +29,26 @@ SKIPPED_TEST(MutinyC, skipMacroForCFile)
   test_was_called_in_test_group_in_c++;
 }
 
+TEST(MutinyC, skip)
+{
+  test_was_called_in_test_group_in_c++;
+  SKIP_TEST("skipped in C");
+  FAIL_TEST("should have been skipped");
+}
+
+TEST(MutinyC, skipIfTrue)
+{
+  test_was_called_in_test_group_in_c++;
+  SKIP_TEST_IF(1, "skipped in C");
+  FAIL_TEST("should have been skipped");
+}
+
+TEST(MutinyC, skipIfFalse)
+{
+  test_was_called_in_test_group_in_c++;
+  SKIP_TEST_IF(0, "not skipped in C");
+}
+
 TEST(MutinyC, bool)
 {
   test_was_called_in_test_group_in_c++;
