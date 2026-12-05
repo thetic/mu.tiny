@@ -104,6 +104,20 @@ void skip_test_method()
   code_after_skip++;
 }
 
+int code_after_skip_if_true = 0;
+void skip_test_if_true_method()
+{
+  SKIP_TEST_IF(true, "skipping this test");
+  code_after_skip_if_true++;
+}
+
+int code_after_skip_if_false = 0;
+void skip_test_if_false_method()
+{
+  SKIP_TEST_IF(false, "not skipping this test");
+  code_after_skip_if_false++;
+}
+
 #if MUTINY_HAVE_EXCEPTIONS
 // Prevents -Wunreachable-code; should always be 'true'
 bool should_throw_exception = true;
@@ -138,16 +152,13 @@ TEST(Shell, compareDoubles)
   CHECK(mu::tiny::test::approx_equal(a, a, 0.000000001));
 }
 
-#ifdef NAN
 TEST(Shell, compareDoublesNaN)
 {
   CHECK(!mu::tiny::test::approx_equal(static_cast<double>(NAN), 1.001, 0.01));
   CHECK(!mu::tiny::test::approx_equal(1.0, static_cast<double>(NAN), 0.01));
   CHECK(!mu::tiny::test::approx_equal(1.0, 1.001, static_cast<double>(NAN)));
 }
-#endif
 
-#ifdef INFINITY
 TEST(Shell, compareDoublesInf)
 {
   CHECK(
@@ -170,7 +181,6 @@ TEST(Shell, compareDoublesInf)
       )
   );
 }
-#endif
 
 TEST(Shell, compareFloats)
 {
@@ -178,14 +188,12 @@ TEST(Shell, compareFloats)
   CHECK(!mu::tiny::test::approx_equal(1.0F, 1.1F, 0.05F));
 }
 
-#ifdef NAN
 TEST(Shell, compareFloatsNaN)
 {
   CHECK(!mu::tiny::test::approx_equal(NAN, 1.0F, 0.01F));
   CHECK(!mu::tiny::test::approx_equal(1.0F, NAN, 0.01F));
   CHECK(!mu::tiny::test::approx_equal(1.0F, 1.001F, NAN));
 }
-#endif
 
 TEST(Shell, compareIntegers)
 {
@@ -318,10 +326,27 @@ TEST(Shell, SkipTestStopsExecutionWithNoFailure)
   CHECK_EQUAL(0, code_after_skip);
 }
 
-#if MUTINY_HAVE_EXCEPTIONS
+TEST(Shell, SkipTestIfTrueStopsExecutionWithNoFailure)
+{
+  code_after_skip_if_true = 0;
+  fixture.set_test_function(skip_test_if_true_method);
+  fixture.run_all_tests();
+  CHECK_EQUAL(size_t{ 0 }, fixture.get_failure_count());
+  CHECK_EQUAL(0, code_after_skip_if_true);
+}
+
+TEST(Shell, SkipTestIfFalseContinuesExecution)
+{
+  code_after_skip_if_false = 0;
+  fixture.set_test_function(skip_test_if_false_method);
+  fixture.run_all_tests();
+  CHECK_EQUAL(size_t{ 0 }, fixture.get_failure_count());
+  CHECK_EQUAL(1, code_after_skip_if_false);
+}
 
 TEST(Shell, TestStopsAfterUnknownExceptionIsThrown)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   bool initial_rethrow_exceptions =
       mu::tiny::test::Shell::is_rethrowing_exceptions();
   mu::tiny::test::Shell::set_rethrow_exceptions(false);
@@ -335,10 +360,14 @@ TEST(Shell, TestStopsAfterUnknownExceptionIsThrown)
   );
   CHECK_EQUAL(0, stop_after_failure);
   mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
+#else
+  SKIP_TEST("Exceptions not supported");
+#endif
 }
 
 TEST(Shell, NoExceptionIsRethrownIfEnabledButNotThrown)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   bool initial_rethrow_exceptions =
       mu::tiny::test::Shell::is_rethrowing_exceptions();
   bool exception_rethrown = false;
@@ -355,10 +384,14 @@ TEST(Shell, NoExceptionIsRethrownIfEnabledButNotThrown)
   CHECK_EQUAL(size_t{ 0 }, fixture.get_failure_count());
   CHECK_EQUAL(1, stop_after_failure);
   mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
+#else
+  SKIP_TEST("Exceptions not supported");
+#endif
 }
 
 TEST(Shell, UnknownExceptionIsRethrownIfEnabled)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   bool initial_rethrow_exceptions =
       mu::tiny::test::Shell::is_rethrowing_exceptions();
   bool exception_rethrown = false;
@@ -379,12 +412,14 @@ TEST(Shell, UnknownExceptionIsRethrownIfEnabled)
   );
   CHECK_EQUAL(0, stop_after_failure);
   mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
+#else
+  SKIP_TEST("Exceptions not supported");
+#endif
 }
-
-#if MUTINY_USE_STD_CPP_LIB
 
 TEST(Shell, TestStopsAfterStandardExceptionIsThrown)
 {
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
   bool initial_rethrow_exceptions =
       mu::tiny::test::Shell::is_rethrowing_exceptions();
   mu::tiny::test::Shell::set_rethrow_exceptions(false);
@@ -404,10 +439,14 @@ TEST(Shell, TestStopsAfterStandardExceptionIsThrown)
 #endif
   CHECK_EQUAL(0, stop_after_failure);
   mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
+#else
+  SKIP_TEST("Exceptions or the standard library not supported");
+#endif
 }
 
 TEST(Shell, StandardExceptionIsRethrownIfEnabled)
 {
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
   bool initial_rethrow_exceptions =
       mu::tiny::test::Shell::is_rethrowing_exceptions();
   bool exception_rethrown = false;
@@ -428,12 +467,14 @@ TEST(Shell, StandardExceptionIsRethrownIfEnabled)
   fixture.assert_print_contains("' was thrown: exception text");
   CHECK_EQUAL(0, stop_after_failure);
   mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
+#else
+  SKIP_TEST("Exceptions or the standard library not supported");
+#endif
 }
-
-#endif // MUTINY_USE_STD_CPP_LIB
 
 TEST(Shell, TeardownStopsAfterUnknownExceptionIsThrown)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   bool initial_rethrow_exceptions =
       mu::tiny::test::Shell::is_rethrowing_exceptions();
   mu::tiny::test::Shell::set_rethrow_exceptions(false);
@@ -447,10 +488,14 @@ TEST(Shell, TeardownStopsAfterUnknownExceptionIsThrown)
   );
   CHECK_EQUAL(0, stop_after_failure);
   mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
+#else
+  SKIP_TEST("Exceptions not supported");
+#endif
 }
 
 TEST(Shell, TeardownUnknownExceptionIsRethrownIfEnabled)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   bool initial_rethrow_exceptions =
       mu::tiny::test::Shell::is_rethrowing_exceptions();
   bool exception_rethrown = false;
@@ -471,12 +516,14 @@ TEST(Shell, TeardownUnknownExceptionIsRethrownIfEnabled)
   );
   CHECK_EQUAL(0, stop_after_failure);
   mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
+#else
+  SKIP_TEST("Exceptions not supported");
+#endif
 }
-
-#if MUTINY_USE_STD_CPP_LIB
 
 TEST(Shell, TeardownStopsAfterStandardExceptionIsThrown)
 {
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
   bool initial_rethrow_exceptions =
       mu::tiny::test::Shell::is_rethrowing_exceptions();
   mu::tiny::test::Shell::set_rethrow_exceptions(false);
@@ -496,10 +543,14 @@ TEST(Shell, TeardownStopsAfterStandardExceptionIsThrown)
 #endif
   CHECK_EQUAL(0, stop_after_failure);
   mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
+#else
+  SKIP_TEST("Exceptions or the standard library not supported");
+#endif
 }
 
 TEST(Shell, TeardownStandardExceptionIsRethrownIfEnabled)
 {
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
   bool initial_rethrow_exceptions =
       mu::tiny::test::Shell::is_rethrowing_exceptions();
   bool exception_rethrown = false;
@@ -520,10 +571,10 @@ TEST(Shell, TeardownStandardExceptionIsRethrownIfEnabled)
   fixture.assert_print_contains("' was thrown: exception text");
   CHECK_EQUAL(0, stop_after_failure);
   mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
+#else
+  SKIP_TEST("Exceptions or the standard library not supported");
+#endif
 }
-
-#endif // MUTINY_USE_STD_CPP_LIB
-#endif // MUTINY_HAVE_EXCEPTIONS
 
 TEST(Shell, veryVebose)
 {
@@ -590,8 +641,6 @@ TEST(Shell, checkTestFailsWithProperTestLocationFailsWhenLineWasExecutedAfterChe
   CHECK(inner.has_test_failed());
 }
 
-#if MUTINY_HAVE_EXCEPTIONS
-
 namespace {
 bool destructor_was_called_on_failed_test = false;
 
@@ -609,9 +658,8 @@ void destructor_called_for_local_objects()
 
 TEST(Shell, DestructorIsCalledForLocalObjectsWhenTheTestFails)
 {
+  SKIP_TEST_IF(!MUTINY_HAVE_EXCEPTIONS, "Exceptions not supported");
   fixture.set_test_function(destructor_called_for_local_objects);
   fixture.run_all_tests();
   CHECK(destructor_was_called_on_failed_test);
 }
-
-#endif

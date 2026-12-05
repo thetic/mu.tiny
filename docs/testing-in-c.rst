@@ -81,6 +81,10 @@ functions:
      - raw memory via ``memcmp``
    * - :c:macro:`FAIL_TEST(text) <FAIL_TEST>`
      - unconditional failure with message
+   * - :c:macro:`SKIP_TEST(text) <SKIP_TEST>`
+     - skips the test with a reason and exits the body
+   * - :c:macro:`SKIP_TEST_IF(condition, text) <SKIP_TEST_IF>`
+     - skips the test with a reason if ``condition`` is true
    * - :c:macro:`TEST_PROPERTY(name, value) <TEST_PROPERTY>`
      - attaches metadata to :doc:`JUnit output <junit-output>`
 

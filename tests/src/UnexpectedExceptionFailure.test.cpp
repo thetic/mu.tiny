@@ -18,17 +18,19 @@ TEST_GROUP(UnexpectedExceptionFailure)
   void teardown() override { delete test; }
 };
 
-#if MUTINY_HAVE_EXCEPTIONS
 TEST(UnexpectedExceptionFailure, UnknownException)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   mu::tiny::test::UnexpectedExceptionFailure f(test);
   FAILURE_EQUAL("Unexpected exception of unknown type was thrown.", f);
-}
+#else
+  SKIP_TEST("Exceptions not supported");
 #endif
+}
 
-#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
 TEST(UnexpectedExceptionFailure, StandardException)
 {
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
   std::runtime_error e("Some error");
   mu::tiny::test::UnexpectedExceptionFailure f(test, e);
 #if MUTINY_HAVE_RTTI
@@ -38,5 +40,7 @@ TEST(UnexpectedExceptionFailure, StandardException)
 #else
   FAILURE_EQUAL("Unexpected exception of unknown type was thrown.", f);
 #endif
-}
+#else
+  SKIP_TEST("Exceptions or the standard library not supported");
 #endif
+}

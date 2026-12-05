@@ -39,8 +39,6 @@ TEST(ApproxEqualFailure, DoublesEqualNormal)
   );
 }
 
-#if defined(NAN) && defined(INFINITY)
-
 TEST(ApproxEqualFailure, DoublesEqualExpectedIsNaN)
 {
   mu::tiny::test::ApproxEqualFailure<double> f(
@@ -191,5 +189,3 @@ TEST(ApproxEqualFailure, FloatsEqualThresholdIsNaN)
       f
   );
 }
-
-#endif

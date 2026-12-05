@@ -252,6 +252,29 @@ extern "C"
 #define FAIL_TEST(text) mutiny_fail(text, __FILE__, __LINE__)
 
 /**
+ * @brief Mark the current test as skipped and exit the test body.
+ *
+ * The test is recorded as skipped in JUnit XML output with @p text as the
+ * message.
+ *
+ * @param text  Human-readable reason for skipping.
+ */
+#define SKIP_TEST(text) mutiny_skip(text, __FILE__, __LINE__)
+
+/**
+ * @brief Skip the current test and exit the test body if @p condition is
+ * non-zero (true).
+ * @param condition  Integer condition; the test is skipped when it is true.
+ * @param text       Human-readable reason for skipping.
+ */
+#define SKIP_TEST_IF(condition, text)                                          \
+  do {                                                                         \
+    if (condition) {                                                           \
+      SKIP_TEST(text);                                                         \
+    }                                                                          \
+  } while (0)
+
+/**
  * @brief Fail if @p condition is zero (false).
  * @param condition  Integer condition to test.
  */
@@ -564,6 +587,18 @@ extern "C"
    * @param line_number Line.
    */
   MUTINY_EXPORT void mutiny_fail(
+      const char* text,
+      const char* file_name,
+      int_least32_t line_number
+  );
+
+  /**
+   * @brief C implementation of @ref SKIP_TEST.
+   * @param text Reason for skipping.
+   * @param file_name File.
+   * @param line_number Line.
+   */
+  MUTINY_EXPORT void mutiny_skip(
       const char* text,
       const char* file_name,
       int_least32_t line_number

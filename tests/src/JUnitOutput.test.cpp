@@ -1063,9 +1063,9 @@ TEST(JUnitOutput, testWithNoOutputEmitsNoTestCaseSystemOut)
   STRCMP_EQUAL("</testcase>\n", output_file->line(5));
 }
 
-#if MUTINY_HAVE_EXCEPTIONS
 TEST(JUnitOutput, unexpectedExceptionCountsAsErrorNotFailure)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   test_case_runner->start()
       .with_group("errorGroup")
       .with_test("errorTest")
@@ -1079,10 +1079,14 @@ TEST(JUnitOutput, unexpectedExceptionCountsAsErrorNotFailure)
       "timestamp=\"1978-10-03T00:00:00\">\n",
       output_file->line(3)
   );
+#else
+  SKIP_TEST("Exceptions not supported");
+#endif
 }
 
 TEST(JUnitOutput, unexpectedExceptionEmitsErrorElement)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   test_case_runner->start()
       .with_group("errorGroup")
       .with_test("errorTest")
@@ -1099,10 +1103,14 @@ TEST(JUnitOutput, unexpectedExceptionEmitsErrorElement)
       "Unexpected exception of unknown type was thrown.\n", output_file->line(6)
   );
   STRCMP_EQUAL("</error>\n", output_file->line(7));
+#else
+  SKIP_TEST("Exceptions not supported");
+#endif
 }
 
 TEST(JUnitOutput, errorCountResetBetweenGroups)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   test_case_runner->start()
       .with_group("errorGroup")
       .with_test("errorTest")
@@ -1118,10 +1126,14 @@ TEST(JUnitOutput, errorCountResetBetweenGroups)
       "timestamp=\"1978-10-03T00:00:00\">\n",
       output_file->line(10)
   );
+#else
+  SKIP_TEST("Exceptions not supported");
+#endif
 }
 
 TEST(JUnitOutput, mixedErrorAndFailureCountedSeparately)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   test_case_runner->start()
       .with_group("mixedGroup")
       .with_test("failingTest")
@@ -1137,8 +1149,10 @@ TEST(JUnitOutput, mixedErrorAndFailureCountedSeparately)
       "timestamp=\"1978-10-03T00:00:00\">\n",
       output_file->line(3)
   );
-}
+#else
+  SKIP_TEST("Exceptions not supported");
 #endif
+}
 
 TEST(JUnitOutput, testWithOnePropertyEmitsPropertiesBlock)
 {
