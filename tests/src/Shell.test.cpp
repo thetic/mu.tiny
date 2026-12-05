@@ -154,18 +154,13 @@ TEST(Shell, compareDoubles)
 
 TEST(Shell, compareDoublesNaN)
 {
-#ifdef NAN
   CHECK(!mu::tiny::test::approx_equal(static_cast<double>(NAN), 1.001, 0.01));
   CHECK(!mu::tiny::test::approx_equal(1.0, static_cast<double>(NAN), 0.01));
   CHECK(!mu::tiny::test::approx_equal(1.0, 1.001, static_cast<double>(NAN)));
-#else
-  SKIP_TEST("NAN not defined");
-#endif
 }
 
 TEST(Shell, compareDoublesInf)
 {
-#ifdef INFINITY
   CHECK(
       !mu::tiny::test::approx_equal(static_cast<double>(INFINITY), 1.0, 0.01)
   );
@@ -185,9 +180,6 @@ TEST(Shell, compareDoublesInf)
           static_cast<double>(INFINITY)
       )
   );
-#else
-  SKIP_TEST("INFINITY not defined");
-#endif
 }
 
 TEST(Shell, compareFloats)
@@ -198,13 +190,9 @@ TEST(Shell, compareFloats)
 
 TEST(Shell, compareFloatsNaN)
 {
-#ifdef NAN
   CHECK(!mu::tiny::test::approx_equal(NAN, 1.0F, 0.01F));
   CHECK(!mu::tiny::test::approx_equal(1.0F, NAN, 0.01F));
   CHECK(!mu::tiny::test::approx_equal(1.0F, 1.001F, NAN));
-#else
-  SKIP_TEST("NAN not defined");
-#endif
 }
 
 TEST(Shell, compareIntegers)
