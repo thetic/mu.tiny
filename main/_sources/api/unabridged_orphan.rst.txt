@@ -45,6 +45,26 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_test_ApproxEqualFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_BinaryEqualFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_CheckEqualFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_CheckFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_test_CommandLineArguments.hpp.rst
 
 .. toctree::
@@ -55,7 +75,22 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_test_ComparisonFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_test_ConsoleOutput.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_ContainsFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_EqualsFailure.hpp.rst
 
 .. toctree::
    :maxdepth: 5
@@ -75,6 +110,11 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_test_FailFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_mock_Failure.hpp.rst
 
 .. toctree::
@@ -90,6 +130,11 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_test_FeatureUnsupportedFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_test_Filter.hpp.rst
 
 .. toctree::
@@ -101,6 +146,11 @@ Files
    :maxdepth: 5
 
    file_include_mu_tiny_test_Installer.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_IntMaxEqualFailure.hpp.rst
 
 .. toctree::
    :maxdepth: 5
@@ -195,6 +245,16 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_test_StringEqualFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_StringEqualNoCaseFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_StringView.hpp.rst
 
 .. toctree::
@@ -236,3 +296,13 @@ Files
    :maxdepth: 5
 
    file_include_mu_tiny_time.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_UintMaxEqualFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_UnexpectedExceptionFailure.hpp.rst

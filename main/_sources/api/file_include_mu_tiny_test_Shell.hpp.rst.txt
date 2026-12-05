@@ -37,7 +37,7 @@ Includes
 
 - ``mu/tiny/features.hpp`` (:ref:`file_include_mu_tiny_features.hpp`)
 
-- ``mu/tiny/test/Failure.hpp`` (:ref:`file_include_mu_tiny_test_Failure.hpp`)
+- ``mu/tiny/test/ApproxEqualFailure.hpp`` (:ref:`file_include_mu_tiny_test_ApproxEqualFailure.hpp`)
 
 - ``mu/tiny/test/Terminator.hpp`` (:ref:`file_include_mu_tiny_test_Terminator.hpp`)
 

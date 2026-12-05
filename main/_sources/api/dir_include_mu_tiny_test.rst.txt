@@ -16,15 +16,25 @@ Directory test
 Files
 -----
 
+- :ref:`file_include_mu_tiny_test_ApproxEqualFailure.hpp`
+- :ref:`file_include_mu_tiny_test_BinaryEqualFailure.hpp`
+- :ref:`file_include_mu_tiny_test_CheckEqualFailure.hpp`
+- :ref:`file_include_mu_tiny_test_CheckFailure.hpp`
 - :ref:`file_include_mu_tiny_test_CommandLineArguments.hpp`
 - :ref:`file_include_mu_tiny_test_CommandLineRunner.hpp`
+- :ref:`file_include_mu_tiny_test_ComparisonFailure.hpp`
 - :ref:`file_include_mu_tiny_test_ConsoleOutput.hpp`
+- :ref:`file_include_mu_tiny_test_ContainsFailure.hpp`
+- :ref:`file_include_mu_tiny_test_EqualsFailure.hpp`
 - :ref:`file_include_mu_tiny_test_ExecFunction.hpp`
 - :ref:`file_include_mu_tiny_test_ExpectFailShell.hpp`
+- :ref:`file_include_mu_tiny_test_FailFailure.hpp`
 - :ref:`file_include_mu_tiny_test_Failure.hpp`
+- :ref:`file_include_mu_tiny_test_FeatureUnsupportedFailure.hpp`
 - :ref:`file_include_mu_tiny_test_Filter.hpp`
 - :ref:`file_include_mu_tiny_test_GroupLocation.hpp`
 - :ref:`file_include_mu_tiny_test_Installer.hpp`
+- :ref:`file_include_mu_tiny_test_IntMaxEqualFailure.hpp`
 - :ref:`file_include_mu_tiny_test_JUnitOutputPlugin.hpp`
 - :ref:`file_include_mu_tiny_test_Ordered.hpp`
 - :ref:`file_include_mu_tiny_test_Output.hpp`
@@ -36,9 +46,13 @@ Files
 - :ref:`file_include_mu_tiny_test_ShellPointerArray.hpp`
 - :ref:`file_include_mu_tiny_test_SkippedShell.hpp`
 - :ref:`file_include_mu_tiny_test_StringBufferOutput.hpp`
+- :ref:`file_include_mu_tiny_test_StringEqualFailure.hpp`
+- :ref:`file_include_mu_tiny_test_StringEqualNoCaseFailure.hpp`
 - :ref:`file_include_mu_tiny_test_TapOutputPlugin.hpp`
 - :ref:`file_include_mu_tiny_test_Terminator.hpp`
 - :ref:`file_include_mu_tiny_test_Test.hpp`
 - :ref:`file_include_mu_tiny_test_TestingFixture.hpp`
+- :ref:`file_include_mu_tiny_test_UintMaxEqualFailure.hpp`
+- :ref:`file_include_mu_tiny_test_UnexpectedExceptionFailure.hpp`
 
 

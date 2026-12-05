@@ -3,7 +3,7 @@
 Class UnexpectedExceptionFailure
 ================================
 
-- Defined in :ref:`file_include_mu_tiny_test_Failure.hpp`
+- Defined in :ref:`file_include_mu_tiny_test_UnexpectedExceptionFailure.hpp`
 
 
 Inheritance Relationships

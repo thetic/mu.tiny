@@ -63,13 +63,33 @@ Included By
 
 - :ref:`file_include_mu_tiny_test.hpp`
 
+- :ref:`file_include_mu_tiny_test_ApproxEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_BinaryEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_CheckEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_CheckFailure.hpp`
+
 - :ref:`file_include_mu_tiny_test_CommandLineArguments.hpp`
 
 - :ref:`file_include_mu_tiny_test_CommandLineRunner.hpp`
 
+- :ref:`file_include_mu_tiny_test_ComparisonFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_ContainsFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_EqualsFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_FailFailure.hpp`
+
 - :ref:`file_include_mu_tiny_test_Failure.hpp`
 
+- :ref:`file_include_mu_tiny_test_FeatureUnsupportedFailure.hpp`
+
 - :ref:`file_include_mu_tiny_test_Filter.hpp`
+
+- :ref:`file_include_mu_tiny_test_IntMaxEqualFailure.hpp`
 
 - :ref:`file_include_mu_tiny_test_JUnitOutputPlugin.hpp`
 
@@ -83,7 +103,13 @@ Included By
 
 - :ref:`file_include_mu_tiny_test_StringBufferOutput.hpp`
 
+- :ref:`file_include_mu_tiny_test_StringEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_StringEqualNoCaseFailure.hpp`
+
 - :ref:`file_include_mu_tiny_test_TestingFixture.hpp`
+
+- :ref:`file_include_mu_tiny_test_UintMaxEqualFailure.hpp`
 
 
 
@@ -126,6 +152,8 @@ Functions
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1a84632b2abccd160e9ff4fc6d17e2e5af`
 
+- :ref:`exhale_function_namespacemu_1_1tiny_1aeef5e585e47b89f5c9b89d47fdf36eb3`
+
 - :ref:`exhale_function_namespacemu_1_1tiny_1a8d09d141a739468f393c3ce04bec7212`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1a546f3dbf2259a04bed0c91cba0ced487`
@@ -135,8 +163,6 @@ Functions
 - :ref:`exhale_function_namespacemu_1_1tiny_1aad75c2037890db4392c4269410381dd5`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1a768854faf90d0ce2a07efcdf01164ab5`
-
-- :ref:`exhale_function_namespacemu_1_1tiny_1aeef5e585e47b89f5c9b89d47fdf36eb3`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1a5e118a4d72f9cfdd2f683306caaea06e`
 

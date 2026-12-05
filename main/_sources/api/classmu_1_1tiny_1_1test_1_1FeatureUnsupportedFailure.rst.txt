@@ -3,7 +3,7 @@
 Class FeatureUnsupportedFailure
 ===============================
 
-- Defined in :ref:`file_include_mu_tiny_test_Failure.hpp`
+- Defined in :ref:`file_include_mu_tiny_test_FeatureUnsupportedFailure.hpp`
 
 
 Inheritance Relationships

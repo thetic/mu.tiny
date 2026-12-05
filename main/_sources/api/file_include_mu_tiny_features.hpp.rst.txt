@@ -35,9 +35,9 @@ Included By
 
 - :ref:`file_include_mu_tiny_String.hpp`
 
-- :ref:`file_include_mu_tiny_test_Failure.hpp`
-
 - :ref:`file_include_mu_tiny_test_Shell.hpp`
+
+- :ref:`file_include_mu_tiny_test_UnexpectedExceptionFailure.hpp`
 
 
 

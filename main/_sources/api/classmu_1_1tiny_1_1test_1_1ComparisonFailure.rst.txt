@@ -3,7 +3,7 @@
 Class ComparisonFailure
 =======================
 
-- Defined in :ref:`file_include_mu_tiny_test_Failure.hpp`
+- Defined in :ref:`file_include_mu_tiny_test_ComparisonFailure.hpp`
 
 
 Inheritance Relationships

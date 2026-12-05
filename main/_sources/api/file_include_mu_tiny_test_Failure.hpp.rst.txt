@@ -35,8 +35,6 @@ Includes
 
 - ``mu/tiny/export.h``
 
-- ``mu/tiny/features.hpp`` (:ref:`file_include_mu_tiny_features.hpp`)
-
 - ``stddef.h``
 
 - ``stdint.h``
@@ -51,7 +49,33 @@ Included By
 
 - :ref:`file_include_mu_tiny_test.hpp`
 
-- :ref:`file_include_mu_tiny_test_Shell.hpp`
+- :ref:`file_include_mu_tiny_test_ApproxEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_BinaryEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_CheckEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_CheckFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_ComparisonFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_ContainsFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_EqualsFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_FailFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_FeatureUnsupportedFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_IntMaxEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_StringEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_StringEqualNoCaseFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_UintMaxEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_UnexpectedExceptionFailure.hpp`
 
 
 
@@ -71,33 +95,5 @@ Classes
 -------
 
 
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1ApproxEqualFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1BinaryEqualFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1CheckEqualFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1CheckFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1ComparisonFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1ContainsFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1EqualsFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1FailFailure`
-
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Failure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1FeatureUnsupportedFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1IntMaxEqualFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1StringEqualFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1StringEqualNoCaseFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1UintMaxEqualFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1UnexpectedExceptionFailure`
 
