@@ -6,12 +6,12 @@
 static int setup_teardown_was_called_in_test_group_in_c = 0;
 static int test_was_called_in_test_group_in_c = 0;
 
-TEST_GROUP_SETUP(MutinyC)
+TEST_GROUP_SETUP(test_c)
 {
   setup_teardown_was_called_in_test_group_in_c++;
 }
 
-TEST_GROUP_TEARDOWN(MutinyC)
+TEST_GROUP_TEARDOWN(test_c)
 {
   CHECK(setup_teardown_was_called_in_test_group_in_c == 1);
   setup_teardown_was_called_in_test_group_in_c--;
@@ -19,291 +19,291 @@ TEST_GROUP_TEARDOWN(MutinyC)
   test_was_called_in_test_group_in_c--;
 }
 
-TEST(MutinyC, checkThatTheTestHasRun)
+TEST(test_c, checkThatTheTestHasRun)
 {
   test_was_called_in_test_group_in_c++;
 }
 
-SKIPPED_TEST(MutinyC, skipMacroForCFile)
+SKIPPED_TEST(test_c, skipMacroForCFile)
 {
   test_was_called_in_test_group_in_c++;
 }
 
-TEST(MutinyC, skip)
+TEST(test_c, skip)
 {
   test_was_called_in_test_group_in_c++;
   SKIP_TEST("skipped in C");
   FAIL_TEST("should have been skipped");
 }
 
-TEST(MutinyC, skipIfTrue)
+TEST(test_c, skipIfTrue)
 {
   test_was_called_in_test_group_in_c++;
   SKIP_TEST_IF(1, "skipped in C");
   FAIL_TEST("should have been skipped");
 }
 
-TEST(MutinyC, skipIfFalse)
+TEST(test_c, skipIfFalse)
 {
   test_was_called_in_test_group_in_c++;
   SKIP_TEST_IF(0, "not skipped in C");
 }
 
-TEST(MutinyC, bool)
+TEST(test_c, bool)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_BOOL(1, 1);
   CHECK_EQUAL_BOOL(1, 2);
 }
 
-TEST(MutinyC, boolText)
+TEST(test_c, boolText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_BOOL_TEXT(1, 1, "Text");
   CHECK_EQUAL_BOOL_TEXT(1, 2, "Text");
 }
 
-TEST(MutinyC, int)
+TEST(test_c, int)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_INT(2, 2);
 }
 
-TEST(MutinyC, intText)
+TEST(test_c, intText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_INT_TEXT(2, 2, "Text");
 }
 
-TEST(MutinyC, unsignedInt)
+TEST(test_c, unsignedInt)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UINT(2, 2);
 }
 
-TEST(MutinyC, unsignedIntText)
+TEST(test_c, unsignedIntText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UINT_TEXT(2, 2, "Text");
 }
 
-TEST(MutinyC, long)
+TEST(test_c, long)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONG(2, 2);
 }
 
-TEST(MutinyC, longText)
+TEST(test_c, longText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONG_TEXT(2, 2, "Text");
 }
 
-TEST(MutinyC, ulong)
+TEST(test_c, ulong)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONG(2, 2);
 }
 
-TEST(MutinyC, ulongText)
+TEST(test_c, ulongText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONG_TEXT(2, 2, "Text");
 }
 
-TEST(MutinyC, longLong)
+TEST(test_c, longLong)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONGLONG(2, 2);
 }
 
-TEST(MutinyC, longLongText)
+TEST(test_c, longLongText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONGLONG_TEXT(2, 2, "Text");
 }
 
-TEST(MutinyC, uLongLong)
+TEST(test_c, uLongLong)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONGLONG(2, 2);
 }
 
-TEST(MutinyC, uLongLongText)
+TEST(test_c, uLongLongText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONGLONG_TEXT(2, 2, "Text");
 }
 
-TEST(MutinyC, real)
+TEST(test_c, real)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_DOUBLE(1.0, 1.1, 0.5);
 }
 
-TEST(MutinyC, realText)
+TEST(test_c, realText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_DOUBLE_TEXT(1.0, 1.1, 0.5, "Text");
 }
 
-TEST(MutinyC, char)
+TEST(test_c, char)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_CHAR('a', 'a');
 }
 
-TEST(MutinyC, charText)
+TEST(test_c, charText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_CHAR_TEXT('a', 'a', "Text");
 }
 
-TEST(MutinyC, uByte)
+TEST(test_c, uByte)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UBYTE(254, 254);
 }
 
-TEST(MutinyC, uByteText)
+TEST(test_c, uByteText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UBYTE_TEXT(254, 254, "Text");
 }
 
-TEST(MutinyC, sByte)
+TEST(test_c, sByte)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_SBYTE(-3, -3);
 }
 
-TEST(MutinyC, sbyteText)
+TEST(test_c, sbyteText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_SBYTE_TEXT(-3, -3, "Text");
 }
 
-TEST(MutinyC, string)
+TEST(test_c, string)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_STRING("Hello", "Hello");
 }
 
-TEST(MutinyC, stringText)
+TEST(test_c, stringText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_STRING_TEXT("Hello", "Hello", "Text");
 }
 
-TEST(MutinyC, pointer)
+TEST(test_c, pointer)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_POINTER(NULL, NULL);
 }
 
-TEST(MutinyC, pointerText)
+TEST(test_c, pointerText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_POINTER_TEXT(NULL, NULL, "Text");
 }
 
-TEST(MutinyC, memcmp)
+TEST(test_c, memcmp)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_MEMCMP("TEST", "TEST", 5);
 }
 
-TEST(MutinyC, memcmpText)
+TEST(test_c, memcmpText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_MEMCMP_TEXT("TEST", "TEST", 5, "Text");
 }
 
-TEST(MutinyC, genericBool)
+TEST(test_c, genericBool)
 {
   bool actual = true;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(true, actual);
 }
 
-TEST(MutinyC, genericInt)
+TEST(test_c, genericInt)
 {
   int actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2, actual);
 }
 
-TEST(MutinyC, genericIntText)
+TEST(test_c, genericIntText)
 {
   int actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_TEXT(2, actual, "Text");
 }
 
-TEST(MutinyC, genericUInt)
+TEST(test_c, genericUInt)
 {
   unsigned int actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2U, actual);
 }
 
-TEST(MutinyC, genericLong)
+TEST(test_c, genericLong)
 {
   long actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2L, actual);
 }
 
-TEST(MutinyC, genericULong)
+TEST(test_c, genericULong)
 {
   unsigned long actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2UL, actual);
 }
 
-TEST(MutinyC, genericLongLong)
+TEST(test_c, genericLongLong)
 {
   long long actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2LL, actual);
 }
 
-TEST(MutinyC, genericULongLong)
+TEST(test_c, genericULongLong)
 {
   unsigned long long actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2ULL, actual);
 }
 
-TEST(MutinyC, genericChar)
+TEST(test_c, genericChar)
 {
   char actual = 'a';
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL('a', actual);
 }
 
-TEST(MutinyC, genericUByte)
+TEST(test_c, genericUByte)
 {
   unsigned char actual = 254;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL((unsigned char)254, actual);
 }
 
-TEST(MutinyC, genericSByte)
+TEST(test_c, genericSByte)
 {
   signed char actual = -3;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL((signed char)-3, actual);
 }
 
-TEST(MutinyC, genericString)
+TEST(test_c, genericString)
 {
   const char* actual = "Hello";
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL("Hello", actual);
 }
 
-TEST(MutinyC, genericPointer)
+TEST(test_c, genericPointer)
 {
   int x = 0;
   int* actual = &x;
@@ -311,221 +311,221 @@ TEST(MutinyC, genericPointer)
   CHECK_EQUAL(actual, actual);
 }
 
-XFAIL_TEST(MutinyC, genericIntFail)
+XFAIL_TEST(test_c, genericIntFail)
 {
   int actual = 3;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2, actual);
 }
 
-XFAIL_TEST(MutinyC, genericStringFail)
+XFAIL_TEST(test_c, genericStringFail)
 {
   const char* actual = "World";
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL("Hello", actual);
 }
 
-TEST(MutinyC, check)
+TEST(test_c, check)
 {
   test_was_called_in_test_group_in_c++;
   CHECK(true);
 }
 
-TEST(MutinyC, checkText)
+TEST(test_c, checkText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_TEXT(true, "Text");
 }
 
-XFAIL_TEST(MutinyC, boolFail)
+XFAIL_TEST(test_c, boolFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_BOOL(1, 0);
 }
 
-XFAIL_TEST(MutinyC, boolTextFail)
+XFAIL_TEST(test_c, boolTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_BOOL_TEXT(1, 0, "Text");
 }
 
-XFAIL_TEST(MutinyC, intFail)
+XFAIL_TEST(test_c, intFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_INT(2, 3);
 }
 
-XFAIL_TEST(MutinyC, intTextFail)
+XFAIL_TEST(test_c, intTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_INT_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(MutinyC, unsignedIntFail)
+XFAIL_TEST(test_c, unsignedIntFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UINT(2, 3);
 }
 
-XFAIL_TEST(MutinyC, unsignedIntTextFail)
+XFAIL_TEST(test_c, unsignedIntTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UINT_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(MutinyC, longFail)
+XFAIL_TEST(test_c, longFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONG(2, 3);
 }
 
-XFAIL_TEST(MutinyC, longTextFail)
+XFAIL_TEST(test_c, longTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(MutinyC, ulongFail)
+XFAIL_TEST(test_c, ulongFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONG(2, 3);
 }
 
-XFAIL_TEST(MutinyC, ulongTextFail)
+XFAIL_TEST(test_c, ulongTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(MutinyC, longLongFail)
+XFAIL_TEST(test_c, longLongFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONGLONG(2, 3);
 }
 
-XFAIL_TEST(MutinyC, longLongTextFail)
+XFAIL_TEST(test_c, longLongTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONGLONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(MutinyC, uLongLongFail)
+XFAIL_TEST(test_c, uLongLongFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONGLONG(2, 3);
 }
 
-XFAIL_TEST(MutinyC, uLongLongTextFail)
+XFAIL_TEST(test_c, uLongLongTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONGLONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(MutinyC, realFail)
+XFAIL_TEST(test_c, realFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_DOUBLE(1.0, 3.0, 0.5);
 }
 
-XFAIL_TEST(MutinyC, realTextFail)
+XFAIL_TEST(test_c, realTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_DOUBLE_TEXT(1.0, 3.0, 0.5, "Text");
 }
 
-XFAIL_TEST(MutinyC, charFail)
+XFAIL_TEST(test_c, charFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_CHAR('a', 'b');
 }
 
-XFAIL_TEST(MutinyC, charTextFail)
+XFAIL_TEST(test_c, charTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_CHAR_TEXT('a', 'b', "Text");
 }
 
-XFAIL_TEST(MutinyC, uByteFail)
+XFAIL_TEST(test_c, uByteFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UBYTE(254, 253);
 }
 
-XFAIL_TEST(MutinyC, uByteTextFail)
+XFAIL_TEST(test_c, uByteTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UBYTE_TEXT(254, 253, "Text");
 }
 
-XFAIL_TEST(MutinyC, sByteFail)
+XFAIL_TEST(test_c, sByteFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_SBYTE(-3, -4);
 }
 
-XFAIL_TEST(MutinyC, sbyteTextFail)
+XFAIL_TEST(test_c, sbyteTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_SBYTE_TEXT(-3, -4, "Text");
 }
 
-XFAIL_TEST(MutinyC, stringFail)
+XFAIL_TEST(test_c, stringFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_STRING("Hello", "World");
 }
 
-XFAIL_TEST(MutinyC, stringTextFail)
+XFAIL_TEST(test_c, stringTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_STRING_TEXT("Hello", "World", "Text");
 }
 
-XFAIL_TEST(MutinyC, pointerFail)
+XFAIL_TEST(test_c, pointerFail)
 {
   int x = 0;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_POINTER(NULL, &x);
 }
 
-XFAIL_TEST(MutinyC, pointerTextFail)
+XFAIL_TEST(test_c, pointerTextFail)
 {
   int x = 0;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_POINTER_TEXT(NULL, &x, "Text");
 }
 
-XFAIL_TEST(MutinyC, memcmpFail)
+XFAIL_TEST(test_c, memcmpFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_MEMCMP("ABCD", "TEST", 4);
 }
 
-XFAIL_TEST(MutinyC, memcmpTextFail)
+XFAIL_TEST(test_c, memcmpTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_MEMCMP_TEXT("ABCD", "TEST", 4, "Text");
 }
 
-XFAIL_TEST(MutinyC, failText)
+XFAIL_TEST(test_c, failText)
 {
   test_was_called_in_test_group_in_c++;
   FAIL_TEST("expected failure");
 }
 
-XFAIL_TEST(MutinyC, fail)
+XFAIL_TEST(test_c, fail)
 {
   test_was_called_in_test_group_in_c++;
   FAIL_TEST("");
 }
 
-XFAIL_TEST(MutinyC, checkFail)
+XFAIL_TEST(test_c, checkFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK(false);
 }
 
-XFAIL_TEST(MutinyC, checkTextFail)
+XFAIL_TEST(test_c, checkTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_TEXT(false, "Text");
