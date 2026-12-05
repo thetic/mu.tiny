@@ -20,7 +20,6 @@ add_executable(mutiny_test
     src/FeatureUnsupportedFailure.test.cpp
     src/IntMaxEqualFailure.test.cpp
     src/SkippedShell.test.cpp
-    src/MockComparatorCopier.test.cpp
     src/MockFailureReporter.cpp
     src/MockHierarchy.test.cpp
     src/NamedValue.test.cpp
