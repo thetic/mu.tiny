@@ -3,7 +3,7 @@
 Class ExpectedParameterDidntHappenFailure
 =========================================
 
-- Defined in :ref:`file_include_mu_tiny_mock_Failure.hpp`
+- Defined in :ref:`file_include_mu_tiny_mock_ExpectedParameterDidntHappenFailure.hpp`
 
 
 Inheritance Relationships

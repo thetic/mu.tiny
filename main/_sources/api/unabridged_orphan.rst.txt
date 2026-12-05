@@ -55,6 +55,11 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_mock_CallOrderFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_test_CheckEqualFailure.hpp.rst
 
 .. toctree::
@@ -105,6 +110,21 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_mock_ExpectedCallsDidntHappenFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_mock_ExpectedObjectDidntHappenFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_mock_ExpectedParameterDidntHappenFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_test_ExpectFailShell.hpp.rst
 
 .. toctree::
@@ -121,6 +141,11 @@ Files
    :maxdepth: 5
 
    file_include_mu_tiny_test_Failure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_mock_FailureReporter.hpp.rst
 
 .. toctree::
    :maxdepth: 5
@@ -186,6 +211,16 @@ Files
    :maxdepth: 5
 
    file_include_mu_tiny_mock_NamedValueCopier.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_mock_NoWayToCompareCustomTypeFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_mock_NoWayToCopyCustomTypeFailure.hpp.rst
 
 .. toctree::
    :maxdepth: 5
@@ -305,4 +340,24 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_mock_UnexpectedCallHappenedFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_test_UnexpectedExceptionFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_mock_UnexpectedInputParameterFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_mock_UnexpectedObjectFailure.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_mock_UnexpectedOutputParameterFailure.hpp.rst

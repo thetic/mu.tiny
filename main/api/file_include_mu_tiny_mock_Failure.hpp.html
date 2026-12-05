@@ -602,14 +602,10 @@
           <section id="file-failure-hpp">
 <span id="file-include-mu-tiny-mock-failure-hpp"></span><h1>File Failure.hpp<a class="headerlink" href="#file-failure-hpp" title="Link to this heading">¶</a></h1>
 <p>↰ <a class="reference internal" href="dir_include_mu_tiny_mock.html#dir-include-mu-tiny-mock"><span class="std std-ref">Parent directory</span></a> (<code class="docutils literal notranslate"><span class="pre">include/mu/tiny/mock</span></code>)</p>
-<p>Mock failure reporter and failure types.</p>
+<p>Base class for mock-layer failure messages.</p>
 <section id="definition-include-mu-tiny-mock-failure-hpp">
 <h2>Definition (<code class="docutils literal notranslate"><span class="pre">include/mu/tiny/mock/Failure.hpp</span></code>)<a class="headerlink" href="#definition-include-mu-tiny-mock-failure-hpp" title="Link to this heading">¶</a></h2>
 <p><a class="extlink-source reference external" href="https://github.com/thetic/mu.tiny/tree/main/include/mu/tiny/mock/Failure.hpp">View source on GitHub</a></p>
-</section>
-<section id="detailed-description">
-<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1FailureReporter.html#exhale-class-classmu-1-1tiny-1-1mock-1-1failurereporter"><span class="std std-ref">Class FailureReporter</span></a> routes failures from <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1Support.html#exhale-class-classmu-1-1tiny-1-1mock-1-1support"><span class="std std-ref">Class Support</span></a> to the test framework. <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1Failure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1failure"><span class="std std-ref">Class Failure</span></a> is the base class for all mock-layer failure messages.</p>
 </section>
 <section id="includes">
 <h2>Includes<a class="headerlink" href="#includes" title="Link to this heading">¶</a></h2>
@@ -617,6 +613,21 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/String.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_String.hpp.html#file-include-mu-tiny-string-hpp"><span class="std std-ref">File String.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/export.h</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/Failure.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_Failure.hpp.html#file-include-mu-tiny-test-failure-hpp"><span class="std std-ref">File Failure.hpp</span></a>)</p></li>
+</ul>
+</section>
+<section id="included-by">
+<h2>Included By<a class="headerlink" href="#included-by" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_CallOrderFailure.hpp.html#file-include-mu-tiny-mock-callorderfailure-hpp"><span class="std std-ref">File CallOrderFailure.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_ExpectedCallsDidntHappenFailure.hpp.html#file-include-mu-tiny-mock-expectedcallsdidnthappenfailure-hpp"><span class="std std-ref">File ExpectedCallsDidntHappenFailure.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_ExpectedObjectDidntHappenFailure.hpp.html#file-include-mu-tiny-mock-expectedobjectdidnthappenfailure-hpp"><span class="std std-ref">File ExpectedObjectDidntHappenFailure.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_ExpectedParameterDidntHappenFailure.hpp.html#file-include-mu-tiny-mock-expectedparameterdidnthappenfailure-hpp"><span class="std std-ref">File ExpectedParameterDidntHappenFailure.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_NoWayToCompareCustomTypeFailure.hpp.html#file-include-mu-tiny-mock-nowaytocomparecustomtypefailure-hpp"><span class="std std-ref">File NoWayToCompareCustomTypeFailure.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_NoWayToCopyCustomTypeFailure.hpp.html#file-include-mu-tiny-mock-nowaytocopycustomtypefailure-hpp"><span class="std std-ref">File NoWayToCopyCustomTypeFailure.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_UnexpectedCallHappenedFailure.hpp.html#file-include-mu-tiny-mock-unexpectedcallhappenedfailure-hpp"><span class="std std-ref">File UnexpectedCallHappenedFailure.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_UnexpectedInputParameterFailure.hpp.html#file-include-mu-tiny-mock-unexpectedinputparameterfailure-hpp"><span class="std std-ref">File UnexpectedInputParameterFailure.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_UnexpectedObjectFailure.hpp.html#file-include-mu-tiny-mock-unexpectedobjectfailure-hpp"><span class="std std-ref">File UnexpectedObjectFailure.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_UnexpectedOutputParameterFailure.hpp.html#file-include-mu-tiny-mock-unexpectedoutputparameterfailure-hpp"><span class="std std-ref">File UnexpectedOutputParameterFailure.hpp</span></a></p></li>
 </ul>
 </section>
 <section id="namespaces">
@@ -631,18 +642,7 @@
 <section id="classes">
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1CallOrderFailure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1callorderfailure"><span class="std std-ref">Class CallOrderFailure</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1ExpectedCallsDidntHappenFailure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1expectedcallsdidnthappenfailure"><span class="std std-ref">Class ExpectedCallsDidntHappenFailure</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1ExpectedObjectDidntHappenFailure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1expectedobjectdidnthappenfailure"><span class="std std-ref">Class ExpectedObjectDidntHappenFailure</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1ExpectedParameterDidntHappenFailure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1expectedparameterdidnthappenfailure"><span class="std std-ref">Class ExpectedParameterDidntHappenFailure</span></a></p></li>
 <li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1Failure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1failure"><span class="std std-ref">Class Failure</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1FailureReporter.html#exhale-class-classmu-1-1tiny-1-1mock-1-1failurereporter"><span class="std std-ref">Class FailureReporter</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1NoWayToCompareCustomTypeFailure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1nowaytocomparecustomtypefailure"><span class="std std-ref">Class NoWayToCompareCustomTypeFailure</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1NoWayToCopyCustomTypeFailure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1nowaytocopycustomtypefailure"><span class="std std-ref">Class NoWayToCopyCustomTypeFailure</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1UnexpectedCallHappenedFailure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1unexpectedcallhappenedfailure"><span class="std std-ref">Class UnexpectedCallHappenedFailure</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1UnexpectedInputParameterFailure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1unexpectedinputparameterfailure"><span class="std std-ref">Class UnexpectedInputParameterFailure</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1UnexpectedObjectFailure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1unexpectedobjectfailure"><span class="std std-ref">Class UnexpectedObjectFailure</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1UnexpectedOutputParameterFailure.html#exhale-class-classmu-1-1tiny-1-1mock-1-1unexpectedoutputparameterfailure"><span class="std std-ref">Class UnexpectedOutputParameterFailure</span></a></p></li>
 </ul>
 </section>
 </section>
@@ -689,8 +689,8 @@
             <ul>
 <li><a class="reference internal" href="#">File Failure.hpp</a><ul>
 <li><a class="reference internal" href="#definition-include-mu-tiny-mock-failure-hpp">Definition (<code class="docutils literal notranslate"><span class="pre">include/mu/tiny/mock/Failure.hpp</span></code>)</a></li>
-<li><a class="reference internal" href="#detailed-description">Detailed Description</a></li>
 <li><a class="reference internal" href="#includes">Includes</a></li>
+<li><a class="reference internal" href="#included-by">Included By</a></li>
 <li><a class="reference internal" href="#namespaces">Namespaces</a></li>
 <li><a class="reference internal" href="#classes">Classes</a></li>
 </ul>

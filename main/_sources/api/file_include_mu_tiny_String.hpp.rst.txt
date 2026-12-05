@@ -53,13 +53,29 @@ Included By
 
 - :ref:`file_include_mu_tiny_mock_ExpectedCall.hpp`
 
+- :ref:`file_include_mu_tiny_mock_ExpectedObjectDidntHappenFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_ExpectedParameterDidntHappenFailure.hpp`
+
 - :ref:`file_include_mu_tiny_mock_Failure.hpp`
 
 - :ref:`file_include_mu_tiny_mock_NamedValue.hpp`
 
 - :ref:`file_include_mu_tiny_mock_NamedValueComparator.hpp`
 
+- :ref:`file_include_mu_tiny_mock_NoWayToCompareCustomTypeFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_NoWayToCopyCustomTypeFailure.hpp`
+
 - :ref:`file_include_mu_tiny_mock_SupportPlugin.hpp`
+
+- :ref:`file_include_mu_tiny_mock_UnexpectedCallHappenedFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_UnexpectedInputParameterFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_UnexpectedObjectFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_UnexpectedOutputParameterFailure.hpp`
 
 - :ref:`file_include_mu_tiny_test.hpp`
 

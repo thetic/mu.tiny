@@ -3,7 +3,7 @@
 Class NoWayToCompareCustomTypeFailure
 =====================================
 
-- Defined in :ref:`file_include_mu_tiny_mock_Failure.hpp`
+- Defined in :ref:`file_include_mu_tiny_mock_NoWayToCompareCustomTypeFailure.hpp`
 
 
 Inheritance Relationships

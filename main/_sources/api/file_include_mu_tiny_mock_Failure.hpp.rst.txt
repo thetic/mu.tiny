@@ -10,19 +10,13 @@ File Failure.hpp
 
 
 
-Mock failure reporter and failure types. 
+Base class for mock-layer failure messages. 
 
 
 Definition (``include/mu/tiny/mock/Failure.hpp``)
 -------------------------------------------------
 
 
-
-
-Detailed Description
---------------------
-
-:ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1FailureReporter` routes failures from :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1Support` to the test framework. :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1Failure` is the base class for all mock-layer failure messages. 
 
 
 
@@ -38,6 +32,30 @@ Includes
 - ``mu/tiny/test/Failure.hpp`` (:ref:`file_include_mu_tiny_test_Failure.hpp`)
 
 
+
+Included By
+-----------
+
+
+- :ref:`file_include_mu_tiny_mock_CallOrderFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_ExpectedCallsDidntHappenFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_ExpectedObjectDidntHappenFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_ExpectedParameterDidntHappenFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_NoWayToCompareCustomTypeFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_NoWayToCopyCustomTypeFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_UnexpectedCallHappenedFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_UnexpectedInputParameterFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_UnexpectedObjectFailure.hpp`
+
+- :ref:`file_include_mu_tiny_mock_UnexpectedOutputParameterFailure.hpp`
 
 
 
@@ -59,27 +77,5 @@ Classes
 -------
 
 
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1CallOrderFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1ExpectedCallsDidntHappenFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1ExpectedObjectDidntHappenFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1ExpectedParameterDidntHappenFailure`
-
 - :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1Failure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1FailureReporter`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1NoWayToCompareCustomTypeFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1NoWayToCopyCustomTypeFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1UnexpectedCallHappenedFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1UnexpectedInputParameterFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1UnexpectedObjectFailure`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1UnexpectedOutputParameterFailure`
 
