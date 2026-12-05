@@ -23,26 +23,11 @@ namespace {
 constexpr int decimal_base{ 10 };
 
 #if !MUTINY_USE_STD_STRING
-char* str_n_cpy(char* s1, const char* s2, size_t n)
-{
-  char* result = s1;
-
-  if ((nullptr == s1) || (0 == n)) {
-    return result;
-  }
-
-  *s1 = *s2;
-  while ((--n != 0) && (*s1 != 0)) {
-    *++s1 = *++s2;
-  }
-  return result;
-}
-
 char* copy_to_new_buffer(const char* buffer_to_copy, size_t buffer_size)
 {
   char* new_buffer = new char[buffer_size];
-  str_n_cpy(new_buffer, buffer_to_copy, buffer_size);
   if (buffer_size > 0) {
+    memcpy(new_buffer, buffer_to_copy, buffer_size - 1);
     new_buffer[buffer_size - 1] = '\0';
   }
   return new_buffer;
@@ -96,7 +81,7 @@ void String::reserve(size_t new_capacity)
   }
 
   char* new_buffer = new char[needed];
-  str_n_cpy(new_buffer, buffer_, buffer_size_);
+  memcpy(new_buffer, buffer_, buffer_size_);
   new_buffer[needed - 1] = '\0';
   delete[] buffer_;
   buffer_ = new_buffer;
@@ -245,15 +230,15 @@ String& String::operator+=(const char* rhs)
   size_t new_size = size_ + rhs_len;
   size_t needed = new_size + 1;
   if (needed <= buffer_size_) {
-    str_n_cpy(buffer_ + size_, rhs, rhs_len + 1);
+    memmove(buffer_ + size_, rhs, rhs_len + 1);
   } else {
     size_t new_cap = buffer_size_ * 2;
     if (new_cap < needed) {
       new_cap = needed;
     }
     char* nb = new char[new_cap];
-    str_n_cpy(nb, buffer_, size_ + 1);
-    str_n_cpy(nb + size_, rhs, rhs_len + 1);
+    memcpy(nb, buffer_, size_);
+    memcpy(nb + size_, rhs, rhs_len + 1);
     delete[] buffer_;
     buffer_ = nb;
     buffer_size_ = new_cap;
