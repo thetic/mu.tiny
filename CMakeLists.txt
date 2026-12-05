@@ -63,6 +63,7 @@ target_sources(mutiny
         src/mock/NamedValueList.cpp
         src/mock/NoWayToCompareCustomTypeFailure.cpp
         src/mock/NoWayToCopyCustomTypeFailure.cpp
+        src/mock/Support.cpp
         src/mock/SupportPlugin.cpp
         src/mock/UnexpectedCallHappenedFailure.cpp
         src/mock/UnexpectedInputParameterFailure.cpp
@@ -102,7 +103,8 @@ target_sources(mutiny
         src/test/NullPlugin.cpp
         src/test/TapOutput.cpp
         src/test/TapOutputPlugin.cpp
-        src/test/Ordered.cpp
+        src/test/OrderedInstaller.cpp
+        src/test/OrderedShell.cpp
         src/test/Output.cpp
         src/test/Plugin.cpp
         src/test/Registry.cpp
@@ -133,13 +135,18 @@ target_sources(mutiny
             include/mu/tiny/mock/ExpectedParameterDidntHappenFailure.hpp
             include/mu/tiny/mock/Failure.hpp
             include/mu/tiny/mock/FailureReporter.hpp
+            include/mu/tiny/mock/FunctionComparator.hpp
+            include/mu/tiny/mock/FunctionCopier.hpp
             include/mu/tiny/mock/NamedValue.hpp
             include/mu/tiny/mock/NamedValueComparator.hpp
             include/mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp
             include/mu/tiny/mock/NamedValueCopier.hpp
             include/mu/tiny/mock/NoWayToCompareCustomTypeFailure.hpp
             include/mu/tiny/mock/NoWayToCopyCustomTypeFailure.hpp
+            include/mu/tiny/mock/Support.hpp
             include/mu/tiny/mock/SupportPlugin.hpp
+            include/mu/tiny/mock/TypedMockComparator.hpp
+            include/mu/tiny/mock/TypedMockCopier.hpp
             include/mu/tiny/mock/UnexpectedCallHappenedFailure.hpp
             include/mu/tiny/mock/UnexpectedInputParameterFailure.hpp
             include/mu/tiny/mock/UnexpectedObjectFailure.hpp
@@ -173,7 +180,9 @@ target_sources(mutiny
             include/mu/tiny/test/SkippedShell.hpp
             include/mu/tiny/test/Installer.hpp
             include/mu/tiny/test/JUnitOutputPlugin.hpp
-            include/mu/tiny/test/Ordered.hpp
+            include/mu/tiny/test/ordered.hpp
+            include/mu/tiny/test/OrderedInstaller.hpp
+            include/mu/tiny/test/OrderedShell.hpp
             include/mu/tiny/test/TapOutputPlugin.hpp
             include/mu/tiny/test/Output.hpp
             include/mu/tiny/test/Plugin.hpp

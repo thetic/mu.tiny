@@ -9,6 +9,10 @@
  * buffer. Implement @ref mu::tiny::mock::NamedValueCopier for your type and
  * register it with @ref mu::tiny::mock::Support::install_copier().
  *
+ * Two ready-made implementations are provided in their own headers:
+ * - @ref mu::tiny::mock::FunctionCopier wraps a plain copy function
+ * - @ref mu::tiny::mock::TypedMockCopier uses `T::operator=`
+ *
  * See also @ref mu::tiny::mock::NamedValueComparator for expected-parameter
  * matching.
  */
@@ -45,50 +49,6 @@ public:
    * @param in   Source object to copy from.
    */
   virtual void copy(void* out, const void* in) = 0;
-};
-
-/**
- * @brief NamedValueCopier backed by a plain function pointer.
- *
- * Convenient when you want to keep copy logic in a standalone function.
- */
-class MUTINY_EXPORT FunctionCopier : public NamedValueCopier
-{
-public:
-  /** Function type for the copy operation. */
-  using CopyFunction = void (*)(void*, const void*);
-
-  /**
-   * @brief Construct from a plain copy function pointer.
-   *
-   * @param copier  Function that performs the copy.
-   */
-  FunctionCopier(CopyFunction copier)
-    : copier_(copier)
-  {
-  }
-
-  void copy(void* dst, const void* src) override { copier_(dst, src); }
-
-private:
-  CopyFunction copier_;
-};
-
-/**
- * @brief NamedValueCopier that uses T::operator= for the copy.
- *
- * Zero-overhead wrapper for types that are assignable.
- *
- * @tparam T  Type to copy; must be copy-assignable.
- */
-template<typename T>
-class TypedMockCopier : public NamedValueCopier
-{
-public:
-  void copy(void* dst, const void* src) override
-  {
-    *static_cast<T*>(dst) = *static_cast<const T*>(src);
-  }
 };
 
 } // namespace mock

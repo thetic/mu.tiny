@@ -5,58 +5,53 @@ add_executable(mutiny_test
     src/CheckEqualFailure.test.cpp
     src/CheckFailure.test.cpp
     src/CommandLineArguments.test.cpp
-    src/CommandLineTestRunner.test.cpp
-    src/Compatibility.test.cpp
+    src/CommandLineRunner.test.cpp
     src/CompositeOutput.test.cpp
-    src/mutiny_c.test.c
-    src/mutiny_c.test.cpp
-    src/mutiny_c_fixture.test.cpp
+    src/test_c.test.c
+    src/test_c.test.cpp
+    src/Terminator.test.cpp
     src/fail_method_c_body.c
     src/EqualsFailure.test.cpp
-    src/ExpectFailTestShell.test.cpp
+    src/ExpectFailShell.test.cpp
     src/FailFailure.test.cpp
+    src/FunctionComparator.test.cpp
+    src/FunctionCopier.test.cpp
     src/Failure.test.cpp
     src/FeatureUnsupportedFailure.test.cpp
     src/IntMaxEqualFailure.test.cpp
     src/SkippedShell.test.cpp
-    src/MockComparatorCopier.test.cpp
     src/MockFailureReporter.cpp
-    src/MockFixedWidthTypes.test.cpp
-    src/MockHierarchy.test.cpp
-    src/MockNamedValue.test.cpp
-    src/MockNamedValueComparatorsAndCopiersRepository.test.cpp
-    src/MockParameter.test.cpp
-    src/MockReturnValue.test.cpp
-    src/MockStrictOrder.test.cpp
-    src/MockSupport.test.cpp
-    src/MockSupport.c
-    src/MockSupportPlugin.test.cpp
-    src/MockSupportWithFixture.test.cpp
-    src/MockSupport_c.test.cpp
-    src/OrderedTestC.test.c
-    src/Ordered.test.cpp
-    src/OrderedTestC.test.cpp
-    src/Preprocessor.test.cpp
+    src/NamedValue.test.cpp
+    src/NamedValueComparatorsAndCopiersRepository.test.cpp
+    src/ExpectedCall.test.cpp
+    src/ActualCall.test.cpp
+    src/Support.test.cpp
+    src/mock_support.c
+    src/SupportPlugin.test.cpp
+    src/mock_c.test.cpp
+    src/ordered.test.c
+    src/OrderedInstaller.test.cpp
+    src/OrderedShell.test.cpp
+    src/ordered.test.cpp
     src/SetPointerPlugin.test.cpp
     src/String.test.cpp
     src/StringEqualFailure.test.cpp
     src/StringEqualNoCaseFailure.test.cpp
     src/StringView.test.cpp
+    src/TypedMockComparator.test.cpp
+    src/TypedMockCopier.test.cpp
     src/UintMaxEqualFailure.test.cpp
     src/UnexpectedExceptionFailure.test.cpp
-    src/TestFilter.test.cpp
+    src/Filter.test.cpp
     src/JUnitOutput.test.cpp
     src/TapOutput.test.cpp
-    src/TestInstaller.test.cpp
-    src/TestOutput.test.cpp
-    src/TestPlugin.test.cpp
-    src/TestRegistry.test.cpp
-    src/TestResult.test.cpp
+    src/Installer.test.cpp
+    src/Output.test.cpp
+    src/Plugin.test.cpp
+    src/Registry.test.cpp
+    src/Result.test.cpp
     src/Shell.test.cpp
-    src/TestShellMacros.test.cpp
-    src/TestShellPointerArray.test.cpp
-    src/TestShellProperty.test.cpp
-    src/TestShellStringMacros.test.cpp
+    src/ShellPointerArray.test.cpp
 )
 
 target_link_libraries(mutiny_test

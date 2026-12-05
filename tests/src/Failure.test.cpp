@@ -1,4 +1,4 @@
-#include "FailureTest.hpp"
+#include "failure_test.hpp"
 
 #include "mu/tiny/test.hpp"
 
