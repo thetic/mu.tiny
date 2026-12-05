@@ -15,6 +15,14 @@ endif()
 
 include(CTest)
 
+# The examples read like user code, which includes what it uses instead of
+# forward declaring library types. These variables are directory scoped.
+foreach(lang C CXX)
+    if(CMAKE_${lang}_INCLUDE_WHAT_YOU_USE)
+        list(APPEND CMAKE_${lang}_INCLUDE_WHAT_YOU_USE -Xiwyu --no_fwd_decls)
+    endif()
+endforeach()
+
 if(NOT DEFINED MUTINY_USE_STD_CPP_LIB)
     set(MUTINY_USE_STD_CPP_LIB ON)
 endif()

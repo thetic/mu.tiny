@@ -191,15 +191,7 @@ if (MUTINY_BUILD_TESTING)
 endif ()
 
 if (MUTINY_EXAMPLES)
-    # The examples read like user code, which includes what it uses instead of
-    # forward declaring library types.
-    block(SCOPE_FOR VARIABLES)
-        if(CMAKE_CXX_INCLUDE_WHAT_YOU_USE)
-            list(APPEND CMAKE_C_INCLUDE_WHAT_YOU_USE -Xiwyu --no_fwd_decls)
-            list(APPEND CMAKE_CXX_INCLUDE_WHAT_YOU_USE -Xiwyu --no_fwd_decls)
-        endif()
-        add_subdirectory(examples)
-    endblock()
+    add_subdirectory(examples)
 endif()
 
 if(PROJECT_IS_TOP_LEVEL)
