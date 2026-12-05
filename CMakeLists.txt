@@ -193,6 +193,7 @@ target_sources(mutiny
             include/mu/tiny/test/StringBufferOutput.hpp
             include/mu/tiny/test/Terminator.hpp
             include/mu/tiny/test/Test.hpp
+            include/mu/tiny/test/TestMacros.hpp
             include/mu/tiny/test/TestingFixture.hpp
             include/mu/tiny/features.hpp
             include/mu/tiny/time.hpp
