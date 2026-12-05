@@ -1,5 +1,9 @@
 add_executable(mutiny_test
     src/main.cpp
+    src/ApproxEqualFailure.test.cpp
+    src/BinaryEqualFailure.test.cpp
+    src/CheckEqualFailure.test.cpp
+    src/CheckFailure.test.cpp
     src/CommandLineArguments.test.cpp
     src/CommandLineTestRunner.test.cpp
     src/Compatibility.test.cpp
@@ -8,7 +12,12 @@ add_executable(mutiny_test
     src/mutiny_c.test.cpp
     src/mutiny_c_fixture.test.cpp
     src/fail_method_c_body.c
+    src/EqualsFailure.test.cpp
     src/ExpectFailTestShell.test.cpp
+    src/FailFailure.test.cpp
+    src/Failure.test.cpp
+    src/FeatureUnsupportedFailure.test.cpp
+    src/IntMaxEqualFailure.test.cpp
     src/SkippedShell.test.cpp
     src/MockComparatorCopier.test.cpp
     src/MockFailureReporter.cpp
@@ -30,9 +39,11 @@ add_executable(mutiny_test
     src/Preprocessor.test.cpp
     src/SetPointerPlugin.test.cpp
     src/String.test.cpp
+    src/StringEqualFailure.test.cpp
+    src/StringEqualNoCaseFailure.test.cpp
     src/StringView.test.cpp
-    src/TestFailure.test.cpp
-    src/TestFailureNaN.test.cpp
+    src/UintMaxEqualFailure.test.cpp
+    src/UnexpectedExceptionFailure.test.cpp
     src/TestFilter.test.cpp
     src/JUnitOutput.test.cpp
     src/TapOutput.test.cpp

@@ -1,30 +1,47 @@
+#include "mu/tiny/test/ApproxEqualFailure.hpp"
+
+#include "FailureTest.hpp"
+
 #include "mu/tiny/test.hpp"
 
 #include <math.h>
 
-#if defined(NAN) && defined(INFINITY)
-
-namespace {
-const int fail_line_number = 2;
-const char* fail_file_name = "fail.cpp";
-} // namespace
-
-TEST_GROUP(TestFailureNaN)
+TEST_GROUP(ApproxEqualFailure)
 {
   mu::tiny::test::Shell* test;
 
-  void setup() override
-  {
-    test = new mu::tiny::test::Shell(
-        "groupname", "testname", fail_file_name, fail_line_number - 1
-    );
-  }
+  void setup() override { test = make_failure_shell(); }
   void teardown() override { delete test; }
 };
-#define FAILURE_EQUAL(a, b)                                                    \
-  STRCMP_EQUAL_LOCATION(a, (b).get_message().c_str(), "", __FILE__, __LINE__)
 
-TEST(TestFailureNaN, DoublesEqualExpectedIsNaN)
+TEST(ApproxEqualFailure, DoublesEqualNormalWithText)
+{
+  mu::tiny::test::ApproxEqualFailure<double> f(
+      test, fail_file_name, fail_line_number, 1.0, 2.0, 3.0, "text"
+  );
+  FAILURE_EQUAL(
+      "Message: text\n"
+      "\texpected <1>\n"
+      "\tbut was  <2> threshold used was <3>",
+      f
+  );
+}
+
+TEST(ApproxEqualFailure, DoublesEqualNormal)
+{
+  mu::tiny::test::ApproxEqualFailure<double> f(
+      test, fail_file_name, fail_line_number, 1.0, 2.0, 3.0, ""
+  );
+  FAILURE_EQUAL(
+      "expected <1>\n"
+      "\tbut was  <2> threshold used was <3>",
+      f
+  );
+}
+
+#if defined(NAN) && defined(INFINITY)
+
+TEST(ApproxEqualFailure, DoublesEqualExpectedIsNaN)
 {
   mu::tiny::test::ApproxEqualFailure<double> f(
       test,
@@ -43,7 +60,7 @@ TEST(TestFailureNaN, DoublesEqualExpectedIsNaN)
   );
 }
 
-TEST(TestFailureNaN, DoublesEqualActualIsNaN)
+TEST(ApproxEqualFailure, DoublesEqualActualIsNaN)
 {
   mu::tiny::test::ApproxEqualFailure<double> f(
       test,
@@ -62,7 +79,7 @@ TEST(TestFailureNaN, DoublesEqualActualIsNaN)
   );
 }
 
-TEST(TestFailureNaN, DoublesEqualThresholdIsNaN)
+TEST(ApproxEqualFailure, DoublesEqualThresholdIsNaN)
 {
   mu::tiny::test::ApproxEqualFailure<double> f(
       test,
@@ -81,7 +98,7 @@ TEST(TestFailureNaN, DoublesEqualThresholdIsNaN)
   );
 }
 
-TEST(TestFailureNaN, DoublesEqualExpectedIsInf)
+TEST(ApproxEqualFailure, DoublesEqualExpectedIsInf)
 {
   mu::tiny::test::ApproxEqualFailure<double> f(
       test,
@@ -99,7 +116,7 @@ TEST(TestFailureNaN, DoublesEqualExpectedIsInf)
   );
 }
 
-TEST(TestFailureNaN, DoublesEqualActualIsInf)
+TEST(ApproxEqualFailure, DoublesEqualActualIsInf)
 {
   mu::tiny::test::ApproxEqualFailure<double> f(
       test,
@@ -117,7 +134,7 @@ TEST(TestFailureNaN, DoublesEqualActualIsInf)
   );
 }
 
-TEST(TestFailureNaN, DoublesEqualThresholdIsInf)
+TEST(ApproxEqualFailure, DoublesEqualThresholdIsInf)
 {
   mu::tiny::test::ApproxEqualFailure<double> f(
       test,
@@ -136,7 +153,7 @@ TEST(TestFailureNaN, DoublesEqualThresholdIsInf)
   );
 }
 
-TEST(TestFailureNaN, FloatsEqualExpectedIsNaN)
+TEST(ApproxEqualFailure, FloatsEqualExpectedIsNaN)
 {
   mu::tiny::test::ApproxEqualFailure<float> f(
       test, fail_file_name, fail_line_number, NAN, 2.0F, 3.0F, ""
@@ -149,7 +166,7 @@ TEST(TestFailureNaN, FloatsEqualExpectedIsNaN)
   );
 }
 
-TEST(TestFailureNaN, FloatsEqualActualIsNaN)
+TEST(ApproxEqualFailure, FloatsEqualActualIsNaN)
 {
   mu::tiny::test::ApproxEqualFailure<float> f(
       test, fail_file_name, fail_line_number, 1.0F, NAN, 3.0F, ""
@@ -162,7 +179,7 @@ TEST(TestFailureNaN, FloatsEqualActualIsNaN)
   );
 }
 
-TEST(TestFailureNaN, FloatsEqualThresholdIsNaN)
+TEST(ApproxEqualFailure, FloatsEqualThresholdIsNaN)
 {
   mu::tiny::test::ApproxEqualFailure<float> f(
       test, fail_file_name, fail_line_number, 1.0F, 2.0F, NAN, ""

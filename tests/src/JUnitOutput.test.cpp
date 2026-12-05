@@ -3,6 +3,10 @@
 
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
+
+#if MUTINY_HAVE_EXCEPTIONS
+#include "mu/tiny/test/UnexpectedExceptionFailure.hpp"
+#endif
 #include "mu/tiny/time.hpp"
 
 #include <stddef.h>

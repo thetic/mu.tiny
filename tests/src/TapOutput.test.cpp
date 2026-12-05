@@ -4,6 +4,10 @@
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
+#if MUTINY_HAVE_EXCEPTIONS
+#include "mu/tiny/test/UnexpectedExceptionFailure.hpp"
+#endif
+
 #include <stddef.h>
 #include <stdint.h>
 

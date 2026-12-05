@@ -5,8 +5,8 @@
 #include "mu/tiny/features.hpp"
 
 #if MUTINY_HAVE_EXCEPTIONS
-#include "mu/tiny/test/Failure.hpp"
 #include "mu/tiny/test/Shell.hpp"
+#include "mu/tiny/test/UnexpectedExceptionFailure.hpp"
 #if MUTINY_USE_STD_CPP_LIB
 #include <exception>
 #endif
