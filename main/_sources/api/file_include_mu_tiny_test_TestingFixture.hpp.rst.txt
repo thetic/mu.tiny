@@ -31,15 +31,11 @@ Includes
 --------
 
 
+- ``mu/tiny/String.hpp`` (:ref:`file_include_mu_tiny_String.hpp`)
+
 - ``mu/tiny/export.h``
 
-- ``mu/tiny/test/ExecFunction.hpp`` (:ref:`file_include_mu_tiny_test_ExecFunction.hpp`)
-
-- ``mu/tiny/test/Registry.hpp`` (:ref:`file_include_mu_tiny_test_Registry.hpp`)
-
-- ``mu/tiny/test/Shell.hpp`` (:ref:`file_include_mu_tiny_test_Shell.hpp`)
-
-- ``mu/tiny/test/StringBufferOutput.hpp`` (:ref:`file_include_mu_tiny_test_StringBufferOutput.hpp`)
+- ``stdint.h``
 
 
 

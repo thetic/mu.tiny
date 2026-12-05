@@ -35,17 +35,9 @@ Includes
 
 - ``mu/tiny/export.h``
 
-- ``mu/tiny/test/Filter.hpp`` (:ref:`file_include_mu_tiny_test_Filter.hpp`)
-
 - ``stddef.h``
 
 
-
-Included By
------------
-
-
-- :ref:`file_include_mu_tiny_test_TestingFixture.hpp`
 
 
 

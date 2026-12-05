@@ -39,6 +39,8 @@ Includes
 
 - ``mu/tiny/test/Shell.hpp`` (:ref:`file_include_mu_tiny_test_Shell.hpp`)
 
+- ``stdint.h``
+
 
 
 Included By

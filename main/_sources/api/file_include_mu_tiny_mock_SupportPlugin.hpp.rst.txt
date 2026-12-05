@@ -33,15 +33,13 @@ Includes
 --------
 
 
+- ``mu/tiny/String.hpp`` (:ref:`file_include_mu_tiny_String.hpp`)
+
 - ``mu/tiny/StringView.hpp`` (:ref:`file_include_mu_tiny_StringView.hpp`)
 
 - ``mu/tiny/export.h``
 
-- ``mu/tiny/mock/NamedValueComparator.hpp`` (:ref:`file_include_mu_tiny_mock_NamedValueComparator.hpp`)
-
 - ``mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp`` (:ref:`file_include_mu_tiny_mock_NamedValueComparatorsAndCopiersRepository.hpp`)
-
-- ``mu/tiny/mock/NamedValueCopier.hpp`` (:ref:`file_include_mu_tiny_mock_NamedValueCopier.hpp`)
 
 - ``mu/tiny/test/Plugin.hpp`` (:ref:`file_include_mu_tiny_test_Plugin.hpp`)
 

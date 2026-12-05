@@ -33,8 +33,6 @@ Includes
 
 - ``mu/tiny/export.h``
 
-- ``stddef.h``
-
 - ``stdint.h``
 
 

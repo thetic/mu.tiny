@@ -43,10 +43,6 @@ Included By
 -----------
 
 
-- :ref:`file_include_mu_tiny_test_CommandLineArguments.hpp`
-
-- :ref:`file_include_mu_tiny_test_CommandLineRunner.hpp`
-
 - :ref:`file_include_mu_tiny_test_ConsoleOutput.hpp`
 
 - :ref:`file_include_mu_tiny_test_StringBufferOutput.hpp`

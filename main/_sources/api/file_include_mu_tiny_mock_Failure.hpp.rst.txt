@@ -31,6 +31,8 @@ Includes
 --------
 
 
+- ``mu/tiny/String.hpp`` (:ref:`file_include_mu_tiny_String.hpp`)
+
 - ``mu/tiny/export.h``
 
 - ``mu/tiny/test/Failure.hpp`` (:ref:`file_include_mu_tiny_test_Failure.hpp`)
@@ -49,6 +51,8 @@ Namespaces
 - :ref:`namespace_mu__tiny`
 
 - :ref:`namespace_mu__tiny__mock`
+
+- :ref:`namespace_mu__tiny__test`
 
 
 Classes

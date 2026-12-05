@@ -29,12 +29,6 @@ Includes
 
 
 
-Included By
------------
-
-
-- :ref:`file_include_mu_tiny_test_TestingFixture.hpp`
-
 
 
 

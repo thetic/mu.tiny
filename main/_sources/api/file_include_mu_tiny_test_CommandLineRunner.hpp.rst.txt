@@ -43,11 +43,9 @@ Includes
 --------
 
 
+- ``mu/tiny/String.hpp`` (:ref:`file_include_mu_tiny_String.hpp`)
+
 - ``mu/tiny/export.h``
-
-- ``mu/tiny/test/CommandLineArguments.hpp`` (:ref:`file_include_mu_tiny_test_CommandLineArguments.hpp`)
-
-- ``mu/tiny/test/Output.hpp`` (:ref:`file_include_mu_tiny_test_Output.hpp`)
 
 
 

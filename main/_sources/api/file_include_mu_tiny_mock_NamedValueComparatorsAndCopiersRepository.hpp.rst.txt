@@ -35,10 +35,6 @@ Includes
 
 - ``mu/tiny/export.h``
 
-- ``mu/tiny/mock/NamedValueComparator.hpp`` (:ref:`file_include_mu_tiny_mock_NamedValueComparator.hpp`)
-
-- ``mu/tiny/mock/NamedValueCopier.hpp`` (:ref:`file_include_mu_tiny_mock_NamedValueCopier.hpp`)
-
 
 
 Included By
