@@ -622,8 +622,6 @@ TEST(Shell, checkTestFailsWithProperTestLocationFailsWhenLineWasExecutedAfterChe
   CHECK(inner.has_test_failed());
 }
 
-#if MUTINY_HAVE_EXCEPTIONS
-
 namespace {
 bool destructor_was_called_on_failed_test = false;
 
@@ -641,9 +639,8 @@ void destructor_called_for_local_objects()
 
 TEST(Shell, DestructorIsCalledForLocalObjectsWhenTheTestFails)
 {
+  SKIP_TEST_IF(!MUTINY_HAVE_EXCEPTIONS, "Exceptions not supported");
   fixture.set_test_function(destructor_called_for_local_objects);
   fixture.run_all_tests();
   CHECK(destructor_was_called_on_failed_test);
 }
-
-#endif
