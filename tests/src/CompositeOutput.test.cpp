@@ -1,9 +1,6 @@
 #include "mu/tiny/test/CommandLineRunner.hpp"
-#include "mu/tiny/test/Failure.hpp"
 #include "mu/tiny/test/Output.hpp"
-#include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Registry.hpp"
-#include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
 #include "mu/tiny/test.hpp"

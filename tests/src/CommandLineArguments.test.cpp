@@ -1,8 +1,8 @@
 #include "mu/tiny/test/CommandLineArguments.hpp"
 
+#include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/Registry.hpp"
 
-#include "mu/tiny/String.hpp"
 #include "mu/tiny/test.hpp"
 
 namespace {
@@ -58,7 +58,6 @@ TEST_GROUP(CommandLineArguments)
 };
 
 TEST(CommandLineArguments, Create) {}
-
 TEST(CommandLineArguments, verboseSetMultipleParameters)
 {
   const char* argv[] = { "tests.exe", "-v" };

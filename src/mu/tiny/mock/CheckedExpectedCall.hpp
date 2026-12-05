@@ -3,13 +3,17 @@
 
 #include "mu/tiny/mock/ExpectedCall.hpp"
 #include "mu/tiny/mock/NamedValue.hpp"
-#include "mu/tiny/mock/NamedValueList.hpp"
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/StringView.hpp"
+
+#include <stddef.h>
 
 namespace mu {
 namespace tiny {
 namespace mock {
+class NamedValueList;
+class NamedValueListNode;
 
 class CheckedExpectedCall : public ExpectedCall
 {

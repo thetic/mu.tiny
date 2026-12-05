@@ -12,6 +12,13 @@
 
 #include "mu/tiny/export.h"
 
+#include <stdint.h>
+
+// IWYU wants this where String is std::string, and not where it is a class.
+#if MUTINY_USE_STD_STRING
+#include "mu/tiny/String.hpp"
+#endif
+
 namespace mu {
 namespace tiny {
 namespace test {

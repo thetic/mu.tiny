@@ -1,14 +1,18 @@
-#include "mu/tiny/test/Shell.hpp"
-
+#include "mu/tiny/test/ExecFunction.hpp"
 #include "mu/tiny/test/Output.hpp"
-#include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
+#include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
-#include <limits.h>
 #include <math.h>
+#include <stddef.h>
+
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
+#include <exception>
+#include <stdexcept>
+#endif
 
 namespace {
 class MockPlugin : public mu::tiny::test::Plugin

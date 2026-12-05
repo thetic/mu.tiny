@@ -19,11 +19,11 @@
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/export.h"
 
+#include <stddef.h>
+
 namespace mu {
 namespace tiny {
 namespace mock {
-
-class FailureReporter;
 
 /**
  * @brief Abstract interface for reporting an actual call and its parameters.

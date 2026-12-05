@@ -21,13 +21,14 @@
 #define INCLUDED_MU_TINY_STRING_HPP
 
 #include "mu/tiny/export.h"
-#include "mu/tiny/features.hpp"
+// IWYU can't see the macros this provides when the build also defines them.
+#include "mu/tiny/features.hpp" // IWYU pragma: keep
 
 #include <stdarg.h>
 #include <stddef.h>
 
 #if MUTINY_USE_STD_CPP_LIB
-#include <string>
+#include <string> // IWYU pragma: export
 #include <type_traits>
 #endif
 
@@ -208,28 +209,6 @@ MUTINY_EXPORT void string_replace(
     const char* from,
     const char* to
 );
-
-/**
- * @brief Wrappers for C standard library functions, placed in the
- *        @ref mu::tiny::test namespace to avoid polluting the global namespace
- *        when the standard library is unavailable.
- */
-MUTINY_EXPORT bool iscntrl(char ch);
-/** @brief Return the length of the NUL-terminated string @p str. */
-MUTINY_EXPORT size_t strlen(const char* str);
-/** @brief Return a pointer to the first @p s2 in @p s1, or null. */
-MUTINY_EXPORT const char* strstr(const char* s1, const char* s2);
-
-/** @brief Parse @p str as an unsigned long integer. */
-MUTINY_EXPORT unsigned long strtoul(const char* str);
-/** @brief Compare @p s1 and @p s2; return negative, zero, or positive. */
-MUTINY_EXPORT int strcmp(const char* s1, const char* s2);
-/** @brief Compare at most @p n characters of @p s1 and @p s2. */
-MUTINY_EXPORT int strncmp(const char* s1, const char* s2, size_t n);
-/** @brief Convert @p ch to lowercase. */
-MUTINY_EXPORT char tolower(char ch);
-/** @brief Compare @p n bytes of @p s1 and @p s2; return <0, 0, or >0. */
-MUTINY_EXPORT int memcmp(const void* s1, const void* s2, size_t n);
 
 /** @brief Return the decimal string representation of @p value. */
 MUTINY_EXPORT String string_from(bool value);

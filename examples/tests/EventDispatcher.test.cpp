@@ -1,7 +1,5 @@
 #include "EventDispatcher.hpp"
 
-#include "mu/tiny/mock/NamedValueComparator.hpp"
-
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 

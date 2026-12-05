@@ -1,5 +1,7 @@
 #include "mu/tiny/StringCollection.hpp"
 
+#include <string.h>
+
 namespace mu {
 namespace tiny {
 namespace {

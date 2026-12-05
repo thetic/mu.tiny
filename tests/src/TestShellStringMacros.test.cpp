@@ -1,4 +1,3 @@
-#include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
 #include "mu/tiny/test.hpp"

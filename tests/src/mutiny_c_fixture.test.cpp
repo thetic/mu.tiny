@@ -4,6 +4,8 @@
 
 #include "mu/tiny/test.hpp"
 
+#include <stddef.h>
+
 /*
  * These tests verify that the C failure path (longjmp-based) does not trigger
  * C++ stack unwinding, so destructors of locals in the call stack are not

@@ -1,6 +1,4 @@
-#include "mu/tiny/test/GroupLocation.hpp"
-#include "mu/tiny/test/Ordered.hpp"
-#include "mu/tiny/test/Output.hpp"
+#include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
@@ -54,7 +52,7 @@ public:
   int count_current_group_started;
   int count_current_group_ended;
 
-  MockTestResult(mu::tiny::test::Output& p)
+  MockTestResult(mu::tiny::test::StringBufferOutput& p)
     : Result(p)
   {
     reset_count();

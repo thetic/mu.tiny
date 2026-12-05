@@ -22,8 +22,8 @@ namespace tiny {
 namespace test {
 
 class Output;
-class Shell;
 class Result;
+class Shell;
 
 /**
  * @brief Base class for test lifecycle extensions.

@@ -2,6 +2,11 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
+#include "mu/tiny/String.hpp"
+
+#include <stddef.h>
+#include <stdint.h>
+
 void mutiny_check_equal_bool(
     bool expected,
     bool actual,

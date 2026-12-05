@@ -1,6 +1,7 @@
 #include "mu/tiny/test.h"
 
 #include <stdbool.h>
+#include <stddef.h>
 
 static int setup_teardown_was_called_in_test_group_in_c = 0;
 static int test_was_called_in_test_group_in_c = 0;

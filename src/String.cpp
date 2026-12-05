@@ -1,25 +1,20 @@
 #include "mu/tiny/String.hpp"
 
 #include "mu/tiny/StringView.hpp"
+#include "mu/tiny/features.hpp"
 #include "mu/tiny/math.hpp"
 
 #if MUTINY_USE_STD_CPP_LIB
 #include <string>
-#if MUTINY_HAVE_EXCEPTIONS
+#if MUTINY_HAVE_EXCEPTIONS && !MUTINY_USE_STD_STRING
 #include <stdexcept>
 #endif
 #endif
 
-#if MUTINY_USE_STD_STRING
-#include <cctype>
-#include <cstdlib>
-#include <cstring>
-#endif
-
 #include <inttypes.h>
 #include <limits.h>
-#include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 
 namespace mu {
 namespace tiny {
@@ -28,48 +23,14 @@ namespace {
 constexpr int decimal_base{ 10 };
 
 #if !MUTINY_USE_STD_STRING
-char* str_n_cpy(char* s1, const char* s2, size_t n)
-{
-  char* result = s1;
-
-  if ((nullptr == s1) || (0 == n)) {
-    return result;
-  }
-
-  *s1 = *s2;
-  while ((--n != 0) && (*s1 != 0)) {
-    *++s1 = *++s2;
-  }
-  return result;
-}
-
 char* copy_to_new_buffer(const char* buffer_to_copy, size_t buffer_size)
 {
   char* new_buffer = new char[buffer_size];
-  str_n_cpy(new_buffer, buffer_to_copy, buffer_size);
   if (buffer_size > 0) {
+    memcpy(new_buffer, buffer_to_copy, buffer_size - 1);
     new_buffer[buffer_size - 1] = '\0';
   }
   return new_buffer;
-}
-#endif
-
-#if !MUTINY_USE_STD_STRING
-bool is_digit(char ch)
-{
-  return '0' <= ch && '9' >= ch;
-}
-
-bool is_space(char ch)
-{
-  constexpr char bs{ 0x08 };
-  constexpr char so{ 0x0E };
-  return (ch == ' ') || ((bs < ch) && (so > ch));
-}
-
-bool is_upper(char ch)
-{
-  return 'A' <= ch && 'Z' >= ch;
 }
 
 char* get_empty_string()
@@ -120,7 +81,7 @@ void String::reserve(size_t new_capacity)
   }
 
   char* new_buffer = new char[needed];
-  str_n_cpy(new_buffer, buffer_, buffer_size_);
+  memcpy(new_buffer, buffer_, buffer_size_);
   new_buffer[needed - 1] = '\0';
   delete[] buffer_;
   buffer_ = new_buffer;
@@ -269,15 +230,15 @@ String& String::operator+=(const char* rhs)
   size_t new_size = size_ + rhs_len;
   size_t needed = new_size + 1;
   if (needed <= buffer_size_) {
-    str_n_cpy(buffer_ + size_, rhs, rhs_len + 1);
+    memmove(buffer_ + size_, rhs, rhs_len + 1);
   } else {
     size_t new_cap = buffer_size_ * 2;
     if (new_cap < needed) {
       new_cap = needed;
     }
     char* nb = new char[new_cap];
-    str_n_cpy(nb, buffer_, size_ + 1);
-    str_n_cpy(nb + size_, rhs, rhs_len + 1);
+    memcpy(nb, buffer_, size_);
+    memcpy(nb + size_, rhs, rhs_len + 1);
     delete[] buffer_;
     buffer_ = nb;
     buffer_size_ = new_cap;
@@ -446,129 +407,6 @@ void string_replace(String& str, const char* from, const char* to)
   }
   result += str.substr(pos);
   str = result;
-}
-
-unsigned long strtoul(const char* str)
-{
-#if MUTINY_USE_STD_STRING
-  return std::strtoul(str, nullptr, decimal_base);
-#else
-  while (is_space(*str)) {
-    str++;
-  }
-
-  bool negative = (*str == '-');
-  if (*str == '-' || *str == '+') {
-    str++;
-  }
-
-  unsigned long result = 0;
-  for (; is_digit(*str); str++) {
-    result *= decimal_base;
-    result += static_cast<unsigned long>(*str - '0');
-  }
-  return negative ? -result : result;
-#endif
-}
-
-int strcmp(const char* s1, const char* s2)
-{
-#if MUTINY_USE_STD_STRING
-  return std::strcmp(s1, s2);
-#else
-  while ((*s1 != 0) && *s1 == *s2) {
-    ++s1;
-    ++s2;
-  }
-  return *reinterpret_cast<const unsigned char*>(s1) -
-         *reinterpret_cast<const unsigned char*>(s2);
-#endif
-}
-
-size_t strlen(const char* str)
-{
-#if MUTINY_USE_STD_STRING
-  return std::strlen(str);
-#else
-  auto n = static_cast<size_t>(-1);
-  do {
-    n++;
-  } while (*str++ != 0);
-  return n;
-#endif
-}
-
-int strncmp(const char* s1, const char* s2, size_t n)
-{
-#if MUTINY_USE_STD_STRING
-  return std::strncmp(s1, s2, n);
-#else
-  while ((n != 0U) && ((*s1) != 0) && *s1 == *s2) {
-    --n;
-    ++s1;
-    ++s2;
-  }
-  return (n != 0U) ? *reinterpret_cast<const unsigned char*>(s1) -
-                         *reinterpret_cast<const unsigned char*>(s2)
-                   : 0;
-#endif
-}
-
-const char* strstr(const char* s1, const char* s2)
-{
-#if MUTINY_USE_STD_STRING
-  return std::strstr(s1, s2);
-#else
-  if (*s2 == 0) {
-    return s1;
-  }
-  size_t s2_len = strlen(s2);
-  for (; *s1 != 0; s1++) {
-    if (strncmp(s1, s2, s2_len) == 0) {
-      return s1;
-    }
-  }
-  return nullptr;
-#endif
-}
-
-char tolower(char ch)
-{
-#if MUTINY_USE_STD_STRING
-  return static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
-#else
-  return is_upper(ch) ? static_cast<char>(static_cast<int>(ch) + ('a' - 'A'))
-                      : ch;
-#endif
-}
-
-int memcmp(const void* s1, const void* s2, size_t n)
-{
-#if MUTINY_USE_STD_STRING
-  return std::memcmp(s1, s2, n);
-#else
-  const auto* p1 = static_cast<const unsigned char*>(s1);
-  const auto* p2 = static_cast<const unsigned char*>(s2);
-
-  while (n-- != 0U) {
-    if (*p1 != *p2) {
-      return *p1 - *p2;
-    }
-    ++p1;
-    ++p2;
-  }
-  return 0;
-#endif
-}
-
-bool iscntrl(char ch)
-{
-#if MUTINY_USE_STD_STRING
-  return std::iscntrl(static_cast<unsigned char>(ch)) != 0;
-#else
-  constexpr char del{ 0x7F };
-  return ch < ' ' || ch == del;
-#endif
 }
 
 String string_from(bool value)

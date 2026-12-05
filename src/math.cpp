@@ -1,10 +1,6 @@
 #include "mu/tiny/math.hpp"
 
-#include <math.h>
-
-#ifdef _WIN32
 #include <float.h>
-#endif
 
 namespace mu {
 namespace tiny {
@@ -15,7 +11,7 @@ int is_nan_impl(double d)
 #ifdef _MSC_VER
   return _isnan(d);
 #else
-  return static_cast<int>(isnan(d));
+  return static_cast<int>(d != d);
 #endif
 }
 
@@ -24,7 +20,7 @@ int is_inf_impl(double d)
 #ifdef _MSC_VER
   return !_finite(d);
 #else
-  return static_cast<int>(isinf(d));
+  return static_cast<int>(d > DBL_MAX || d < -DBL_MAX);
 #endif
 }
 

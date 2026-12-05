@@ -1,5 +1,6 @@
 #include "IEEE754ExceptionsPlugin.hpp"
 
+#include "mu/tiny/test/Failure.hpp"
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Shell.hpp"
 
@@ -8,7 +9,40 @@
 #endif
 
 #define IEEE754_CHECK_CLEAR(test, result, flag)                                \
-  ieee754_check(test, result, flag, #flag)
+  ieee754_check(test, result, inexact_disabled_, flag, #flag)
+
+namespace {
+
+void ieee754_check(
+    mu::tiny::test::Shell& test,
+    mu::tiny::test::Result& result,
+    bool inexact_disabled,
+    int flag,
+    const char* text
+)
+{
+#if MUTINY_HAVE_FENV
+  result.count_check();
+  if (inexact_disabled) {
+    CHECK(!feclearexcept(FE_INEXACT));
+  }
+  if (fetestexcept(flag) != 0) {
+    CHECK(!feclearexcept(FE_ALL_EXCEPT));
+    mu::tiny::test::CheckFailure failure(
+        &test, __FILE__, __LINE__, "IEEE754_CHECK_CLEAR", text
+    );
+    result.add_failure(failure);
+  }
+#else
+  static_cast<void>(test);
+  static_cast<void>(result);
+  static_cast<void>(inexact_disabled);
+  static_cast<void>(flag);
+  static_cast<void>(text);
+#endif
+}
+
+} // namespace
 
 bool IEEE754ExceptionsPlugin::inexact_disabled_ = true;
 
@@ -89,32 +123,5 @@ bool IEEE754ExceptionsPlugin::check_ieee754_div_by_zero_exception_flag()
   return fetestexcept(FE_DIVBYZERO) != 0;
 #else
   return false;
-#endif
-}
-
-void IEEE754ExceptionsPlugin::ieee754_check(
-    mu::tiny::test::Shell& test,
-    mu::tiny::test::Result& result,
-    int flag,
-    const char* text
-)
-{
-#if MUTINY_HAVE_FENV
-  result.count_check();
-  if (inexact_disabled_) {
-    CHECK(!feclearexcept(FE_INEXACT));
-  }
-  if (fetestexcept(flag) != 0) {
-    CHECK(!feclearexcept(FE_ALL_EXCEPT));
-    mu::tiny::test::CheckFailure failure(
-        &test, __FILE__, __LINE__, "IEEE754_CHECK_CLEAR", text
-    );
-    result.add_failure(failure);
-  }
-#else
-  static_cast<void>(test);
-  static_cast<void>(result);
-  static_cast<void>(flag);
-  static_cast<void>(text);
 #endif
 }

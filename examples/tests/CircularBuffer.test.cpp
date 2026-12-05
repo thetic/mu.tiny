@@ -4,6 +4,8 @@
 
 #include "mu/tiny/test.hpp"
 
+#include <stddef.h>
+
 TEST_GROUP(CircularBuffer)
 {
   CircularBuffer* buffer;
@@ -131,9 +133,7 @@ TEST(CircularBuffer, GetFromEmpty)
 TEST(CircularBuffer, PrintEmpty)
 {
   MockPrinter mock;
-  Printer* p = &mock;
-
-  buffer->print(p);
+  buffer->print(&mock);
   STRCMP_EQUAL("Circular buffer content:\n<>\n", mock.get_output().c_str());
 }
 

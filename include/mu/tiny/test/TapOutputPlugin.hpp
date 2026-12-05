@@ -10,11 +10,14 @@
 
 #include "mu/tiny/export.h"
 
+// IWYU wants this where String is std::string, and not where it is a class.
+#if MUTINY_USE_STD_STRING
+#include "mu/tiny/String.hpp"
+#endif
+
 namespace mu {
 namespace tiny {
 namespace test {
-
-class Output;
 
 /**
  * @brief @ref Plugin that produces TAP version 13 output on stdout.

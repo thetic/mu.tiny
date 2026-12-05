@@ -1,9 +1,10 @@
 #include "mu/tiny/test/Output.hpp"
-#include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
+
+#include <stdint.h>
 
 namespace {
 uint_least64_t millis_time;

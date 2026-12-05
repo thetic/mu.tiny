@@ -3,7 +3,6 @@
 #include "mu/tiny/mock/ActualCallTrace.hpp"
 #include "mu/tiny/mock/CheckedActualCall.hpp"
 #include "mu/tiny/mock/CheckedExpectedCall.hpp"
-#include "mu/tiny/mock/ExpectedCall.hpp"
 #include "mu/tiny/mock/ExpectedCallsList.hpp"
 #include "mu/tiny/mock/Failure.hpp"
 #include "mu/tiny/mock/IgnoredActualCall.hpp"

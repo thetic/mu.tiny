@@ -2,6 +2,7 @@
 
 #include "mu/tiny/test/GroupLocation.hpp"
 #include "mu/tiny/test/NullPlugin.hpp"
+#include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/ShellPointerArray.hpp"
@@ -11,6 +12,7 @@
 namespace mu {
 namespace tiny {
 namespace test {
+class Filter;
 
 namespace {
 bool end_of_group(Shell* test)
@@ -24,7 +26,6 @@ bool end_of_group(Shell* test)
 
 Registry::Registry()
   : first_plugin_(NullPlugin::instance())
-
 {
 }
 

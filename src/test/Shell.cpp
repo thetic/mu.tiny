@@ -2,8 +2,8 @@
 
 #include "mu/tiny/test/ConsoleOutput.hpp"
 #include "mu/tiny/test/Failure.hpp"
+#include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/Plugin.hpp"
-#include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Test.hpp"
 #include "mu/tiny/test/jump_buffer.hpp"
@@ -13,6 +13,7 @@
 
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 
 namespace mu {
 namespace tiny {

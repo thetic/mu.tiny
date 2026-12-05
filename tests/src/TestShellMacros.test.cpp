@@ -1,10 +1,9 @@
-#include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
+#include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
-#include <limits.h>
-#include <math.h>
+#include <stddef.h>
 
 #define CHECK_TEST_FAILS_PROPER_WITH_TEXT(text)                                \
   fixture.check_test_fails_with_proper_test_location(text, __FILE__, __LINE__)

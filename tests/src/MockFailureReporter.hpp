@@ -3,7 +3,7 @@
 
 #include "mu/tiny/mock/Failure.hpp"
 
-#include "mu/tiny/mock.hpp"
+#include "mu/tiny/String.hpp"
 
 #include <stdint.h>
 
@@ -38,7 +38,6 @@ public:
   ~FailureReporterInstaller();
 };
 
-mu::tiny::test::Shell* mock_failure_test();
 mu::tiny::String mock_failure_string();
 void clear_mock_failure();
 void check_expected_mock_failure_string_location(

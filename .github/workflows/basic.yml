@@ -103,6 +103,15 @@ jobs:
           - name: Clang-Tidy
             os: ubuntu-latest
             preset: clang-tidy
+          - name: Include What You Use
+            os: ubuntu-latest
+            preset: iwyu
+          - name: Include What You Use (No C++ Standard Library)
+            os: ubuntu-latest
+            preset: iwyu-no-std-cpp
+          - name: Include What You Use (No Exceptions)
+            os: ubuntu-latest
+            preset: iwyu-no-exceptions
           - name: Linux Clang 11
             os: ubuntu-latest
             cmake_args: -DCMAKE_CXX_STANDARD=11
@@ -226,6 +235,26 @@ jobs:
 
       - uses: carlosperate/arm-none-eabi-gcc-action@v1
         if: ${{ matrix.name == 'GCC ARM embedded' }}
+
+      # The distribution's include-what-you-use is too old for --use_c_headers
+      # (added in 0.27), so use conda-forge's. Its compiler toolchain
+      # (gxx_linux-64) gives it the headers it needs. Only include-what-you-use
+      # goes on PATH, so the system compilers are still the ones that build.
+      - uses: mamba-org/setup-micromamba@v3.2.1
+        with:
+          environment-name: iwyu
+          create-args: >-
+            include-what-you-use=0.27
+            clang=23
+            gxx_linux-64
+          cache-environment: true
+        if: ${{ startsWith(matrix.preset, 'iwyu') }}
+      - name: Put include-what-you-use on PATH
+        run: |
+          mkdir -p "$HOME/iwyu-bin"
+          ln -s "$MAMBA_ROOT_PREFIX/envs/iwyu/bin/include-what-you-use" "$HOME/iwyu-bin/"
+          echo "$HOME/iwyu-bin" >> "$GITHUB_PATH"
+        if: ${{ startsWith(matrix.preset, 'iwyu') }}
 
       ## BUILD AND TEST
 

@@ -5,6 +5,9 @@
 #include "mu/tiny/mock/NamedValue.hpp"
 
 #include "mu/tiny/test/Shell.hpp"
+#include "mu/tiny/test/Terminator.hpp"
+
+#include "mu/tiny/StringView.hpp"
 
 namespace mu {
 namespace tiny {

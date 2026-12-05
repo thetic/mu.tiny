@@ -2,7 +2,7 @@
 
 #include "mu/tiny/test/JUnitOutput.hpp"
 
-#include "mu/tiny/String.hpp"
+#include <stddef.h>
 
 namespace mu {
 namespace tiny {

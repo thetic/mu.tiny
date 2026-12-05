@@ -4,12 +4,14 @@
 #include "mu/tiny/mock/Failure.hpp"
 #include "mu/tiny/mock/NamedValueCopier.hpp"
 
-#include "mu/tiny/test/Shell.hpp"
-
 #include <string.h>
 
 namespace mu {
 namespace tiny {
+namespace test {
+class Shell;
+} // namespace test
+
 namespace mock {
 
 const String& CheckedActualCall::get_name() const
@@ -25,7 +27,6 @@ CheckedActualCall::CheckedActualCall(
   : call_order_(call_order)
   , reporter_(reporter)
   , all_expectations_(all_expectations)
-
 {
   potentially_matching_expectations_.add_potentially_matching_expectations(
       all_expectations

@@ -3,6 +3,8 @@
 
 #include "mu/tiny/String.hpp"
 
+#include <stddef.h>
+
 namespace mu {
 namespace tiny {
 

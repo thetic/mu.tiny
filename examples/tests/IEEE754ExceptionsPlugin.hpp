@@ -7,6 +7,8 @@
 
 #include "mu/tiny/test/Plugin.hpp"
 
+#include "mu/tiny/String.hpp"
+
 class IEEE754ExceptionsPlugin : public mu::tiny::test::Plugin
 {
 public:
@@ -31,12 +33,6 @@ public:
   static bool check_ieee754_div_by_zero_exception_flag();
 
 private:
-  static void ieee754_check(
-      mu::tiny::test::Shell& test,
-      mu::tiny::test::Result& result,
-      int flag,
-      const char* text
-  );
   static bool inexact_disabled_;
 };
 

@@ -1,8 +1,11 @@
 #include "mu/tiny/mock/NamedValue.hpp"
 
+#include "mu/tiny/mock/NamedValueComparator.hpp"
 #include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
 
 #include "mu/tiny/test/Shell.hpp"
+
+#include <string.h>
 
 namespace mu {
 namespace tiny {

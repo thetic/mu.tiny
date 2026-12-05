@@ -1,6 +1,3 @@
-#include "mu/tiny/test/ShellPointerArray.hpp"
-#include "mu/tiny/test/SkippedShell.hpp"
-
 #include "mu/tiny/test.hpp"
 
 namespace {

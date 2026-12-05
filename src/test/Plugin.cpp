@@ -1,7 +1,6 @@
 #include "mu/tiny/test/Plugin.hpp"
 
 #include "mu/tiny/test/NullPlugin.hpp"
-#include "mu/tiny/test/Output.hpp"
 
 namespace mu {
 namespace tiny {

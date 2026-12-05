@@ -1,5 +1,6 @@
 #include "mu/tiny/test/CommandLineArguments.hpp"
 
+#include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Registry.hpp"
 
@@ -7,11 +8,15 @@
 #include "mu/tiny/time.hpp"
 #include "mu/tiny/version.h"
 
+#include <stdlib.h>
+
 namespace mu {
 namespace tiny {
 namespace test {
 
 namespace {
+constexpr int decimal_base{ 10 };
+
 class ParsedField
 {
 public:
@@ -62,7 +67,6 @@ String sub_string_from_till(
 CommandLineArguments::CommandLineArguments(int argc, const char* const* argv)
   : ac_(argc)
   , av_(argv)
-
 {
 }
 
@@ -396,9 +400,12 @@ int CommandLineArguments::set_repeat_count(int argc, const char* const* argv)
 
   String repeat_parameter(argv[0]);
   if (repeat_parameter.size() > 2) {
-    repeat_ = static_cast<unsigned int>(strtoul(argv[0] + 2));
+    repeat_ = static_cast<unsigned int>(
+        ::strtoul(argv[0] + 2, nullptr, decimal_base)
+    );
   } else if (argc > 1) {
-    repeat_ = static_cast<unsigned int>(strtoul(argv[1]));
+    repeat_ =
+        static_cast<unsigned int>(::strtoul(argv[1], nullptr, decimal_base));
     if (repeat_ != 0) {
       extra = 1;
     }
@@ -422,9 +429,11 @@ int CommandLineArguments::set_shuffle(int argc, const char* const* argv)
   String shuffle_parameter = argv[0];
   if (shuffle_parameter.size() > 2) {
     shuffling_pre_seeded_ = true;
-    shuffle_seed_ = static_cast<unsigned>(strtoul(argv[0] + 2));
+    shuffle_seed_ =
+        static_cast<unsigned>(::strtoul(argv[0] + 2, nullptr, decimal_base));
   } else if (argc > 1) {
-    auto parsed_parameter = static_cast<unsigned>(strtoul(argv[1]));
+    auto parsed_parameter =
+        static_cast<unsigned>(::strtoul(argv[1], nullptr, decimal_base));
     if (parsed_parameter != 0) {
       shuffling_pre_seeded_ = true;
       shuffle_seed_ = parsed_parameter;

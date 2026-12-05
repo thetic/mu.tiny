@@ -1,8 +1,9 @@
-#include "mu/tiny/test/Output.hpp"
-
+#include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
-#include <limits.h>
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
+#include <stdexcept>
+#endif
 
 namespace {
 const int fail_line_number = 2;
@@ -615,6 +616,15 @@ TEST(Failure, EqualsFailureWithHexEscapeControlChar)
       test, fail_file_name, fail_line_number, "a\x01z", "b\x01z", ""
   );
   STRCMP_CONTAINS("\\x01", f.get_message().c_str());
+}
+
+TEST(Failure, EqualsFailureDoesNotEscapeBytesAbove0x7F)
+{
+  mu::tiny::test::CheckEqualFailure f(
+      test, fail_file_name, fail_line_number, "a\xC3\xA9z", "b\xC3\xA9z", ""
+  );
+  STRCMP_CONTAINS("a\xC3\xA9z", f.get_message().c_str());
+  CHECK(mu::tiny::string_contains(f.get_message(), "\\x") == false);
 }
 
 #if MUTINY_HAVE_EXCEPTIONS

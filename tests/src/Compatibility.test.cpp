@@ -1,12 +1,12 @@
 
 #include "mu/tiny/test.hpp"
 
+TEST_GROUP(Compatibility)
+{};
+
 #if MUTINY_USE_STD_CPP_LIB
 
 #include <memory>
-
-TEST_GROUP(Compatibility)
-{};
 
 #if defined(__cplusplus) && __cplusplus >= 201402L
 

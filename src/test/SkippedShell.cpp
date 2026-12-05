@@ -1,7 +1,8 @@
 #include "mu/tiny/test/SkippedShell.hpp"
 
-#include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Result.hpp"
+
+#include "mu/tiny/String.hpp"
 
 namespace mu {
 namespace tiny {

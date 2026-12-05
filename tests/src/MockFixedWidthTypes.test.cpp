@@ -1,3 +1,4 @@
+#include "mu/tiny/StringView.hpp"
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 

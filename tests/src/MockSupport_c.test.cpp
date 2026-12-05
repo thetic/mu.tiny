@@ -5,6 +5,8 @@
 #include "mu/tiny/mock.h"
 #include "mu/tiny/test.hpp"
 
+#include <stddef.h>
+
 namespace {
 void dummy_function_for_mock_c_test() {}
 

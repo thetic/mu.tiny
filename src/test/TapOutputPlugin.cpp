@@ -2,6 +2,8 @@
 
 #include "mu/tiny/test/TapOutput.hpp"
 
+#include "mu/tiny/String.hpp"
+
 namespace mu {
 namespace tiny {
 namespace test {

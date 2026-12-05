@@ -17,6 +17,8 @@
 
 #include "mu/tiny/export.h"
 
+#include <stddef.h>
+
 namespace mu {
 namespace tiny {
 namespace test {

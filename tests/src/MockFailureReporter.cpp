@@ -2,6 +2,8 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
+#include "mu/tiny/mock.hpp"
+
 using mu::tiny::mock::mock;
 
 void FailureReporterForTest::fail_test(mu::tiny::mock::Failure failure)
@@ -49,11 +51,6 @@ FailureReporterInstaller::~FailureReporterInstaller()
 {
   mock().set_mock_failure_standard_reporter(nullptr);
   FailureReporterForTest::clear_reporter();
-}
-
-mu::tiny::test::Shell* mock_failure_test()
-{
-  return FailureReporterForTest::get_reporter()->get_test_to_fail();
 }
 
 mu::tiny::String mock_failure_string()

@@ -17,9 +17,12 @@
 
 #include "mu/tiny/export.h"
 
-#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+
+#ifndef __cplusplus
+#include <stdbool.h>
+#endif
 
 #ifdef __cplusplus
 extern "C"

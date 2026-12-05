@@ -15,10 +15,11 @@
 #include "mu/tiny/export.h"
 #include "mu/tiny/features.hpp"
 
+#include <stddef.h>
 #include <stdint.h>
 
-#if MUTINY_USE_STD_CPP_LIB
-#include <stdexcept>
+#if MUTINY_USE_STD_CPP_LIB && MUTINY_HAVE_EXCEPTIONS
+#include <exception>
 #endif
 
 namespace mu {
@@ -26,7 +27,6 @@ namespace tiny {
 namespace test {
 
 class Shell;
-class Output;
 
 /**
  * @brief Holds location and message information for a single test failure.
