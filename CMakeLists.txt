@@ -68,6 +68,20 @@ target_sources(mutiny
         src/test/ExecFunctionShell.cpp
         src/test/ExpectFailShell.cpp
         src/test/Failure.cpp
+        src/test/BinaryEqualFailure.cpp
+        src/test/CheckEqualFailure.cpp
+        src/test/CheckFailure.cpp
+        src/test/ComparisonFailure.cpp
+        src/test/ContainsFailure.cpp
+        src/test/EqualsFailure.cpp
+        src/test/FailFailure.cpp
+        src/test/FeatureUnsupportedFailure.cpp
+        src/test/IntMaxEqualFailure.cpp
+        src/test/StringEqualFailure.cpp
+        src/test/StringEqualNoCaseFailure.cpp
+        src/test/UintMaxEqualFailure.cpp
+        src/test/UnexpectedExceptionFailure.cpp
+        src/test/failure_format.cpp
         src/test/Filter.cpp
         src/test/GroupLocation.cpp
         src/test/SkippedShell.cpp
@@ -118,6 +132,20 @@ target_sources(mutiny
             include/mu/tiny/test/ExecFunction.hpp
             include/mu/tiny/test/ExpectFailShell.hpp
             include/mu/tiny/test/Failure.hpp
+            include/mu/tiny/test/ApproxEqualFailure.hpp
+            include/mu/tiny/test/BinaryEqualFailure.hpp
+            include/mu/tiny/test/CheckEqualFailure.hpp
+            include/mu/tiny/test/CheckFailure.hpp
+            include/mu/tiny/test/ComparisonFailure.hpp
+            include/mu/tiny/test/ContainsFailure.hpp
+            include/mu/tiny/test/EqualsFailure.hpp
+            include/mu/tiny/test/FailFailure.hpp
+            include/mu/tiny/test/FeatureUnsupportedFailure.hpp
+            include/mu/tiny/test/IntMaxEqualFailure.hpp
+            include/mu/tiny/test/StringEqualFailure.hpp
+            include/mu/tiny/test/StringEqualNoCaseFailure.hpp
+            include/mu/tiny/test/UintMaxEqualFailure.hpp
+            include/mu/tiny/test/UnexpectedExceptionFailure.hpp
             include/mu/tiny/test/Filter.hpp
             include/mu/tiny/test/GroupLocation.hpp
             include/mu/tiny/test/SkippedShell.hpp
@@ -152,6 +180,7 @@ target_sources(mutiny
             src/mu/tiny/mock/NamedValueList.hpp
             src/mu/tiny/test/CompositeOutput.hpp
             src/mu/tiny/test/ExecFunctionShell.hpp
+            src/mu/tiny/test/failure_format.hpp
             src/mu/tiny/test/JUnitOutput.hpp
             src/mu/tiny/test/NullPlugin.hpp
             src/mu/tiny/test/TapOutput.hpp

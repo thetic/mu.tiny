@@ -1,0 +1,19 @@
+#include "mu/tiny/test/FailFailure.hpp"
+
+#include "FailureTest.hpp"
+
+#include "mu/tiny/test.hpp"
+
+TEST_GROUP(FailFailure)
+{
+  mu::tiny::test::Shell* test;
+
+  void setup() override { test = make_failure_shell(); }
+  void teardown() override { delete test; }
+};
+
+TEST(FailFailure, FailFailure)
+{
+  mu::tiny::test::FailFailure f(test, fail_file_name, fail_line_number, "chk");
+  FAILURE_EQUAL("chk", f);
+}

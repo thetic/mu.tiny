@@ -11,7 +11,7 @@
 #ifndef INCLUDED_MU_TINY_TEST_SHELL_HPP
 #define INCLUDED_MU_TINY_TEST_SHELL_HPP
 
-#include "mu/tiny/test/Failure.hpp"
+#include "mu/tiny/test/ApproxEqualFailure.hpp"
 #include "mu/tiny/test/Terminator.hpp"
 
 #include "mu/tiny/String.hpp"
@@ -25,6 +25,7 @@ namespace mu {
 namespace tiny {
 namespace test {
 
+class Failure;
 class Result;
 class Plugin;
 class Filter;
