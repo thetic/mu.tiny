@@ -84,6 +84,8 @@ Functions
 
 - :ref:`exhale_function_test_8h_1abe37cdab2e524831617982d6dca5be2b`
 
+- :ref:`exhale_function_test_8h_1a52dc8ac6f6751a97a609a315adb343d4`
+
 
 Defines
 -------
@@ -156,6 +158,10 @@ Defines
 - :ref:`exhale_define_test_8h_1a052944f0e69b65f45c7d49b536767dc5`
 
 - :ref:`exhale_define_test_8h_1a9d72da11719c04795f42b48717e296df`
+
+- :ref:`exhale_define_test_8h_1a4e9cbfd269607f716b5ecfab126082ff`
+
+- :ref:`exhale_define_test_8h_1a5c616b79ded48477c6577f4914883e2b`
 
 - :ref:`exhale_define_test_8h_1a235cffa951470b7e037566c4f8f201f6`
 

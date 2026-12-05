@@ -446,6 +446,7 @@
 <li class="toctree-l2"><a class="reference internal" href="function_test_8h_1abe37cdab2e524831617982d6dca5be2b.html">Function mutiny_fail</a></li>
 <li class="toctree-l2"><a class="reference internal" href="function_mock_8h_1a0ab307d5675f710eceb14b5d5567955e.html">Function mutiny_mock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="function_mock_8h_1ad749af26808dfba5e3404e9a2a3a62eb.html">Function mutiny_mock_scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function_test_8h_1a52dc8ac6f6751a97a609a315adb343d4.html">Function mutiny_skip</a></li>
 <li class="toctree-l2"><a class="reference internal" href="variable_namespacemu_1_1tiny_1a522efb37a8be0ee86d1107038cea8afa.html">Variable mu::tiny::default_precision</a></li>
 <li class="toctree-l2"><a class="reference internal" href="variable_namespacemu_1_1tiny_1a041a877bd7d5eba33915becd08e5cc79.html">Variable mu::tiny::get_time_in_millis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="variable_namespacemu_1_1tiny_1af3cb336190a2fb514d1611c1721df41c.html">Variable mu::tiny::get_time_string</a></li>
@@ -516,7 +517,10 @@
 <li class="toctree-l2"><a class="reference internal" href="define_features_8hpp_1a8f602349c2758b19ac1cb5f792134974.html">Define MUTINY_USE_STD_CPP_LIB</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_features_8hpp_1a2b5a2087ad8293d85d2612da40675a1b.html">Define MUTINY_USE_STD_STRING</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_Shell_8hpp_1a483edb811180703e72bc5f4bf542b63b.html">Define PASS_TEST</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_test_8h_1a4e9cbfd269607f716b5ecfab126082ff.html">Define SKIP_TEST</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_Shell_8hpp_1a4e9cbfd269607f716b5ecfab126082ff.html">Define SKIP_TEST</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_test_8h_1a5c616b79ded48477c6577f4914883e2b.html">Define SKIP_TEST_IF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_Shell_8hpp_1a5c616b79ded48477c6577f4914883e2b.html">Define SKIP_TEST_IF</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_Shell_8hpp_1a5d02b853387f2fbd121717fa2691fb49.html">Define SKIP_TEST_LOCATION</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1a235cffa951470b7e037566c4f8f201f6.html">Define SKIPPED_TEST</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8hpp_1ae162bf4308def7ef20e29b0941459a7b.html">Define SKIPPED_TEST</a></li>
@@ -627,7 +631,6 @@
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1ad240ce7450a3e4bed99458ac57079c3b.html#exhale-function-namespacemu-1-1tiny-1ad240ce7450a3e4bed99458ac57079c3b"><span class="std std-ref">Function mu::tiny::brackets_formatted_hex_string_from(int)</span></a></p></li>
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1ae7db8b899fdd31f87041f8a9260861c7.html#exhale-function-namespacemu-1-1tiny-1ae7db8b899fdd31f87041f8a9260861c7"><span class="std std-ref">Function mu::tiny::brackets_formatted_hex_string_from(unsigned int)</span></a></p></li>
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1a84632b2abccd160e9ff4fc6d17e2e5af.html#exhale-function-namespacemu-1-1tiny-1a84632b2abccd160e9ff4fc6d17e2e5af"><span class="std std-ref">Function mu::tiny::hex_string_from(long long)</span></a></p></li>
-<li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1aeef5e585e47b89f5c9b89d47fdf36eb3.html#exhale-function-namespacemu-1-1tiny-1aeef5e585e47b89f5c9b89d47fdf36eb3"><span class="std std-ref">Function mu::tiny::hex_string_from(unsigned long)</span></a></p></li>
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1a8d09d141a739468f393c3ce04bec7212.html#exhale-function-namespacemu-1-1tiny-1a8d09d141a739468f393c3ce04bec7212"><span class="std std-ref">Function mu::tiny::hex_string_from(unsigned long long)</span></a></p></li>
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1a546f3dbf2259a04bed0c91cba0ced487.html#exhale-function-namespacemu-1-1tiny-1a546f3dbf2259a04bed0c91cba0ced487"><span class="std std-ref">Function mu::tiny::hex_string_from(unsigned int)</span></a></p></li>
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1ab72ef15e036becd6d4c232d86167fd0f.html#exhale-function-namespacemu-1-1tiny-1ab72ef15e036becd6d4c232d86167fd0f"><span class="std std-ref">Function mu::tiny::hex_string_from(const void *)</span></a></p></li>
@@ -635,6 +638,7 @@
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1a768854faf90d0ce2a07efcdf01164ab5.html#exhale-function-namespacemu-1-1tiny-1a768854faf90d0ce2a07efcdf01164ab5"><span class="std std-ref">Function mu::tiny::hex_string_from(signed char)</span></a></p></li>
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1a5e118a4d72f9cfdd2f683306caaea06e.html#exhale-function-namespacemu-1-1tiny-1a5e118a4d72f9cfdd2f683306caaea06e"><span class="std std-ref">Function mu::tiny::hex_string_from(void(*)())</span></a></p></li>
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1ad705f9f85c268ea4dbe91f1c73b1ccb8.html#exhale-function-namespacemu-1-1tiny-1ad705f9f85c268ea4dbe91f1c73b1ccb8"><span class="std std-ref">Function mu::tiny::hex_string_from(long)</span></a></p></li>
+<li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1aeef5e585e47b89f5c9b89d47fdf36eb3.html#exhale-function-namespacemu-1-1tiny-1aeef5e585e47b89f5c9b89d47fdf36eb3"><span class="std std-ref">Function mu::tiny::hex_string_from(unsigned long)</span></a></p></li>
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1aa8605225c30f6cf65e1fe420ddb0a67c.html#exhale-function-namespacemu-1-1tiny-1aa8605225c30f6cf65e1fe420ddb0a67c"><span class="std std-ref">Function mu::tiny::operator!=</span></a></p></li>
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1a74d23aa770d97ddba56dea279e64ed7b.html#exhale-function-namespacemu-1-1tiny-1a74d23aa770d97ddba56dea279e64ed7b"><span class="std std-ref">Function mu::tiny::operator==</span></a></p></li>
 <li><p><a class="reference internal" href="function_namespacemu_1_1tiny_1a49869428736c6d9e6a8bf370cfe6af7b.html#exhale-function-namespacemu-1-1tiny-1a49869428736c6d9e6a8bf370cfe6af7b"><span class="std std-ref">Function mu::tiny::string_contains</span></a></p></li>

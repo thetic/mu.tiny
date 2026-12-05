@@ -1,0 +1,14 @@
+.. _exhale_function_test_8h_1a52dc8ac6f6751a97a609a315adb343d4:
+
+Function mutiny_skip
+====================
+
+- Defined in :ref:`file_include_mu_tiny_test.h`
+
+
+Function Documentation
+----------------------
+
+
+.. doxygenfunction:: mutiny_skip(const char *, const char *, int_least32_t)
+   :project: mu::tiny

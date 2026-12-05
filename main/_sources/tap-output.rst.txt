@@ -78,7 +78,7 @@ Key points:
 - ``severity`` is ``fail`` for assertion failures and ``comment`` for
   unexpected exceptions.
 - Skipped (:c:macro:`SKIPPED_TEST`) and dynamically skipped
-  (:c:macro:`SKIP_TEST`) tests use the ``# SKIP <reason>`` directive.
+  (:c:macro:`SKIP_TEST`, :c:macro:`SKIP_TEST_IF`) tests use the ``# SKIP <reason>`` directive.
 
 CI Integration
 --------------

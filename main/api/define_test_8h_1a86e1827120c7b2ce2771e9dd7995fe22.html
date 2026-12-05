@@ -446,6 +446,7 @@
 <li class="toctree-l2"><a class="reference internal" href="function_test_8h_1abe37cdab2e524831617982d6dca5be2b.html">Function mutiny_fail</a></li>
 <li class="toctree-l2"><a class="reference internal" href="function_mock_8h_1a0ab307d5675f710eceb14b5d5567955e.html">Function mutiny_mock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="function_mock_8h_1ad749af26808dfba5e3404e9a2a3a62eb.html">Function mutiny_mock_scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function_test_8h_1a52dc8ac6f6751a97a609a315adb343d4.html">Function mutiny_skip</a></li>
 <li class="toctree-l2"><a class="reference internal" href="variable_namespacemu_1_1tiny_1a522efb37a8be0ee86d1107038cea8afa.html">Variable mu::tiny::default_precision</a></li>
 <li class="toctree-l2"><a class="reference internal" href="variable_namespacemu_1_1tiny_1a041a877bd7d5eba33915becd08e5cc79.html">Variable mu::tiny::get_time_in_millis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="variable_namespacemu_1_1tiny_1af3cb336190a2fb514d1611c1721df41c.html">Variable mu::tiny::get_time_string</a></li>
@@ -516,7 +517,10 @@
 <li class="toctree-l2"><a class="reference internal" href="define_features_8hpp_1a8f602349c2758b19ac1cb5f792134974.html">Define MUTINY_USE_STD_CPP_LIB</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_features_8hpp_1a2b5a2087ad8293d85d2612da40675a1b.html">Define MUTINY_USE_STD_STRING</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_Shell_8hpp_1a483edb811180703e72bc5f4bf542b63b.html">Define PASS_TEST</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_test_8h_1a4e9cbfd269607f716b5ecfab126082ff.html">Define SKIP_TEST</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_Shell_8hpp_1a4e9cbfd269607f716b5ecfab126082ff.html">Define SKIP_TEST</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_test_8h_1a5c616b79ded48477c6577f4914883e2b.html">Define SKIP_TEST_IF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_Shell_8hpp_1a5c616b79ded48477c6577f4914883e2b.html">Define SKIP_TEST_IF</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_Shell_8hpp_1a5d02b853387f2fbd121717fa2691fb49.html">Define SKIP_TEST_LOCATION</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1a235cffa951470b7e037566c4f8f201f6.html">Define SKIPPED_TEST</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8hpp_1ae162bf4308def7ef20e29b0941459a7b.html">Define SKIPPED_TEST</a></li>
@@ -608,7 +612,7 @@
 <h2>Define Documentation<a class="headerlink" href="#define-documentation" title="Link to this heading">¶</a></h2>
 <dl class="cpp macro">
 <dt class="sig sig-object cpp" id="c.TEST_GROUP_TEARDOWN">
-<span class="target" id="test_8h_1a86e1827120c7b2ce2771e9dd7995fe22"></span><span class="sig-name descname"><span class="n"><span class="pre">TEST_GROUP_TEARDOWN</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">group_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.TEST_GROUP_TEARDOWN" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test.h#L294"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="target" id="test_8h_1a86e1827120c7b2ce2771e9dd7995fe22"></span><span class="sig-name descname"><span class="n"><span class="pre">TEST_GROUP_TEARDOWN</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">group_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.TEST_GROUP_TEARDOWN" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test.h#L317"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Define the C teardown function for a group declared with <a class="reference internal" href="define_test_8hpp_1a8327a4ff88f515110c861ff51be3aa4f.html#test_8hpp_1a8327a4ff88f515110c861ff51be3aa4f"><span class="std std-ref">TEST_GROUP_C_WRAPPER</span></a>. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

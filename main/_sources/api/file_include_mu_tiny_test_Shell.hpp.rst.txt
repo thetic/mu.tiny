@@ -153,6 +153,8 @@ Defines
 
 - :ref:`exhale_define_Shell_8hpp_1a4e9cbfd269607f716b5ecfab126082ff`
 
+- :ref:`exhale_define_Shell_8hpp_1a5c616b79ded48477c6577f4914883e2b`
+
 - :ref:`exhale_define_Shell_8hpp_1a5d02b853387f2fbd121717fa2691fb49`
 
 - :ref:`exhale_define_Shell_8hpp_1a13a6dd463439a53bd882a77f86550b1c`
