@@ -35,6 +35,7 @@ add_executable(mutiny_test
     src/MockSupport_c.test.cpp
     src/OrderedTestC.test.c
     src/OrderedInstaller.test.cpp
+    src/OrderedShell.test.cpp
     src/OrderedTestC.test.cpp
     src/SetPointerPlugin.test.cpp
     src/String.test.cpp
