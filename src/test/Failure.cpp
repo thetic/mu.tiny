@@ -4,6 +4,8 @@
 
 #include "mu/tiny/String.hpp"
 
+#include <ctype.h>
+
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB && MUTINY_HAVE_RTTI
 #include <typeinfo>
 #ifdef __GNUC__
@@ -42,7 +44,7 @@ size_t get_printable_size(String const& str)
     char c = str.c_str()[i];
     if (is_control_with_short_escape_sequence(c)) {
       printable_str_size += 1;
-    } else if (iscntrl(c)) {
+    } else if (::iscntrl(static_cast<unsigned char>(c)) != 0) {
       printable_str_size += 3;
     }
   }
@@ -63,7 +65,7 @@ String printable(String const& str)
     char c = str.c_str()[i];
     if (is_control_with_short_escape_sequence(c)) {
       result += short_escape_codes[static_cast<unsigned char>(c - '\a')];
-    } else if (iscntrl(c)) {
+    } else if (::iscntrl(static_cast<unsigned char>(c)) != 0) {
       result += string_from_format("\\x%02X ", c);
     } else {
       result += c;
@@ -464,13 +466,20 @@ StringEqualNoCaseFailure::StringEqualNoCaseFailure(
   if ((expected != nullptr) && (actual != nullptr)) {
     size_t fail_start;
     for (fail_start = 0;
-         tolower(actual[fail_start]) == tolower(expected[fail_start]);
+         ::tolower(static_cast<unsigned char>(actual[fail_start])) ==
+         ::tolower(static_cast<unsigned char>(expected[fail_start]));
          fail_start++) {
     }
     size_t fail_start_printable;
     for (fail_start_printable = 0;
-         tolower(printable_actual[fail_start_printable]) ==
-         tolower(printable_expected[fail_start_printable]);
+         ::tolower(
+             static_cast<unsigned char>(printable_actual[fail_start_printable])
+         ) ==
+         ::tolower(
+             static_cast<unsigned char>(
+                 printable_expected[fail_start_printable]
+             )
+         );
          fail_start_printable++) {
     }
     message_ += create_difference_at_pos_string(

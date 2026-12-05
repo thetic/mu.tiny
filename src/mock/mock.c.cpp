@@ -8,7 +8,7 @@
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/mock.hpp"
 
-#include <stddef.h>
+#include <string.h>
 
 namespace {
 
@@ -710,7 +710,6 @@ struct MutinyMockValue get_mock_value_c_from_named_value(
     const mu::tiny::mock::NamedValue& named_value
 )
 {
-  using mu::tiny::strcmp;
   struct MutinyMockValue return_value;
   if (strcmp(named_value.get_type().c_str(), "bool") == 0) {
     return_value.type = mutiny_type_bool;

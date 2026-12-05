@@ -596,83 +596,6 @@ TEST(String, unsigned_long)
 
 #endif
 
-TEST(String, StrCmp)
-{
-  char empty[] = "";
-  char blabla[] = "blabla";
-  char bla[] = "bla";
-  CHECK(mu::tiny::strcmp(empty, empty) == 0);
-  CHECK(mu::tiny::strcmp(bla, blabla) < 0);
-  CHECK(mu::tiny::strcmp(blabla, bla) > 0);
-  CHECK(mu::tiny::strcmp(bla, empty) > 0);
-  CHECK(mu::tiny::strcmp(empty, bla) < 0);
-  CHECK(mu::tiny::strcmp(bla, bla) == 0);
-}
-
-TEST(String, StrNCmp_equal)
-{
-  int result = mu::tiny::strncmp("teststring", "tests", 5);
-  CHECK_EQUAL(0, result);
-}
-
-TEST(String, StrNCmp_should_always_return_0_when_n_is_0)
-{
-  int result = mu::tiny::strncmp("a", "b", 0);
-  CHECK_EQUAL(0, result);
-}
-
-TEST(String, StrNCmp_s1_smaller)
-{
-  int result = mu::tiny::strncmp("testing", "tests", 7);
-  CHECK(result < 0);
-}
-
-TEST(String, StrNCmp_s1_larger)
-{
-  int result = mu::tiny::strncmp("teststring", "tester", 7);
-  CHECK(result > 0);
-}
-
-TEST(String, StrNCmp_n_too_large)
-{
-  int result = mu::tiny::strncmp("teststring", "teststring", 20);
-  CHECK_EQUAL(0, result);
-}
-
-TEST(String, StrNCmp_s1_empty)
-{
-  int result = mu::tiny::strncmp("", "foo", 2);
-  CHECK(result < 0);
-}
-
-TEST(String, StrNCmp_s2_empty)
-{
-  int result = mu::tiny::strncmp("foo", "", 2);
-  CHECK(result > 0);
-}
-
-TEST(String, StrNCmp_s1_and_s2_empty)
-{
-  int result = mu::tiny::strncmp("", "", 2);
-  CHECK_EQUAL(0, result);
-}
-
-TEST(String, strtoul)
-{
-  char max_short_str[] = "65535";
-  CHECK(12345 == mu::tiny::strtoul("012345"));
-  CHECK(6789 == mu::tiny::strtoul("6789"));
-  CHECK(12345 == mu::tiny::strtoul("12345/"));
-  CHECK(12345 == mu::tiny::strtoul("12345:"));
-  CHECK(1 == mu::tiny::strtoul("+1"));
-  CHECK(123 == mu::tiny::strtoul("\t \r\n123"));
-  CHECK(123 == mu::tiny::strtoul("123-foo"));
-  CHECK(65535 == mu::tiny::strtoul(max_short_str));
-  CHECK(0 == mu::tiny::strtoul("foo"));
-  CHECK(0 == mu::tiny::strtoul("-foo"));
-  CHECK(0 == mu::tiny::strtoul("0"));
-}
-
 TEST(String, Binary)
 {
   const unsigned char value[] = { 0x00, 0x01, 0x2A, 0xFF };
@@ -726,26 +649,6 @@ TEST(String, BinaryWithSizeLargerThan128)
       "00 ...",
       mu::tiny::string_from_binary_with_size(value, sizeof(value)).c_str()
   );
-}
-
-TEST(String, MemCmp)
-{
-  unsigned char smaller[] = { 0x00, 0x01, 0x2A, 0xFF };
-  unsigned char greater[] = { 0x00, 0x01, 0xFF, 0xFF };
-
-  CHECK_EQUAL(0, mu::tiny::memcmp(smaller, smaller, sizeof(smaller)));
-  CHECK(mu::tiny::memcmp(smaller, greater, sizeof(smaller)) < 0);
-  CHECK(mu::tiny::memcmp(greater, smaller, sizeof(smaller)) > 0);
-  CHECK_EQUAL(0, mu::tiny::memcmp(nullptr, nullptr, 0));
-}
-
-TEST(String, MemCmpFirstLastNotMatching)
-{
-  unsigned char base[] = { 0x00, 0x01, 0x2A, 0xFF };
-  unsigned char first_not_matching[] = { 0x01, 0x01, 0x2A, 0xFF };
-  unsigned char last_not_matching[] = { 0x00, 0x01, 0x2A, 0x00 };
-  CHECK(0 != mu::tiny::memcmp(base, first_not_matching, sizeof(base)));
-  CHECK(0 != mu::tiny::memcmp(base, last_not_matching, sizeof(base)));
 }
 
 TEST(String, StringFromOrdinalNumberOnes)

@@ -11,11 +11,9 @@
 #endif
 #endif
 
-#include <ctype.h>
 #include <inttypes.h>
 #include <limits.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 namespace mu {
@@ -424,46 +422,6 @@ void string_replace(String& str, const char* from, const char* to)
   }
   result += str.substr(pos);
   str = result;
-}
-
-unsigned long strtoul(const char* str)
-{
-  return ::strtoul(str, nullptr, decimal_base);
-}
-
-int strcmp(const char* s1, const char* s2)
-{
-  return ::strcmp(s1, s2);
-}
-
-size_t strlen(const char* str)
-{
-  return ::strlen(str);
-}
-
-int strncmp(const char* s1, const char* s2, size_t n)
-{
-  return ::strncmp(s1, s2, n);
-}
-
-const char* strstr(const char* s1, const char* s2)
-{
-  return ::strstr(s1, s2);
-}
-
-char tolower(char ch)
-{
-  return static_cast<char>(::tolower(static_cast<unsigned char>(ch)));
-}
-
-int memcmp(const void* s1, const void* s2, size_t n)
-{
-  return ::memcmp(s1, s2, n);
-}
-
-bool iscntrl(char ch)
-{
-  return ::iscntrl(static_cast<unsigned char>(ch)) != 0;
 }
 
 String string_from(bool value)

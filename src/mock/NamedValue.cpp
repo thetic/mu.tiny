@@ -5,6 +5,8 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
+#include <string.h>
+
 namespace mu {
 namespace tiny {
 namespace mock {
