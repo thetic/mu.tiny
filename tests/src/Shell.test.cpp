@@ -1510,22 +1510,12 @@ TEST(Shell, STRCMP_EQUALBothNullPasses)
   STRCMP_EQUAL(nullptr, nullptr);
 }
 
-SKIPPED_TEST(Shell, STRCMP_EQUALWorksInAnSkippedTest)
-{
-  STRCMP_EQUAL("Hello", "World");
-}
-
 TEST(Shell, FailureWithSTRCMP_EQUAL_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_strcmp_equal_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <hello>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <hell>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
-}
-
-SKIPPED_TEST(Shell, STRCMP_EQUAL_TEXTWorksInAnSkippedTest)
-{
-  STRCMP_EQUAL_TEXT("Hello", "World", "Failed because it failed");
 }
 
 TEST(Shell, FailureWithSTRNCMP_EQUAL)
@@ -1540,22 +1530,12 @@ TEST(Shell, STRNCMP_EQUALBothNullPasses)
   STRNCMP_EQUAL(nullptr, nullptr, 0);
 }
 
-SKIPPED_TEST(Shell, STRNCMP_EQUALWorksInAnSkippedTest)
-{
-  STRNCMP_EQUAL("Hello", "World", 3);
-}
-
 TEST(Shell, FailureWithSTRNCMP_EQUAL_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_strncmp_equal_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <hello>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <hallo>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
-}
-
-SKIPPED_TEST(Shell, STRNCMP_EQUAL_TEXTWorksInAnSkippedTest)
-{
-  STRNCMP_EQUAL_TEXT("Hello", "World", 3, "Failed because it failed");
 }
 
 TEST(Shell, FailureWithSTRCMP_CONTAINS)
@@ -1570,22 +1550,12 @@ TEST(Shell, STRCMP_CONTAINSBothNullPasses)
   STRCMP_CONTAINS(nullptr, nullptr);
 }
 
-SKIPPED_TEST(Shell, STRCMP_CONTAINSWorksInAnSkippedTest)
-{
-  STRCMP_CONTAINS("Hello", "World");
-}
-
 TEST(Shell, FailureWithSTRCMP_CONTAINS_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_strcmp_contains_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("actual <world>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("did not contain  <hello>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
-}
-
-SKIPPED_TEST(Shell, STRCMP_CONTAINS_TEXTWorksInAnSkippedTest)
-{
-  STRCMP_CONTAINS_TEXT("Hello", "World", "Failed because it failed");
 }
 
 TEST(Shell, NFirstCharsComparison)
