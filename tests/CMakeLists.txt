@@ -27,7 +27,7 @@ add_executable(mutiny_test
     src/ExpectedCall.test.cpp
     src/ActualCall.test.cpp
     src/MockStrictOrder.test.cpp
-    src/MockSupport.test.cpp
+    src/Support.test.cpp
     src/mock_support.c
     src/SupportPlugin.test.cpp
     src/MockSupportWithFixture.test.cpp
