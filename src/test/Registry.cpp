@@ -22,6 +22,49 @@ bool end_of_group(Shell* test)
       test->get_group() != test->get_next()->get_group()
   );
 }
+
+// Ordered tests must keep running last and in ascending level order, so
+// shuffling and reversing apply to the unordered tests only.
+Shell* split_ordered_tests(Shell* first, Shell*& ordered_head)
+{
+  Shell* unordered_head = nullptr;
+  Shell* unordered_tail = nullptr;
+  Shell* ordered_tail = nullptr;
+  ordered_head = nullptr;
+
+  while (first != nullptr) {
+    Shell* next = first->get_next();
+    Shell*& head = first->is_ordered() ? ordered_head : unordered_head;
+    Shell*& tail = first->is_ordered() ? ordered_tail : unordered_tail;
+    if (tail == nullptr) {
+      head = first;
+    } else {
+      tail->add_test(first);
+    }
+    tail = first;
+    first = next;
+  }
+  if (unordered_tail != nullptr) {
+    unordered_tail->add_test(nullptr);
+  }
+  if (ordered_tail != nullptr) {
+    ordered_tail->add_test(nullptr);
+  }
+  return unordered_head;
+}
+
+Shell* join_tests(Shell* unordered_head, Shell* ordered_head)
+{
+  if (unordered_head == nullptr) {
+    return ordered_head;
+  }
+  Shell* tail = unordered_head;
+  while (tail->get_next() != nullptr) {
+    tail = tail->get_next();
+  }
+  tail->add_test(ordered_head);
+  return unordered_head;
+}
 } // namespace
 
 Registry::Registry()
@@ -266,16 +309,18 @@ Shell* Registry::get_first_test()
 
 void Registry::shuffle_tests(size_t seed)
 {
-  ShellPointerArray array(get_first_test());
+  Shell* ordered_head = nullptr;
+  ShellPointerArray array(split_ordered_tests(tests_, ordered_head));
   array.shuffle(seed);
-  tests_ = array.get_first_test();
+  tests_ = join_tests(array.get_first_test(), ordered_head);
 }
 
 void Registry::reverse_tests()
 {
-  ShellPointerArray array(get_first_test());
+  Shell* ordered_head = nullptr;
+  ShellPointerArray array(split_ordered_tests(tests_, ordered_head));
   array.reverse();
-  tests_ = array.get_first_test();
+  tests_ = join_tests(array.get_first_test(), ordered_head);
 }
 
 Shell* Registry::get_test_with_next(Shell* test)
