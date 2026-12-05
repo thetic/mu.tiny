@@ -642,8 +642,12 @@ void Shell::assert_equals(
     add_failure(CheckEqualFailure(
         this, file, line, expected.c_str(), actual.c_str(), text
     ));
-    expected.clear();
-    actual.clear();
+    // Release the buffers here: exit_current_test() may longjmp past the
+    // destructors, and clear() would allocate a replacement that leaks.
+    {
+      String released_expected(static_cast<String&&>(expected));
+      String released_actual(static_cast<String&&>(actual));
+    }
     test_terminator.exit_current_test();
   }
 }
