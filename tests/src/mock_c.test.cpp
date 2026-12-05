@@ -83,12 +83,12 @@ void failing_call_to_mock_c_with_memory_buffer()
 
 } // namespace
 
-TEST_GROUP(MockSupport_c)
+TEST_GROUP(mock_c)
 {
   void teardown() override { mutiny_mock()->clear(); }
 };
 
-TEST(MockSupport_c, OrderObserved)
+TEST(mock_c, OrderObserved)
 {
   mutiny_mock()->strict_order();
 
@@ -100,7 +100,7 @@ TEST(MockSupport_c, OrderObserved)
   mutiny_mock()->check_expectations();
 }
 
-TEST(MockSupport_c, hasReturnValue)
+TEST(mock_c, hasReturnValue)
 {
   mutiny_mock()->expect_one_call("foo");
   CHECK(mutiny_mock()->actual_call("foo")->has_return_value() == 0);
@@ -111,14 +111,14 @@ TEST(MockSupport_c, hasReturnValue)
   CHECK(mutiny_mock()->has_return_value() != 0);
 }
 
-TEST(MockSupport_c, expectAndActualOneCall)
+TEST(mock_c, expectAndActualOneCall)
 {
   mutiny_mock()->expect_one_call("boo");
   mutiny_mock()->actual_call("boo");
   mutiny_mock()->check_expectations();
 }
 
-TEST(MockSupport_c, expectAndActualThreeCalls)
+TEST(mock_c, expectAndActualThreeCalls)
 {
   mutiny_mock()->expect_n_calls(3, "boo");
   mutiny_mock()->actual_call("boo");
@@ -127,7 +127,7 @@ TEST(MockSupport_c, expectAndActualThreeCalls)
   mutiny_mock()->check_expectations();
 }
 
-TEST(MockSupport_c, expectNoCall)
+TEST(mock_c, expectNoCall)
 {
   mutiny_mock()->expect_no_call("foo");
   mutiny_mock()->expect_one_call("bar");
@@ -135,7 +135,7 @@ TEST(MockSupport_c, expectNoCall)
   mutiny_mock()->check_expectations();
 }
 
-TEST(MockSupport_c, expectAndActualParameters)
+TEST(mock_c, expectAndActualParameters)
 {
   mutiny_mock()
       ->expect_one_call("boo")
@@ -157,7 +157,7 @@ TEST(MockSupport_c, expectAndActualParameters)
       );
 }
 
-TEST(MockSupport_c, expectAndActualParametersOnObject)
+TEST(mock_c, expectAndActualParametersOnObject)
 {
   mutiny_mock()->install_comparator(
       "typeName", type_name_is_equal, type_name_value_to_string
@@ -172,25 +172,25 @@ TEST(MockSupport_c, expectAndActualParametersOnObject)
   mutiny_mock()->remove_all_comparators_and_copiers();
 }
 
-TEST(MockSupport_c, boolParameter)
+TEST(mock_c, boolParameter)
 {
   mutiny_mock()->expect_one_call("foo")->with_bool_parameters("p", 1);
   mutiny_mock()->actual_call("foo")->with_bool_parameters("p", 1);
 }
 
-TEST(MockSupport_c, unsignedIntParameter)
+TEST(mock_c, unsignedIntParameter)
 {
   mutiny_mock()->expect_one_call("foo")->with_unsigned_int_parameters("p", 1);
   mutiny_mock()->actual_call("foo")->with_unsigned_int_parameters("p", 1);
 }
 
-TEST(MockSupport_c, longIntParameter)
+TEST(mock_c, longIntParameter)
 {
   mutiny_mock()->expect_one_call("foo")->with_long_int_parameters("p", 1);
   mutiny_mock()->actual_call("foo")->with_long_int_parameters("p", 1);
 }
 
-TEST(MockSupport_c, unsignedLongIntParameter)
+TEST(mock_c, unsignedLongIntParameter)
 {
   mutiny_mock()->expect_one_call("foo")->with_unsigned_long_int_parameters(
       "p", 1
@@ -198,7 +198,7 @@ TEST(MockSupport_c, unsignedLongIntParameter)
   mutiny_mock()->actual_call("foo")->with_unsigned_long_int_parameters("p", 1);
 }
 
-TEST(MockSupport_c, doubleParameterWithTolerance)
+TEST(mock_c, doubleParameterWithTolerance)
 {
   mutiny_mock()->expect_one_call("foo")->with_double_parameters_and_tolerance(
       "p", 2.0, 0.2
@@ -206,13 +206,13 @@ TEST(MockSupport_c, doubleParameterWithTolerance)
   mutiny_mock()->actual_call("foo")->with_double_parameters("p", 1.9);
 }
 
-TEST(MockSupport_c, longLongIntParameter)
+TEST(mock_c, longLongIntParameter)
 {
   mutiny_mock()->expect_one_call("foo")->with_long_long_int_parameters("p", 1);
   mutiny_mock()->actual_call("foo")->with_long_long_int_parameters("p", 1);
 }
 
-TEST(MockSupport_c, unsignedLongLongIntParameter)
+TEST(mock_c, unsignedLongLongIntParameter)
 {
   mutiny_mock()->expect_one_call("foo")->with_unsigned_long_long_int_parameters(
       "p", 1
@@ -222,7 +222,7 @@ TEST(MockSupport_c, unsignedLongLongIntParameter)
   );
 }
 
-TEST(MockSupport_c, memoryBufferParameter)
+TEST(mock_c, memoryBufferParameter)
 {
   const unsigned char mem_buffer[] = { 1, 2, 3 };
   mutiny_mock()->expect_one_call("foo")->with_memory_buffer_parameter(
@@ -234,7 +234,7 @@ TEST(MockSupport_c, memoryBufferParameter)
   mutiny_mock()->check_expectations();
 }
 
-TEST(MockSupport_c, outputParameters)
+TEST(mock_c, outputParameters)
 {
   int param = 1;
   const int retval = 2;
@@ -247,7 +247,7 @@ TEST(MockSupport_c, outputParameters)
   CHECK_EQUAL(2, retval);
 }
 
-TEST(MockSupport_c, unmodifiedOutputParameter)
+TEST(mock_c, unmodifiedOutputParameter)
 {
   int param = 1;
   mutiny_mock()->expect_one_call("foo")->with_unmodified_output_parameter(
@@ -258,7 +258,7 @@ TEST(MockSupport_c, unmodifiedOutputParameter)
   CHECK_EQUAL(1, param);
 }
 
-TEST(MockSupport_c, outputParameters_differentType)
+TEST(mock_c, outputParameters_differentType)
 {
   long param = 1;
   const long retval = 2;
@@ -271,7 +271,7 @@ TEST(MockSupport_c, outputParameters_differentType)
   CHECK_EQUAL(2, retval);
 }
 
-TEST(MockSupport_c, outputParametersOfType)
+TEST(mock_c, outputParametersOfType)
 {
   int param = 1;
   const int retval = 2;
@@ -288,7 +288,7 @@ TEST(MockSupport_c, outputParametersOfType)
   mutiny_mock()->remove_all_comparators_and_copiers();
 }
 
-TEST(MockSupport_c, ignoreOtherParameters)
+TEST(mock_c, ignoreOtherParameters)
 {
   mutiny_mock()
       ->expect_one_call("foo")
@@ -301,7 +301,7 @@ TEST(MockSupport_c, ignoreOtherParameters)
   mutiny_mock()->check_expectations();
 }
 
-TEST(MockSupport_c, returnBoolValue)
+TEST(mock_c, returnBoolValue)
 {
   int expected_value = 1;
   mutiny_mock()->expect_one_call("boo")->and_return_bool_value(expected_value);
@@ -312,7 +312,7 @@ TEST(MockSupport_c, returnBoolValue)
   CHECK_EQUAL(mutiny_type_bool, mutiny_mock()->return_value().type);
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnBoolValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnBoolValueOrDefaultShouldIgnoreTheDefault)
 {
   int default_value = 1;
   int expected_value = 0;
@@ -328,7 +328,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnBoolValueOrDefaultShouldIgnoreTh
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnBoolValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnBoolValueOrDefaultShouldlUseTheDefaultValue)
 {
   int default_value = 1;
   mutiny_mock()->expect_one_call("foo");
@@ -343,7 +343,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnBoolValueOrDefaultShouldlUseTh
   );
 }
 
-TEST(MockSupport_c, returnIntValue)
+TEST(mock_c, returnIntValue)
 {
   int expected_value = -10;
   mutiny_mock()->expect_one_call("boo")->and_return_int_value(expected_value);
@@ -354,7 +354,7 @@ TEST(MockSupport_c, returnIntValue)
   CHECK_EQUAL(mutiny_type_integer, mutiny_mock()->return_value().type);
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnIntValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnIntValueOrDefaultShouldIgnoreTheDefault)
 {
   int default_value = -10;
   int expected_value = default_value - 1;
@@ -370,7 +370,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnIntValueOrDefaultShouldIgnoreThe
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnIntValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnIntValueOrDefaultShouldlUseTheDefaultValue)
 {
   int default_value = -10;
   mutiny_mock()->expect_one_call("foo");
@@ -385,7 +385,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnIntValueOrDefaultShouldlUseThe
   );
 }
 
-TEST(MockSupport_c, returnUnsignedIntValue)
+TEST(mock_c, returnUnsignedIntValue)
 {
   unsigned int expected_value = 7;
   mutiny_mock()->expect_one_call("boo")->and_return_unsigned_int_value(
@@ -399,7 +399,7 @@ TEST(MockSupport_c, returnUnsignedIntValue)
   CHECK_EQUAL(mutiny_type_unsigned_integer, mutiny_mock()->return_value().type);
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnUnsignedIntValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnUnsignedIntValueOrDefaultShouldIgnoreTheDefault)
 {
   unsigned int default_value = 10;
   unsigned int expected_value = default_value + 1;
@@ -418,7 +418,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnUnsignedIntValueOrDefaultShouldI
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnUnsignedIntValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnUnsignedIntValueOrDefaultShouldlUseTheDefaultValue)
 {
   unsigned int default_value = 10;
   mutiny_mock()->expect_one_call("foo");
@@ -434,7 +434,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnUnsignedIntValueOrDefaultShoul
   );
 }
 
-TEST(MockSupport_c, returnLongIntValue)
+TEST(mock_c, returnLongIntValue)
 {
   long int expected_value = -10L;
   mutiny_mock()->expect_one_call("boo")->and_return_long_int_value(
@@ -447,7 +447,7 @@ TEST(MockSupport_c, returnLongIntValue)
   CHECK_EQUAL(mutiny_type_long_integer, mutiny_mock()->return_value().type);
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnLongIntValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnLongIntValueOrDefaultShouldIgnoreTheDefault)
 {
   long int default_value = -10L;
   long int expected_value = default_value - 1L;
@@ -466,7 +466,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnLongIntValueOrDefaultShouldIgnor
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnLongIntValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnLongIntValueOrDefaultShouldlUseTheDefaultValue)
 {
   long int default_value = -10L;
   mutiny_mock()->expect_one_call("foo");
@@ -482,7 +482,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnLongIntValueOrDefaultShouldlUs
   );
 }
 
-TEST(MockSupport_c, returnUnsignedLongIntValue)
+TEST(mock_c, returnUnsignedLongIntValue)
 {
   unsigned long int expected_value = 10;
   mutiny_mock()->expect_one_call("boo")->and_return_unsigned_long_int_value(
@@ -498,7 +498,7 @@ TEST(MockSupport_c, returnUnsignedLongIntValue)
   );
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnUnsignedLongIntValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnUnsignedLongIntValueOrDefaultShouldIgnoreTheDefault)
 {
   unsigned long int default_value = 10L;
   unsigned long int expected_value = default_value + 1L;
@@ -517,7 +517,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnUnsignedLongIntValueOrDefaultSho
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnUnsignedLongIntValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnUnsignedLongIntValueOrDefaultShouldlUseTheDefaultValue)
 {
   unsigned long int default_value = 10L;
   mutiny_mock()->expect_one_call("foo");
@@ -533,7 +533,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnUnsignedLongIntValueOrDefaultS
   );
 }
 
-TEST(MockSupport_c, returnLongLongIntValue)
+TEST(mock_c, returnLongLongIntValue)
 {
   long long int expected_value = -10L;
   mutiny_mock()->expect_one_call("boo")->and_return_long_long_int_value(
@@ -549,7 +549,7 @@ TEST(MockSupport_c, returnLongLongIntValue)
   );
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnLongLongIntValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnLongLongIntValueOrDefaultShouldIgnoreTheDefault)
 {
   long long int default_value = -10L;
   long long int expected_value = default_value - 1L;
@@ -568,7 +568,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnLongLongIntValueOrDefaultShouldI
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnLongLongIntValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnLongLongIntValueOrDefaultShouldlUseTheDefaultValue)
 {
   long long int default_value = -10L;
   mutiny_mock()->expect_one_call("foo");
@@ -584,7 +584,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnLongLongIntValueOrDefaultShoul
   );
 }
 
-TEST(MockSupport_c, returnUnsignedLongLongIntValue)
+TEST(mock_c, returnUnsignedLongLongIntValue)
 {
   unsigned long long int expected_value = 10;
   mutiny_mock()
@@ -602,7 +602,7 @@ TEST(MockSupport_c, returnUnsignedLongLongIntValue)
   );
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnUnsignedLongLongIntValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnUnsignedLongLongIntValueOrDefaultShouldIgnoreTheDefault)
 {
   unsigned long long int default_value = 10L;
   unsigned long long int expected_value = default_value + 1L;
@@ -623,7 +623,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnUnsignedLongLongIntValueOrDefaul
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnUnsignedLongLongIntValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnUnsignedLongLongIntValueOrDefaultShouldlUseTheDefaultValue)
 {
   unsigned long long int default_value = 10L;
   mutiny_mock()->expect_one_call("foo");
@@ -641,7 +641,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnUnsignedLongLongIntValueOrDefa
   );
 }
 
-TEST(MockSupport_c, returnStringValue)
+TEST(mock_c, returnStringValue)
 {
   mutiny_mock()->expect_one_call("boo")->and_return_string_value("hello world");
   STRCMP_EQUAL(
@@ -651,7 +651,7 @@ TEST(MockSupport_c, returnStringValue)
   CHECK_EQUAL(mutiny_type_string, mutiny_mock()->return_value().type);
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnStringValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnStringValueOrDefaultShouldIgnoreTheDefault)
 {
   const char default_value[] = "bar";
   const char expected_value[] = "bla";
@@ -670,7 +670,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnStringValueOrDefaultShouldIgnore
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnStringValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnStringValueOrDefaultShouldlUseTheDefaultValue)
 {
   const char default_value[] = "bar";
   mutiny_mock()->expect_one_call("foo");
@@ -686,7 +686,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnStringValueOrDefaultShouldlUse
   );
 }
 
-TEST(MockSupport_c, returnDoubleValue)
+TEST(mock_c, returnDoubleValue)
 {
   mutiny_mock()->expect_one_call("boo")->and_return_double_value(1.0);
   CHECK_APPROX(
@@ -696,7 +696,7 @@ TEST(MockSupport_c, returnDoubleValue)
   CHECK_EQUAL(mutiny_type_double, mutiny_mock()->return_value().type);
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnDoubleValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnDoubleValueOrDefaultShouldIgnoreTheDefault)
 {
   double default_value = 2.2;
   double expected_value = default_value + 0.1;
@@ -717,7 +717,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnDoubleValueOrDefaultShouldIgnore
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnDoubleValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnDoubleValueOrDefaultShouldlUseTheDefaultValue)
 {
   double default_value = 2.2;
   mutiny_mock()->expect_one_call("foo");
@@ -735,7 +735,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnDoubleValueOrDefaultShouldlUse
   );
 }
 
-TEST(MockSupport_c, returnPointerValue)
+TEST(mock_c, returnPointerValue)
 {
   mutiny_mock()->expect_one_call("boo")->and_return_pointer_value(
       reinterpret_cast<void*>(10)
@@ -750,7 +750,7 @@ TEST(MockSupport_c, returnPointerValue)
   CHECK_EQUAL(mutiny_type_pointer, mutiny_mock()->return_value().type);
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnPointerValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnPointerValueOrDefaultShouldIgnoreTheDefault)
 {
   void* default_value = reinterpret_cast<void*>(10);
   void* expected_value = reinterpret_cast<void*>(27);
@@ -769,7 +769,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnPointerValueOrDefaultShouldIgnor
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnPointerValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnPointerValueOrDefaultShouldlUseTheDefaultValue)
 {
   void* default_value = reinterpret_cast<void*>(10);
   mutiny_mock()->expect_one_call("foo");
@@ -785,7 +785,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnPointerValueOrDefaultShouldlUs
   );
 }
 
-TEST(MockSupport_c, returnConstPointerValue)
+TEST(mock_c, returnConstPointerValue)
 {
   mutiny_mock()->expect_one_call("boo")->and_return_const_pointer_value(
       reinterpret_cast<const void*>(10)
@@ -801,7 +801,7 @@ TEST(MockSupport_c, returnConstPointerValue)
   CHECK_EQUAL(mutiny_type_const_pointer, mutiny_mock()->return_value().type);
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnConstPointerValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnConstPointerValueOrDefaultShouldIgnoreTheDefault)
 {
   const void* default_value = reinterpret_cast<void*>(10);
   const void* expected_value = reinterpret_cast<void*>(27);
@@ -820,7 +820,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnConstPointerValueOrDefaultShould
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnConstPointerValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnConstPointerValueOrDefaultShouldlUseTheDefaultValue)
 {
   const void* default_value = reinterpret_cast<void*>(10);
   mutiny_mock()->expect_one_call("foo");
@@ -836,7 +836,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnConstPointerValueOrDefaultShou
   );
 }
 
-TEST(MockSupport_c, returnFunctionPointerValue)
+TEST(mock_c, returnFunctionPointerValue)
 {
   mutiny_mock()->expect_one_call("boo")->and_return_function_pointer_value(
       dummy_function_for_mock_c_test
@@ -852,7 +852,7 @@ TEST(MockSupport_c, returnFunctionPointerValue)
   CHECK_EQUAL(mutiny_type_functionpointer, mutiny_mock()->return_value().type);
 }
 
-TEST(MockSupport_c, whenReturnValueIsGivenReturnFunctionPointerValueOrDefaultShouldIgnoreTheDefault)
+TEST(mock_c, whenReturnValueIsGivenReturnFunctionPointerValueOrDefaultShouldIgnoreTheDefault)
 {
   mutiny_mock()->expect_one_call("foo")->and_return_function_pointer_value(
       dummy_function_for_mock_c_test
@@ -873,7 +873,7 @@ TEST(MockSupport_c, whenReturnValueIsGivenReturnFunctionPointerValueOrDefaultSho
   );
 }
 
-TEST(MockSupport_c, whenNoReturnValueIsGivenReturnFunctionPointerValueOrDefaultShouldlUseTheDefaultValue)
+TEST(mock_c, whenNoReturnValueIsGivenReturnFunctionPointerValueOrDefaultShouldlUseTheDefaultValue)
 {
   mutiny_mock()->expect_one_call("foo");
   CHECK_EQUAL(
@@ -892,7 +892,7 @@ TEST(MockSupport_c, whenNoReturnValueIsGivenReturnFunctionPointerValueOrDefaultS
   );
 }
 
-TEST(MockSupport_c, MockSupportWithScope)
+TEST(mock_c, MockSupportWithScope)
 {
   mutiny_mock_scope("scope")->expect_one_call("boo");
   CHECK_EQUAL(0, mutiny_mock_scope("other")->expected_calls_left());
@@ -900,26 +900,26 @@ TEST(MockSupport_c, MockSupportWithScope)
   mutiny_mock_scope("scope")->actual_call("boo");
 }
 
-TEST(MockSupport_c, MockSupportSetBoolData)
+TEST(mock_c, MockSupportSetBoolData)
 {
   mutiny_mock()->set_bool_data("boolean", 1);
   CHECK_EQUAL(1, mutiny_mock()->get_data("boolean").value.bool_value);
 }
 
-TEST(MockSupport_c, MockSupportSetIntData)
+TEST(mock_c, MockSupportSetIntData)
 {
   mutiny_mock()->set_int_data("integer", 10);
   CHECK_EQUAL(10, mutiny_mock()->get_data("integer").value.int_value);
 }
 
-TEST(MockSupport_c, MockSupportSetLongIntData)
+TEST(mock_c, MockSupportSetLongIntData)
 {
   long int i = 100;
   mutiny_mock()->set_long_int_data("long integer", i);
   CHECK_EQUAL(i, mutiny_mock()->get_data("long integer").value.long_int_value);
 }
 
-TEST(MockSupport_c, MockSupportSetUnsignedLongIntData)
+TEST(mock_c, MockSupportSetUnsignedLongIntData)
 {
   unsigned long int i = 100;
   mutiny_mock()->set_unsigned_long_int_data("unsigned long integer", i);
@@ -931,7 +931,7 @@ TEST(MockSupport_c, MockSupportSetUnsignedLongIntData)
   );
 }
 
-TEST(MockSupport_c, MockSupportSetLongLongIntData)
+TEST(mock_c, MockSupportSetLongLongIntData)
 {
   long long i = 0x7FFFAAAAFFFFAAAALL;
   mutiny_mock()->set_long_long_int_data("long long integer", i);
@@ -940,7 +940,7 @@ TEST(MockSupport_c, MockSupportSetLongLongIntData)
   );
 }
 
-TEST(MockSupport_c, MockSupportSetUnsignedLongLongIntData)
+TEST(mock_c, MockSupportSetUnsignedLongLongIntData)
 {
   unsigned long long i = 0xFFFFAAAAFFFFAAAAULL;
   mutiny_mock()->set_unsigned_long_long_int_data(
@@ -954,7 +954,7 @@ TEST(MockSupport_c, MockSupportSetUnsignedLongLongIntData)
   );
 }
 
-TEST(MockSupport_c, MockSupportSetDoubleData)
+TEST(mock_c, MockSupportSetDoubleData)
 {
   mutiny_mock()->set_double_data("double", 1.0);
   CHECK_APPROX(
@@ -962,7 +962,7 @@ TEST(MockSupport_c, MockSupportSetDoubleData)
   );
 }
 
-TEST(MockSupport_c, MockSupportSetStringData)
+TEST(mock_c, MockSupportSetStringData)
 {
   mutiny_mock()->set_string_data("string", "hello world");
   STRCMP_EQUAL(
@@ -970,7 +970,7 @@ TEST(MockSupport_c, MockSupportSetStringData)
   );
 }
 
-TEST(MockSupport_c, MockSupportSetPointerData)
+TEST(mock_c, MockSupportSetPointerData)
 {
   mutiny_mock()->set_pointer_data("pointer", reinterpret_cast<void*>(1));
   CHECK_EQUAL(
@@ -979,7 +979,7 @@ TEST(MockSupport_c, MockSupportSetPointerData)
   );
 }
 
-TEST(MockSupport_c, MockSupportSetConstPointerData)
+TEST(mock_c, MockSupportSetConstPointerData)
 {
   mutiny_mock()->set_const_pointer_data(
       "constPointer", reinterpret_cast<const void*>(1)
@@ -990,7 +990,7 @@ TEST(MockSupport_c, MockSupportSetConstPointerData)
   );
 }
 
-TEST(MockSupport_c, MockSupportMemoryBufferData)
+TEST(mock_c, MockSupportMemoryBufferData)
 {
   mutiny_mock()->set_data_object(
       "name", "const unsigned char*", reinterpret_cast<void*>(0xDEAD)
@@ -1002,7 +1002,7 @@ TEST(MockSupport_c, MockSupportMemoryBufferData)
   CHECK_EQUAL(mutiny_type_memorybuffer, mutiny_mock()->get_data("name").type);
 }
 
-TEST(MockSupport_c, MockSupportSetFunctionPointerData)
+TEST(mock_c, MockSupportSetFunctionPointerData)
 {
   mutiny_mock()->set_function_pointer_data(
       "functionPointer", dummy_function_for_mock_c_test
@@ -1013,7 +1013,7 @@ TEST(MockSupport_c, MockSupportSetFunctionPointerData)
   );
 }
 
-TEST(MockSupport_c, MockSupportSetDataObject)
+TEST(mock_c, MockSupportSetDataObject)
 {
   mutiny_mock()->set_data_object("name", "type", reinterpret_cast<void*>(1));
   CHECK_EQUAL(
@@ -1023,7 +1023,7 @@ TEST(MockSupport_c, MockSupportSetDataObject)
   CHECK_EQUAL(mutiny_type_object, mutiny_mock()->get_data("name").type);
 }
 
-TEST(MockSupport_c, MockSupportSetDataConstObject)
+TEST(mock_c, MockSupportSetDataConstObject)
 {
   mutiny_mock()->set_data_const_object(
       "name", "type", reinterpret_cast<const void*>(5)
@@ -1035,7 +1035,7 @@ TEST(MockSupport_c, MockSupportSetDataConstObject)
   CHECK_EQUAL(mutiny_type_const_object, mutiny_mock()->get_data("name").type);
 }
 
-TEST(MockSupport_c, WorksInCFile)
+TEST(mock_c, WorksInCFile)
 {
   mutiny_all_mock_support_c_calls();
 }
@@ -1048,7 +1048,7 @@ TEST(MockSupport_c, WorksInCFile)
 #define MSC_SWITCHED_TEST(testGroup, testName) TEST(testGroup, testName)
 #endif
 
-MSC_SWITCHED_TEST(MockSupport_c, NoExceptionsAreThrownWhenAMock_cCallFailed)
+MSC_SWITCHED_TEST(mock_c, NoExceptionsAreThrownWhenAMock_cCallFailed)
 {
   mu::tiny::test::TestingFixture fixture;
 
@@ -1060,7 +1060,7 @@ MSC_SWITCHED_TEST(MockSupport_c, NoExceptionsAreThrownWhenAMock_cCallFailed)
   CHECK(!destructor_was_called);
 }
 
-TEST(MockSupport_c, shouldCrashOnFailure)
+TEST(mock_c, shouldCrashOnFailure)
 {
   mutiny_has_crashed = false;
   mu::tiny::test::TestingFixture fixture;
@@ -1076,7 +1076,7 @@ TEST(MockSupport_c, shouldCrashOnFailure)
   mutiny_mock()->crash_on_failure(0U);
 }
 
-TEST(MockSupport_c, nextTestShouldNotCrashOnFailure)
+TEST(mock_c, nextTestShouldNotCrashOnFailure)
 {
   mutiny_mock()->crash_on_failure(0U);
   mutiny_has_crashed = false;
@@ -1091,7 +1091,7 @@ TEST(MockSupport_c, nextTestShouldNotCrashOnFailure)
   mu::tiny::test::Shell::reset_crash_method();
 }
 
-TEST(MockSupport_c, FailWillNotCrashIfNotEnabled)
+TEST(mock_c, FailWillNotCrashIfNotEnabled)
 {
   mutiny_has_crashed = false;
   mu::tiny::test::TestingFixture fixture;
@@ -1107,7 +1107,7 @@ TEST(MockSupport_c, FailWillNotCrashIfNotEnabled)
   mu::tiny::test::Shell::reset_crash_method();
 }
 
-TEST(MockSupport_c, FailWillCrashIfEnabled)
+TEST(mock_c, FailWillCrashIfEnabled)
 {
   mutiny_has_crashed = false;
   mu::tiny::test::TestingFixture fixture;
@@ -1125,7 +1125,7 @@ TEST(MockSupport_c, FailWillCrashIfEnabled)
   mu::tiny::test::Shell::reset_crash_method();
 }
 
-TEST(MockSupport_c, failureWithParameterOfTypeCoversValueToString)
+TEST(mock_c, failureWithParameterOfTypeCoversValueToString)
 {
   mu::tiny::test::TestingFixture fixture;
   mutiny_mock()->install_comparator(
@@ -1137,7 +1137,7 @@ TEST(MockSupport_c, failureWithParameterOfTypeCoversValueToString)
   mutiny_mock()->remove_all_comparators_and_copiers();
 }
 
-TEST(MockSupport_c, successWithOutputParameterOfType)
+TEST(mock_c, successWithOutputParameterOfType)
 {
   mu::tiny::test::TestingFixture fixture;
   mutiny_mock()->install_copier("intType", type_copy);
@@ -1148,7 +1148,7 @@ TEST(MockSupport_c, successWithOutputParameterOfType)
   mutiny_mock()->remove_all_comparators_and_copiers();
 }
 
-TEST(MockSupport_c, expectOneMemBufferParameterAndValueFailsDueToContents)
+TEST(mock_c, expectOneMemBufferParameterAndValueFailsDueToContents)
 {
   mu::tiny::test::TestingFixture fixture;
   fixture.set_test_function(failing_call_to_mock_c_with_memory_buffer);
@@ -1159,7 +1159,7 @@ TEST(MockSupport_c, expectOneMemBufferParameterAndValueFailsDueToContents)
   );
 }
 
-TEST(MockSupport_c, ignoreOtherCalls)
+TEST(mock_c, ignoreOtherCalls)
 {
   mutiny_mock()->expect_one_call("foo");
   mutiny_mock()->ignore_other_calls();

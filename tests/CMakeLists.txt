@@ -26,17 +26,17 @@ add_executable(mutiny_test
     src/NamedValue.test.cpp
     src/NamedValueComparatorsAndCopiersRepository.test.cpp
     src/MockParameter.test.cpp
-    src/MockReturnValue.test.cpp
+    src/ActualCall.test.cpp
     src/MockStrictOrder.test.cpp
     src/MockSupport.test.cpp
     src/mock_support.c
     src/SupportPlugin.test.cpp
     src/MockSupportWithFixture.test.cpp
-    src/MockSupport_c.test.cpp
-    src/OrderedTestC.test.c
+    src/mock_c.test.cpp
+    src/ordered.test.c
     src/OrderedInstaller.test.cpp
     src/OrderedShell.test.cpp
-    src/OrderedTestC.test.cpp
+    src/ordered.test.cpp
     src/SetPointerPlugin.test.cpp
     src/String.test.cpp
     src/StringEqualFailure.test.cpp

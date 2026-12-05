@@ -2,17 +2,17 @@
 
 #include "mu/tiny/test.h"
 
-TEST(OrderedTestC, Test7)
+TEST(ordered, Test7)
 {
   CHECK(mutiny_ordered_test_fixture_c_wrapper() == 9);
 }
 
-TEST(OrderedTestC, Test9)
+TEST(ordered, Test9)
 {
   CHECK(mutiny_ordered_test_fixture_c_wrapper() == 11);
 }
 
-TEST(OrderedTestC, Test11)
+TEST(ordered, Test11)
 {
   CHECK(mutiny_ordered_test_fixture_c_wrapper() == 13);
 }

@@ -31,7 +31,7 @@ int mutiny_ordered_test_fixture_c_wrapper(void)
   return OrderedTestTestingFixture::count();
 }
 
-TEST_GROUP(OrderedTestC)
+TEST_GROUP(ordered)
 {
   void setup() override
   {
@@ -42,62 +42,62 @@ TEST_GROUP(OrderedTestC)
   }
 };
 
-TEST(OrderedTestC, NormalTest)
+TEST(ordered, NormalTest)
 {
   CHECK(OrderedTestTestingFixture::count() == 0);
 }
 
-TEST_ORDERED(OrderedTestC, Test1, 1)
+TEST_ORDERED(ordered, Test1, 1)
 {
   CHECK(OrderedTestTestingFixture::count() == 1);
 }
 
-TEST_ORDERED(OrderedTestC, Test2, 2)
+TEST_ORDERED(ordered, Test2, 2)
 {
   CHECK(OrderedTestTestingFixture::count() == 2);
 }
 
-TEST_ORDERED(OrderedTestC, Test3, 3)
+TEST_ORDERED(ordered, Test3, 3)
 {
   CHECK(OrderedTestTestingFixture::count() == 3);
 }
 
-TEST_ORDERED(OrderedTestC, Test4, 4)
+TEST_ORDERED(ordered, Test4, 4)
 {
   CHECK(OrderedTestTestingFixture::count() == 4);
 }
 
 // Test with same level
-TEST_ORDERED(OrderedTestC, Test5_1, 5)
+TEST_ORDERED(ordered, Test5_1, 5)
 {
   CHECK(OrderedTestTestingFixture::count() == 5);
 }
 
-TEST_ORDERED(OrderedTestC, Test5_2, 5)
+TEST_ORDERED(ordered, Test5_2, 5)
 {
   CHECK(OrderedTestTestingFixture::count() == 6);
 }
 
-TEST_ORDERED(OrderedTestC, Test6_1, 6)
+TEST_ORDERED(ordered, Test6_1, 6)
 {
   CHECK(OrderedTestTestingFixture::count() == 7);
 }
 
-TEST_ORDERED_C_WRAPPER(OrderedTestC, Test7, 7)
-TEST_ORDERED(OrderedTestC, Test6_2, 6)
+TEST_ORDERED_C_WRAPPER(ordered, Test7, 7)
+TEST_ORDERED(ordered, Test6_2, 6)
 {
   CHECK(OrderedTestTestingFixture::count() == 8);
 }
 
-TEST_ORDERED(OrderedTestC, Test8, 8)
+TEST_ORDERED(ordered, Test8, 8)
 {
   CHECK(OrderedTestTestingFixture::count() == 10);
 }
 
-TEST_ORDERED_C_WRAPPER(OrderedTestC, Test9, 9)
-TEST_ORDERED(OrderedTestC, Test10, 10)
+TEST_ORDERED_C_WRAPPER(ordered, Test9, 9)
+TEST_ORDERED(ordered, Test10, 10)
 {
   CHECK(OrderedTestTestingFixture::count() == 12);
 }
 
-TEST_ORDERED_C_WRAPPER(OrderedTestC, Test11, 11)
+TEST_ORDERED_C_WRAPPER(ordered, Test11, 11)

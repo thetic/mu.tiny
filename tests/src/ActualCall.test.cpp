@@ -3,7 +3,7 @@
 
 using mu::tiny::mock::mock;
 
-TEST_GROUP(MockReturnValue)
+TEST_GROUP(ActualCall)
 {
   void teardown() override
   {
@@ -12,13 +12,13 @@ TEST_GROUP(MockReturnValue)
   }
 };
 
-TEST(MockReturnValue, returnValueWithNoActualCallReturnsEmptyNamedValue)
+TEST(ActualCall, returnValueWithNoActualCallReturnsEmptyNamedValue)
 {
   auto rv = mock().return_value();
   STRCMP_EQUAL("", rv.get_name().c_str());
 }
 
-TEST(MockReturnValue, hasReturnValue)
+TEST(ActualCall, hasReturnValue)
 {
   CHECK(!mock().has_return_value());
   mock().expect_one_call("foo");
@@ -30,7 +30,7 @@ TEST(MockReturnValue, hasReturnValue)
   CHECK(mock().has_return_value());
 }
 
-TEST(MockReturnValue, UnsignedIntegerReturnValue)
+TEST(ActualCall, UnsignedIntegerReturnValue)
 {
   unsigned int expected_value = 7;
 
@@ -49,7 +49,7 @@ TEST(MockReturnValue, UnsignedIntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<unsigned int>());
 }
 
-TEST(MockReturnValue, PositiveIntReturnValueCanBeRetrievedAsUnsignedInt)
+TEST(ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedInt)
 {
   int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -59,7 +59,7 @@ TEST(MockReturnValue, PositiveIntReturnValueCanBeRetrievedAsUnsignedInt)
   );
 }
 
-TEST(MockReturnValue, IntReturnValueCanBeRetrievedAsLongInt)
+TEST(ActualCall, IntReturnValueCanBeRetrievedAsLongInt)
 {
   int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -69,7 +69,7 @@ TEST(MockReturnValue, IntReturnValueCanBeRetrievedAsLongInt)
   );
 }
 
-TEST(MockReturnValue, UnsignedIntReturnValueCanBeRetrievedAsLongInt)
+TEST(ActualCall, UnsignedIntReturnValueCanBeRetrievedAsLongInt)
 {
   unsigned int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -79,7 +79,7 @@ TEST(MockReturnValue, UnsignedIntReturnValueCanBeRetrievedAsLongInt)
   );
 }
 
-TEST(MockReturnValue, PositiveIntReturnValueCanBeRetrievedAsUnsignedLongInt)
+TEST(ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedLongInt)
 {
   int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -89,7 +89,7 @@ TEST(MockReturnValue, PositiveIntReturnValueCanBeRetrievedAsUnsignedLongInt)
   );
 }
 
-TEST(MockReturnValue, PositiveLongIntReturnValueCanBeRetrievedAsUnsignedLongInt)
+TEST(ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsUnsignedLongInt)
 {
   long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -99,7 +99,7 @@ TEST(MockReturnValue, PositiveLongIntReturnValueCanBeRetrievedAsUnsignedLongInt)
   );
 }
 
-TEST(MockReturnValue, UnsignedIntReturnValueCanBeRetrievedAsUnsignedLongInt)
+TEST(ActualCall, UnsignedIntReturnValueCanBeRetrievedAsUnsignedLongInt)
 {
   unsigned int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -109,7 +109,7 @@ TEST(MockReturnValue, UnsignedIntReturnValueCanBeRetrievedAsUnsignedLongInt)
   );
 }
 
-TEST(MockReturnValue, PositiveIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
+TEST(ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
 {
   int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -119,7 +119,7 @@ TEST(MockReturnValue, PositiveIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
   );
 }
 
-TEST(MockReturnValue, PositiveLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
+TEST(ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
 {
   long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -129,7 +129,7 @@ TEST(MockReturnValue, PositiveLongIntReturnValueCanBeRetrievedAsUnsignedLongLong
   );
 }
 
-TEST(MockReturnValue, PositiveLongLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
+TEST(ActualCall, PositiveLongLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
 {
   long long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -139,7 +139,7 @@ TEST(MockReturnValue, PositiveLongLongIntReturnValueCanBeRetrievedAsUnsignedLong
   );
 }
 
-TEST(MockReturnValue, UnsignedIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
+TEST(ActualCall, UnsignedIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
 {
   unsigned int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -149,7 +149,7 @@ TEST(MockReturnValue, UnsignedIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
   );
 }
 
-TEST(MockReturnValue, UnsignedLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
+TEST(ActualCall, UnsignedLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
 {
   unsigned long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -159,7 +159,7 @@ TEST(MockReturnValue, UnsignedLongIntReturnValueCanBeRetrievedAsUnsignedLongLong
   );
 }
 
-TEST(MockReturnValue, UnsignedLongLongIntReturnValueCanBeRetrieved)
+TEST(ActualCall, UnsignedLongLongIntReturnValueCanBeRetrieved)
 {
   unsigned long long int expected_value = 2ULL;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -169,7 +169,7 @@ TEST(MockReturnValue, UnsignedLongLongIntReturnValueCanBeRetrieved)
   );
 }
 
-TEST(MockReturnValue, PositiveIntReturnValueCanBeRetrievedAsLongLongInt)
+TEST(ActualCall, PositiveIntReturnValueCanBeRetrievedAsLongLongInt)
 {
   int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -179,7 +179,7 @@ TEST(MockReturnValue, PositiveIntReturnValueCanBeRetrievedAsLongLongInt)
   );
 }
 
-TEST(MockReturnValue, PositiveLongIntReturnValueCanBeRetrievedAsLongLongInt)
+TEST(ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsLongLongInt)
 {
   long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -189,7 +189,7 @@ TEST(MockReturnValue, PositiveLongIntReturnValueCanBeRetrievedAsLongLongInt)
   );
 }
 
-TEST(MockReturnValue, UnsignedIntReturnValueCanBeRetrievedAsLongLongInt)
+TEST(ActualCall, UnsignedIntReturnValueCanBeRetrievedAsLongLongInt)
 {
   unsigned int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -199,7 +199,7 @@ TEST(MockReturnValue, UnsignedIntReturnValueCanBeRetrievedAsLongLongInt)
   );
 }
 
-TEST(MockReturnValue, UnsignedLongIntReturnValueCanBeRetrievedAsLongLongInt)
+TEST(ActualCall, UnsignedLongIntReturnValueCanBeRetrievedAsLongLongInt)
 {
   unsigned long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -209,7 +209,7 @@ TEST(MockReturnValue, UnsignedLongIntReturnValueCanBeRetrievedAsLongLongInt)
   );
 }
 
-TEST(MockReturnValue, LongLongIntReturnValueCanBeRetrieved)
+TEST(ActualCall, LongLongIntReturnValueCanBeRetrieved)
 {
   long long int expected_value = 2LL;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -219,7 +219,7 @@ TEST(MockReturnValue, LongLongIntReturnValueCanBeRetrieved)
   );
 }
 
-TEST(MockReturnValue, UnsignedIntegerReturnValueSetsDifferentValues)
+TEST(ActualCall, UnsignedIntegerReturnValueSetsDifferentValues)
 {
   unsigned int expected_value = 1;
   unsigned int another_expected_value = 2;
@@ -241,7 +241,7 @@ TEST(MockReturnValue, UnsignedIntegerReturnValueSetsDifferentValues)
   );
 }
 
-TEST(MockReturnValue, UnsignedIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(ActualCall, UnsignedIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   unsigned int ret_value = 1;
   unsigned int another_ret_value = 2;
@@ -279,7 +279,7 @@ TEST(MockReturnValue, UnsignedIntegerReturnValueSetsDifferentValuesWhileParamete
   );
 }
 
-TEST(MockReturnValue, WhenADoubleReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenADoubleReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   double default_return_value = 10.7;
   double expected_return_value = default_return_value + 1.3;
@@ -299,7 +299,7 @@ TEST(MockReturnValue, WhenADoubleReturnValueIsExpectedAndAlsoThereIsADefaultShou
   );
 }
 
-TEST(MockReturnValue, WhenNoDoubleReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoDoubleReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   double default_return_value = 7.7;
   mock().expect_one_call("foo");
@@ -317,7 +317,7 @@ TEST(MockReturnValue, WhenNoDoubleReturnValueIsExpectedButThereIsADefaultShouldl
   );
 }
 
-TEST(MockReturnValue, WhenAUnsignedIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenAUnsignedIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   unsigned int default_return_value = 10;
   unsigned int expected_return_value = default_return_value + 1;
@@ -334,7 +334,7 @@ TEST(MockReturnValue, WhenAUnsignedIntegerReturnValueIsExpectedAndAlsoThereIsADe
   );
 }
 
-TEST(MockReturnValue, WhenNoUnsignedIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoUnsignedIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   unsigned int default_return_value = 10;
   mock().expect_one_call("foo");
@@ -350,7 +350,7 @@ TEST(MockReturnValue, WhenNoUnsignedIntegerReturnValueIsExpectedButThereIsADefau
   );
 }
 
-TEST(MockReturnValue, WhenAUnsignedLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenAUnsignedLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   unsigned long int default_return_value = 121487;
   unsigned long int expected_return_value = default_return_value + 1;
@@ -367,7 +367,7 @@ TEST(MockReturnValue, WhenAUnsignedLongIntegerReturnValueIsExpectedAndAlsoThereI
   );
 }
 
-TEST(MockReturnValue, WhenNoUnsignedLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoUnsignedLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   unsigned long int default_return_value = 7710144;
   mock().expect_one_call("foo");
@@ -383,7 +383,7 @@ TEST(MockReturnValue, WhenNoUnsignedLongIntegerReturnValueIsExpectedButThereIsAD
   );
 }
 
-TEST(MockReturnValue, WhenALongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenALongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   long int default_return_value = 748797;
   long int expected_return_value = default_return_value + 1;
@@ -400,7 +400,7 @@ TEST(MockReturnValue, WhenALongIntegerReturnValueIsExpectedAndAlsoThereIsADefaul
   );
 }
 
-TEST(MockReturnValue, WhenNoLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   long int default_return_value = 123659;
   mock().expect_one_call("foo");
@@ -416,7 +416,7 @@ TEST(MockReturnValue, WhenNoLongIntegerReturnValueIsExpectedButThereIsADefaultSh
   );
 }
 
-TEST(MockReturnValue, WhenAUnsignedLongLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenAUnsignedLongLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   unsigned long long int default_return_value = 2ULL;
   unsigned long long int expected_return_value = default_return_value - 1;
@@ -433,7 +433,7 @@ TEST(MockReturnValue, WhenAUnsignedLongLongIntegerReturnValueIsExpectedAndAlsoTh
   );
 }
 
-TEST(MockReturnValue, WhenNoUnsignedLongLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoUnsignedLongLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   unsigned long long int default_return_value = 2ULL;
   mock().expect_one_call("foo");
@@ -449,7 +449,7 @@ TEST(MockReturnValue, WhenNoUnsignedLongLongIntegerReturnValueIsExpectedButThere
   );
 }
 
-TEST(MockReturnValue, WhenALongLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenALongLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   long long int default_return_value = 2LL;
   long long int expected_return_value = default_return_value - 1;
@@ -466,7 +466,7 @@ TEST(MockReturnValue, WhenALongLongIntegerReturnValueIsExpectedAndAlsoThereIsADe
   );
 }
 
-TEST(MockReturnValue, WhenNoLongLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoLongLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   long long int default_return_value = 2LL;
   mock().expect_one_call("foo");
@@ -482,7 +482,7 @@ TEST(MockReturnValue, WhenNoLongLongIntegerReturnValueIsExpectedButThereIsADefau
   );
 }
 
-TEST(MockReturnValue, WhenABooleanReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenABooleanReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   bool default_return_value = true;
   bool expected_return_value = false;
@@ -499,7 +499,7 @@ TEST(MockReturnValue, WhenABooleanReturnValueIsExpectedAndAlsoThereIsADefaultSho
   );
 }
 
-TEST(MockReturnValue, WhenNoBooleanReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoBooleanReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   bool default_return_value = true;
   mock().expect_one_call("foo");
@@ -515,7 +515,7 @@ TEST(MockReturnValue, WhenNoBooleanReturnValueIsExpectedButThereIsADefaultShould
   );
 }
 
-TEST(MockReturnValue, WhenAIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenAIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   int default_return_value = 777;
   int expected_return_value = default_return_value + 1;
@@ -532,7 +532,7 @@ TEST(MockReturnValue, WhenAIntegerReturnValueIsExpectedAndAlsoThereIsADefaultSho
   );
 }
 
-TEST(MockReturnValue, WhenNoIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   int default_return_value = 777;
   mock().expect_one_call("foo");
@@ -548,7 +548,7 @@ TEST(MockReturnValue, WhenNoIntegerReturnValueIsExpectedButThereIsADefaultShould
   );
 }
 
-TEST(MockReturnValue, BooleanReturnValue)
+TEST(ActualCall, BooleanReturnValue)
 {
   bool expected_value = true;
   mock().expect_one_call("foo").and_return_value(true);
@@ -561,7 +561,7 @@ TEST(MockReturnValue, BooleanReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<bool>());
 }
 
-TEST(MockReturnValue, BooleanReturnValueSetsDifferentValues)
+TEST(ActualCall, BooleanReturnValueSetsDifferentValues)
 {
   bool expected_value = true;
   bool another_expected_value = false;
@@ -580,7 +580,7 @@ TEST(MockReturnValue, BooleanReturnValueSetsDifferentValues)
   CHECK_EQUAL(another_expected_value, mock().return_value().get_value<bool>());
 }
 
-TEST(MockReturnValue, BooleanReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(ActualCall, BooleanReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   bool ret_value = true;
   bool another_ret_value = false;
@@ -616,7 +616,7 @@ TEST(MockReturnValue, BooleanReturnValueSetsDifferentValuesWhileParametersAreIgn
   CHECK_EQUAL(another_ret_value, mock().return_value().get_value<bool>());
 }
 
-TEST(MockReturnValue, IntegerReturnValue)
+TEST(ActualCall, IntegerReturnValue)
 {
   int expected_value = 1;
   mock().expect_one_call("foo").and_return_value(1);
@@ -629,7 +629,7 @@ TEST(MockReturnValue, IntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<int>());
 }
 
-TEST(MockReturnValue, IntegerReturnValueSetsDifferentValues)
+TEST(ActualCall, IntegerReturnValueSetsDifferentValues)
 {
   int expected_value = 1;
   int another_expected_value = -1;
@@ -648,7 +648,7 @@ TEST(MockReturnValue, IntegerReturnValueSetsDifferentValues)
   CHECK_EQUAL(another_expected_value, mock().return_value().get_value<int>());
 }
 
-TEST(MockReturnValue, IntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(ActualCall, IntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   int ret_value = 1;
   int another_ret_value = -1;
@@ -684,7 +684,7 @@ TEST(MockReturnValue, IntegerReturnValueSetsDifferentValuesWhileParametersAreIgn
   CHECK_EQUAL(another_ret_value, mock().return_value().get_value<int>());
 }
 
-TEST(MockReturnValue, LongIntegerReturnValue)
+TEST(ActualCall, LongIntegerReturnValue)
 {
   long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -696,7 +696,7 @@ TEST(MockReturnValue, LongIntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<long int>());
 }
 
-TEST(MockReturnValue, LongIntegerReturnValueSetsDifferentValues)
+TEST(ActualCall, LongIntegerReturnValueSetsDifferentValues)
 {
   long int expected_value = 1;
   long int another_expected_value = 2;
@@ -718,7 +718,7 @@ TEST(MockReturnValue, LongIntegerReturnValueSetsDifferentValues)
   );
 }
 
-TEST(MockReturnValue, LongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(ActualCall, LongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   long int ret_value = 1;
   long int another_ret_value = 2;
@@ -754,7 +754,7 @@ TEST(MockReturnValue, LongIntegerReturnValueSetsDifferentValuesWhileParametersAr
   CHECK_EQUAL(another_ret_value, mock().return_value().get_value<long int>());
 }
 
-TEST(MockReturnValue, UnsignedLongIntegerReturnValue)
+TEST(ActualCall, UnsignedLongIntegerReturnValue)
 {
   unsigned long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -772,7 +772,7 @@ TEST(MockReturnValue, UnsignedLongIntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<unsigned long int>());
 }
 
-TEST(MockReturnValue, UnsignedLongIntegerReturnValueSetsDifferentValues)
+TEST(ActualCall, UnsignedLongIntegerReturnValueSetsDifferentValues)
 {
   unsigned long int expected_value = 1;
   unsigned long int another_expected_value = 2;
@@ -797,7 +797,7 @@ TEST(MockReturnValue, UnsignedLongIntegerReturnValueSetsDifferentValues)
   );
 }
 
-TEST(MockReturnValue, UnsignedLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(ActualCall, UnsignedLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   unsigned long int ret_value = 1;
   unsigned long int another_ret_value = 2;
@@ -835,7 +835,7 @@ TEST(MockReturnValue, UnsignedLongIntegerReturnValueSetsDifferentValuesWhilePara
   );
 }
 
-TEST(MockReturnValue, LongLongIntegerReturnValue)
+TEST(ActualCall, LongLongIntegerReturnValue)
 {
   long long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -851,7 +851,7 @@ TEST(MockReturnValue, LongLongIntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<long long>());
 }
 
-TEST(MockReturnValue, LongLongIntegerReturnValueSetsDifferentValues)
+TEST(ActualCall, LongLongIntegerReturnValueSetsDifferentValues)
 {
   long long int expected_value = 1;
   long long int another_expected_value = 2;
@@ -873,7 +873,7 @@ TEST(MockReturnValue, LongLongIntegerReturnValueSetsDifferentValues)
   );
 }
 
-TEST(MockReturnValue, LongLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(ActualCall, LongLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   long long int ret_value = 1;
   long long int another_ret_value = 2;
@@ -909,7 +909,7 @@ TEST(MockReturnValue, LongLongIntegerReturnValueSetsDifferentValuesWhileParamete
   CHECK_EQUAL(another_ret_value, mock().return_value().get_value<long long>());
 }
 
-TEST(MockReturnValue, UnsignedLongLongIntegerReturnValue)
+TEST(ActualCall, UnsignedLongLongIntegerReturnValue)
 {
   unsigned long long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -927,7 +927,7 @@ TEST(MockReturnValue, UnsignedLongLongIntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<unsigned long long>());
 }
 
-TEST(MockReturnValue, UnsignedLongLongIntegerReturnValueSetsDifferentValues)
+TEST(ActualCall, UnsignedLongLongIntegerReturnValueSetsDifferentValues)
 {
   unsigned long long int expected_value = 1;
   unsigned long long int another_expected_value = 2;
@@ -952,7 +952,7 @@ TEST(MockReturnValue, UnsignedLongLongIntegerReturnValueSetsDifferentValues)
   );
 }
 
-TEST(MockReturnValue, UnsignedLongLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(ActualCall, UnsignedLongLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   unsigned long long int ret_value = 1;
   unsigned long long int another_ret_value = 2;
@@ -990,7 +990,7 @@ TEST(MockReturnValue, UnsignedLongLongIntegerReturnValueSetsDifferentValuesWhile
   );
 }
 
-TEST(MockReturnValue, MatchingReturnValueOnWhileSignature)
+TEST(ActualCall, MatchingReturnValueOnWhileSignature)
 {
   mock().expect_one_call("foo").with_parameter("p1", 1).and_return_value(1);
   mock().expect_one_call("foo").with_parameter("p1", 2).and_return_value(2);
@@ -1031,7 +1031,7 @@ TEST(MockReturnValue, MatchingReturnValueOnWhileSignature)
   );
 }
 
-TEST(MockReturnValue, WhenAStringReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenAStringReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   const char* default_return_value = "default";
   const char* expected_return_value = "expected";
@@ -1048,7 +1048,7 @@ TEST(MockReturnValue, WhenAStringReturnValueIsExpectedAndAlsoThereIsADefaultShou
   );
 }
 
-TEST(MockReturnValue, WhenNoStringReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoStringReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   const char* default_return_value = "default";
   mock().expect_one_call("foo");
@@ -1064,7 +1064,7 @@ TEST(MockReturnValue, WhenNoStringReturnValueIsExpectedButThereIsADefaultShouldl
   );
 }
 
-TEST(MockReturnValue, StringReturnValue)
+TEST(ActualCall, StringReturnValue)
 {
   mock().expect_one_call("foo").and_return_value("hello world");
   mu::tiny::mock::ActualCall& actual_call = mock().actual_call("foo");
@@ -1078,7 +1078,7 @@ TEST(MockReturnValue, StringReturnValue)
   STRCMP_EQUAL("hello world", mock().return_value<const char*>());
 }
 
-TEST(MockReturnValue, DoubleReturnValue)
+TEST(ActualCall, DoubleReturnValue)
 {
   double expected_return_value = 7.8;
   mock().expect_one_call("foo").and_return_value(expected_return_value);
@@ -1097,7 +1097,7 @@ TEST(MockReturnValue, DoubleReturnValue)
   CHECK_APPROX(expected_return_value, mock().return_value<double>(), 0.05);
 }
 
-TEST(MockReturnValue, WhenAConstPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenAConstPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   const void* default_return_value = reinterpret_cast<void*>(0x7778);
   const void* expected_return_value = reinterpret_cast<void*>(0x144010);
@@ -1114,7 +1114,7 @@ TEST(MockReturnValue, WhenAConstPointerReturnValueIsExpectedAndAlsoThereIsADefau
   );
 }
 
-TEST(MockReturnValue, WhenNoConstPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoConstPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   const void* default_return_value = reinterpret_cast<void*>(0x11);
   mock().expect_one_call("foo");
@@ -1130,7 +1130,7 @@ TEST(MockReturnValue, WhenNoConstPointerReturnValueIsExpectedButThereIsADefaultS
   );
 }
 
-TEST(MockReturnValue, WhenAPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenAPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   void* default_return_value = reinterpret_cast<void*>(0x777);
   void* expected_return_value = reinterpret_cast<void*>(0x144000);
@@ -1147,7 +1147,7 @@ TEST(MockReturnValue, WhenAPointerReturnValueIsExpectedAndAlsoThereIsADefaultSho
   );
 }
 
-TEST(MockReturnValue, WhenNoPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   void* default_return_value = reinterpret_cast<void*>(0x10);
   mock().expect_one_call("foo");
@@ -1163,7 +1163,7 @@ TEST(MockReturnValue, WhenNoPointerReturnValueIsExpectedButThereIsADefaultShould
   );
 }
 
-TEST(MockReturnValue, WhenAFunctionPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(ActualCall, WhenAFunctionPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   auto default_return_value = reinterpret_cast<void (*)()>(0x777);
   auto expected_return_value = reinterpret_cast<void (*)()>(0x144000);
@@ -1187,7 +1187,7 @@ TEST(MockReturnValue, WhenAFunctionPointerReturnValueIsExpectedAndAlsoThereIsADe
   );
 }
 
-TEST(MockReturnValue, WhenNoFunctionPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(ActualCall, WhenNoFunctionPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   auto default_return_value = reinterpret_cast<void (*)()>(0x10);
   mock().expect_one_call("foo");
@@ -1210,7 +1210,7 @@ TEST(MockReturnValue, WhenNoFunctionPointerReturnValueIsExpectedButThereIsADefau
   );
 }
 
-TEST(MockReturnValue, PointerReturnValue)
+TEST(ActualCall, PointerReturnValue)
 {
   void* ptr = reinterpret_cast<void*>(0x00107);
   mock().expect_one_call("foo").and_return_value(ptr);
@@ -1221,7 +1221,7 @@ TEST(MockReturnValue, PointerReturnValue)
   CHECK_EQUAL(ptr, mock().return_value<void*>());
 }
 
-TEST(MockReturnValue, ConstPointerReturnValue)
+TEST(ActualCall, ConstPointerReturnValue)
 {
   const void* ptr = reinterpret_cast<const void*>(0x001074);
   mock().expect_one_call("foo").and_return_value(ptr);
@@ -1231,7 +1231,7 @@ TEST(MockReturnValue, ConstPointerReturnValue)
   CHECK_EQUAL(ptr, mock().return_value<const void*>());
 }
 
-TEST(MockReturnValue, FunctionPointerReturnValue)
+TEST(ActualCall, FunctionPointerReturnValue)
 {
   auto ptr = reinterpret_cast<void (*)()>(0x00107);
   mock().expect_one_call("foo").and_return_value(ptr);
@@ -1252,7 +1252,7 @@ TEST(MockReturnValue, FunctionPointerReturnValue)
   );
 }
 
-TEST(MockReturnValue, whenCallingDisabledOrIgnoredActualCallsThenTheyDontReturnPreviousCallsValues)
+TEST(ActualCall, whenCallingDisabledOrIgnoredActualCallsThenTheyDontReturnPreviousCallsValues)
 {
   mock().expect_one_call("boo").ignore_other_parameters().and_return_value(10);
   mock().ignore_other_calls();
@@ -1262,7 +1262,7 @@ TEST(MockReturnValue, whenCallingDisabledOrIgnoredActualCallsThenTheyDontReturnP
   CHECK(!mock().has_return_value());
 }
 
-TEST(MockReturnValue, ignoredActualCallReturnValueOrDefaultReturnsDefault)
+TEST(ActualCall, ignoredActualCallReturnValueOrDefaultReturnsDefault)
 {
   mock().ignore_other_calls();
   auto& ignored = mock().actual_call("func");
