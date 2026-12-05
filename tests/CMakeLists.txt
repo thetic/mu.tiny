@@ -21,16 +21,13 @@ add_executable(mutiny_test
     src/IntMaxEqualFailure.test.cpp
     src/SkippedShell.test.cpp
     src/MockFailureReporter.cpp
-    src/MockHierarchy.test.cpp
     src/NamedValue.test.cpp
     src/NamedValueComparatorsAndCopiersRepository.test.cpp
     src/ExpectedCall.test.cpp
     src/ActualCall.test.cpp
-    src/MockStrictOrder.test.cpp
     src/Support.test.cpp
     src/mock_support.c
     src/SupportPlugin.test.cpp
-    src/MockSupportWithFixture.test.cpp
     src/mock_c.test.cpp
     src/ordered.test.c
     src/OrderedInstaller.test.cpp

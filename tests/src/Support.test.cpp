@@ -1,14 +1,56 @@
 #include "MockFailureReporter.hpp"
 
+#include "mu/tiny/test/TestingFixture.hpp"
+
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 
 using mu::tiny::mock::mock;
 
+namespace {
+bool mutiny_has_crashed;
+
+void crash_method()
+{
+  mutiny_has_crashed = true;
+}
+
+void unexpected_call_test_function(void)
+{
+  mock().actual_call("unexpected");
+}
+
+void check_expected_mock_failure_location_failed_test_method()
+{
+  FailureReporterInstaller reporter;
+  mock().actual_call("unexpected");
+  mu::tiny::String expected = mock_failure_string();
+  clear_mock_failure();
+  mock().actual_call("boo");
+  check_expected_mock_failure_string_location(expected, "file", 1);
+}
+
+void check_no_mock_failure_location_failed_test_method()
+{
+  mock().actual_call("boo");
+  check_no_mock_failure_location("file", 1);
+}
+
+} // namespace
+
 TEST_GROUP(Support)
 {
   FailureReporterInstaller failure_reporter_installer;
+  mu::tiny::test::TestingFixture fixture;
+
+  // The tests that run a nested test through the fixture check how a mock
+  // failure reaches that test, so they need the default reporter, not the
+  // capturing one this group installs for the other tests.
+  void use_default_reporter()
+  {
+    mock().set_mock_failure_standard_reporter(nullptr);
+  }
 
   void teardown() override
   {
@@ -410,4 +452,410 @@ TEST(Support, threeOutputParametersAllCopied)
   CHECK_EQUAL(1, out_a);
   CHECK_EQUAL(2, out_b);
   CHECK_EQUAL(3, out_c);
+}
+
+TEST(Support, getMockSupportScope)
+{
+  auto* mock1 = mock().get_mock_support_scope("name");
+  auto* mock2 = mock().get_mock_support_scope("differentName");
+
+  CHECK(!mock().has_data("name"));
+  CHECK(mock1 != mock2);
+  CHECK_EQUAL(mock1, mock().get_mock_support_scope("name"));
+  CHECK(mock1 != &mock());
+}
+
+TEST(Support, usingTwoMockSupportsByName)
+{
+  mock("first").expect_one_call("boo");
+
+  CHECK(!mock("other").expected_calls_left());
+  CHECK(mock("first").expected_calls_left());
+
+  mock("first").clear();
+}
+
+TEST(Support, EnableDisableWorkHierarchically)
+{
+  mock("first");
+
+  mock().disable();
+  mock("first").expect_one_call("boo");
+  CHECK(!mock("first").expected_calls_left());
+
+  mock().enable();
+  mock("first").expect_one_call("boo");
+  CHECK(mock("first").expected_calls_left());
+
+  mock("first").clear();
+}
+
+TEST(Support, EnableDisableWorkHierarchicallyWhenSupportIsDynamicallyCreated)
+{
+  mock().disable();
+  mock("first").expect_one_call("boo");
+  CHECK(!mock("first").expected_calls_left());
+
+  mock().enable();
+  mock("second").expect_one_call("boo");
+  CHECK(mock("second").expected_calls_left());
+
+  mock().clear();
+}
+
+TEST(Support, ExpectedCallsLeftWorksHierarchically)
+{
+  mock("first").expect_one_call("foobar");
+  CHECK(mock().expected_calls_left());
+
+  mock().clear();
+}
+
+TEST(Support, checkExpectationsWorksHierarchically)
+{
+
+  mock("first").expect_one_call("foobar");
+  mock("second").expect_one_call("helloworld");
+
+  mock().check_expectations();
+  STRCMP_CONTAINS("first::foobar", mock_failure_string().c_str());
+  clear_mock_failure();
+}
+
+TEST(Support, ignoreOtherCallsWorksHierarchically)
+{
+  mock("first");
+  mock().ignore_other_calls();
+  mock("first").actual_call("boo");
+
+  mock().check_expectations();
+}
+
+TEST(Support, ignoreOtherCallsWorksHierarchicallyWhenDynamicallyCreated)
+{
+  mock().ignore_other_calls();
+  mock("first").actual_call("boo");
+
+  mock().check_expectations();
+}
+
+TEST(Support, checkExpectationsWorksHierarchicallyForLastCallNotFinished)
+{
+
+  mock("first").expect_one_call("foobar").with_parameter("boo", 1);
+  mock("first").actual_call("foobar");
+
+  mock().check_expectations();
+  STRCMP_CONTAINS("first::foobar", mock_failure_string().c_str());
+  clear_mock_failure();
+}
+
+TEST(Support, reporterIsInheritedInHierarchicalMocks)
+{
+
+  mock("differentScope").actual_call("foobar");
+
+  STRCMP_CONTAINS("differentScope::foobar", mock_failure_string().c_str());
+  clear_mock_failure();
+}
+
+TEST(Support, ignoredExpectedCallSetupMethodsReturnSelf)
+{
+  mock().disable();
+  auto& ignored = mock().expect_one_call("func");
+  CHECK_EQUAL(&ignored, &ignored.with_name("func"));
+  CHECK_EQUAL(&ignored, &ignored.with_call_order(1));
+  CHECK_EQUAL(&ignored, &ignored.with_call_order(1, 2));
+  CHECK_EQUAL(&ignored, &ignored.on_object(static_cast<void*>(nullptr)));
+}
+
+TEST(Support, ignoredExpectedCallParameterMethodsReturnSelf)
+{
+  mock().disable();
+  auto& ignored = mock().expect_one_call("func");
+  CHECK_EQUAL(&ignored, &ignored.with_parameter("b", true));
+  CHECK_EQUAL(&ignored, &ignored.with_parameter("i", 1));
+  CHECK_EQUAL(&ignored, &ignored.with_parameter("u", 1U));
+  CHECK_EQUAL(&ignored, &ignored.with_parameter("l", 1L));
+  CHECK_EQUAL(&ignored, &ignored.with_parameter("ul", 1UL));
+  CHECK_EQUAL(&ignored, &ignored.with_parameter("ll", 1LL));
+  CHECK_EQUAL(&ignored, &ignored.with_parameter("ull", 1ULL));
+  CHECK_EQUAL(&ignored, &ignored.with_parameter("d", 1.0));
+  CHECK_EQUAL(&ignored, &ignored.with_parameter("d_tol", 2.1, 0.3));
+  CHECK_EQUAL(&ignored, &ignored.with_parameter("s", "hello"));
+  CHECK_EQUAL(
+      &ignored, &ignored.with_parameter("p", static_cast<void*>(nullptr))
+  );
+  CHECK_EQUAL(
+      &ignored, &ignored.with_parameter("cp", static_cast<const void*>(nullptr))
+  );
+  CHECK_EQUAL(
+      &ignored, &ignored.with_parameter("fp", static_cast<void (*)()>(nullptr))
+  );
+  CHECK_EQUAL(
+      &ignored,
+      &ignored.with_parameter(
+          "mb", static_cast<const unsigned char*>(nullptr), 0
+      )
+  );
+  CHECK_EQUAL(&ignored, &ignored.with_unmodified_output_parameter("unmod"));
+  CHECK_EQUAL(&ignored, &ignored.ignore_other_parameters());
+}
+
+TEST(Support, ignoredExpectedCallAndReturnValueOverloadsReturnSelf)
+{
+  mock().disable();
+  auto& ignored = mock().expect_one_call("func");
+  CHECK_EQUAL(&ignored, &ignored.and_return_value(true));
+  CHECK_EQUAL(&ignored, &ignored.and_return_value(1));
+  CHECK_EQUAL(&ignored, &ignored.and_return_value(1U));
+  CHECK_EQUAL(&ignored, &ignored.and_return_value(1L));
+  CHECK_EQUAL(&ignored, &ignored.and_return_value(1UL));
+  CHECK_EQUAL(&ignored, &ignored.and_return_value(1LL));
+  CHECK_EQUAL(&ignored, &ignored.and_return_value(1ULL));
+  CHECK_EQUAL(&ignored, &ignored.and_return_value(1.0));
+  CHECK_EQUAL(&ignored, &ignored.and_return_value("boo"));
+  CHECK_EQUAL(&ignored, &ignored.and_return_value(static_cast<void*>(nullptr)));
+  CHECK_EQUAL(
+      &ignored, &ignored.and_return_value(static_cast<const void*>(nullptr))
+  );
+  CHECK_EQUAL(
+      &ignored, &ignored.and_return_value(static_cast<void (*)()>(nullptr))
+  );
+}
+
+TEST(Support, OrderObserved)
+{
+  mock().strict_order();
+
+  mock().expect_one_call("foo1");
+  mock().expect_one_call("foo2");
+  mock().actual_call("foo1");
+  mock().actual_call("foo2");
+
+  mock().check_expectations();
+}
+
+TEST(Support, someOrderObserved)
+{
+  mock().expect_one_call("foo3").with_call_order(3);
+  mock().expect_one_call("foo1");
+  mock().expect_one_call("foo2");
+  mock().actual_call("foo2");
+  mock().actual_call("foo1");
+  mock().actual_call("foo3");
+
+  mock().check_expectations();
+}
+
+TEST(Support, orderViolated)
+{
+  mock().strict_order();
+
+  mock().expect_one_call("foo1");
+  mock().expect_one_call("foo1");
+  mock().expect_one_call("foo2");
+  mock().actual_call("foo1");
+  mock().actual_call("foo2");
+  mock().actual_call("foo1");
+
+  mock().check_expectations();
+  STRCMP_CONTAINS("foo", mock_failure_string().c_str());
+  clear_mock_failure();
+}
+
+TEST(Support, orderViolatedWorksHierarchically)
+{
+  mock().strict_order();
+  mock("bla").strict_order();
+
+  mock("bla").expect_one_call("foo1");
+  mock("foo").expect_one_call("foo1");
+  mock("foo").expect_one_call("foo2");
+
+  mock("bla").actual_call("foo1");
+  mock("foo").actual_call("foo2");
+  mock("foo").actual_call("foo1");
+
+  mock().check_expectations();
+  STRCMP_CONTAINS("foo::foo", mock_failure_string().c_str());
+  clear_mock_failure();
+}
+
+TEST(Support, orderViolatedWorksWithExtraUnexpectedCall)
+{
+  mock().strict_order();
+  mock("bla").strict_order();
+  mock().ignore_other_calls();
+
+  mock("bla").expect_one_call("foo1");
+  mock("foo").expect_one_call("foo1");
+  mock("foo").expect_one_call("foo2");
+
+  mock("bla").actual_call("foo1");
+  mock("foo").actual_call("foo2");
+  mock("foo").actual_call("unexpected1");
+  mock("foo").actual_call("foo1");
+  mock("foo").actual_call("unexpected2");
+
+  mock().check_expectations();
+  STRCMP_CONTAINS("foo::foo", mock_failure_string().c_str());
+  clear_mock_failure();
+}
+
+TEST(Support, orderViolatedWithinAScope)
+{
+  mock().strict_order();
+
+  mock("scope").expect_one_call("foo1");
+  mock("scope").expect_one_call("foo2");
+  mock("scope").actual_call("foo2");
+  mock("scope").actual_call("foo1");
+
+  mock().check_expectations();
+  STRCMP_CONTAINS("scope::foo", mock_failure_string().c_str());
+  clear_mock_failure();
+}
+
+TEST(Support, orderNotViolatedAcrossScopes)
+{
+  mock("mock1").strict_order();
+  mock("mock2").strict_order();
+
+  mock("mock1").expect_one_call("foo1");
+  mock("mock2").expect_one_call("foo2");
+  mock("mock1").actual_call("foo1");
+  mock("mock2").actual_call("foo2");
+
+  mock("mock1").check_expectations();
+  mock("mock2").check_expectations();
+}
+
+TEST(Support, orderViolatedAcrossScopes)
+{
+  mock("mock1").strict_order();
+  mock("mock2").strict_order();
+
+  mock("mock1").expect_one_call("foo1");
+  mock("mock2").expect_one_call("foo2");
+  mock("mock2").actual_call("foo2");
+  mock("mock1").actual_call("foo1");
+
+  mock("mock1").check_expectations();
+  mock("mock2").check_expectations();
+}
+
+TEST(Support, orderUsingNCalls)
+{
+  mock().strict_order();
+
+  mock().expect_one_call("foo1");
+  mock().expect_n_calls(2, "foo2");
+  mock().expect_one_call("foo1");
+  mock().expect_n_calls(3, "foo2");
+
+  mock().actual_call("foo1");
+  mock().actual_call("foo2");
+  mock().actual_call("foo2");
+  mock().actual_call("foo1");
+  mock().actual_call("foo2");
+  mock().actual_call("foo2");
+  mock().actual_call("foo2");
+
+  mock().check_expectations();
+}
+
+TEST(Support, CHECK_EXPECTED_MOCK_FAILURE_LOCATION_failed)
+{
+  mock().set_mock_failure_standard_reporter(
+      FailureReporterForTest::get_reporter()
+  );
+  fixture.set_test_function(
+      check_expected_mock_failure_location_failed_test_method
+  );
+  fixture.run_all_tests();
+  fixture.assert_print_contains("MockFailures are different.");
+  fixture.assert_print_contains("Expected Failure:");
+  fixture.assert_print_contains(
+      "Mock Failure: Unexpected call to function: unexpected"
+  );
+  fixture.assert_print_contains("Actual Failure:");
+  fixture.assert_print_contains(
+      "Mock Failure: Unexpected call to function: boo"
+  );
+}
+
+TEST(Support, CHECK_NO_MOCK_FAILURE_LOCATION_failed)
+{
+  mock().set_mock_failure_standard_reporter(
+      FailureReporterForTest::get_reporter()
+  );
+  fixture.set_test_function(check_no_mock_failure_location_failed_test_method);
+  fixture.run_all_tests();
+  fixture.assert_print_contains("Unexpected mock failure:");
+  fixture.assert_print_contains(
+      "Mock Failure: Unexpected call to function: boo"
+  );
+}
+
+TEST(Support, shouldCrashOnFailure)
+{
+  use_default_reporter();
+  mutiny_has_crashed = false;
+  mock().crash_on_failure(true);
+  mu::tiny::test::Shell::set_crash_method(crash_method);
+  fixture.set_test_function(unexpected_call_test_function);
+
+  fixture.run_all_tests();
+
+  CHECK(mutiny_has_crashed);
+
+  mock().crash_on_failure(false);
+  mu::tiny::test::Shell::reset_crash_method();
+}
+
+TEST(Support, ShouldNotCrashOnFailureAfterCrashMethodWasReset)
+{
+  use_default_reporter();
+  mutiny_has_crashed = false;
+  mu::tiny::test::Shell::set_crash_method(crash_method);
+  fixture.set_test_function(unexpected_call_test_function);
+  mu::tiny::test::Shell::reset_crash_method();
+
+  fixture.run_all_tests();
+
+  fixture.assert_print_contains("Unexpected call to function: unexpected");
+  CHECK(!mutiny_has_crashed);
+}
+
+TEST(Support, shouldCrashOnFailureWithMutinySetting)
+{
+  use_default_reporter();
+  mutiny_has_crashed = false;
+  mu::tiny::test::Shell::set_crash_on_fail();
+  mu::tiny::test::Shell::set_crash_method(crash_method);
+  fixture.set_test_function(unexpected_call_test_function);
+
+  fixture.run_all_tests();
+
+  CHECK(mutiny_has_crashed);
+
+  mu::tiny::test::Shell::restore_default_test_terminator();
+  mu::tiny::test::Shell::reset_crash_method();
+}
+
+TEST(Support, failedMockShouldFailAgainWhenRepeated)
+{
+  use_default_reporter();
+  fixture.set_test_function(unexpected_call_test_function);
+  int repeat_count = 2;
+  while (repeat_count-- != 0) {
+    fixture.run_all_tests();
+    fixture.assert_print_contains("Unexpected call to function: unexpected");
+    fixture.assert_print_contains(
+        "Errors (1 failures, 1 tests, 1 ran, 0 checks, "
+        "0 skipped, 0 filtered out"
+    );
+    fixture.flush_output_and_reset_result();
+  }
 }
