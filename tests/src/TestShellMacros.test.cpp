@@ -1,6 +1,5 @@
 #include "mu/tiny/test/TestingFixture.hpp"
 
-#include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
