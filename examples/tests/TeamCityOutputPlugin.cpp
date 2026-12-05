@@ -16,19 +16,19 @@ void TeamCityTestOutput::print_current_test_started(
     print_escaped(test.get_name());
     print("']\n");
   }
-  currtest_ = &test;
+  curr_test_ = test.get_name();
 }
 
 void TeamCityTestOutput::print_current_test_ended(
     const mu::tiny::test::Result& res
 )
 {
-  if (currtest_ == nullptr) {
+  if (curr_test_.empty()) {
     return;
   }
 
   print("##teamcity[testFinished name='");
-  print_escaped(currtest_->get_name());
+  print_escaped(curr_test_.c_str());
   print("' duration='");
   print(
       mu::tiny::string_from(res.get_current_test_total_execution_time()).c_str()

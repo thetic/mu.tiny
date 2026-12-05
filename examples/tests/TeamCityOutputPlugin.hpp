@@ -21,7 +21,7 @@ public:
 
 private:
   void print_escaped(const char* s);
-  const mu::tiny::test::Shell* currtest_{ nullptr };
+  mu::tiny::String curr_test_;
   mu::tiny::String curr_group_;
 };
 

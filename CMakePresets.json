@@ -54,7 +54,6 @@
       "name": "iwyu",
       "inherits": ["Clang"],
       "cacheVariables": {
-        "MUTINY_EXAMPLES": false,
         "CMAKE_CXX_INCLUDE_WHAT_YOU_USE": "include-what-you-use;-Xiwyu;--error;-Xiwyu;--use_c_headers;-Xiwyu;--check_also=${sourceDir}/src/mu/*;-Xiwyu;--check_also=${sourceDir}/tests/src/*.hpp",
         "CMAKE_C_INCLUDE_WHAT_YOU_USE": "include-what-you-use;-Xiwyu;--error;-Xiwyu;--use_c_headers;-Xiwyu;--check_also=${sourceDir}/src/mu/*;-Xiwyu;--check_also=${sourceDir}/tests/src/*.hpp"
       }
