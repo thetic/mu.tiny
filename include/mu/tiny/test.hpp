@@ -18,6 +18,8 @@
 #include "mu/tiny/test/GroupLocation.hpp"     // IWYU pragma: export
 #include "mu/tiny/test/Installer.hpp"         // IWYU pragma: export
 #include "mu/tiny/test/Ordered.hpp"           // IWYU pragma: export
+#include "mu/tiny/test/OrderedInstaller.hpp"  // IWYU pragma: export
+#include "mu/tiny/test/OrderedShell.hpp"      // IWYU pragma: export
 #include "mu/tiny/test/Plugin.hpp"            // IWYU pragma: export
 #include "mu/tiny/test/Result.hpp"            // IWYU pragma: export
 #include "mu/tiny/test/SetPointerPlugin.hpp"  // IWYU pragma: export

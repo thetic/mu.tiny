@@ -102,7 +102,8 @@ target_sources(mutiny
         src/test/NullPlugin.cpp
         src/test/TapOutput.cpp
         src/test/TapOutputPlugin.cpp
-        src/test/Ordered.cpp
+        src/test/OrderedInstaller.cpp
+        src/test/OrderedShell.cpp
         src/test/Output.cpp
         src/test/Plugin.cpp
         src/test/Registry.cpp
@@ -175,6 +176,8 @@ target_sources(mutiny
             include/mu/tiny/test/Installer.hpp
             include/mu/tiny/test/JUnitOutputPlugin.hpp
             include/mu/tiny/test/Ordered.hpp
+            include/mu/tiny/test/OrderedInstaller.hpp
+            include/mu/tiny/test/OrderedShell.hpp
             include/mu/tiny/test/TapOutputPlugin.hpp
             include/mu/tiny/test/Output.hpp
             include/mu/tiny/test/Plugin.hpp
