@@ -6,8 +6,8 @@
  * TEST_PROPERTY. Included transitively by @ref mu/tiny/test.hpp.
  */
 
-#ifndef INCLUDED_MU_TINY_TEST_TESTMACROS_HPP
-#define INCLUDED_MU_TINY_TEST_TESTMACROS_HPP
+#ifndef INCLUDED_MU_TINY_TEST_TEST_MACROS_HPP
+#define INCLUDED_MU_TINY_TEST_TEST_MACROS_HPP
 
 #include "mu/tiny/test/ExpectFailShell.hpp" // IWYU pragma: export
 #include "mu/tiny/test/GroupLocation.hpp"   // IWYU pragma: export

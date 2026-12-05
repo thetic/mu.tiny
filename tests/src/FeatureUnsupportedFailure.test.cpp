@@ -1,6 +1,6 @@
 #include "mu/tiny/test/FeatureUnsupportedFailure.hpp"
 
-#include "FailureTest.hpp"
+#include "failure_test.hpp"
 
 #include "mu/tiny/test.hpp"
 

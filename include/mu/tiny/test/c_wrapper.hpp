@@ -10,10 +10,10 @@
  * @see TEST_C_WRAPPER
  */
 
-#ifndef INCLUDED_MU_TINY_TEST_CWRAPPER_HPP
-#define INCLUDED_MU_TINY_TEST_CWRAPPER_HPP
+#ifndef INCLUDED_MU_TINY_TEST_C_WRAPPER_HPP
+#define INCLUDED_MU_TINY_TEST_C_WRAPPER_HPP
 
-#include "mu/tiny/test/TestMacros.hpp" // IWYU pragma: export
+#include "mu/tiny/test/test_macros.hpp" // IWYU pragma: export
 
 /**
  * @brief Declare a test group that bridges C setup/teardown functions.

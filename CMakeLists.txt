@@ -153,10 +153,10 @@ target_sources(mutiny
             include/mu/tiny/StringView.hpp
             include/mu/tiny/test.h
             include/mu/tiny/test.hpp
+            include/mu/tiny/test/c_wrapper.hpp
             include/mu/tiny/test/CommandLineArguments.hpp
             include/mu/tiny/test/CommandLineRunner.hpp
             include/mu/tiny/test/ConsoleOutput.hpp
-            include/mu/tiny/test/CWrapper.hpp
             include/mu/tiny/test/ExecFunction.hpp
             include/mu/tiny/test/ExpectFailShell.hpp
             include/mu/tiny/test/Failure.hpp
@@ -179,7 +179,7 @@ target_sources(mutiny
             include/mu/tiny/test/SkippedShell.hpp
             include/mu/tiny/test/Installer.hpp
             include/mu/tiny/test/JUnitOutputPlugin.hpp
-            include/mu/tiny/test/Ordered.hpp
+            include/mu/tiny/test/ordered.hpp
             include/mu/tiny/test/OrderedInstaller.hpp
             include/mu/tiny/test/OrderedShell.hpp
             include/mu/tiny/test/TapOutputPlugin.hpp
@@ -193,7 +193,7 @@ target_sources(mutiny
             include/mu/tiny/test/StringBufferOutput.hpp
             include/mu/tiny/test/Terminator.hpp
             include/mu/tiny/test/Test.hpp
-            include/mu/tiny/test/TestMacros.hpp
+            include/mu/tiny/test/test_macros.hpp
             include/mu/tiny/test/TestingFixture.hpp
             include/mu/tiny/features.hpp
             include/mu/tiny/time.hpp
