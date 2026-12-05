@@ -1,11 +1,15 @@
 #include "MockFailureReporter.hpp"
 
+#include "mu/tiny/StringView.hpp"
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 
-using mu::tiny::mock::mock;
+#include <stdint.h>
 
-TEST_GROUP(MockParameter)
+using mu::tiny::mock::mock;
+using mu::tiny::mock::NamedValue;
+
+TEST_GROUP(ExpectedCall)
 {
   void teardown() override
   {
@@ -14,7 +18,7 @@ TEST_GROUP(MockParameter)
   }
 };
 
-TEST(MockParameter, expectOneBooleanParameterAndValue)
+TEST(ExpectedCall, expectOneBooleanParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter("parameter", true);
   mock().actual_call("foo").with_parameter("parameter", true);
@@ -22,7 +26,7 @@ TEST(MockParameter, expectOneBooleanParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectOneUnsignedIntegerParameterAndValue)
+TEST(ExpectedCall, expectOneUnsignedIntegerParameterAndValue)
 {
   unsigned int value = 14400;
   mock().expect_one_call("foo").with_parameter("parameter", value);
@@ -31,7 +35,7 @@ TEST(MockParameter, expectOneUnsignedIntegerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectOneIntegerParameterAndValue)
+TEST(ExpectedCall, expectOneIntegerParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 10);
   mock().actual_call("foo").with_parameter("parameter", 10);
@@ -39,7 +43,7 @@ TEST(MockParameter, expectOneIntegerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectOneUnsignedLongLongIntegerParameterAndValue)
+TEST(ExpectedCall, expectOneUnsignedLongLongIntegerParameterAndValue)
 {
   unsigned long long value = 0xFFFFAAAAFFFFAAAAULL;
   mock().expect_one_call("foo").with_parameter("parameter", value);
@@ -48,7 +52,7 @@ TEST(MockParameter, expectOneUnsignedLongLongIntegerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectOneLongLongIntegerParameterAndValue)
+TEST(ExpectedCall, expectOneLongLongIntegerParameterAndValue)
 {
   long long value = 0x7FFFAAAAFFFFAAAAULL;
 
@@ -58,7 +62,7 @@ TEST(MockParameter, expectOneLongLongIntegerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesIntAndLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesIntAndLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1);
   mock().actual_call("foo").with_parameter("parameter", 1L);
@@ -69,7 +73,7 @@ TEST(MockParameter, mismatchedIntegerTypesIntAndLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesIntAndUnsignedAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesIntAndUnsignedAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1);
   mock().actual_call("foo").with_parameter("parameter", 1U);
@@ -80,7 +84,7 @@ TEST(MockParameter, mismatchedIntegerTypesIntAndUnsignedAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesIntAndUnsignedLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesIntAndUnsignedLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1);
   mock().actual_call("foo").with_parameter("parameter", 1UL);
@@ -91,7 +95,7 @@ TEST(MockParameter, mismatchedIntegerTypesIntAndUnsignedLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesUnsignedAndLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesUnsignedAndLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1U);
   mock().actual_call("foo").with_parameter("parameter", 1L);
@@ -102,7 +106,7 @@ TEST(MockParameter, mismatchedIntegerTypesUnsignedAndLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesUnsignedAndUnsignedLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesUnsignedAndUnsignedLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1U);
   mock().actual_call("foo").with_parameter("parameter", 1UL);
@@ -113,7 +117,7 @@ TEST(MockParameter, mismatchedIntegerTypesUnsignedAndUnsignedLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesLongAndUnsignedLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesLongAndUnsignedLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1L);
   mock().actual_call("foo").with_parameter("parameter", 1UL);
@@ -124,7 +128,7 @@ TEST(MockParameter, mismatchedIntegerTypesLongAndUnsignedLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesIntAndLongLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesIntAndLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1);
   mock().actual_call("foo").with_parameter("parameter", 1LL);
@@ -135,7 +139,7 @@ TEST(MockParameter, mismatchedIntegerTypesIntAndLongLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesIntAndUnsignedLongLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesIntAndUnsignedLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1);
   mock().actual_call("foo").with_parameter("parameter", 1ULL);
@@ -146,7 +150,7 @@ TEST(MockParameter, mismatchedIntegerTypesIntAndUnsignedLongLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesUnsignedAndLongLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesUnsignedAndLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1U);
   mock().actual_call("foo").with_parameter("parameter", 1LL);
@@ -157,7 +161,7 @@ TEST(MockParameter, mismatchedIntegerTypesUnsignedAndLongLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesUnsignedAndUnsignedLongLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesUnsignedAndUnsignedLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1U);
   mock().actual_call("foo").with_parameter("parameter", 1ULL);
@@ -168,7 +172,7 @@ TEST(MockParameter, mismatchedIntegerTypesUnsignedAndUnsignedLongLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesUnsignedLongAndUnsignedLongLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesUnsignedLongAndUnsignedLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1UL);
   mock().actual_call("foo").with_parameter("parameter", 1ULL);
@@ -179,7 +183,7 @@ TEST(MockParameter, mismatchedIntegerTypesUnsignedLongAndUnsignedLongLongAreAllo
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesLongAndLongLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesLongAndLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1L);
   mock().actual_call("foo").with_parameter("parameter", 1LL);
@@ -190,7 +194,7 @@ TEST(MockParameter, mismatchedIntegerTypesLongAndLongLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesLongAndUnsignedLongLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesLongAndUnsignedLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1L);
   mock().actual_call("foo").with_parameter("parameter", 1ULL);
@@ -201,7 +205,7 @@ TEST(MockParameter, mismatchedIntegerTypesLongAndUnsignedLongLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesUnsignedLongAndLongLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesUnsignedLongAndLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1UL);
   mock().actual_call("foo").with_parameter("parameter", 1LL);
@@ -212,7 +216,7 @@ TEST(MockParameter, mismatchedIntegerTypesUnsignedLongAndLongLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, mismatchedIntegerTypesLongLongAndUnsignedLongLongAreAllowed)
+TEST(ExpectedCall, mismatchedIntegerTypesLongLongAndUnsignedLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1LL);
   mock().actual_call("foo").with_parameter("parameter", 1ULL);
@@ -223,7 +227,7 @@ TEST(MockParameter, mismatchedIntegerTypesLongLongAndUnsignedLongLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(MockParameter, longAndUnsignedLongWithSameBitRepresentationShouldNotBeTreatedAsEqual)
+TEST(ExpectedCall, longAndUnsignedLongWithSameBitRepresentationShouldNotBeTreatedAsEqual)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -235,7 +239,7 @@ TEST(MockParameter, longAndUnsignedLongWithSameBitRepresentationShouldNotBeTreat
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, unsignedLongAndLongWithSameBitRepresentationShouldnotBeTreatedAsEqual)
+TEST(ExpectedCall, unsignedLongAndLongWithSameBitRepresentationShouldnotBeTreatedAsEqual)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -247,7 +251,7 @@ TEST(MockParameter, unsignedLongAndLongWithSameBitRepresentationShouldnotBeTreat
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, expectOneDoubleParameterAndValue)
+TEST(ExpectedCall, expectOneDoubleParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1.0);
   mock().actual_call("foo").with_parameter("parameter", 1.0);
@@ -255,7 +259,7 @@ TEST(MockParameter, expectOneDoubleParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectOneDoubleParameterAndValueAndTolerance)
+TEST(ExpectedCall, expectOneDoubleParameterAndValueAndTolerance)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 100.0, 5.0);
   mock().actual_call("foo").with_parameter("parameter", 96.0);
@@ -263,7 +267,7 @@ TEST(MockParameter, expectOneDoubleParameterAndValueAndTolerance)
   mock().check_expectations();
 }
 
-TEST(MockParameter, doubleParameterNotEqualIfOutsideTolerance)
+TEST(ExpectedCall, doubleParameterNotEqualIfOutsideTolerance)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -273,7 +277,7 @@ TEST(MockParameter, doubleParameterNotEqualIfOutsideTolerance)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, expectOneStringParameterAndValue)
+TEST(ExpectedCall, expectOneStringParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter("parameter", "string");
   mock().actual_call("foo").with_parameter("parameter", "string");
@@ -281,7 +285,7 @@ TEST(MockParameter, expectOneStringParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectOnePointerParameterAndValue)
+TEST(ExpectedCall, expectOnePointerParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter(
       "parameter", reinterpret_cast<void*>(0x01)
@@ -293,7 +297,7 @@ TEST(MockParameter, expectOnePointerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectOneConstPointerParameterAndValue)
+TEST(ExpectedCall, expectOneConstPointerParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter(
       "parameter", reinterpret_cast<const void*>(0x01)
@@ -305,7 +309,7 @@ TEST(MockParameter, expectOneConstPointerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectOneFunctionPointerParameterAndValue)
+TEST(ExpectedCall, expectOneFunctionPointerParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter(
       "parameter", reinterpret_cast<void (*)()>(0x01)
@@ -317,7 +321,7 @@ TEST(MockParameter, expectOneFunctionPointerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectOneMemBufferParameterAndValue)
+TEST(ExpectedCall, expectOneMemBufferParameterAndValue)
 {
   unsigned char mem_buffer1[] = { 0x12, 0x15, 0xFF };
   unsigned char mem_buffer2[] = { 0x12, 0x15, 0xFF };
@@ -331,7 +335,7 @@ TEST(MockParameter, expectOneMemBufferParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectOneMemBufferParameterAndValueFailsDueToContents)
+TEST(ExpectedCall, expectOneMemBufferParameterAndValueFailsDueToContents)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -348,7 +352,7 @@ TEST(MockParameter, expectOneMemBufferParameterAndValueFailsDueToContents)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, expectOneMemBufferParameterAndValueFailsDueToSize)
+TEST(ExpectedCall, expectOneMemBufferParameterAndValueFailsDueToSize)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -365,7 +369,7 @@ TEST(MockParameter, expectOneMemBufferParameterAndValueFailsDueToSize)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, expectOneStringParameterAndValueFails)
+TEST(ExpectedCall, expectOneStringParameterAndValueFails)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -375,7 +379,7 @@ TEST(MockParameter, expectOneStringParameterAndValueFails)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, expectOneUnsignedIntegerParameterAndFailsDueToParameterName)
+TEST(ExpectedCall, expectOneUnsignedIntegerParameterAndFailsDueToParameterName)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -387,7 +391,7 @@ TEST(MockParameter, expectOneUnsignedIntegerParameterAndFailsDueToParameterName)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, expectOneIntegerParameterAndFailsDueToParameterName)
+TEST(ExpectedCall, expectOneIntegerParameterAndFailsDueToParameterName)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -397,7 +401,7 @@ TEST(MockParameter, expectOneIntegerParameterAndFailsDueToParameterName)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, expectOneUnsignedIntegerParameterAndFailsDueToValue)
+TEST(ExpectedCall, expectOneUnsignedIntegerParameterAndFailsDueToValue)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -410,7 +414,7 @@ TEST(MockParameter, expectOneUnsignedIntegerParameterAndFailsDueToValue)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, expectOneIntegerParameterAndFailsDueToValue)
+TEST(ExpectedCall, expectOneIntegerParameterAndFailsDueToValue)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -420,7 +424,7 @@ TEST(MockParameter, expectOneIntegerParameterAndFailsDueToValue)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, expectOneIntegerParameterAndFailsDueToTypes)
+TEST(ExpectedCall, expectOneIntegerParameterAndFailsDueToTypes)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -430,7 +434,7 @@ TEST(MockParameter, expectOneIntegerParameterAndFailsDueToTypes)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, expectMultipleCallsWithDifferentParametersThatHappenOutOfOrder)
+TEST(ExpectedCall, expectMultipleCallsWithDifferentParametersThatHappenOutOfOrder)
 {
   mock().expect_one_call("foo").with_parameter("p1", 1);
   mock().expect_one_call("foo").with_parameter("p1", 2);
@@ -440,7 +444,7 @@ TEST(MockParameter, expectMultipleCallsWithDifferentParametersThatHappenOutOfOrd
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectMultipleCallsWithMultipleDifferentParametersThatHappenOutOfOrder)
+TEST(ExpectedCall, expectMultipleCallsWithMultipleDifferentParametersThatHappenOutOfOrder)
 {
   mock().expect_one_call("foo").with_parameter("p1", 1).with_parameter("p2", 2);
   mock().expect_one_call("foo").with_parameter("p1", 1).with_parameter(
@@ -453,7 +457,7 @@ TEST(MockParameter, expectMultipleCallsWithMultipleDifferentParametersThatHappen
   mock().check_expectations();
 }
 
-TEST(MockParameter, twiceCalledWithSameParameters)
+TEST(ExpectedCall, twiceCalledWithSameParameters)
 {
   mock().expect_one_call("foo").with_parameter("p1", 1).with_parameter("p2", 2);
   mock().expect_one_call("foo").with_parameter("p1", 1).with_parameter("p2", 2);
@@ -463,7 +467,7 @@ TEST(MockParameter, twiceCalledWithSameParameters)
   mock().check_expectations();
 }
 
-TEST(MockParameter, calledWithoutParameters)
+TEST(ExpectedCall, calledWithoutParameters)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -474,7 +478,7 @@ TEST(MockParameter, calledWithoutParameters)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, ignoreOtherParameters)
+TEST(ExpectedCall, ignoreOtherParameters)
 {
   mock()
       .expect_one_call("foo")
@@ -485,7 +489,7 @@ TEST(MockParameter, ignoreOtherParameters)
   mock().check_expectations();
 }
 
-TEST(MockParameter, ignoreOtherParametersButStillPassAll)
+TEST(ExpectedCall, ignoreOtherParametersButStillPassAll)
 {
   mock()
       .expect_one_call("foo")
@@ -496,7 +500,7 @@ TEST(MockParameter, ignoreOtherParametersButStillPassAll)
   mock().check_expectations();
 }
 
-TEST(MockParameter, ignoreOtherParametersButExpectedParameterDidntHappen)
+TEST(ExpectedCall, ignoreOtherParametersButExpectedParameterDidntHappen)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -514,7 +518,7 @@ TEST(MockParameter, ignoreOtherParametersButExpectedParameterDidntHappen)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, ignoreOtherParametersMultipleCalls)
+TEST(ExpectedCall, ignoreOtherParametersMultipleCalls)
 {
   mock().expect_one_call("foo").ignore_other_parameters();
   mock().expect_one_call("foo").ignore_other_parameters();
@@ -533,7 +537,7 @@ TEST(MockParameter, ignoreOtherParametersMultipleCalls)
   mock().check_expectations();
 }
 
-TEST(MockParameter, ignoreOtherParametersMultipleCallsButOneDidntHappen)
+TEST(ExpectedCall, ignoreOtherParametersMultipleCallsButOneDidntHappen)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -545,7 +549,7 @@ TEST(MockParameter, ignoreOtherParametersMultipleCallsButOneDidntHappen)
   STRCMP_CONTAINS("boo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, newCallStartsWhileNotAllParametersWerePassed)
+TEST(ExpectedCall, newCallStartsWhileNotAllParametersWerePassed)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -556,7 +560,7 @@ TEST(MockParameter, newCallStartsWhileNotAllParametersWerePassed)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, outputParameterSucceeds)
+TEST(ExpectedCall, outputParameterSucceeds)
 {
   int param = 1;
   int retval = 2;
@@ -573,7 +577,7 @@ TEST(MockParameter, outputParameterSucceeds)
   mock().check_expectations();
 }
 
-TEST(MockParameter, unmodifiedOutputParameterSucceeds)
+TEST(ExpectedCall, unmodifiedOutputParameterSucceeds)
 {
   int param = 1;
 
@@ -586,7 +590,7 @@ TEST(MockParameter, unmodifiedOutputParameterSucceeds)
   mock().check_expectations();
 }
 
-TEST(MockParameter, noActualCallForOutputParameter)
+TEST(ExpectedCall, noActualCallForOutputParameter)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -599,7 +603,7 @@ TEST(MockParameter, noActualCallForOutputParameter)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, noActualCallForUnmodifiedOutputParameter)
+TEST(ExpectedCall, noActualCallForUnmodifiedOutputParameter)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -609,7 +613,7 @@ TEST(MockParameter, noActualCallForUnmodifiedOutputParameter)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, unexpectedOutputParameter)
+TEST(ExpectedCall, unexpectedOutputParameter)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -620,7 +624,7 @@ TEST(MockParameter, unexpectedOutputParameter)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, outputParameterMissing)
+TEST(ExpectedCall, outputParameterMissing)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -634,7 +638,7 @@ TEST(MockParameter, outputParameterMissing)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(MockParameter, twoOutputParameters)
+TEST(ExpectedCall, twoOutputParameters)
 {
   int param1 = 55;
   int retval1 = 1;
@@ -667,7 +671,7 @@ TEST(MockParameter, twoOutputParameters)
   mock().check_expectations();
 }
 
-TEST(MockParameter, twoInterleavedOutputParameters)
+TEST(ExpectedCall, twoInterleavedOutputParameters)
 {
   int param1 = 55;
   int retval1 = 1;
@@ -700,7 +704,7 @@ TEST(MockParameter, twoInterleavedOutputParameters)
   mock().check_expectations();
 }
 
-TEST(MockParameter, twoDifferentOutputParametersInSameFunctionCallSucceeds)
+TEST(ExpectedCall, twoDifferentOutputParametersInSameFunctionCallSucceeds)
 {
   int param1 = 1;
   int param2 = 1;
@@ -723,7 +727,7 @@ TEST(MockParameter, twoDifferentOutputParametersInSameFunctionCallSucceeds)
   mock().check_expectations();
 }
 
-TEST(MockParameter, outputAndIntParametersOfSameNameInDifferentFunctionCallsOfSameFunctionSucceeds)
+TEST(ExpectedCall, outputAndIntParametersOfSameNameInDifferentFunctionCallsOfSameFunctionSucceeds)
 {
   int param = 1;
   int retval = 2;
@@ -740,7 +744,7 @@ TEST(MockParameter, outputAndIntParametersOfSameNameInDifferentFunctionCallsOfSa
   mock().check_expectations();
 }
 
-TEST(MockParameter, twoOutputParameterOfSameNameInDifferentFunctionCallsOfSameFunctionSucceeds)
+TEST(ExpectedCall, twoOutputParameterOfSameNameInDifferentFunctionCallsOfSameFunctionSucceeds)
 {
   int param1 = 1;
   int param2 = 1;
@@ -763,7 +767,7 @@ TEST(MockParameter, twoOutputParameterOfSameNameInDifferentFunctionCallsOfSameFu
   mock().check_expectations();
 }
 
-TEST(MockParameter, twoOutputParametersOfSameNameInDifferentFunctionsSucceeds)
+TEST(ExpectedCall, twoOutputParametersOfSameNameInDifferentFunctionsSucceeds)
 {
   int param = 1;
   int retval = 2;
@@ -780,7 +784,7 @@ TEST(MockParameter, twoOutputParametersOfSameNameInDifferentFunctionsSucceeds)
   mock().check_expectations();
 }
 
-TEST(MockParameter, outputAndInputParameter)
+TEST(ExpectedCall, outputAndInputParameter)
 {
   int return_value = 5;
   int returned_value = 7;
@@ -799,7 +803,7 @@ TEST(MockParameter, outputAndInputParameter)
   mock().check_expectations();
 }
 
-TEST(MockParameter, outputParameterTraced)
+TEST(ExpectedCall, outputParameterTraced)
 {
   mock().tracing(true);
 
@@ -813,7 +817,7 @@ TEST(MockParameter, outputParameterTraced)
   mock().check_expectations();
 }
 
-TEST(MockParameter, outputParameterThatIsIgnoredShouldNotFail)
+TEST(ExpectedCall, outputParameterThatIsIgnoredShouldNotFail)
 {
   int param;
   mock().expect_one_call("function").ignore_other_parameters();
@@ -822,7 +826,7 @@ TEST(MockParameter, outputParameterThatIsIgnoredShouldNotFail)
   mock().check_expectations();
 }
 
-TEST(MockParameter, outputParameterWithIgnoredParameters)
+TEST(ExpectedCall, outputParameterWithIgnoredParameters)
 {
   int param = 1;
   int retval = 2;
@@ -845,7 +849,7 @@ TEST(MockParameter, outputParameterWithIgnoredParameters)
  * This test checks that the proper output parameters are copied when multiple
  * calls to the same function are expected.
  */
-TEST(MockParameter, properOutputParametersAreCopied)
+TEST(ExpectedCall, properOutputParametersAreCopied)
 {
   int expected_value1 = 1;
   int expected_value2 = 2;
@@ -877,7 +881,7 @@ TEST(MockParameter, properOutputParametersAreCopied)
   mock().check_expectations();
 }
 
-TEST(MockParameter, ignoreOtherCallsIgnoresWithAllKindsOfParameters)
+TEST(ExpectedCall, ignoreOtherCallsIgnoresWithAllKindsOfParameters)
 {
   mock().ignore_other_calls();
   mock()
@@ -907,7 +911,7 @@ TEST(MockParameter, ignoreOtherCallsIgnoresWithAllKindsOfParameters)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectMultipleCallsWithParameters)
+TEST(ExpectedCall, expectMultipleCallsWithParameters)
 {
   int expected_int = -7;
   unsigned int expected_uint = 7;
@@ -934,7 +938,7 @@ TEST(MockParameter, expectMultipleCallsWithParameters)
   mock().check_expectations();
 }
 
-TEST(MockParameter, twoOutputParametersSucceeds)
+TEST(ExpectedCall, twoOutputParametersSucceeds)
 {
   int param1 = 1;
   int param2 = 3;
@@ -955,7 +959,7 @@ TEST(MockParameter, twoOutputParametersSucceeds)
   mock().check_expectations();
 }
 
-TEST(MockParameter, expectMultipleMultipleCallsWithParameters)
+TEST(ExpectedCall, expectMultipleMultipleCallsWithParameters)
 {
   mock()
       .expect_n_calls(2, "boo")
@@ -987,4 +991,435 @@ TEST(MockParameter, expectMultipleMultipleCallsWithParameters)
       .with_parameter("string", "string");
 
   mock().check_expectations();
+}
+
+// ---------------------------------------------------------------------------
+// End-to-end: mock functions that take and return fixed-width types
+// ---------------------------------------------------------------------------
+
+namespace {
+
+int8_t mock_read_int8(uint8_t addr)
+{
+  return mock()
+      .actual_call("read_int8")
+      .with_parameter("addr", addr)
+      .return_value<int8_t>();
+}
+
+uint16_t mock_read_uint16(uint32_t addr)
+{
+  return mock()
+      .actual_call("read_uint16")
+      .with_parameter("addr", addr)
+      .return_value<uint16_t>();
+}
+
+uint32_t mock_read_uint32(uint32_t addr)
+{
+  return mock()
+      .actual_call("read_uint32")
+      .with_parameter("addr", addr)
+      .return_value<uint32_t>();
+}
+
+int64_t mock_read_int64(uint32_t addr)
+{
+  return mock()
+      .actual_call("read_int64")
+      .with_parameter("addr", addr)
+      .return_value<int64_t>();
+}
+
+void mock_write_uint64(uint32_t addr, uint64_t value)
+{
+  mock()
+      .actual_call("write_uint64")
+      .with_parameter("addr", addr)
+      .with_parameter("value", value);
+}
+
+} // namespace
+
+TEST(ExpectedCall, int8EndToEnd)
+{
+  int8_t expected = -42;
+  mock()
+      .expect_one_call("read_int8")
+      .with_parameter("addr", static_cast<uint8_t>(0x10))
+      .and_return_value(expected);
+  CHECK_EQUAL(expected, mock_read_int8(0x10));
+}
+
+TEST(ExpectedCall, uint16EndToEnd)
+{
+  uint16_t expected = 50000;
+  mock()
+      .expect_one_call("read_uint16")
+      .with_parameter("addr", static_cast<uint32_t>(0x20))
+      .and_return_value(expected);
+  CHECK_EQUAL(expected, mock_read_uint16(0x20));
+}
+
+TEST(ExpectedCall, uint32EndToEnd)
+{
+  uint32_t expected = 0xDEADBEEF;
+  mock()
+      .expect_one_call("read_uint32")
+      .with_parameter("addr", static_cast<uint32_t>(0x40000000))
+      .and_return_value(expected);
+  CHECK_EQUAL(expected, mock_read_uint32(0x40000000));
+}
+
+TEST(ExpectedCall, int64EndToEnd)
+{
+  int64_t expected = -4000000000LL;
+  mock()
+      .expect_one_call("read_int64")
+      .with_parameter("addr", static_cast<uint32_t>(0x80))
+      .and_return_value(expected);
+  CHECK_EQUAL(expected, mock_read_int64(0x80));
+}
+
+TEST(ExpectedCall, uint64ParameterEndToEnd)
+{
+  uint64_t value = 0xFFFFAAAAFFFFAAAAULL;
+  mock()
+      .expect_one_call("write_uint64")
+      .with_parameter("addr", static_cast<uint32_t>(0x90))
+      .with_parameter("value", value);
+  mock_write_uint64(0x90, value);
+}
+
+// ---------------------------------------------------------------------------
+// return_value<T>() for every fixed-width type
+// ---------------------------------------------------------------------------
+
+TEST(ExpectedCall, returnValueInt8)
+{
+  int8_t expected = -128;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<int8_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(ExpectedCall, returnValueUint8)
+{
+  uint8_t expected = 255;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<uint8_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(ExpectedCall, returnValueInt16)
+{
+  int16_t expected = -32768;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<int16_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(ExpectedCall, returnValueUint16)
+{
+  uint16_t expected = 65535;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<uint16_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(ExpectedCall, returnValueInt32)
+{
+  int32_t expected = -2000000000L;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<int32_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(ExpectedCall, returnValueUint32)
+{
+  uint32_t expected = 4000000000U;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<uint32_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(ExpectedCall, returnValueInt64)
+{
+  int64_t expected = -4000000000LL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<int64_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(ExpectedCall, returnValueUint64)
+{
+  uint64_t expected = 0xDEADBEEFDEADBEEFULL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<uint64_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+// ---------------------------------------------------------------------------
+// return_value_or_default<T>() for every fixed-width type — value set
+// ---------------------------------------------------------------------------
+
+TEST(ExpectedCall, returnValueOrDefaultInt8WhenSet)
+{
+  int8_t expected = -1;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value_or_default<int8_t>(0);
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(ExpectedCall, returnValueOrDefaultUint16WhenSet)
+{
+  uint16_t expected = 12345;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value_or_default<uint16_t>(0);
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(ExpectedCall, returnValueOrDefaultInt64WhenSet)
+{
+  int64_t expected = -4000000000LL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value_or_default<int64_t>(0);
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(ExpectedCall, returnValueOrDefaultUint64WhenSet)
+{
+  uint64_t expected = 0xDEADBEEFDEADBEEFULL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value_or_default<uint64_t>(0);
+  CHECK_EQUAL(expected, actual);
+}
+
+// ---------------------------------------------------------------------------
+// return_value_or_default<T>() — no value set, falls back to default
+// ---------------------------------------------------------------------------
+
+TEST(ExpectedCall, returnValueOrDefaultInt8Fallback)
+{
+  int8_t fallback = -99;
+  mock().expect_one_call("foo");
+  auto actual =
+      mock().actual_call("foo").return_value_or_default<int8_t>(fallback);
+  CHECK_EQUAL(fallback, actual);
+}
+
+TEST(ExpectedCall, returnValueOrDefaultUint32Fallback)
+{
+  uint32_t fallback = 0xCAFEBABE;
+  mock().expect_one_call("foo");
+  auto actual =
+      mock().actual_call("foo").return_value_or_default<uint32_t>(fallback);
+  CHECK_EQUAL(fallback, actual);
+}
+
+TEST(ExpectedCall, returnValueOrDefaultInt64Fallback)
+{
+  int64_t fallback = -9999999999LL;
+  mock().expect_one_call("foo");
+  auto actual =
+      mock().actual_call("foo").return_value_or_default<int64_t>(fallback);
+  CHECK_EQUAL(fallback, actual);
+}
+
+// ---------------------------------------------------------------------------
+// get_value<T>() on NamedValue for every fixed-width type
+// ---------------------------------------------------------------------------
+
+TEST(ExpectedCall, getValueInt8)
+{
+  int8_t expected = -42;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<int8_t>());
+}
+
+TEST(ExpectedCall, getValueUint8)
+{
+  uint8_t expected = 255;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<uint8_t>());
+}
+
+TEST(ExpectedCall, getValueInt16)
+{
+  int16_t expected = -32768;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<int16_t>());
+}
+
+TEST(ExpectedCall, getValueUint16)
+{
+  uint16_t expected = 65535;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<uint16_t>());
+}
+
+TEST(ExpectedCall, getValueInt32)
+{
+  int32_t expected = -2000000000L;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<int32_t>());
+}
+
+TEST(ExpectedCall, getValueUint32)
+{
+  uint32_t expected = 4000000000U;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<uint32_t>());
+}
+
+TEST(ExpectedCall, getValueInt64)
+{
+  int64_t expected = -4000000000LL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<int64_t>());
+}
+
+TEST(ExpectedCall, getValueUint64)
+{
+  uint64_t expected = 0xDEADBEEFDEADBEEFULL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<uint64_t>());
+}
+
+// ---------------------------------------------------------------------------
+// Support::return_value<T>() and return_value_or_default<T>()
+// ---------------------------------------------------------------------------
+
+TEST(ExpectedCall, supportReturnValueInt32)
+{
+  int32_t expected = -100000;
+  mock().expect_one_call("foo").and_return_value(expected);
+  mock().actual_call("foo");
+  CHECK_EQUAL(expected, mock().return_value<int32_t>());
+}
+
+TEST(ExpectedCall, supportReturnValueUint64)
+{
+  uint64_t expected = 0xFFFFAAAAFFFFAAAAULL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  mock().actual_call("foo");
+  CHECK_EQUAL(expected, mock().return_value<uint64_t>());
+}
+
+TEST(ExpectedCall, supportReturnValueOrDefaultFallback)
+{
+  uint32_t fallback = 99;
+  mock().expect_one_call("foo");
+  mock().actual_call("foo");
+  CHECK_EQUAL(fallback, mock().return_value_or_default<uint32_t>(fallback));
+}
+
+// ---------------------------------------------------------------------------
+// set_data / get_data with long long, unsigned long long, and fixed-width
+// ---------------------------------------------------------------------------
+
+TEST(ExpectedCall, setDataLongLong)
+{
+  long long expected = 0x7FFFAAAAFFFFAAAALL;
+  mock().set_data("data", expected);
+  CHECK_EQUAL(expected, mock().get_data("data").get_value<long long>());
+}
+
+TEST(ExpectedCall, setDataUnsignedLongLong)
+{
+  unsigned long long expected = 0xFFFFAAAAFFFFAAAAULL;
+  mock().set_data("data", expected);
+  CHECK_EQUAL(
+      expected, mock().get_data("data").get_value<unsigned long long>()
+  );
+}
+
+TEST(ExpectedCall, setDataInt64RetrieveViaTemplate)
+{
+  int64_t expected = -4000000000LL;
+  mock().set_data("data", expected);
+  CHECK_EQUAL(expected, mock().get_data("data").get_value<int64_t>());
+}
+
+TEST(ExpectedCall, setDataUint32RetrieveViaTemplate)
+{
+  uint32_t expected = 0xDEADBEEF;
+  mock().set_data("data", expected);
+  CHECK_EQUAL(expected, mock().get_data("data").get_value<uint32_t>());
+}
+
+// ---------------------------------------------------------------------------
+// NamedValue::set_value<T>() for every fixed-width type
+// ---------------------------------------------------------------------------
+
+TEST(ExpectedCall, setValueInt8)
+{
+  int8_t expected = INT8_C(-42);
+  NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<int8_t>());
+}
+
+TEST(ExpectedCall, setValueUint8)
+{
+  uint8_t expected = UINT8_C(255);
+  NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<uint8_t>());
+}
+
+TEST(ExpectedCall, setValueInt16)
+{
+  int16_t expected = INT16_C(-32768);
+  NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<int16_t>());
+}
+
+TEST(ExpectedCall, setValueUint16)
+{
+  uint16_t expected = UINT16_C(65535);
+  NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<uint16_t>());
+}
+
+TEST(ExpectedCall, setValueInt32)
+{
+  int32_t expected = INT32_C(-2000000000);
+  NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<int32_t>());
+}
+
+TEST(ExpectedCall, setValueUint32)
+{
+  uint32_t expected = UINT32_C(4000000000);
+  NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<uint32_t>());
+}
+
+TEST(ExpectedCall, setValueInt64)
+{
+  int64_t expected = INT64_C(-4000000000);
+  NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<int64_t>());
+}
+
+TEST(ExpectedCall, setValueUint64)
+{
+  uint64_t expected = UINT64_C(0xDEADBEEFDEADBEEF);
+  NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<uint64_t>());
 }

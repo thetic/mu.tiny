@@ -21,11 +21,10 @@ add_executable(mutiny_test
     src/SkippedShell.test.cpp
     src/MockComparatorCopier.test.cpp
     src/MockFailureReporter.cpp
-    src/MockFixedWidthTypes.test.cpp
     src/MockHierarchy.test.cpp
     src/NamedValue.test.cpp
     src/NamedValueComparatorsAndCopiersRepository.test.cpp
-    src/MockParameter.test.cpp
+    src/ExpectedCall.test.cpp
     src/ActualCall.test.cpp
     src/MockStrictOrder.test.cpp
     src/MockSupport.test.cpp
