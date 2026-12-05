@@ -10,7 +10,7 @@ add_executable(mutiny_test
     src/CompositeOutput.test.cpp
     src/mutiny_c.test.c
     src/mutiny_c.test.cpp
-    src/mutiny_c_fixture.test.cpp
+    src/Terminator.test.cpp
     src/fail_method_c_body.c
     src/EqualsFailure.test.cpp
     src/ExpectFailShell.test.cpp
