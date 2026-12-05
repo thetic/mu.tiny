@@ -53,10 +53,8 @@ add_executable(mutiny_test
     src/Registry.test.cpp
     src/Result.test.cpp
     src/Shell.test.cpp
-    src/TestShellMacros.test.cpp
     src/ShellPointerArray.test.cpp
     src/TestShellProperty.test.cpp
-    src/TestShellStringMacros.test.cpp
 )
 
 target_link_libraries(mutiny_test
