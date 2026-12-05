@@ -670,36 +670,50 @@ TEST(TestShellMacros, TestENUMS_EQUAL_INT_TEXTWithUnscopedEnum)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-#if MUTINY_HAVE_EXCEPTIONS
 TEST(TestShellMacros, FailureWithCHECK_THROWS_whenDoesntThrow)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   fixture.run_test_with_method(failing_test_method_no_throw_with_check_throws);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected to throw int");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but threw nothing");
   CHECK_EQUAL(size_t{ 1 }, fixture.get_check_count());
+#else
+  SKIP_TEST("Exceptions not supported");
+#endif
 }
 
 TEST(TestShellMacros, SuccessWithCHECK_THROWS)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   fixture.run_test_with_method(
       succeeding_test_method_correct_throw_with_check_throws
   );
   CHECK_EQUAL(size_t{ 1 }, fixture.get_check_count());
+#else
+  SKIP_TEST("Exceptions not supported");
+#endif
 }
 
 TEST(TestShellMacros, FailureWithCHECK_THROWS_whenWrongThrow)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   fixture.run_test_with_method(
       failing_test_method_wrong_throw_with_check_throws
   );
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected to throw int");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but threw a different type");
   CHECK_EQUAL(size_t{ 1 }, fixture.get_check_count());
+#else
+  SKIP_TEST("Exceptions not supported");
+#endif
 }
 
 TEST(TestShellMacros, MultipleCHECK_THROWS_inOneScope)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   CHECK_THROWS(int, throw 4);
   CHECK_THROWS(int, throw 4);
-}
+#else
+  SKIP_TEST("Exceptions not supported");
 #endif
+}

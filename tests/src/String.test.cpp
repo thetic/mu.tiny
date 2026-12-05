@@ -426,15 +426,15 @@ TEST(String, Sizes)
   STRCMP_EQUAL("10", mu::tiny::string_from(static_cast<int>(size)).c_str());
 }
 
-#if MUTINY_USE_STD_CPP_LIB
-
 TEST(String, nullptr_type)
 {
+#if MUTINY_USE_STD_CPP_LIB
   mu::tiny::String s(mu::tiny::string_from(nullptr));
   STRCMP_EQUAL("(null)", s.c_str());
-}
-
+#else
+  SKIP_TEST("Standard library not supported");
 #endif
+}
 
 TEST(String, HexStrings)
 {
@@ -569,32 +569,40 @@ TEST(String, BuildStringFromUnsignedInteger)
   CHECK_EQUAL(expected_string, result);
 }
 
-#if MUTINY_USE_STD_CPP_LIB
-
 TEST(String, fromStdString)
 {
+#if MUTINY_USE_STD_CPP_LIB
   std::string s("hello");
   mu::tiny::String s1(mu::tiny::string_from(s));
 
   STRCMP_EQUAL("hello", s1.c_str());
+#else
+  SKIP_TEST("Standard library not supported");
+#endif
 }
 
 TEST(String, CHECK_EQUAL_unsigned_long)
 {
+#if MUTINY_USE_STD_CPP_LIB
   unsigned long i = 0xffffffffUL;
   CHECK_EQUAL(i, i);
+#else
+  SKIP_TEST("Standard library not supported");
+#endif
 }
 
 TEST(String, unsigned_long)
 {
+#if MUTINY_USE_STD_CPP_LIB
   unsigned long i = 0xffffffffUL;
 
   mu::tiny::String result = mu::tiny::string_from(i);
   const char* expected_string = "4294967295";
   CHECK_EQUAL(expected_string, result);
-}
-
+#else
+  SKIP_TEST("Standard library not supported");
 #endif
+}
 
 TEST(String, Binary)
 {

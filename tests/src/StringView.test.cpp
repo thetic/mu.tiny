@@ -99,26 +99,32 @@ TEST(StringView, StringFromStringView)
   STRCMP_EQUAL("convert me", str.c_str());
 }
 
-#if !MUTINY_USE_STD_STRING
 TEST(StringView, StringPlusEqualsStringView)
 {
+#if !MUTINY_USE_STD_STRING
   mu::tiny::String str("hello");
   mu::tiny::StringView sv(" world");
 
   str += sv;
 
   STRCMP_EQUAL("hello world", str.c_str());
+#else
+  SKIP_TEST("Not applicable when using std::string");
+#endif
 }
 
 TEST(StringView, StringConstructFromStringView)
 {
+#if !MUTINY_USE_STD_STRING
   mu::tiny::StringView sv("copy me");
   mu::tiny::String str(sv);
 
   STRCMP_EQUAL("copy me", str.c_str());
   CHECK_EQUAL(7U, str.size());
-}
+#else
+  SKIP_TEST("Not applicable when using std::string");
 #endif
+}
 
 TEST(StringView, StringConstructFromPointerAndLength)
 {

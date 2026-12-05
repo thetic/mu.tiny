@@ -419,9 +419,9 @@ TEST(TapOutput, printBufferIsNoOp)
   STRCMP_EQUAL("", tap_buffer->content().c_str());
 }
 
-#if MUTINY_HAVE_EXCEPTIONS
 TEST(TapOutput, unexpectedExceptionEmitsNotOkWithCommentSeverity)
 {
+#if MUTINY_HAVE_EXCEPTIONS
   test_case_runner->start()
       .with_group("group")
       .with_test("errorTest")
@@ -429,5 +429,7 @@ TEST(TapOutput, unexpectedExceptionEmitsNotOkWithCommentSeverity)
       .end();
   STRCMP_EQUAL("not ok 1 - group.errorTest\n", tap_buffer->line(3));
   STRCMP_EQUAL("  severity: comment\n", tap_buffer->line(6));
-}
+#else
+  SKIP_TEST("Exceptions not supported");
 #endif
+}
