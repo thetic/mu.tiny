@@ -151,6 +151,7 @@ target_sources(mutiny
             include/mu/tiny/test/CommandLineArguments.hpp
             include/mu/tiny/test/CommandLineRunner.hpp
             include/mu/tiny/test/ConsoleOutput.hpp
+            include/mu/tiny/test/CWrapper.hpp
             include/mu/tiny/test/ExecFunction.hpp
             include/mu/tiny/test/ExpectFailShell.hpp
             include/mu/tiny/test/Failure.hpp
