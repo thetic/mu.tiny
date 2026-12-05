@@ -63,6 +63,7 @@ target_sources(mutiny
         src/mock/NamedValueList.cpp
         src/mock/NoWayToCompareCustomTypeFailure.cpp
         src/mock/NoWayToCopyCustomTypeFailure.cpp
+        src/mock/Support.cpp
         src/mock/SupportPlugin.cpp
         src/mock/UnexpectedCallHappenedFailure.cpp
         src/mock/UnexpectedInputParameterFailure.cpp
