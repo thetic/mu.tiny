@@ -24,7 +24,6 @@
 
 #include <inttypes.h>
 #include <limits.h>
-#include <stdint.h> // IWYU pragma: keep
 #include <stdio.h>
 
 namespace mu {

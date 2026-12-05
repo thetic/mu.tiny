@@ -3,7 +3,7 @@
 // <cmath> does not exist without the C++ standard library, and isnan and
 // isinf are called unqualified.
 // IWYU pragma: no_include <cmath>
-#include <math.h> // IWYU pragma: keep
+#include <math.h>
 
 #ifdef _WIN32
 #include <float.h>
