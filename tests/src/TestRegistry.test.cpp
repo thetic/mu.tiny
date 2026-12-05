@@ -4,6 +4,8 @@
 
 #include "mu/tiny/test.hpp"
 
+#include <stddef.h>
+
 namespace {
 const int test_line_number = 1;
 
@@ -482,4 +484,54 @@ TEST(Registry, reverseZeroTests)
   my_registry->reverse_tests();
 
   CHECK(nullptr == my_registry->get_first_test());
+}
+
+TEST(Registry, shuffleKeepsOrderedTestsLastInLevelOrder)
+{
+  MockOrderedTest ordered_a;
+  MockOrderedTest ordered_b;
+  ordered_a.set_level(1);
+  ordered_b.set_level(2);
+
+  my_registry->add_test(&ordered_b);
+  my_registry->add_test(&ordered_a);
+  my_registry->add_test(test1);
+  my_registry->add_test(test2);
+  my_registry->add_test(test3);
+  my_registry->add_test(test4);
+
+  for (size_t seed = 0; seed < 8; seed++) {
+    my_registry->shuffle_tests(seed);
+
+    CHECK_EQUAL(6U, my_registry->get_first_test()->count_tests());
+    mu::tiny::test::Shell* current = my_registry->get_first_test();
+    for (int i = 0; i < 4; i++) {
+      CHECK(!current->is_ordered());
+      current = current->get_next();
+    }
+    CHECK(current == &ordered_a);
+    CHECK(current->get_next() == &ordered_b);
+    CHECK(ordered_b.get_next() == nullptr);
+  }
+}
+
+TEST(Registry, reverseKeepsOrderedTestsLastInLevelOrder)
+{
+  MockOrderedTest ordered_a;
+  MockOrderedTest ordered_b;
+  ordered_a.set_level(1);
+  ordered_b.set_level(2);
+
+  my_registry->add_test(&ordered_b);
+  my_registry->add_test(&ordered_a);
+  my_registry->add_test(test1);
+  my_registry->add_test(test2);
+
+  my_registry->reverse_tests();
+
+  CHECK(my_registry->get_first_test() == test1);
+  CHECK(test1->get_next() == test2);
+  CHECK(test2->get_next() == &ordered_a);
+  CHECK(ordered_a.get_next() == &ordered_b);
+  CHECK(ordered_b.get_next() == nullptr);
 }
