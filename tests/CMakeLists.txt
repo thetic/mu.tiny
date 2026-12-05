@@ -5,7 +5,7 @@ add_executable(mutiny_test
     src/CheckEqualFailure.test.cpp
     src/CheckFailure.test.cpp
     src/CommandLineArguments.test.cpp
-    src/CommandLineTestRunner.test.cpp
+    src/CommandLineRunner.test.cpp
     src/Compatibility.test.cpp
     src/CompositeOutput.test.cpp
     src/mutiny_c.test.c
@@ -13,7 +13,7 @@ add_executable(mutiny_test
     src/mutiny_c_fixture.test.cpp
     src/fail_method_c_body.c
     src/EqualsFailure.test.cpp
-    src/ExpectFailTestShell.test.cpp
+    src/ExpectFailShell.test.cpp
     src/FailFailure.test.cpp
     src/Failure.test.cpp
     src/FeatureUnsupportedFailure.test.cpp
@@ -23,14 +23,14 @@ add_executable(mutiny_test
     src/MockFailureReporter.cpp
     src/MockFixedWidthTypes.test.cpp
     src/MockHierarchy.test.cpp
-    src/MockNamedValue.test.cpp
-    src/MockNamedValueComparatorsAndCopiersRepository.test.cpp
+    src/NamedValue.test.cpp
+    src/NamedValueComparatorsAndCopiersRepository.test.cpp
     src/MockParameter.test.cpp
     src/MockReturnValue.test.cpp
     src/MockStrictOrder.test.cpp
     src/MockSupport.test.cpp
     src/MockSupport.c
-    src/MockSupportPlugin.test.cpp
+    src/SupportPlugin.test.cpp
     src/MockSupportWithFixture.test.cpp
     src/MockSupport_c.test.cpp
     src/OrderedTestC.test.c
@@ -44,17 +44,17 @@ add_executable(mutiny_test
     src/StringView.test.cpp
     src/UintMaxEqualFailure.test.cpp
     src/UnexpectedExceptionFailure.test.cpp
-    src/TestFilter.test.cpp
+    src/Filter.test.cpp
     src/JUnitOutput.test.cpp
     src/TapOutput.test.cpp
-    src/TestInstaller.test.cpp
-    src/TestOutput.test.cpp
-    src/TestPlugin.test.cpp
-    src/TestRegistry.test.cpp
-    src/TestResult.test.cpp
+    src/Installer.test.cpp
+    src/Output.test.cpp
+    src/Plugin.test.cpp
+    src/Registry.test.cpp
+    src/Result.test.cpp
     src/Shell.test.cpp
     src/TestShellMacros.test.cpp
-    src/TestShellPointerArray.test.cpp
+    src/ShellPointerArray.test.cpp
     src/TestShellProperty.test.cpp
     src/TestShellStringMacros.test.cpp
 )

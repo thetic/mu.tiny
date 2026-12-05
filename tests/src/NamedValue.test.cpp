@@ -1,4 +1,5 @@
 #include "mu/tiny/mock/NamedValue.hpp"
+
 #include "mu/tiny/mock/NamedValueComparator.hpp"
 #include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
 #include "mu/tiny/mock/NamedValueCopier.hpp"
@@ -37,9 +38,22 @@ public:
 TEST_GROUP(NamedValue)
 {
   mu::tiny::mock::NamedValue* value;
-  void setup() override { value = new mu::tiny::mock::NamedValue("param"); }
+  mu::tiny::mock::NamedValueComparatorsAndCopiersRepository* saved_repository;
 
-  void teardown() override { delete value; }
+  void setup() override
+  {
+    saved_repository = mu::tiny::mock::NamedValue::
+        get_default_comparators_and_copiers_repository();
+    value = new mu::tiny::mock::NamedValue("param");
+  }
+
+  void teardown() override
+  {
+    delete value;
+    mu::tiny::mock::NamedValue::set_default_comparators_and_copiers_repository(
+        saved_repository
+    );
+  }
 };
 
 TEST(NamedValue, DefaultToleranceUsedWhenNoToleranceGiven)
@@ -617,23 +631,7 @@ TEST(NamedValue, NotCompatibleForCopyingDifferentTypes)
 
 // ─── repository ──────────────────────────────────────────────────────────────
 
-TEST_GROUP(NamedValueRepository)
-{
-  mu::tiny::mock::NamedValueComparatorsAndCopiersRepository* saved_repository;
-  void setup() override
-  {
-    saved_repository = mu::tiny::mock::NamedValue::
-        get_default_comparators_and_copiers_repository();
-  }
-  void teardown() override
-  {
-    mu::tiny::mock::NamedValue::set_default_comparators_and_copiers_repository(
-        saved_repository
-    );
-  }
-};
-
-TEST(NamedValueRepository, SetAndGetDefaultRepository)
+TEST(NamedValue, SetAndGetDefaultRepository)
 {
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
   mu::tiny::mock::NamedValue::set_default_comparators_and_copiers_repository(
@@ -646,7 +644,7 @@ TEST(NamedValueRepository, SetAndGetDefaultRepository)
   );
 }
 
-TEST(NamedValueRepository, ComparatorAndCopierAttachedViaDefaultRepository)
+TEST(NamedValue, ComparatorAndCopierAttachedViaDefaultRepository)
 {
   IntComparator comparator;
   IntCopier copier;
@@ -664,7 +662,7 @@ TEST(NamedValueRepository, ComparatorAndCopierAttachedViaDefaultRepository)
   CHECK_EQUAL(&copier, named.get_copier());
 }
 
-TEST(NamedValueRepository, ObjectPointerAlsoLooksUpComparatorAndCopier)
+TEST(NamedValue, ObjectPointerAlsoLooksUpComparatorAndCopier)
 {
   IntComparator comparator;
   IntCopier copier;
@@ -682,7 +680,7 @@ TEST(NamedValueRepository, ObjectPointerAlsoLooksUpComparatorAndCopier)
   CHECK_EQUAL(&copier, named.get_copier());
 }
 
-TEST(NamedValueRepository, EqualsObjectTypeWithComparator)
+TEST(NamedValue, EqualsObjectTypeWithComparator)
 {
   IntComparator comparator;
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
@@ -707,7 +705,7 @@ TEST(NamedValueRepository, EqualsObjectTypeWithComparator)
   CHECK(!v1.equals(v3));
 }
 
-TEST(NamedValueRepository, ToStringObjectTypeWithComparator)
+TEST(NamedValue, ToStringObjectTypeWithComparator)
 {
   IntComparator comparator;
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
