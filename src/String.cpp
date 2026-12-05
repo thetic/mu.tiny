@@ -17,9 +17,9 @@
 // IWYU pragma: no_include <ctype.h>
 // IWYU pragma: no_include <stdlib.h>
 // IWYU pragma: no_include <string.h>
-#include <cctype>  // IWYU pragma: keep
-#include <cstdlib> // IWYU pragma: keep
-#include <cstring> // IWYU pragma: keep
+#include <cctype>
+#include <cstdlib>
+#include <cstring>
 #endif
 
 #include <inttypes.h>
