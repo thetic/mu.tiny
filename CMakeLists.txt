@@ -155,7 +155,6 @@ target_sources(mutiny
             include/mu/tiny/StringView.hpp
             include/mu/tiny/test.h
             include/mu/tiny/test.hpp
-            include/mu/tiny/test/c_wrapper.hpp
             include/mu/tiny/test/CommandLineArguments.hpp
             include/mu/tiny/test/CommandLineRunner.hpp
             include/mu/tiny/test/ConsoleOutput.hpp
@@ -195,7 +194,6 @@ target_sources(mutiny
             include/mu/tiny/test/StringBufferOutput.hpp
             include/mu/tiny/test/Terminator.hpp
             include/mu/tiny/test/Test.hpp
-            include/mu/tiny/test/test_macros.hpp
             include/mu/tiny/test/TestingFixture.hpp
             include/mu/tiny/features.hpp
             include/mu/tiny/time.hpp
