@@ -47,7 +47,7 @@ TEST_GROUP(Support)
   // The tests that run a nested test through the fixture check how a mock
   // failure reaches that test, so they need the default reporter, not the
   // capturing one this group installs for the other tests.
-  void use_default_reporter()
+  static void use_default_reporter()
   {
     mock().set_mock_failure_standard_reporter(nullptr);
   }
