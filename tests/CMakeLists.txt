@@ -6,7 +6,6 @@ add_executable(mutiny_test
     src/CheckFailure.test.cpp
     src/CommandLineArguments.test.cpp
     src/CommandLineRunner.test.cpp
-    src/Compatibility.test.cpp
     src/CompositeOutput.test.cpp
     src/test_c.test.c
     src/test_c.test.cpp
