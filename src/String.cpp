@@ -6,20 +6,15 @@
 
 #if MUTINY_USE_STD_CPP_LIB
 #include <string>
-#if MUTINY_HAVE_EXCEPTIONS
-#include <stdexcept> // IWYU pragma: keep
+#if MUTINY_HAVE_EXCEPTIONS && !MUTINY_USE_STD_STRING
+#include <stdexcept>
 #endif
 #endif
 
 #if MUTINY_USE_STD_STRING
-// These call std::strlen and friends, which only <cstring> and the other <c...>
-// headers guarantee, so IWYU's suggestion of the C headers does not apply.
-// IWYU pragma: no_include <ctype.h>
-// IWYU pragma: no_include <stdlib.h>
-// IWYU pragma: no_include <string.h>
-#include <cctype>
-#include <cstdlib>
-#include <cstring>
+#include <ctype.h>
+#include <stdlib.h>
+#include <string.h>
 #endif
 
 #include <inttypes.h>
@@ -456,7 +451,7 @@ void string_replace(String& str, const char* from, const char* to)
 unsigned long strtoul(const char* str)
 {
 #if MUTINY_USE_STD_STRING
-  return std::strtoul(str, nullptr, decimal_base);
+  return ::strtoul(str, nullptr, decimal_base);
 #else
   while (is_space(*str)) {
     str++;
@@ -479,7 +474,7 @@ unsigned long strtoul(const char* str)
 int strcmp(const char* s1, const char* s2)
 {
 #if MUTINY_USE_STD_STRING
-  return std::strcmp(s1, s2);
+  return ::strcmp(s1, s2);
 #else
   while ((*s1 != 0) && *s1 == *s2) {
     ++s1;
@@ -493,7 +488,7 @@ int strcmp(const char* s1, const char* s2)
 size_t strlen(const char* str)
 {
 #if MUTINY_USE_STD_STRING
-  return std::strlen(str);
+  return ::strlen(str);
 #else
   auto n = static_cast<size_t>(-1);
   do {
@@ -506,7 +501,7 @@ size_t strlen(const char* str)
 int strncmp(const char* s1, const char* s2, size_t n)
 {
 #if MUTINY_USE_STD_STRING
-  return std::strncmp(s1, s2, n);
+  return ::strncmp(s1, s2, n);
 #else
   while ((n != 0U) && ((*s1) != 0) && *s1 == *s2) {
     --n;
@@ -522,7 +517,7 @@ int strncmp(const char* s1, const char* s2, size_t n)
 const char* strstr(const char* s1, const char* s2)
 {
 #if MUTINY_USE_STD_STRING
-  return std::strstr(s1, s2);
+  return ::strstr(s1, s2);
 #else
   if (*s2 == 0) {
     return s1;
@@ -540,7 +535,7 @@ const char* strstr(const char* s1, const char* s2)
 char tolower(char ch)
 {
 #if MUTINY_USE_STD_STRING
-  return static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+  return static_cast<char>(::tolower(static_cast<unsigned char>(ch)));
 #else
   return is_upper(ch) ? static_cast<char>(static_cast<int>(ch) + ('a' - 'A'))
                       : ch;
@@ -550,7 +545,7 @@ char tolower(char ch)
 int memcmp(const void* s1, const void* s2, size_t n)
 {
 #if MUTINY_USE_STD_STRING
-  return std::memcmp(s1, s2, n);
+  return ::memcmp(s1, s2, n);
 #else
   const auto* p1 = static_cast<const unsigned char*>(s1);
   const auto* p2 = static_cast<const unsigned char*>(s2);
@@ -569,7 +564,7 @@ int memcmp(const void* s1, const void* s2, size_t n)
 bool iscntrl(char ch)
 {
 #if MUTINY_USE_STD_STRING
-  return std::iscntrl(static_cast<unsigned char>(ch)) != 0;
+  return ::iscntrl(static_cast<unsigned char>(ch)) != 0;
 #else
   constexpr char del{ 0x7F };
   return ch < ' ' || ch == del;

@@ -1,13 +1,6 @@
 #include "mu/tiny/math.hpp"
 
-// <cmath> does not exist without the C++ standard library, and isnan and
-// isinf are called unqualified.
-// IWYU pragma: no_include <cmath>
-#include <math.h>
-
-#ifdef _WIN32
 #include <float.h>
-#endif
 
 namespace mu {
 namespace tiny {
@@ -18,7 +11,7 @@ int is_nan_impl(double d)
 #ifdef _MSC_VER
   return _isnan(d);
 #else
-  return static_cast<int>(isnan(d));
+  return d != d;
 #endif
 }
 
@@ -27,7 +20,7 @@ int is_inf_impl(double d)
 #ifdef _MSC_VER
   return !_finite(d);
 #else
-  return static_cast<int>(isinf(d));
+  return d > DBL_MAX || d < -DBL_MAX;
 #endif
 }
 

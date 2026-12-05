@@ -1,13 +1,15 @@
 #include "mu/tiny/test/Test.hpp"
 
-#include "mu/tiny/test/Failure.hpp" // IWYU pragma: keep
-#include "mu/tiny/test/Shell.hpp"   // IWYU pragma: keep
 #include "mu/tiny/test/jump_buffer.hpp"
 
 #include "mu/tiny/features.hpp"
 
-#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
+#if MUTINY_HAVE_EXCEPTIONS
+#include "mu/tiny/test/Failure.hpp"
+#include "mu/tiny/test/Shell.hpp"
+#if MUTINY_USE_STD_CPP_LIB
 #include <exception>
+#endif
 #endif
 
 namespace mu {
