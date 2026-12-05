@@ -4,6 +4,7 @@
 #include "mu/tiny/test/TestingFixture.hpp"
 
 #include "mu/tiny/features.hpp"
+#include "mu/tiny/test.h"
 #include "mu/tiny/test.hpp"
 
 #include <math.h>
@@ -35,6 +36,33 @@ public:
   ) override
   {
     post_test_action(test, result);
+  }
+};
+
+class PropertyRecordingOutput : public mu::tiny::test::StringBufferOutput
+{
+public:
+  const char* recorded_name{ nullptr };
+  const char* recorded_value{ nullptr };
+  int call_count{ 0 };
+
+  void print_test_property(const char* name, const char* value) override
+  {
+    recorded_name = name;
+    recorded_value = value;
+    call_count++;
+  }
+};
+
+class PropertyCapturingFixture : public mu::tiny::test::TestingFixture
+{
+public:
+  PropertyRecordingOutput* capture;
+
+  PropertyCapturingFixture()
+    : capture(new PropertyRecordingOutput())
+  {
+    replace_output(capture);
   }
 };
 } // namespace
@@ -1598,4 +1626,17 @@ TEST(Shell, CompareNFirstCharsWithLastCharDifferent)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <Not empty string?>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <Not empty string!>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("difference starts at position 16");
+}
+
+TEST(Shell, addTestPropertyCRoutesGetCurrentToOutput)
+{
+  PropertyCapturingFixture property_fixture;
+  property_fixture.set_test_function([] {
+    mutiny_add_test_property("ticket", "123");
+  });
+  property_fixture.run_all_tests();
+
+  CHECK_EQUAL(1, property_fixture.capture->call_count);
+  STRCMP_EQUAL("ticket", property_fixture.capture->recorded_name);
+  STRCMP_EQUAL("123", property_fixture.capture->recorded_value);
 }
