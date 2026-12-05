@@ -1,10 +1,13 @@
 #include "mu/tiny/mock.hpp"
 
 #include "mu/tiny/mock/ActualCallTrace.hpp"
+#include "mu/tiny/mock/CallOrderFailure.hpp"
 #include "mu/tiny/mock/CheckedActualCall.hpp"
 #include "mu/tiny/mock/CheckedExpectedCall.hpp"
+#include "mu/tiny/mock/ExpectedCallsDidntHappenFailure.hpp"
 #include "mu/tiny/mock/ExpectedCallsList.hpp"
 #include "mu/tiny/mock/Failure.hpp"
+#include "mu/tiny/mock/FailureReporter.hpp"
 #include "mu/tiny/mock/IgnoredActualCall.hpp"
 #include "mu/tiny/mock/IgnoredExpectedCall.hpp"
 #include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"

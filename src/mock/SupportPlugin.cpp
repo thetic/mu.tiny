@@ -1,6 +1,7 @@
 #include "mu/tiny/mock/SupportPlugin.hpp"
 
 #include "mu/tiny/mock/Failure.hpp"
+#include "mu/tiny/mock/FailureReporter.hpp"
 
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Shell.hpp"

@@ -48,15 +48,26 @@ generate_export_header(mutiny
 target_sources(mutiny
     PRIVATE
         src/mock/ActualCallTrace.cpp
+        src/mock/CallOrderFailure.cpp
         src/mock/CheckedActualCall.cpp
         src/mock/CheckedExpectedCall.cpp
+        src/mock/ExpectedCallsDidntHappenFailure.cpp
         src/mock/ExpectedCallsList.cpp
+        src/mock/ExpectedObjectDidntHappenFailure.cpp
+        src/mock/ExpectedParameterDidntHappenFailure.cpp
         src/mock/Failure.cpp
+        src/mock/FailureReporter.cpp
         src/mock/IgnoredExpectedCall.cpp
         src/mock/NamedValue.cpp
         src/mock/NamedValueComparatorsAndCopiersRepository.cpp
         src/mock/NamedValueList.cpp
+        src/mock/NoWayToCompareCustomTypeFailure.cpp
+        src/mock/NoWayToCopyCustomTypeFailure.cpp
         src/mock/SupportPlugin.cpp
+        src/mock/UnexpectedCallHappenedFailure.cpp
+        src/mock/UnexpectedInputParameterFailure.cpp
+        src/mock/UnexpectedObjectFailure.cpp
+        src/mock/UnexpectedOutputParameterFailure.cpp
         src/mock/mock.c.cpp
         src/mock/mock.cpp
         src/String.cpp
@@ -115,13 +126,24 @@ target_sources(mutiny
             include/mu/tiny/mock.h
             include/mu/tiny/mock.hpp
             include/mu/tiny/mock/ActualCall.hpp
+            include/mu/tiny/mock/CallOrderFailure.hpp
             include/mu/tiny/mock/ExpectedCall.hpp
+            include/mu/tiny/mock/ExpectedCallsDidntHappenFailure.hpp
+            include/mu/tiny/mock/ExpectedObjectDidntHappenFailure.hpp
+            include/mu/tiny/mock/ExpectedParameterDidntHappenFailure.hpp
             include/mu/tiny/mock/Failure.hpp
+            include/mu/tiny/mock/FailureReporter.hpp
             include/mu/tiny/mock/NamedValue.hpp
             include/mu/tiny/mock/NamedValueComparator.hpp
             include/mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp
             include/mu/tiny/mock/NamedValueCopier.hpp
+            include/mu/tiny/mock/NoWayToCompareCustomTypeFailure.hpp
+            include/mu/tiny/mock/NoWayToCopyCustomTypeFailure.hpp
             include/mu/tiny/mock/SupportPlugin.hpp
+            include/mu/tiny/mock/UnexpectedCallHappenedFailure.hpp
+            include/mu/tiny/mock/UnexpectedInputParameterFailure.hpp
+            include/mu/tiny/mock/UnexpectedObjectFailure.hpp
+            include/mu/tiny/mock/UnexpectedOutputParameterFailure.hpp
             include/mu/tiny/String.hpp
             include/mu/tiny/StringView.hpp
             include/mu/tiny/test.h

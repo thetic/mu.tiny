@@ -2,6 +2,7 @@
 #define INCLUDED_MU_TINY_MOCKFAILUREREPORTER_HPP
 
 #include "mu/tiny/mock/Failure.hpp"
+#include "mu/tiny/mock/FailureReporter.hpp"
 
 #include "mu/tiny/String.hpp"
 

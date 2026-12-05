@@ -1,6 +1,7 @@
 #include "mu/tiny/mock.h"
 
 #include "mu/tiny/mock/Failure.hpp"
+#include "mu/tiny/mock/FailureReporter.hpp"
 
 #include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/Terminator.hpp"
