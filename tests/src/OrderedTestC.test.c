@@ -1,4 +1,4 @@
-#include "OrderedTest.h"
+#include "ordered_test.h"
 
 #include "mu/tiny/test.h"
 

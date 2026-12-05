@@ -29,7 +29,7 @@ add_executable(mutiny_test
     src/MockReturnValue.test.cpp
     src/MockStrictOrder.test.cpp
     src/MockSupport.test.cpp
-    src/MockSupport.c
+    src/mock_support.c
     src/SupportPlugin.test.cpp
     src/MockSupportWithFixture.test.cpp
     src/MockSupport_c.test.cpp

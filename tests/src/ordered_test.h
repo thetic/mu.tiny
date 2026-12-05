@@ -1,5 +1,5 @@
-#ifndef INCLUDED_ORDEREDTEST_H
-#define INCLUDED_ORDEREDTEST_H
+#ifndef INCLUDED_ORDERED_TEST_H
+#define INCLUDED_ORDERED_TEST_H
 
 #ifdef __cplusplus
 extern "C"
@@ -12,4 +12,4 @@ extern "C"
 }
 #endif
 
-#endif /* INCLUDED_ORDEREDTEST_H */
+#endif /* INCLUDED_ORDERED_TEST_H */

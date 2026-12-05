@@ -1,5 +1,5 @@
-#ifndef MOCKSUPPORT_H
-#define MOCKSUPPORT_H
+#ifndef INCLUDED_MOCK_SUPPORT_H
+#define INCLUDED_MOCK_SUPPORT_H
 
 #ifdef __cplusplus
 extern "C"
@@ -12,4 +12,4 @@ extern "C"
 }
 #endif
 
-#endif /* MOCKSUPPORT_H */
+#endif /* INCLUDED_MOCK_SUPPORT_H */

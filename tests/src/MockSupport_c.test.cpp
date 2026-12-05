@@ -1,4 +1,4 @@
-#include "MockSupport.h"
+#include "mock_support.h"
 
 #include "mu/tiny/test/TestingFixture.hpp"
 
