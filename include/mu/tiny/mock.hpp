@@ -14,10 +14,12 @@
 #include "mu/tiny/mock/ActualCall.hpp"           // IWYU pragma: export
 #include "mu/tiny/mock/ExpectedCall.hpp"         // IWYU pragma: export
 #include "mu/tiny/mock/FunctionComparator.hpp"   // IWYU pragma: export
+#include "mu/tiny/mock/FunctionCopier.hpp"       // IWYU pragma: export
 #include "mu/tiny/mock/NamedValue.hpp"           // IWYU pragma: export
 #include "mu/tiny/mock/NamedValueComparator.hpp" // IWYU pragma: export
 #include "mu/tiny/mock/NamedValueCopier.hpp"     // IWYU pragma: export
 #include "mu/tiny/mock/TypedMockComparator.hpp"  // IWYU pragma: export
+#include "mu/tiny/mock/TypedMockCopier.hpp"      // IWYU pragma: export
 
 #include "mu/tiny/String.hpp" // IWYU pragma: export
 #include "mu/tiny/StringView.hpp"

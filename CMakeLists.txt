@@ -135,6 +135,7 @@ target_sources(mutiny
             include/mu/tiny/mock/Failure.hpp
             include/mu/tiny/mock/FailureReporter.hpp
             include/mu/tiny/mock/FunctionComparator.hpp
+            include/mu/tiny/mock/FunctionCopier.hpp
             include/mu/tiny/mock/NamedValue.hpp
             include/mu/tiny/mock/NamedValueComparator.hpp
             include/mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp
@@ -143,6 +144,7 @@ target_sources(mutiny
             include/mu/tiny/mock/NoWayToCopyCustomTypeFailure.hpp
             include/mu/tiny/mock/SupportPlugin.hpp
             include/mu/tiny/mock/TypedMockComparator.hpp
+            include/mu/tiny/mock/TypedMockCopier.hpp
             include/mu/tiny/mock/UnexpectedCallHappenedFailure.hpp
             include/mu/tiny/mock/UnexpectedInputParameterFailure.hpp
             include/mu/tiny/mock/UnexpectedObjectFailure.hpp
