@@ -2,7 +2,7 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
-#include "mu/tiny/String.hpp" // IWYU pragma: keep
+#include "mu/tiny/String.hpp"
 
 namespace mu {
 namespace tiny {

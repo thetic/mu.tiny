@@ -21,6 +21,7 @@
 #define INCLUDED_MU_TINY_STRING_HPP
 
 #include "mu/tiny/export.h"
+// IWYU can't see the macros this provides when the build also defines them.
 #include "mu/tiny/features.hpp" // IWYU pragma: keep
 
 #include <stdarg.h>

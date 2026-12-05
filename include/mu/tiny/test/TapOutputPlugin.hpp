@@ -8,8 +8,12 @@
 
 #include "mu/tiny/test/Plugin.hpp"
 
-#include "mu/tiny/String.hpp" // IWYU pragma: keep
 #include "mu/tiny/export.h"
+
+// IWYU wants this where String is std::string, and not where it is a class.
+#if MUTINY_USE_STD_STRING
+#include "mu/tiny/String.hpp"
+#endif
 
 namespace mu {
 namespace tiny {
