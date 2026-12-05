@@ -4,14 +4,6 @@
 
 #include "mu/tiny/test.hpp"
 
-namespace mu {
-namespace tiny {
-namespace test {
-class Output;
-}
-} // namespace tiny
-} // namespace mu
-
 namespace {
 const int test_line_number = 1;
 
@@ -60,7 +52,7 @@ public:
   int count_current_group_started;
   int count_current_group_ended;
 
-  MockTestResult(mu::tiny::test::Output& p)
+  MockTestResult(mu::tiny::test::StringBufferOutput& p)
     : Result(p)
   {
     reset_count();

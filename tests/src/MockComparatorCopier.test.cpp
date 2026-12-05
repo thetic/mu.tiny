@@ -69,7 +69,8 @@ TEST(MockComparatorCopier, customObjectParameterFailsWhenNotHavingAComparisonRep
       .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
 
   mu::tiny::mock::NoWayToCompareCustomTypeFailure expected_failure(
-      mock_failure_test(), "MyTypeForTesting"
+      FailureReporterForTest::get_reporter()->get_test_to_fail(),
+      "MyTypeForTesting"
   );
   CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
 }
@@ -91,7 +92,8 @@ TEST(MockComparatorCopier, customObjectParameterFailsWhenNotHavingACopierReposit
       );
 
   mu::tiny::mock::NoWayToCopyCustomTypeFailure expected_failure(
-      mock_failure_test(), "MyTypeForTesting"
+      FailureReporterForTest::get_reporter()->get_test_to_fail(),
+      "MyTypeForTesting"
   );
   CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
 }
@@ -278,7 +280,8 @@ TEST(MockComparatorCopier, noCopierForCustomTypeOutputParameter)
   MyTypeForTesting actual_object(8834);
 
   mu::tiny::mock::NoWayToCopyCustomTypeFailure expected_failure(
-      mock_failure_test(), "MyTypeForTesting"
+      FailureReporterForTest::get_reporter()->get_test_to_fail(),
+      "MyTypeForTesting"
   );
 
   mock().expect_one_call("foo").with_output_parameter_of_type_returning(
@@ -608,7 +611,8 @@ TEST(MockComparatorCopier, removingComparatorsWorksHierachically)
       .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
 
   mu::tiny::mock::NoWayToCompareCustomTypeFailure expected_failure(
-      mock_failure_test(), "MyTypeForTesting"
+      FailureReporterForTest::get_reporter()->get_test_to_fail(),
+      "MyTypeForTesting"
   );
   CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
 }
@@ -630,7 +634,8 @@ TEST(MockComparatorCopier, removingCopiersWorksHierachically)
   );
 
   mu::tiny::mock::NoWayToCopyCustomTypeFailure expected_failure(
-      mock_failure_test(), "MyTypeForTesting"
+      FailureReporterForTest::get_reporter()->get_test_to_fail(),
+      "MyTypeForTesting"
   );
   CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
 }

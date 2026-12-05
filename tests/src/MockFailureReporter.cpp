@@ -53,11 +53,6 @@ FailureReporterInstaller::~FailureReporterInstaller()
   FailureReporterForTest::clear_reporter();
 }
 
-mu::tiny::test::Shell* mock_failure_test()
-{
-  return FailureReporterForTest::get_reporter()->get_test_to_fail();
-}
-
 mu::tiny::String mock_failure_string()
 {
   return FailureReporterForTest::get_reporter()->mock_failure_string;

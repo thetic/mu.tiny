@@ -7,14 +7,6 @@
 
 #include <stdint.h>
 
-namespace mu {
-namespace tiny {
-namespace test {
-class Shell;
-} // namespace test
-} // namespace tiny
-} // namespace mu
-
 #define CHECK_EXPECTED_MOCK_FAILURE(expectedFailure)                           \
   check_expected_mock_failure_location(expectedFailure, __FILE__, __LINE__)
 #define CHECK_EXPECTED_MOCK_FAILURE_STRING(expectedString)                     \
@@ -46,7 +38,6 @@ public:
   ~FailureReporterInstaller();
 };
 
-mu::tiny::test::Shell* mock_failure_test();
 mu::tiny::String mock_failure_string();
 void clear_mock_failure();
 void check_expected_mock_failure_string_location(
