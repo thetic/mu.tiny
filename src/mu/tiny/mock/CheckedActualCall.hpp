@@ -17,6 +17,7 @@ class Shell;
 
 namespace mock {
 class CheckedExpectedCall;
+class FailureReporter;
 
 class CheckedActualCall : public ActualCall
 {

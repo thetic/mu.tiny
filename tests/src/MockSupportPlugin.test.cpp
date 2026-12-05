@@ -1,6 +1,7 @@
 #include "MockFailureReporter.hpp"
 
-#include "mu/tiny/mock/Failure.hpp"
+#include "mu/tiny/mock/NoWayToCompareCustomTypeFailure.hpp"
+#include "mu/tiny/mock/NoWayToCopyCustomTypeFailure.hpp"
 #include "mu/tiny/mock/SupportPlugin.hpp"
 
 #include "mu/tiny/test/StringBufferOutput.hpp"

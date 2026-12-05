@@ -1,8 +1,17 @@
 #include "mu/tiny/mock/CheckedActualCall.hpp"
 
 #include "mu/tiny/mock/CheckedExpectedCall.hpp"
+#include "mu/tiny/mock/ExpectedObjectDidntHappenFailure.hpp"
+#include "mu/tiny/mock/ExpectedParameterDidntHappenFailure.hpp"
 #include "mu/tiny/mock/Failure.hpp"
+#include "mu/tiny/mock/FailureReporter.hpp"
 #include "mu/tiny/mock/NamedValueCopier.hpp"
+#include "mu/tiny/mock/NoWayToCompareCustomTypeFailure.hpp"
+#include "mu/tiny/mock/NoWayToCopyCustomTypeFailure.hpp"
+#include "mu/tiny/mock/UnexpectedCallHappenedFailure.hpp"
+#include "mu/tiny/mock/UnexpectedInputParameterFailure.hpp"
+#include "mu/tiny/mock/UnexpectedObjectFailure.hpp"
+#include "mu/tiny/mock/UnexpectedOutputParameterFailure.hpp"
 
 #include <string.h>
 
