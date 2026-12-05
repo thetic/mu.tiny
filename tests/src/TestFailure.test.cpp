@@ -618,6 +618,15 @@ TEST(Failure, EqualsFailureWithHexEscapeControlChar)
   STRCMP_CONTAINS("\\x01", f.get_message().c_str());
 }
 
+TEST(Failure, EqualsFailureDoesNotEscapeBytesAbove0x7F)
+{
+  mu::tiny::test::CheckEqualFailure f(
+      test, fail_file_name, fail_line_number, "a\xC3\xA9z", "b\xC3\xA9z", ""
+  );
+  STRCMP_CONTAINS("a\xC3\xA9z", f.get_message().c_str());
+  CHECK(mu::tiny::string_contains(f.get_message(), "\\x") == false);
+}
+
 #if MUTINY_HAVE_EXCEPTIONS
 TEST(Failure, UnexpectedExceptionFailure_UnknownException)
 {
