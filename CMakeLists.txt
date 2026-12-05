@@ -142,6 +142,7 @@ target_sources(mutiny
             include/mu/tiny/mock/NamedValueCopier.hpp
             include/mu/tiny/mock/NoWayToCompareCustomTypeFailure.hpp
             include/mu/tiny/mock/NoWayToCopyCustomTypeFailure.hpp
+            include/mu/tiny/mock/Support.hpp
             include/mu/tiny/mock/SupportPlugin.hpp
             include/mu/tiny/mock/TypedMockComparator.hpp
             include/mu/tiny/mock/TypedMockCopier.hpp

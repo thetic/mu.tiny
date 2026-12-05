@@ -12,6 +12,7 @@
 #include "mu/tiny/mock/IgnoredExpectedCall.hpp"
 #include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
 #include "mu/tiny/mock/NamedValueList.hpp"
+#include "mu/tiny/mock/Support.hpp"
 
 #include "mu/tiny/test/Shell.hpp"
 
