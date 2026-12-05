@@ -1,5 +1,7 @@
 #include "mu/tiny/test/SetPointerPlugin.hpp"
 
+#include "mu/tiny/test/Shell.hpp"
+
 #include "mu/tiny/String.hpp" // IWYU pragma: keep
 
 namespace mu {

@@ -1,3 +1,4 @@
+#include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/TapOutputPlugin.hpp"
 
 #include "mu/tiny/features.hpp"

@@ -4,9 +4,12 @@
 #include "mu/tiny/test/CompositeOutput.hpp"
 #include "mu/tiny/test/ConsoleOutput.hpp"
 #include "mu/tiny/test/JUnitOutputPlugin.hpp"
+#include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Registry.hpp"
+#include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/SetPointerPlugin.hpp"
+#include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/TapOutputPlugin.hpp"
 
 namespace mu {
