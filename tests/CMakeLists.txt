@@ -14,6 +14,8 @@ add_executable(mutiny_test
     src/EqualsFailure.test.cpp
     src/ExpectFailShell.test.cpp
     src/FailFailure.test.cpp
+    src/FunctionComparator.test.cpp
+    src/FunctionCopier.test.cpp
     src/Failure.test.cpp
     src/FeatureUnsupportedFailure.test.cpp
     src/IntMaxEqualFailure.test.cpp
@@ -40,6 +42,8 @@ add_executable(mutiny_test
     src/StringEqualFailure.test.cpp
     src/StringEqualNoCaseFailure.test.cpp
     src/StringView.test.cpp
+    src/TypedMockComparator.test.cpp
+    src/TypedMockCopier.test.cpp
     src/UintMaxEqualFailure.test.cpp
     src/UnexpectedExceptionFailure.test.cpp
     src/Filter.test.cpp
