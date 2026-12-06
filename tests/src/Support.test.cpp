@@ -54,6 +54,11 @@ TEST_GROUP(Support)
 
   void teardown() override
   {
+    // Reset here rather than at the end of the tests that turn crashing on, so
+    // a failed check can't leave it on for the tests that follow.
+    mock().crash_on_failure(false);
+    mu::tiny::test::Shell::reset_crash_method();
+    mu::tiny::test::Shell::restore_default_test_terminator();
     mock().check_expectations();
     CHECK_NO_MOCK_FAILURE();
     FailureReporterForTest::clear_reporter();
@@ -809,9 +814,6 @@ TEST(Support, shouldCrashOnFailure)
   fixture.run_all_tests();
 
   CHECK(mutiny_has_crashed);
-
-  mock().crash_on_failure(false);
-  mu::tiny::test::Shell::reset_crash_method();
 }
 
 TEST(Support, ShouldNotCrashOnFailureAfterCrashMethodWasReset)
@@ -839,9 +841,6 @@ TEST(Support, shouldCrashOnFailureWithMutinySetting)
   fixture.run_all_tests();
 
   CHECK(mutiny_has_crashed);
-
-  mu::tiny::test::Shell::restore_default_test_terminator();
-  mu::tiny::test::Shell::reset_crash_method();
 }
 
 TEST(Support, failedMockShouldFailAgainWhenRepeated)
