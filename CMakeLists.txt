@@ -47,6 +47,10 @@ generate_export_header(mutiny
 
 target_sources(mutiny
     PRIVATE
+        src/String.cpp
+        src/StringCollection.cpp
+        src/StringView.cpp
+        src/math.cpp
         src/mock/ActualCallTrace.cpp
         src/mock/CallOrderFailure.cpp
         src/mock/CheckedActualCall.cpp
@@ -71,38 +75,28 @@ target_sources(mutiny
         src/mock/UnexpectedOutputParameterFailure.cpp
         src/mock/mock.c.cpp
         src/mock/mock.cpp
-        src/String.cpp
-        src/StringView.cpp
-        src/test/CommandLineArguments.cpp
-        src/test/CommandLineRunner.cpp
-        src/test/CompositeOutput.cpp
-        src/test/ConsoleOutput.cpp
-        src/test/ExecFunctionShell.cpp
-        src/test/ExpectFailShell.cpp
-        src/test/Failure.cpp
         src/test/BinaryEqualFailure.cpp
         src/test/CheckEqualFailure.cpp
         src/test/CheckFailure.cpp
+        src/test/CommandLineArguments.cpp
+        src/test/CommandLineRunner.cpp
         src/test/ComparisonFailure.cpp
+        src/test/CompositeOutput.cpp
+        src/test/ConsoleOutput.cpp
         src/test/ContainsFailure.cpp
         src/test/EqualsFailure.cpp
+        src/test/ExecFunctionShell.cpp
+        src/test/ExpectFailShell.cpp
         src/test/FailFailure.cpp
+        src/test/Failure.cpp
         src/test/FeatureUnsupportedFailure.cpp
-        src/test/IntMaxEqualFailure.cpp
-        src/test/StringEqualFailure.cpp
-        src/test/StringEqualNoCaseFailure.cpp
-        src/test/UintMaxEqualFailure.cpp
-        src/test/UnexpectedExceptionFailure.cpp
-        src/test/failure_format.cpp
         src/test/Filter.cpp
         src/test/GroupLocation.cpp
-        src/test/SkippedShell.cpp
         src/test/Installer.cpp
+        src/test/IntMaxEqualFailure.cpp
         src/test/JUnitOutput.cpp
         src/test/JUnitOutputPlugin.cpp
         src/test/NullPlugin.cpp
-        src/test/TapOutput.cpp
-        src/test/TapOutputPlugin.cpp
         src/test/OrderedInstaller.cpp
         src/test/OrderedShell.cpp
         src/test/Output.cpp
@@ -112,12 +106,18 @@ target_sources(mutiny
         src/test/SetPointerPlugin.cpp
         src/test/Shell.cpp
         src/test/ShellPointerArray.cpp
-        src/StringCollection.cpp
+        src/test/SkippedShell.cpp
+        src/test/StringEqualFailure.cpp
+        src/test/StringEqualNoCaseFailure.cpp
+        src/test/TapOutput.cpp
+        src/test/TapOutputPlugin.cpp
         src/test/Terminator.cpp
         src/test/Test.cpp
         src/test/TestingFixture.cpp
+        src/test/UintMaxEqualFailure.cpp
+        src/test/UnexpectedExceptionFailure.cpp
+        src/test/failure_format.cpp
         src/test/jump_buffer.cpp
-        src/math.cpp
         src/test/test.c.cpp
         src/time.cpp
     PUBLIC FILE_SET HEADERS
@@ -125,6 +125,9 @@ target_sources(mutiny
             include
             "${CMAKE_CURRENT_BINARY_DIR}/include"
         FILES
+            include/mu/tiny/String.hpp
+            include/mu/tiny/StringView.hpp
+            include/mu/tiny/features.hpp
             include/mu/tiny/mock.h
             include/mu/tiny/mock.hpp
             include/mu/tiny/mock/ActualCall.hpp
@@ -151,39 +154,30 @@ target_sources(mutiny
             include/mu/tiny/mock/UnexpectedInputParameterFailure.hpp
             include/mu/tiny/mock/UnexpectedObjectFailure.hpp
             include/mu/tiny/mock/UnexpectedOutputParameterFailure.hpp
-            include/mu/tiny/String.hpp
-            include/mu/tiny/StringView.hpp
             include/mu/tiny/test.h
             include/mu/tiny/test.hpp
-            include/mu/tiny/test/CommandLineArguments.hpp
-            include/mu/tiny/test/CommandLineRunner.hpp
-            include/mu/tiny/test/ConsoleOutput.hpp
-            include/mu/tiny/test/ExecFunction.hpp
-            include/mu/tiny/test/ExpectFailShell.hpp
-            include/mu/tiny/test/Failure.hpp
             include/mu/tiny/test/ApproxEqualFailure.hpp
             include/mu/tiny/test/BinaryEqualFailure.hpp
             include/mu/tiny/test/CheckEqualFailure.hpp
             include/mu/tiny/test/CheckFailure.hpp
+            include/mu/tiny/test/CommandLineArguments.hpp
+            include/mu/tiny/test/CommandLineRunner.hpp
             include/mu/tiny/test/ComparisonFailure.hpp
+            include/mu/tiny/test/ConsoleOutput.hpp
             include/mu/tiny/test/ContainsFailure.hpp
             include/mu/tiny/test/EqualsFailure.hpp
+            include/mu/tiny/test/ExecFunction.hpp
+            include/mu/tiny/test/ExpectFailShell.hpp
             include/mu/tiny/test/FailFailure.hpp
+            include/mu/tiny/test/Failure.hpp
             include/mu/tiny/test/FeatureUnsupportedFailure.hpp
-            include/mu/tiny/test/IntMaxEqualFailure.hpp
-            include/mu/tiny/test/StringEqualFailure.hpp
-            include/mu/tiny/test/StringEqualNoCaseFailure.hpp
-            include/mu/tiny/test/UintMaxEqualFailure.hpp
-            include/mu/tiny/test/UnexpectedExceptionFailure.hpp
             include/mu/tiny/test/Filter.hpp
             include/mu/tiny/test/GroupLocation.hpp
-            include/mu/tiny/test/SkippedShell.hpp
             include/mu/tiny/test/Installer.hpp
+            include/mu/tiny/test/IntMaxEqualFailure.hpp
             include/mu/tiny/test/JUnitOutputPlugin.hpp
-            include/mu/tiny/test/ordered.hpp
             include/mu/tiny/test/OrderedInstaller.hpp
             include/mu/tiny/test/OrderedShell.hpp
-            include/mu/tiny/test/TapOutputPlugin.hpp
             include/mu/tiny/test/Output.hpp
             include/mu/tiny/test/Plugin.hpp
             include/mu/tiny/test/Registry.hpp
@@ -191,17 +185,25 @@ target_sources(mutiny
             include/mu/tiny/test/SetPointerPlugin.hpp
             include/mu/tiny/test/Shell.hpp
             include/mu/tiny/test/ShellPointerArray.hpp
+            include/mu/tiny/test/SkippedShell.hpp
             include/mu/tiny/test/StringBufferOutput.hpp
+            include/mu/tiny/test/StringEqualFailure.hpp
+            include/mu/tiny/test/StringEqualNoCaseFailure.hpp
+            include/mu/tiny/test/TapOutputPlugin.hpp
             include/mu/tiny/test/Terminator.hpp
             include/mu/tiny/test/Test.hpp
             include/mu/tiny/test/TestingFixture.hpp
-            include/mu/tiny/features.hpp
+            include/mu/tiny/test/UintMaxEqualFailure.hpp
+            include/mu/tiny/test/UnexpectedExceptionFailure.hpp
+            include/mu/tiny/test/ordered.hpp
             include/mu/tiny/time.hpp
             ${CMAKE_CURRENT_BINARY_DIR}/include/mu/tiny/version.h
             ${CMAKE_CURRENT_BINARY_DIR}/include/mu/tiny/export.h
     PRIVATE FILE_SET private_headers TYPE HEADERS
         BASE_DIRS src
         FILES
+            src/mu/tiny/StringCollection.hpp
+            src/mu/tiny/math.hpp
             src/mu/tiny/mock/ActualCallTrace.hpp
             src/mu/tiny/mock/CheckedActualCall.hpp
             src/mu/tiny/mock/CheckedExpectedCall.hpp
@@ -211,13 +213,11 @@ target_sources(mutiny
             src/mu/tiny/mock/NamedValueList.hpp
             src/mu/tiny/test/CompositeOutput.hpp
             src/mu/tiny/test/ExecFunctionShell.hpp
-            src/mu/tiny/test/failure_format.hpp
             src/mu/tiny/test/JUnitOutput.hpp
             src/mu/tiny/test/NullPlugin.hpp
             src/mu/tiny/test/TapOutput.hpp
-            src/mu/tiny/StringCollection.hpp
+            src/mu/tiny/test/failure_format.hpp
             src/mu/tiny/test/jump_buffer.hpp
-            src/mu/tiny/math.hpp
 )
 
 include(CheckCXXSymbolExists)
