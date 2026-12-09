@@ -58,7 +58,7 @@ The main headers you'll use:
 | `mu/tiny/mock.hpp`                   | Mock framework (`mu::tiny::mock::mock`, `mu::tiny::mock::Support`) |
 | `mu/tiny/test.h`                     | C interface                                                        |
 | `mu/tiny/test/CommandLineRunner.hpp` | `mu::tiny::test::CommandLineRunner` (`main()` runner)              |
-| `mu/tiny/test/Ordered.hpp`           | `TEST_ORDERED` macro                                               |
+| `mu/tiny/test/ordered.hpp`           | `TEST_ORDERED` macro                                               |
 
 ## Writing `main`
 

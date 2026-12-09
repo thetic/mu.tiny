@@ -8,7 +8,7 @@
  * Implement @ref mu::tiny::mock::NamedValueComparator for your type and
  * register it with @ref mu::tiny::mock::Support::install_comparator().
  *
- * Three concrete implementations are provided:
+ * Two ready-made implementations are provided in their own headers:
  * - @ref mu::tiny::mock::FunctionComparator wraps plain function pointers
  * - @ref mu::tiny::mock::TypedMockComparator uses `T::operator==` and
  *   @ref mu::tiny::string_from()
@@ -60,70 +60,6 @@ public:
    * @return Display string.
    */
   virtual String value_to_string(const void* object) = 0;
-};
-
-/**
- * @brief NamedValueComparator backed by plain function pointers.
- *
- * Convenient alternative to subclassing when you want to keep comparator
- * logic in standalone functions.
- */
-class MUTINY_EXPORT FunctionComparator : public NamedValueComparator
-{
-public:
-  /** Function type for the equality predicate. */
-  using IsEqualFunction = bool (*)(const void*, const void*);
-  /** Function type for the string-conversion function. */
-  using ValueToStringFunction = String (*)(const void*);
-
-  /**
-   * @brief Construct from two plain function pointers.
-   *
-   * @param equal          Equality predicate.
-   * @param val_to_string  String-conversion function.
-   */
-  FunctionComparator(IsEqualFunction equal, ValueToStringFunction val_to_string)
-    : equal_(equal)
-    , value_to_string_(val_to_string)
-  {
-  }
-
-  bool is_equal(const void* object1, const void* object2) override
-  {
-    return equal_(object1, object2);
-  }
-
-  String value_to_string(const void* object) override
-  {
-    return value_to_string_(object);
-  }
-
-private:
-  IsEqualFunction equal_;
-  ValueToStringFunction value_to_string_;
-};
-
-/**
- * @brief NamedValueComparator that uses T::operator== and string_from(T).
- *
- * Zero-overhead wrapper for types that already have the right operators.
- * Requires that a string_from() overload exists for @p T.
- *
- * @tparam T  Type to compare; must support operator== and string_from().
- */
-template<typename T>
-class TypedMockComparator : public NamedValueComparator
-{
-public:
-  bool is_equal(const void* object1, const void* object2) override
-  {
-    return *static_cast<const T*>(object1) == *static_cast<const T*>(object2);
-  }
-
-  String value_to_string(const void* object) override
-  {
-    return string_from(*static_cast<const T*>(object));
-  }
 };
 
 } // namespace mock
