@@ -543,8 +543,8 @@
 <li class="toctree-l2"><a class="reference internal" href="define_test_8hpp_1a8327a4ff88f515110c861ff51be3aa4f.html">Define TEST_GROUP_C_WRAPPER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1ab1dbd2ab676f33284ffc35f85d157862.html">Define TEST_GROUP_SETUP</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1a86e1827120c7b2ce2771e9dd7995fe22.html">Define TEST_GROUP_TEARDOWN</a></li>
-<li class="toctree-l2"><a class="reference internal" href="define_Ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html">Define TEST_ORDERED</a></li>
-<li class="toctree-l2"><a class="reference internal" href="define_Ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html">Define TEST_ORDERED_C_WRAPPER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html">Define TEST_ORDERED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html">Define TEST_ORDERED_C_WRAPPER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1ab520808816db65b3eab94c6d3e54e26c.html">Define TEST_PROPERTY</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8hpp_1ab520808816db65b3eab94c6d3e54e26c.html">Define TEST_PROPERTY</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1acb496fa2cbcfaf0cb310ee4d264bf249.html">Define XFAIL_TEST</a></li>
@@ -614,7 +614,7 @@
 <section id="detailed-description">
 <h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading">¶</a></h2>
 <p>When a mock expectation is set with mu::tiny::mock::ExpectedCall::with_parameter_of_type(), the framework needs to know how to compare the expected value against the actual value. Implement <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1NamedValueComparator.html#exhale-class-classmu-1-1tiny-1-1mock-1-1namedvaluecomparator"><span class="std std-ref">Class NamedValueComparator</span></a> for your type and register it with mu::tiny::mock::Support::install_comparator().</p>
-<p>Three concrete implementations are provided:</p>
+<p>Two ready-made implementations are provided in their own headers:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1FunctionComparator.html#exhale-class-classmu-1-1tiny-1-1mock-1-1functioncomparator"><span class="std std-ref">Class FunctionComparator</span></a> wraps plain function pointers</p></li>
 <li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1TypedMockComparator.html#exhale-class-classmu-1-1tiny-1-1mock-1-1typedmockcomparator"><span class="std std-ref">Template Class TypedMockComparator</span></a> uses <code class="docutils literal notranslate"><span class="pre">T::operator==</span></code> and <a class="reference internal" href="function_namespacemu_1_1tiny_1a7f4ee5d7ddb8b802bcaea8a49c8839e9.html#exhale-function-namespacemu-1-1tiny-1a7f4ee5d7ddb8b802bcaea8a49c8839e9"><span class="std std-ref">Function mu::tiny::string_from(const mock::NamedValue&amp;)</span></a></p></li>
@@ -632,6 +632,8 @@
 <h2>Included By<a class="headerlink" href="#included-by" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="file_include_mu_tiny_mock.hpp.html#file-include-mu-tiny-mock-hpp"><span class="std std-ref">File mock.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_FunctionComparator.hpp.html#file-include-mu-tiny-mock-functioncomparator-hpp"><span class="std std-ref">File FunctionComparator.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_TypedMockComparator.hpp.html#file-include-mu-tiny-mock-typedmockcomparator-hpp"><span class="std std-ref">File TypedMockComparator.hpp</span></a></p></li>
 </ul>
 </section>
 <section id="namespaces">
@@ -645,9 +647,7 @@
 <section id="classes">
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1FunctionComparator.html#exhale-class-classmu-1-1tiny-1-1mock-1-1functioncomparator"><span class="std std-ref">Class FunctionComparator</span></a></p></li>
 <li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1NamedValueComparator.html#exhale-class-classmu-1-1tiny-1-1mock-1-1namedvaluecomparator"><span class="std std-ref">Class NamedValueComparator</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1TypedMockComparator.html#exhale-class-classmu-1-1tiny-1-1mock-1-1typedmockcomparator"><span class="std std-ref">Template Class TypedMockComparator</span></a></p></li>
 </ul>
 </section>
 </section>

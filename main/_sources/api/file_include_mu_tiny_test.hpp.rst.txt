@@ -41,8 +41,6 @@ Includes
 
 - ``mu/tiny/test/Installer.hpp`` (:ref:`file_include_mu_tiny_test_Installer.hpp`)
 
-- ``mu/tiny/test/Ordered.hpp`` (:ref:`file_include_mu_tiny_test_Ordered.hpp`)
-
 - ``mu/tiny/test/Plugin.hpp`` (:ref:`file_include_mu_tiny_test_Plugin.hpp`)
 
 - ``mu/tiny/test/Result.hpp`` (:ref:`file_include_mu_tiny_test_Result.hpp`)
@@ -56,6 +54,8 @@ Includes
 - ``mu/tiny/test/SkippedShell.hpp`` (:ref:`file_include_mu_tiny_test_SkippedShell.hpp`)
 
 - ``mu/tiny/test/Test.hpp`` (:ref:`file_include_mu_tiny_test_Test.hpp`)
+
+- ``mu/tiny/test/ordered.hpp`` (:ref:`file_include_mu_tiny_test_ordered.hpp`)
 
 
 

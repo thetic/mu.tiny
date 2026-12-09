@@ -543,8 +543,8 @@
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8hpp_1a8327a4ff88f515110c861ff51be3aa4f.html">Define TEST_GROUP_C_WRAPPER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8h_1ab1dbd2ab676f33284ffc35f85d157862.html">Define TEST_GROUP_SETUP</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8h_1a86e1827120c7b2ce2771e9dd7995fe22.html">Define TEST_GROUP_TEARDOWN</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/define_Ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html">Define TEST_ORDERED</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/define_Ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html">Define TEST_ORDERED_C_WRAPPER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html">Define TEST_ORDERED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/define_ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html">Define TEST_ORDERED_C_WRAPPER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8h_1ab520808816db65b3eab94c6d3e54e26c.html">Define TEST_PROPERTY</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8hpp_1ab520808816db65b3eab94c6d3e54e26c.html">Define TEST_PROPERTY</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8h_1acb496fa2cbcfaf0cb310ee4d264bf249.html">Define XFAIL_TEST</a></li>
@@ -802,7 +802,8 @@ You can paste this directly on the command line to run only that test:</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-b">
 <span class="sig-name descname"><span class="pre">-b</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-b" title="Link to this definition">¶</a></dt>
-<dd><p>Run tests in reverse registration order.</p>
+<dd><p>Run tests in reverse registration order. <a class="reference internal" href="api/define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html#c.TEST_ORDERED" title="TEST_ORDERED"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_ORDERED</span></code></a> tests are
+not reordered: they still run last, in level order.</p>
 </dd></dl>
 
 <dl class="std option">
@@ -810,7 +811,8 @@ You can paste this directly on the command line to run only that test:</p>
 <span class="sig-name descname"><span class="pre">-s</span></span><span class="sig-prename descclassname"> <span class="pre">[seed]</span></span><a class="headerlink" href="#cmdoption-s" title="Link to this definition">¶</a></dt>
 <dd><p>Shuffle test execution order randomly. Optional <code class="docutils literal notranslate"><span class="pre">seed</span></code> (integer &gt; 0)
 makes the order reproducible; if omitted, seed is time-based and
-printed to console.</p>
+printed to console. <a class="reference internal" href="api/define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html#c.TEST_ORDERED" title="TEST_ORDERED"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_ORDERED</span></code></a> tests are not shuffled: they
+still run last, in level order.</p>
 </dd></dl>
 
 <dl class="std option">

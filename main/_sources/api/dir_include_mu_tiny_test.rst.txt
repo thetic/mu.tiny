@@ -36,7 +36,9 @@ Files
 - :ref:`file_include_mu_tiny_test_Installer.hpp`
 - :ref:`file_include_mu_tiny_test_IntMaxEqualFailure.hpp`
 - :ref:`file_include_mu_tiny_test_JUnitOutputPlugin.hpp`
-- :ref:`file_include_mu_tiny_test_Ordered.hpp`
+- :ref:`file_include_mu_tiny_test_ordered.hpp`
+- :ref:`file_include_mu_tiny_test_OrderedInstaller.hpp`
+- :ref:`file_include_mu_tiny_test_OrderedShell.hpp`
 - :ref:`file_include_mu_tiny_test_Output.hpp`
 - :ref:`file_include_mu_tiny_test_Plugin.hpp`
 - :ref:`file_include_mu_tiny_test_Registry.hpp`

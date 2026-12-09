@@ -3,7 +3,7 @@
 Template Class TypedMockCopier
 ==============================
 
-- Defined in :ref:`file_include_mu_tiny_mock_NamedValueCopier.hpp`
+- Defined in :ref:`file_include_mu_tiny_mock_TypedMockCopier.hpp`
 
 
 Inheritance Relationships

@@ -53,6 +53,8 @@ Included By
 
 - :ref:`file_include_mu_tiny_mock_NamedValueComparatorsAndCopiersRepository.hpp`
 
+- :ref:`file_include_mu_tiny_mock_Support.hpp`
+
 - :ref:`file_include_mu_tiny_mock_SupportPlugin.hpp`
 
 

@@ -24,7 +24,7 @@ Detailed Description
 
 When a mock expectation is set with mu::tiny::mock::ExpectedCall::with_parameter_of_type(), the framework needs to know how to compare the expected value against the actual value. Implement :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1NamedValueComparator` for your type and register it with mu::tiny::mock::Support::install_comparator().
 
-Three concrete implementations are provided:
+Two ready-made implementations are provided in their own headers:
 
 - :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1FunctionComparator` wraps plain function pointers
 
@@ -53,6 +53,10 @@ Included By
 
 - :ref:`file_include_mu_tiny_mock.hpp`
 
+- :ref:`file_include_mu_tiny_mock_FunctionComparator.hpp`
+
+- :ref:`file_include_mu_tiny_mock_TypedMockComparator.hpp`
+
 
 
 
@@ -71,9 +75,5 @@ Classes
 -------
 
 
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1FunctionComparator`
-
 - :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1NamedValueComparator`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1TypedMockComparator`
 

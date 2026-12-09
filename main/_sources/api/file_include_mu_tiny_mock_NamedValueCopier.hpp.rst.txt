@@ -24,6 +24,14 @@ Detailed Description
 
 When a mock expectation is set with mu::tiny::mock::ExpectedCall::with_output_parameter_of_type_returning(), the framework needs to copy the configured value into the caller's output buffer. Implement :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1NamedValueCopier` for your type and register it with mu::tiny::mock::Support::install_copier().
 
+Two ready-made implementations are provided in their own headers:
+
+- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1FunctionCopier` wraps a plain copy function
+
+- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1TypedMockCopier` uses ``T::operator=``
+
+
+
 See also :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1NamedValueComparator` for expected-parameter matching. 
 
 
@@ -43,6 +51,10 @@ Included By
 
 - :ref:`file_include_mu_tiny_mock.hpp`
 
+- :ref:`file_include_mu_tiny_mock_FunctionCopier.hpp`
+
+- :ref:`file_include_mu_tiny_mock_TypedMockCopier.hpp`
+
 
 
 
@@ -61,9 +73,5 @@ Classes
 -------
 
 
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1FunctionCopier`
-
 - :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1NamedValueCopier`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1TypedMockCopier`
 

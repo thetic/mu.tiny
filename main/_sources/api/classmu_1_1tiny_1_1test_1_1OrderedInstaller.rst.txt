@@ -3,7 +3,7 @@
 Class OrderedInstaller
 ======================
 
-- Defined in :ref:`file_include_mu_tiny_test_Ordered.hpp`
+- Defined in :ref:`file_include_mu_tiny_test_OrderedInstaller.hpp`
 
 
 Class Documentation

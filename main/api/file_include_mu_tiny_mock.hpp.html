@@ -543,8 +543,8 @@
 <li class="toctree-l2"><a class="reference internal" href="define_test_8hpp_1a8327a4ff88f515110c861ff51be3aa4f.html">Define TEST_GROUP_C_WRAPPER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1ab1dbd2ab676f33284ffc35f85d157862.html">Define TEST_GROUP_SETUP</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1a86e1827120c7b2ce2771e9dd7995fe22.html">Define TEST_GROUP_TEARDOWN</a></li>
-<li class="toctree-l2"><a class="reference internal" href="define_Ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html">Define TEST_ORDERED</a></li>
-<li class="toctree-l2"><a class="reference internal" href="define_Ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html">Define TEST_ORDERED_C_WRAPPER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html">Define TEST_ORDERED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html">Define TEST_ORDERED_C_WRAPPER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1ab520808816db65b3eab94c6d3e54e26c.html">Define TEST_PROPERTY</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8hpp_1ab520808816db65b3eab94c6d3e54e26c.html">Define TEST_PROPERTY</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1acb496fa2cbcfaf0cb310ee4d264bf249.html">Define XFAIL_TEST</a></li>
@@ -606,14 +606,14 @@
           <section id="file-mock-hpp">
 <span id="file-include-mu-tiny-mock-hpp"></span><h1>File mock.hpp<a class="headerlink" href="#file-mock-hpp" title="Link to this heading">¶</a></h1>
 <p>↰ <a class="reference internal" href="dir_include_mu_tiny.html#dir-include-mu-tiny"><span class="std std-ref">Parent directory</span></a> (<code class="docutils literal notranslate"><span class="pre">include/mu/tiny</span></code>)</p>
-<p>Core mock support: expectation recording, call verification, and data sharing.</p>
+<p>Entry point of the mock framework.</p>
 <section id="definition-include-mu-tiny-mock-hpp">
 <h2>Definition (<code class="docutils literal notranslate"><span class="pre">include/mu/tiny/mock.hpp</span></code>)<a class="headerlink" href="#definition-include-mu-tiny-mock-hpp" title="Link to this heading">¶</a></h2>
 <p><a class="extlink-source reference external" href="https://github.com/thetic/mu.tiny/tree/main/include/mu/tiny/mock.hpp">View source on GitHub</a></p>
 </section>
 <section id="detailed-description">
 <h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading">¶</a></h2>
-<p>The canonical entry point is the free function <a class="reference internal" href="function_namespacemu_1_1tiny_1_1mock_1a0af8062d4a10b0c85a6e7b9b77da6c80.html#exhale-function-namespacemu-1-1tiny-1-1mock-1a0af8062d4a10b0c85a6e7b9b77da6c80"><span class="std std-ref">Function mu::tiny::mock::mock</span></a>, which returns a reference to the global (or a named scope) <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1Support.html#exhale-class-classmu-1-1tiny-1-1mock-1-1support"><span class="std std-ref">Class Support</span></a>.</p>
+<p>Declares the free function <a class="reference internal" href="function_namespacemu_1_1tiny_1_1mock_1a0af8062d4a10b0c85a6e7b9b77da6c80.html#exhale-function-namespacemu-1-1tiny-1-1mock-1a0af8062d4a10b0c85a6e7b9b77da6c80"><span class="std std-ref">Function mu::tiny::mock::mock</span></a>, which returns a reference to the global (or a named scope) <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1Support.html#exhale-class-classmu-1-1tiny-1-1mock-1-1support"><span class="std std-ref">Class Support</span></a>, and includes everything needed to record expectations and install comparators and copiers.</p>
 </section>
 <section id="includes">
 <h2>Includes<a class="headerlink" href="#includes" title="Link to this heading">¶</a></h2>
@@ -623,9 +623,14 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/export.h</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/mock/ActualCall.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_mock_ActualCall.hpp.html#file-include-mu-tiny-mock-actualcall-hpp"><span class="std std-ref">File ActualCall.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/mock/ExpectedCall.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_mock_ExpectedCall.hpp.html#file-include-mu-tiny-mock-expectedcall-hpp"><span class="std std-ref">File ExpectedCall.hpp</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/mock/FunctionComparator.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_mock_FunctionComparator.hpp.html#file-include-mu-tiny-mock-functioncomparator-hpp"><span class="std std-ref">File FunctionComparator.hpp</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/mock/FunctionCopier.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_mock_FunctionCopier.hpp.html#file-include-mu-tiny-mock-functioncopier-hpp"><span class="std std-ref">File FunctionCopier.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/mock/NamedValue.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_mock_NamedValue.hpp.html#file-include-mu-tiny-mock-namedvalue-hpp"><span class="std std-ref">File NamedValue.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/mock/NamedValueComparator.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_mock_NamedValueComparator.hpp.html#file-include-mu-tiny-mock-namedvaluecomparator-hpp"><span class="std std-ref">File NamedValueComparator.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/mock/NamedValueCopier.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_mock_NamedValueCopier.hpp.html#file-include-mu-tiny-mock-namedvaluecopier-hpp"><span class="std std-ref">File NamedValueCopier.hpp</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/mock/Support.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_mock_Support.hpp.html#file-include-mu-tiny-mock-support-hpp"><span class="std std-ref">File Support.hpp</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/mock/TypedMockComparator.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_mock_TypedMockComparator.hpp.html#file-include-mu-tiny-mock-typedmockcomparator-hpp"><span class="std std-ref">File TypedMockComparator.hpp</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/mock/TypedMockCopier.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_mock_TypedMockCopier.hpp.html#file-include-mu-tiny-mock-typedmockcopier-hpp"><span class="std std-ref">File TypedMockCopier.hpp</span></a>)</p></li>
 </ul>
 </section>
 <section id="namespaces">
@@ -634,12 +639,6 @@
 <li><p><a class="reference internal" href="namespace_mu.html#namespace-mu"><span class="std std-ref">Namespace mu</span></a></p></li>
 <li><p><a class="reference internal" href="namespace_mu__tiny.html#namespace-mu-tiny"><span class="std std-ref">Namespace mu::tiny</span></a></p></li>
 <li><p><a class="reference internal" href="namespace_mu__tiny__mock.html#namespace-mu-tiny-mock"><span class="std std-ref">Namespace mu::tiny::mock</span></a></p></li>
-</ul>
-</section>
-<section id="classes">
-<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1Support.html#exhale-class-classmu-1-1tiny-1-1mock-1-1support"><span class="std std-ref">Class Support</span></a></p></li>
 </ul>
 </section>
 <section id="functions">
@@ -695,7 +694,6 @@
 <li><a class="reference internal" href="#detailed-description">Detailed Description</a></li>
 <li><a class="reference internal" href="#includes">Includes</a></li>
 <li><a class="reference internal" href="#namespaces">Namespaces</a></li>
-<li><a class="reference internal" href="#classes">Classes</a></li>
 <li><a class="reference internal" href="#functions">Functions</a></li>
 </ul>
 </li>

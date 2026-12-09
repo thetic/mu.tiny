@@ -3,7 +3,7 @@
 Class FunctionCopier
 ====================
 
-- Defined in :ref:`file_include_mu_tiny_mock_NamedValueCopier.hpp`
+- Defined in :ref:`file_include_mu_tiny_mock_FunctionCopier.hpp`
 
 
 Inheritance Relationships

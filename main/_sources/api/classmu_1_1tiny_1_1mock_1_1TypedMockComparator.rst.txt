@@ -3,7 +3,7 @@
 Template Class TypedMockComparator
 ==================================
 
-- Defined in :ref:`file_include_mu_tiny_mock_NamedValueComparator.hpp`
+- Defined in :ref:`file_include_mu_tiny_mock_TypedMockComparator.hpp`
 
 
 Inheritance Relationships

@@ -543,8 +543,8 @@
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8hpp_1a8327a4ff88f515110c861ff51be3aa4f.html">Define TEST_GROUP_C_WRAPPER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8h_1ab1dbd2ab676f33284ffc35f85d157862.html">Define TEST_GROUP_SETUP</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8h_1a86e1827120c7b2ce2771e9dd7995fe22.html">Define TEST_GROUP_TEARDOWN</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/define_Ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html">Define TEST_ORDERED</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/define_Ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html">Define TEST_ORDERED_C_WRAPPER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html">Define TEST_ORDERED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/define_ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html">Define TEST_ORDERED_C_WRAPPER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8h_1ab520808816db65b3eab94c6d3e54e26c.html">Define TEST_PROPERTY</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8hpp_1ab520808816db65b3eab94c6d3e54e26c.html">Define TEST_PROPERTY</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/define_test_8h_1acb496fa2cbcfaf0cb310ee4d264bf249.html">Define XFAIL_TEST</a></li>
@@ -691,7 +691,7 @@ numeric level to selected tests so they run in level order, independent of the
 registration order of all other tests.</p>
 <section id="test-ordered-group-name-level">
 <h3><code class="docutils literal notranslate"><span class="pre">TEST_ORDERED(group,</span> <span class="pre">name,</span> <span class="pre">level)</span></code><a class="headerlink" href="#test-ordered-group-name-level" title="Link to this heading">¶</a></h3>
-<p><a class="reference internal" href="api/define_Ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html#c.TEST_ORDERED" title="TEST_ORDERED"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_ORDERED</span></code></a> declares a test that runs at the given level. Lower
+<p><a class="reference internal" href="api/define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html#c.TEST_ORDERED" title="TEST_ORDERED"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_ORDERED</span></code></a> declares a test that runs at the given level. Lower
 levels run first. Tests at the same level run in registration order relative to
 each other (<code class="docutils literal notranslate"><span class="pre">FirstEvent</span></code> and <code class="docutils literal notranslate"><span class="pre">SecondEvent</span></code> both run at level 20 below).</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Demonstrates TEST_ORDERED: tests that run in level order across the suite.</span>
@@ -848,8 +848,8 @@ dependencies — ordered tests are excluded from the shuffle.</p></li>
 <tr class="row-odd"><td><p><a class="reference internal" href="api/define_test_8hpp_1a9be9c68fe88fa13774a2912f4dacb377.html#c.XFAIL_TEST_C_WRAPPER" title="XFAIL_TEST_C_WRAPPER"><code class="xref c c-macro docutils literal notranslate"><span class="pre">XFAIL_TEST_C_WRAPPER(group,</span> <span class="pre">name)</span></code></a></p></td>
 <td><p>Same as above but expected to fail</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/define_Ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html#c.TEST_ORDERED_C_WRAPPER" title="TEST_ORDERED_C_WRAPPER"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_ORDERED_C_WRAPPER(group,</span> <span class="pre">name,</span> <span class="pre">level)</span></code></a></p></td>
-<td><p>Wires a C test function into a <a class="reference internal" href="api/define_Ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html#c.TEST_ORDERED" title="TEST_ORDERED"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_ORDERED</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="api/define_ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html#c.TEST_ORDERED_C_WRAPPER" title="TEST_ORDERED_C_WRAPPER"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_ORDERED_C_WRAPPER(group,</span> <span class="pre">name,</span> <span class="pre">level)</span></code></a></p></td>
+<td><p>Wires a C test function into a <a class="reference internal" href="api/define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html#c.TEST_ORDERED" title="TEST_ORDERED"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_ORDERED</span></code></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -873,7 +873,7 @@ dependencies — ordered tests are excluded from the shuffle.</p></li>
 <td><p>C-wrapper two-file pattern with <a class="reference internal" href="api/define_test_8h_1ab1dbd2ab676f33284ffc35f85d157862.html#c.TEST_GROUP_SETUP" title="TEST_GROUP_SETUP"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_GROUP_SETUP</span></code></a>, <a class="reference internal" href="api/define_test_8h_1a387737a52be7d4ade8c76832ec677100.html#c.TEST" title="TEST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST</span></code></a>, and <a class="reference internal" href="api/define_test_8hpp_1a6c0c65b643024b9ee58fdc07f8fbe979.html#c.TEST_C_WRAPPER" title="TEST_C_WRAPPER"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_C_WRAPPER</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="extlink-source reference external" href="https://github.com/thetic/mu.tiny/tree/main/examples/tests/OrderedTest.test.cpp">OrderedTest.test.cpp</a></p></td>
-<td><p><a class="reference internal" href="api/define_Ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html#c.TEST_ORDERED" title="TEST_ORDERED"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_ORDERED</span></code></a> alongside regular <a class="reference internal" href="api/define_test_8h_1a387737a52be7d4ade8c76832ec677100.html#c.TEST" title="TEST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST</span></code></a></p></td>
+<td><p><a class="reference internal" href="api/define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html#c.TEST_ORDERED" title="TEST_ORDERED"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_ORDERED</span></code></a> alongside regular <a class="reference internal" href="api/define_test_8h_1a387737a52be7d4ade8c76832ec677100.html#c.TEST" title="TEST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST</span></code></a></p></td>
 </tr>
 </tbody>
 </table>

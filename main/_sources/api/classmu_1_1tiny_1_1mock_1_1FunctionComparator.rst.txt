@@ -3,7 +3,7 @@
 Class FunctionComparator
 ========================
 
-- Defined in :ref:`file_include_mu_tiny_mock_NamedValueComparator.hpp`
+- Defined in :ref:`file_include_mu_tiny_mock_FunctionComparator.hpp`
 
 
 Inheritance Relationships

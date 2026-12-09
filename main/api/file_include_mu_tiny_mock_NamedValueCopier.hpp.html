@@ -543,8 +543,8 @@
 <li class="toctree-l2"><a class="reference internal" href="define_test_8hpp_1a8327a4ff88f515110c861ff51be3aa4f.html">Define TEST_GROUP_C_WRAPPER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1ab1dbd2ab676f33284ffc35f85d157862.html">Define TEST_GROUP_SETUP</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1a86e1827120c7b2ce2771e9dd7995fe22.html">Define TEST_GROUP_TEARDOWN</a></li>
-<li class="toctree-l2"><a class="reference internal" href="define_Ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html">Define TEST_ORDERED</a></li>
-<li class="toctree-l2"><a class="reference internal" href="define_Ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html">Define TEST_ORDERED_C_WRAPPER</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html">Define TEST_ORDERED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="define_ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5.html">Define TEST_ORDERED_C_WRAPPER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1ab520808816db65b3eab94c6d3e54e26c.html">Define TEST_PROPERTY</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8hpp_1ab520808816db65b3eab94c6d3e54e26c.html">Define TEST_PROPERTY</a></li>
 <li class="toctree-l2"><a class="reference internal" href="define_test_8h_1acb496fa2cbcfaf0cb310ee4d264bf249.html">Define XFAIL_TEST</a></li>
@@ -614,6 +614,11 @@
 <section id="detailed-description">
 <h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading">¶</a></h2>
 <p>When a mock expectation is set with mu::tiny::mock::ExpectedCall::with_output_parameter_of_type_returning(), the framework needs to copy the configured value into the caller’s output buffer. Implement <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1NamedValueCopier.html#exhale-class-classmu-1-1tiny-1-1mock-1-1namedvaluecopier"><span class="std std-ref">Class NamedValueCopier</span></a> for your type and register it with mu::tiny::mock::Support::install_copier().</p>
+<p>Two ready-made implementations are provided in their own headers:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1FunctionCopier.html#exhale-class-classmu-1-1tiny-1-1mock-1-1functioncopier"><span class="std std-ref">Class FunctionCopier</span></a> wraps a plain copy function</p></li>
+<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1TypedMockCopier.html#exhale-class-classmu-1-1tiny-1-1mock-1-1typedmockcopier"><span class="std std-ref">Template Class TypedMockCopier</span></a> uses <code class="docutils literal notranslate"><span class="pre">T::operator=</span></code></p></li>
+</ul>
 <p>See also <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1NamedValueComparator.html#exhale-class-classmu-1-1tiny-1-1mock-1-1namedvaluecomparator"><span class="std std-ref">Class NamedValueComparator</span></a> for expected-parameter matching.</p>
 </section>
 <section id="includes">
@@ -626,6 +631,8 @@
 <h2>Included By<a class="headerlink" href="#included-by" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="file_include_mu_tiny_mock.hpp.html#file-include-mu-tiny-mock-hpp"><span class="std std-ref">File mock.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_FunctionCopier.hpp.html#file-include-mu-tiny-mock-functioncopier-hpp"><span class="std std-ref">File FunctionCopier.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_mock_TypedMockCopier.hpp.html#file-include-mu-tiny-mock-typedmockcopier-hpp"><span class="std std-ref">File TypedMockCopier.hpp</span></a></p></li>
 </ul>
 </section>
 <section id="namespaces">
@@ -639,9 +646,7 @@
 <section id="classes">
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1FunctionCopier.html#exhale-class-classmu-1-1tiny-1-1mock-1-1functioncopier"><span class="std std-ref">Class FunctionCopier</span></a></p></li>
 <li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1NamedValueCopier.html#exhale-class-classmu-1-1tiny-1-1mock-1-1namedvaluecopier"><span class="std std-ref">Class NamedValueCopier</span></a></p></li>
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1TypedMockCopier.html#exhale-class-classmu-1-1tiny-1-1mock-1-1typedmockcopier"><span class="std std-ref">Template Class TypedMockCopier</span></a></p></li>
 </ul>
 </section>
 </section>

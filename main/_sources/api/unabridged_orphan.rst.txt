@@ -165,6 +165,16 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_mock_FunctionComparator.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_mock_FunctionCopier.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_test_GroupLocation.hpp.rst
 
 .. toctree::
@@ -225,7 +235,17 @@ Files
 .. toctree::
    :maxdepth: 5
 
-   file_include_mu_tiny_test_Ordered.hpp.rst
+   file_include_mu_tiny_test_ordered.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_OrderedInstaller.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_OrderedShell.hpp.rst
 
 .. toctree::
    :maxdepth: 5
@@ -295,6 +315,11 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_mock_Support.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_mock_SupportPlugin.hpp.rst
 
 .. toctree::
@@ -331,6 +356,16 @@ Files
    :maxdepth: 5
 
    file_include_mu_tiny_time.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_mock_TypedMockComparator.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_mock_TypedMockCopier.hpp.rst
 
 .. toctree::
    :maxdepth: 5

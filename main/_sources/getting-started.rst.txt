@@ -67,7 +67,7 @@ All public headers live under ``include/mu/tiny/``. The main headers you'll use:
      - C interface (include in ``.test.c`` files)
    * - ``mu/tiny/test/CommandLineRunner.hpp``
      - :cpp:class:`CommandLineRunner <mu::tiny::test::CommandLineRunner>` (``main()`` runner)
-   * - ``mu/tiny/test/Ordered.hpp``
+   * - ``mu/tiny/test/ordered.hpp``
      - :c:macro:`TEST_ORDERED` macro
 
 Writing ``main()``

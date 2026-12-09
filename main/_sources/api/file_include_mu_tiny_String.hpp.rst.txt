@@ -59,6 +59,8 @@ Included By
 
 - :ref:`file_include_mu_tiny_mock_Failure.hpp`
 
+- :ref:`file_include_mu_tiny_mock_FunctionComparator.hpp`
+
 - :ref:`file_include_mu_tiny_mock_NamedValue.hpp`
 
 - :ref:`file_include_mu_tiny_mock_NamedValueComparator.hpp`
@@ -67,7 +69,11 @@ Included By
 
 - :ref:`file_include_mu_tiny_mock_NoWayToCopyCustomTypeFailure.hpp`
 
+- :ref:`file_include_mu_tiny_mock_Support.hpp`
+
 - :ref:`file_include_mu_tiny_mock_SupportPlugin.hpp`
+
+- :ref:`file_include_mu_tiny_mock_TypedMockComparator.hpp`
 
 - :ref:`file_include_mu_tiny_mock_UnexpectedCallHappenedFailure.hpp`
 
