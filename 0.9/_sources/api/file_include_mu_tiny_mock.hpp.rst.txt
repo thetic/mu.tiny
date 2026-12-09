@@ -1,0 +1,81 @@
+
+.. _file_include_mu_tiny_mock.hpp:
+
+File mock.hpp
+=============
+
+|exhale_lsh| :ref:`Parent directory <dir_include_mu_tiny>` (``include/mu/tiny``)
+
+.. |exhale_lsh| unicode:: U+021B0 .. UPWARDS ARROW WITH TIP LEFTWARDS
+
+
+
+Entry point of the mock framework. 
+
+
+Definition (``include/mu/tiny/mock.hpp``)
+-----------------------------------------
+
+
+
+
+Detailed Description
+--------------------
+
+Declares the free function :ref:`exhale_function_namespacemu_1_1tiny_1_1mock_1a0af8062d4a10b0c85a6e7b9b77da6c80`, which returns a reference to the global (or a named scope) :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1Support`, and includes everything needed to record expectations and install comparators and copiers. 
+
+
+
+
+Includes
+--------
+
+
+- ``mu/tiny/String.hpp`` (:ref:`file_include_mu_tiny_String.hpp`)
+
+- ``mu/tiny/StringView.hpp`` (:ref:`file_include_mu_tiny_StringView.hpp`)
+
+- ``mu/tiny/export.h``
+
+- ``mu/tiny/mock/ActualCall.hpp`` (:ref:`file_include_mu_tiny_mock_ActualCall.hpp`)
+
+- ``mu/tiny/mock/ExpectedCall.hpp`` (:ref:`file_include_mu_tiny_mock_ExpectedCall.hpp`)
+
+- ``mu/tiny/mock/FunctionComparator.hpp`` (:ref:`file_include_mu_tiny_mock_FunctionComparator.hpp`)
+
+- ``mu/tiny/mock/FunctionCopier.hpp`` (:ref:`file_include_mu_tiny_mock_FunctionCopier.hpp`)
+
+- ``mu/tiny/mock/NamedValue.hpp`` (:ref:`file_include_mu_tiny_mock_NamedValue.hpp`)
+
+- ``mu/tiny/mock/NamedValueComparator.hpp`` (:ref:`file_include_mu_tiny_mock_NamedValueComparator.hpp`)
+
+- ``mu/tiny/mock/NamedValueCopier.hpp`` (:ref:`file_include_mu_tiny_mock_NamedValueCopier.hpp`)
+
+- ``mu/tiny/mock/Support.hpp`` (:ref:`file_include_mu_tiny_mock_Support.hpp`)
+
+- ``mu/tiny/mock/TypedMockComparator.hpp`` (:ref:`file_include_mu_tiny_mock_TypedMockComparator.hpp`)
+
+- ``mu/tiny/mock/TypedMockCopier.hpp`` (:ref:`file_include_mu_tiny_mock_TypedMockCopier.hpp`)
+
+
+
+
+
+
+Namespaces
+----------
+
+
+- :ref:`namespace_mu`
+
+- :ref:`namespace_mu__tiny`
+
+- :ref:`namespace_mu__tiny__mock`
+
+
+Functions
+---------
+
+
+- :ref:`exhale_function_namespacemu_1_1tiny_1_1mock_1a0af8062d4a10b0c85a6e7b9b77da6c80`
+

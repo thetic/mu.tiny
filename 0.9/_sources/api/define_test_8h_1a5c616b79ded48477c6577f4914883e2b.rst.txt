@@ -1,0 +1,14 @@
+.. _exhale_define_test_8h_1a5c616b79ded48477c6577f4914883e2b:
+
+Define SKIP_TEST_IF
+===================
+
+- Defined in :ref:`file_include_mu_tiny_test.h`
+
+
+Define Documentation
+--------------------
+
+
+.. doxygendefine:: SKIP_TEST_IF
+   :project: mu::tiny

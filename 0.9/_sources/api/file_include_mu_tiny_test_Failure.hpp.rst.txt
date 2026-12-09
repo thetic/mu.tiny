@@ -1,0 +1,99 @@
+
+.. _file_include_mu_tiny_test_Failure.hpp:
+
+File Failure.hpp
+================
+
+|exhale_lsh| :ref:`Parent directory <dir_include_mu_tiny_test>` (``include/mu/tiny/test``)
+
+.. |exhale_lsh| unicode:: U+021B0 .. UPWARDS ARROW WITH TIP LEFTWARDS
+
+
+
+Test failure types carrying location and message information. 
+
+
+Definition (``include/mu/tiny/test/Failure.hpp``)
+-------------------------------------------------
+
+
+
+
+Detailed Description
+--------------------
+
+:ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Failure` is the base class; each assertion macro creates an appropriate concrete subclass when the assertion does not hold. Failures are reported via mu::tiny::test::Shell::add_failure() and rendered by mu::tiny::test::Output::print_failure(). 
+
+
+
+
+Includes
+--------
+
+
+- ``mu/tiny/String.hpp`` (:ref:`file_include_mu_tiny_String.hpp`)
+
+- ``mu/tiny/export.h``
+
+- ``stddef.h``
+
+- ``stdint.h``
+
+
+
+Included By
+-----------
+
+
+- :ref:`file_include_mu_tiny_mock_Failure.hpp`
+
+- :ref:`file_include_mu_tiny_test.hpp`
+
+- :ref:`file_include_mu_tiny_test_ApproxEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_BinaryEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_CheckEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_CheckFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_ComparisonFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_ContainsFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_EqualsFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_FailFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_FeatureUnsupportedFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_IntMaxEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_StringEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_StringEqualNoCaseFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_UintMaxEqualFailure.hpp`
+
+- :ref:`file_include_mu_tiny_test_UnexpectedExceptionFailure.hpp`
+
+
+
+
+Namespaces
+----------
+
+
+- :ref:`namespace_mu`
+
+- :ref:`namespace_mu__tiny`
+
+- :ref:`namespace_mu__tiny__test`
+
+
+Classes
+-------
+
+
+- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Failure`
+

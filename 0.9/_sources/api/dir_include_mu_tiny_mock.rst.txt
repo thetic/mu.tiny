@@ -1,0 +1,44 @@
+.. _dir_include_mu_tiny_mock:
+
+
+Directory mock
+==============
+
+
+|exhale_lsh| :ref:`Parent directory <dir_include_mu_tiny>` (``include/mu/tiny``)
+
+.. |exhale_lsh| unicode:: U+021B0 .. UPWARDS ARROW WITH TIP LEFTWARDS
+
+
+*Directory path:* ``include/mu/tiny/mock``
+
+
+Files
+-----
+
+- :ref:`file_include_mu_tiny_mock_ActualCall.hpp`
+- :ref:`file_include_mu_tiny_mock_CallOrderFailure.hpp`
+- :ref:`file_include_mu_tiny_mock_ExpectedCall.hpp`
+- :ref:`file_include_mu_tiny_mock_ExpectedCallsDidntHappenFailure.hpp`
+- :ref:`file_include_mu_tiny_mock_ExpectedObjectDidntHappenFailure.hpp`
+- :ref:`file_include_mu_tiny_mock_ExpectedParameterDidntHappenFailure.hpp`
+- :ref:`file_include_mu_tiny_mock_Failure.hpp`
+- :ref:`file_include_mu_tiny_mock_FailureReporter.hpp`
+- :ref:`file_include_mu_tiny_mock_FunctionComparator.hpp`
+- :ref:`file_include_mu_tiny_mock_FunctionCopier.hpp`
+- :ref:`file_include_mu_tiny_mock_NamedValue.hpp`
+- :ref:`file_include_mu_tiny_mock_NamedValueComparator.hpp`
+- :ref:`file_include_mu_tiny_mock_NamedValueComparatorsAndCopiersRepository.hpp`
+- :ref:`file_include_mu_tiny_mock_NamedValueCopier.hpp`
+- :ref:`file_include_mu_tiny_mock_NoWayToCompareCustomTypeFailure.hpp`
+- :ref:`file_include_mu_tiny_mock_NoWayToCopyCustomTypeFailure.hpp`
+- :ref:`file_include_mu_tiny_mock_Support.hpp`
+- :ref:`file_include_mu_tiny_mock_SupportPlugin.hpp`
+- :ref:`file_include_mu_tiny_mock_TypedMockComparator.hpp`
+- :ref:`file_include_mu_tiny_mock_TypedMockCopier.hpp`
+- :ref:`file_include_mu_tiny_mock_UnexpectedCallHappenedFailure.hpp`
+- :ref:`file_include_mu_tiny_mock_UnexpectedInputParameterFailure.hpp`
+- :ref:`file_include_mu_tiny_mock_UnexpectedObjectFailure.hpp`
+- :ref:`file_include_mu_tiny_mock_UnexpectedOutputParameterFailure.hpp`
+
+

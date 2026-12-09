@@ -1,0 +1,59 @@
+
+.. _file_include_mu_tiny_mock_FunctionCopier.hpp:
+
+File FunctionCopier.hpp
+=======================
+
+|exhale_lsh| :ref:`Parent directory <dir_include_mu_tiny_mock>` (``include/mu/tiny/mock``)
+
+.. |exhale_lsh| unicode:: U+021B0 .. UPWARDS ARROW WITH TIP LEFTWARDS
+
+
+
+NamedValueCopier backed by a plain function pointer. 
+
+
+Definition (``include/mu/tiny/mock/FunctionCopier.hpp``)
+--------------------------------------------------------
+
+
+
+
+
+
+Includes
+--------
+
+
+- ``mu/tiny/export.h``
+
+- ``mu/tiny/mock/NamedValueCopier.hpp`` (:ref:`file_include_mu_tiny_mock_NamedValueCopier.hpp`)
+
+
+
+Included By
+-----------
+
+
+- :ref:`file_include_mu_tiny_mock.hpp`
+
+
+
+
+Namespaces
+----------
+
+
+- :ref:`namespace_mu`
+
+- :ref:`namespace_mu__tiny`
+
+- :ref:`namespace_mu__tiny__mock`
+
+
+Classes
+-------
+
+
+- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1FunctionCopier`
+

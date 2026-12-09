@@ -1,0 +1,57 @@
+
+.. _file_include_mu_tiny_mock_NoWayToCompareCustomTypeFailure.hpp:
+
+File NoWayToCompareCustomTypeFailure.hpp
+========================================
+
+|exhale_lsh| :ref:`Parent directory <dir_include_mu_tiny_mock>` (``include/mu/tiny/mock``)
+
+.. |exhale_lsh| unicode:: U+021B0 .. UPWARDS ARROW WITH TIP LEFTWARDS
+
+
+
+Failure reported when no comparator is registered for a custom type. 
+
+
+Definition (``include/mu/tiny/mock/NoWayToCompareCustomTypeFailure.hpp``)
+-------------------------------------------------------------------------
+
+
+
+
+
+
+Includes
+--------
+
+
+- ``mu/tiny/String.hpp`` (:ref:`file_include_mu_tiny_String.hpp`)
+
+- ``mu/tiny/export.h``
+
+- ``mu/tiny/mock/Failure.hpp`` (:ref:`file_include_mu_tiny_mock_Failure.hpp`)
+
+
+
+
+
+
+Namespaces
+----------
+
+
+- :ref:`namespace_mu`
+
+- :ref:`namespace_mu__tiny`
+
+- :ref:`namespace_mu__tiny__mock`
+
+- :ref:`namespace_mu__tiny__test`
+
+
+Classes
+-------
+
+
+- :ref:`exhale_class_classmu_1_1tiny_1_1mock_1_1NoWayToCompareCustomTypeFailure`
+

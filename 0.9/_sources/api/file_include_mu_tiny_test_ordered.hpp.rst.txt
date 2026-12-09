@@ -1,0 +1,62 @@
+
+.. _file_include_mu_tiny_test_ordered.hpp:
+
+File ordered.hpp
+================
+
+|exhale_lsh| :ref:`Parent directory <dir_include_mu_tiny_test>` (``include/mu/tiny/test``)
+
+.. |exhale_lsh| unicode:: U+021B0 .. UPWARDS ARROW WITH TIP LEFTWARDS
+
+
+
+Tests with a deterministic execution order based on a numeric level. 
+
+
+Definition (``include/mu/tiny/test/ordered.hpp``)
+-------------------------------------------------
+
+
+
+
+Detailed Description
+--------------------
+
+By default mutiny runs tests in an unspecified order. Ordered tests run in ascending level order relative to each other, and all run after the unordered tests in the registry.
+
+:ref:`exhale_define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c` 
+
+
+
+
+
+
+Includes
+--------
+
+
+- ``mu/tiny/test/OrderedInstaller.hpp`` (:ref:`file_include_mu_tiny_test_OrderedInstaller.hpp`)
+
+- ``mu/tiny/test/OrderedShell.hpp`` (:ref:`file_include_mu_tiny_test_OrderedShell.hpp`)
+
+- ``mu/tiny/test/Test.hpp`` (:ref:`file_include_mu_tiny_test_Test.hpp`)
+
+
+
+Included By
+-----------
+
+
+- :ref:`file_include_mu_tiny_test.hpp`
+
+
+
+
+Defines
+-------
+
+
+- :ref:`exhale_define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c`
+
+- :ref:`exhale_define_ordered_8hpp_1a2671506cabf3c48e0d2ab70c6114def5`
+
