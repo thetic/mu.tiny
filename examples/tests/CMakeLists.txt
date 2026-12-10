@@ -17,7 +17,7 @@ else()
     )
 endif()
 
-add_executable(ExampleTests
+add_executable(mutiny_examples
     main.cpp
     CheatSheet.test.cpp
     CircularBuffer.test.cpp
@@ -35,23 +35,23 @@ add_executable(ExampleTests
 )
 
 if(MUTINY_USE_STD_CPP_LIB)
-    target_sources(ExampleTests PRIVATE EventDispatcher.test.cpp)
+    target_sources(mutiny_examples PRIVATE EventDispatcher.test.cpp)
 endif()
 
-target_include_directories(ExampleTests
+target_include_directories(mutiny_examples
     PRIVATE
         .
 )
 
-target_compile_definitions(ExampleTests
+target_compile_definitions(mutiny_examples
     PRIVATE MUTINY_HAVE_FENV=$<BOOL:${MUTINY_HAVE_FENV}>
 )
 
-target_link_libraries(ExampleTests
+target_link_libraries(mutiny_examples
     PRIVATE
         ExampleLib
         mu::tiny
 )
 
 include(mu.tiny)
-mutiny_discover_tests(ExampleTests)
+mutiny_discover_tests(mutiny_examples NAME mu::tiny::examples)
