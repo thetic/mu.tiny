@@ -254,7 +254,12 @@
     { "name": "asan",          "inherits": "base", "configurePreset": "asan" },
     { "name": "msan",          "inherits": "base", "configurePreset": "msan" },
     { "name": "ubsan",         "inherits": "base", "configurePreset": "ubsan" },
-    { "name": "detailed",      "inherits": "base", "configurePreset": "detailed" }
+    {
+      "name": "detailed",
+      "inherits": "base",
+      "configurePreset": "detailed",
+      "execution": { "jobs": 16 }
+    }
   ],
   "packagePresets": [
     {
