@@ -35,6 +35,7 @@ public:
 
   String create_file_name();
   void set_package_name(const String& package);
+  void set_file_name(const String& file_name);
 
 private:
   JUnitTestOutputImpl* impl_;

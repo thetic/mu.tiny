@@ -75,6 +75,7 @@ public:
   JUnitTestGroupResult* current{ nullptr };
   unsigned int last_global_check_count{ 0 };
   String package;
+  String file_name;
   String start_timestamp;
 };
 
@@ -229,6 +230,9 @@ void JUnitOutput::print_current_test_started(const Shell& test)
 
 String JUnitOutput::create_file_name()
 {
+  if (!impl_->file_name.empty()) {
+    return encode_file_name(impl_->file_name) + ".xml";
+  }
   if (!impl_->package.empty()) {
     return encode_file_name(impl_->package) + ".xml";
   }
@@ -253,6 +257,13 @@ void JUnitOutput::set_package_name(const String& package)
 {
   if (impl_ != nullptr) {
     impl_->package = package;
+  }
+}
+
+void JUnitOutput::set_file_name(const String& file_name)
+{
+  if (impl_ != nullptr) {
+    impl_->file_name = file_name;
   }
 }
 
