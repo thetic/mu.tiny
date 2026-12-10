@@ -45,8 +45,8 @@ public:
    *
    * @param argc  Argument count from main().
    * @param argv  Argument vector from main().
-   * @return 0 if all tests passed, 1 if any test failed, or 2 for a user
-   *   error: an invalid argument, or no test selected to run.
+   * @return 0 if all tests passed, 1 for a user error (an invalid argument, or
+   *   no test selected to run), or 2 if any test failed.
    */
   static int run_all_tests(int argc, const char* const* argv);
 
@@ -58,8 +58,8 @@ public:
    *
    * @param argc  Argument count from main().
    * @param argv  Argument vector from main().
-   * @return 0 if all tests passed, 1 if any test failed, or 2 for a user
-   *   error: an invalid argument, or no test selected to run.
+   * @return 0 if all tests passed, 1 for a user error (an invalid argument, or
+   *   no test selected to run), or 2 if any test failed.
    */
   static int run_all_tests(int argc, char** argv);
 
@@ -94,8 +94,8 @@ public:
    * @brief Parse arguments and run the tests registered in this runner's
    * registry.
    *
-   * @return 0 if all tests passed, 1 if any test failed, or 2 for a user
-   *   error: an invalid argument, or no test selected to run.
+   * @return 0 if all tests passed, 1 for a user error (an invalid argument, or
+   *   no test selected to run), or 2 if any test failed.
    */
   int run_all_tests_main();
 

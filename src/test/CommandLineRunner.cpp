@@ -18,8 +18,8 @@ namespace test {
 
 namespace {
 constexpr int exit_success = 0;
-constexpr int exit_tests_failed = 1;
-constexpr int exit_user_error = 2;
+constexpr int exit_user_error = 1;
+constexpr int exit_tests_failed = 2;
 } // namespace
 
 namespace {

@@ -85,9 +85,9 @@ Plugin flags begin with ``-p``. The plugin must be installed in
 Exit Codes
 ----------
 
-The test executable exits with ``0`` if every test passed, ``1`` if any test
-failed, and ``2`` for a user error: an invalid argument, or a run that selected
-no test (for example a filter that matches nothing).  With
+The test executable exits with ``0`` if every test passed, ``1`` for a user
+error (an invalid argument, or a run that selected no test, for example a
+filter that matches nothing), and ``2`` if any test failed.  With
 :option:`-skip-code=\<n\>` it exits with that code when the run only skipped
 tests.
 

@@ -203,7 +203,7 @@ TEST(test::CommandLineRunner, NoPluginsAreInstalledAtTheEndOfARunWhenTheArgument
   CHECK_EQUAL(0, registry.count_plugins());
 }
 
-TEST(test::CommandLineRunner, ReturnsTwoWhenTheArgumentsAreInvalid)
+TEST(test::CommandLineRunner, ReturnsOneWhenTheArgumentsAreInvalid)
 {
   const char* argv[] = { "tests.exe", "-some-invalid=parameter" };
 
@@ -212,7 +212,7 @@ TEST(test::CommandLineRunner, ReturnsTwoWhenTheArgumentsAreInvalid)
   );
   int returned = command_line_test_runner.run_all_tests_main();
 
-  CHECK_EQUAL(2, returned);
+  CHECK_EQUAL(1, returned);
 }
 
 TEST(test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
@@ -237,7 +237,7 @@ TEST(test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
   CHECK(!TestExecutionVerifier::was_run_);
 }
 
-TEST(test::CommandLineRunner, ReturnsTwoPrintsHelpOnHelpWithInvalidArg)
+TEST(test::CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
 {
   const char* argv[] = { "tests.exe", "-h", "-invalid" };
   TestExecutionVerifierShell verifier_test;
@@ -249,7 +249,7 @@ TEST(test::CommandLineRunner, ReturnsTwoPrintsHelpOnHelpWithInvalidArg)
   );
   int returned = command_line_test_runner.run_all_tests_main();
 
-  CHECK_EQUAL(2, returned);
+  CHECK_EQUAL(1, returned);
   STRCMP_CONTAINS(
       "Options that do not run tests but query:",
       command_line_test_runner.fake_console_output_which_is_really_a_buffer
@@ -271,7 +271,7 @@ TEST(test::CommandLineRunner, ReturnsZeroWhenNoErrors)
   CHECK_EQUAL(0, returned);
 }
 
-TEST(test::CommandLineRunner, ReturnsTwoWhenNoTestsMatchProvidedFilter)
+TEST(test::CommandLineRunner, ReturnsOneWhenNoTestsMatchProvidedFilter)
 {
   const char* argv[] = { "tests.exe", "-g", "NoSuchGroup" };
 
@@ -280,7 +280,7 @@ TEST(test::CommandLineRunner, ReturnsTwoWhenNoTestsMatchProvidedFilter)
   );
   int returned = command_line_test_runner.run_all_tests_main();
 
-  CHECK_EQUAL(2, returned);
+  CHECK_EQUAL(1, returned);
 }
 
 TEST(test::CommandLineRunner, veryVerboseSetOnOutput)
@@ -577,25 +577,25 @@ TEST(test::CommandLineRunner, skippedTestsRunWithRsDoNotUseTheSkipCode)
 TEST(test::CommandLineRunner, aSkipCodeDoesNotHideARunThatMatchedNoTests)
 {
   const char* argv[] = { "tests.exe", "-skip-code=77", "-sg", "nothing" };
-  CHECK_EQUAL(2, run_only_a_skipped_test(4, argv));
+  CHECK_EQUAL(1, run_only_a_skipped_test(4, argv));
 }
 
-TEST(test::CommandLineRunner, failingTestsExitWithOne)
+TEST(test::CommandLineRunner, failingTestsExitWithTwo)
 {
   const char* argv[] = { "tests.exe" };
-  CHECK_EQUAL(1, run_failing_tests(3, 1, argv));
+  CHECK_EQUAL(2, run_failing_tests(3, 1, argv));
 }
 
 TEST(test::CommandLineRunner, aSkipCodeDoesNotChangeTheExitCodeOfFailingTests)
 {
   const char* argv[] = { "tests.exe", "-skip-code=77" };
-  CHECK_EQUAL(1, run_failing_tests(3, 2, argv));
+  CHECK_EQUAL(2, run_failing_tests(3, 2, argv));
 }
 
-TEST(test::CommandLineRunner, manyFailingTestsStillExitWithOne)
+TEST(test::CommandLineRunner, manyFailingTestsStillExitWithTwo)
 {
   const char* argv[] = { "tests.exe" };
-  CHECK_EQUAL(1, run_failing_tests(256, 1, argv));
+  CHECK_EQUAL(2, run_failing_tests(256, 1, argv));
 }
 
 TEST(test::CommandLineRunner, listOrderedTestLocations)

@@ -373,7 +373,7 @@ int CommandLineArguments::get_skip_return_code() const
 int CommandLineArguments::set_skip_return_code(const char* argument)
 {
   constexpr size_t prefix_length = sizeof("-skip-code=") - 1;
-  // 1 and 2 are the exit codes for failed tests and for a user error.
+  // 1 and 2 are the exit codes for a user error and for failed tests.
   constexpr long min_skip_code = 3;
   constexpr long max_exit_code = 255;
   const char* value = argument + prefix_length;
