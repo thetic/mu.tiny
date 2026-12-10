@@ -24,7 +24,7 @@ wrapper function body.
 The C++ registration wrapper
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. literalinclude:: ../examples/tests/hello.test.cpp
+.. literalinclude:: ../examples/tests/hello.test.c.cpp
    :language: cpp
 
 Both files must be compiled together into the same test executable:
@@ -225,7 +225,7 @@ Examples
    * - Files
      - Demonstrates
    * - :source:`hello.test.c <examples/tests/hello.test.c>` +
-       :source:`hello.test.cpp <examples/tests/hello.test.cpp>`
+       :source:`hello.test.c.cpp <examples/tests/hello.test.c.cpp>`
      - Two-file pattern: stubs a function pointer with :c:macro:`MUTINY_PTR_SET`,
        checks output with :c:macro:`CHECK_EQUAL_STRING`
    * - :source:`MockDocumentation.test.c <examples/tests/MockDocumentation.test.c>` +

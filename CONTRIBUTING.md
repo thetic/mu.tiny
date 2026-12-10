@@ -63,9 +63,19 @@ New warning flags are checked for compiler support before being applied.
 
 ## Adding Tests
 
-All new code must have test coverage. Tests live in `tests/`, whose layout mirrors `include/mu/tiny/` (`tests/test/Foo.test.cpp` tests `include/mu/tiny/test/Foo.hpp`). Each test file maps 1-to-1 with the header it tests. One `TEST_GROUP` per file, named after the file's basename and qualified with its namespace, e.g. `TEST_GROUP(mu::tiny::test::Foo)`.
+All new code must have test coverage. Tests live in `tests/`, whose layout mirrors `include/mu/tiny/` (`tests/test/Foo.test.cpp` tests `include/mu/tiny/test/Foo.hpp`). Each test file maps 1-to-1 with the header it tests. One test group per file, named after the file's basename and qualified with its namespace (`Foo.test.cpp` declares `TEST_GROUP(mu::tiny::test::Foo)`). These rules apply to the examples in `examples/tests/` too, which are not qualified. An example that demonstrates a feature rather than testing a header (`CheatSheet.test.cpp`) is named after what it demonstrates, and its group is still named after the file.
 
-When testing framework internals (behaviors that are supposed to fail), use `TestingFixture` to run a nested test scenario rather than making your outer test fail.
+When testing framework internals (behaviors that are supposed to fail), use `TestingFixture` to run a nested test scenario rather than making your outer test fail. A C test cannot use `TestingFixture`, so it runs the scenario with `nested_test_run()` (`tests/mock/nested_test.h`) instead.
+
+### Testing a C Interface
+
+A C header is tested from C, so that it is checked as C and not only as C++:
+
+- `foo.test.c` tests `foo.h`. It uses `TEST(foo, name)` from `mu/tiny/test.h` and `TEST_GROUP_SETUP(foo)` and `TEST_GROUP_TEARDOWN(foo)` for fixtures. The group is still named `foo`.
+- `foo.test.c.cpp` registers those tests with the C++ runner using `TEST_GROUP_C_WRAPPER(foo)` and `TEST_C_WRAPPER(foo, name)` from `mu/tiny/test.hpp`. It also holds any C++ the C tests need.
+- `foo.test.cpp` is only for tests of `foo.hpp`. A module with both headers has all three files and no overlap: `mock.test.c`, `mock.test.c.cpp` and `mock.test.cpp` for `mock.h` and `mock.hpp`.
+
+When a `foo.test.cpp` that declares `TEST_GROUP(foo)` already exists for a demonstration, and no `foo.test.c.cpp` does, `foo.test.c` registers its tests in that group with `TEST_C_WRAPPER(foo, name)` (`MockDocumentation.test.c`).
 
 ## File and Header Organization
 
@@ -73,8 +83,8 @@ When testing framework internals (behaviors that are supposed to fail), use `Tes
 - Test files: `X.test.cpp` / `X.test.c`
 - One class per header unless the class is very small
 - PascalCase file names are for files that implement a PascalCase class and are named after it (`Shell.hpp`, `Shell.cpp`). Files that define no class (macros, free functions, C interfaces, helpers) use snake_case (`test.hpp`, `features.hpp`, `jump_buffer.hpp`).
-- Test files are named after the header or class they test. A C interface is tested from C: `mock.test.c` tests `mock.h`, and `mock.test.c.cpp` registers those tests with the C++ runner (`TEST_C_WRAPPER`) and supplies the C++ they need. `mock.test.cpp` is reserved for tests of `mock.hpp`, and likewise `test.test.cpp` for `test.hpp`. To check a test that is supposed to fail from C, run it with `nested_test_run()` (`nested_test.h`). The same holds for `test.h` (`test.test.c`, `test.test.c.cpp`).
-- A single `.cpp` may implement both the C++ and C headers for the same module; the repo instead implements the C interface of a module in a `.c.cpp` file (`test.c.cpp` implements `test.h`)
+- Test files are named after the header or class they test. Tests of a C interface use `.test.c` and `.test.c.cpp` (see [Testing a C Interface](#testing-a-c-interface)); `foo.test.cpp` is reserved for `foo.hpp`.
+- A single `.cpp` may implement both the C++ and C headers for the same module; the repo instead implements the C interface of a module in a `.c.cpp` file (`test.c.cpp` implements `test.h`). The same suffix on a test file (`test.test.c.cpp`) means it is the C++ side of `test.test.c`.
 
 ## Documentation
 

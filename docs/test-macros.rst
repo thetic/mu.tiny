@@ -127,7 +127,7 @@ each other (``FirstEvent`` and ``SecondEvent`` both run at level 20 below).
 .. literalinclude:: ../examples/tests/OrderedTest.test.cpp
    :language: cpp
 
-The leading ``TEST(OrderedDemo, StartsUninitialized)`` is a regular test: it
+The leading ``TEST(OrderedTest, StartsUninitialized)`` is a regular test: it
 runs before the ordered block. Ordered tests run as a block after all unordered
 tests by default.
 
@@ -140,11 +140,11 @@ Pass :option:`-lo` to print each ordered test's location as
 .. code-block:: console
 
    $ ./my_tests -lo
-   OrderedDemo.Init.examples/tests/OrderedTest.test.cpp.53
-   OrderedDemo.FirstEvent.examples/tests/OrderedTest.test.cpp.62
-   OrderedDemo.SecondEvent.examples/tests/OrderedTest.test.cpp.68
-   OrderedDemo.VerifyLog.examples/tests/OrderedTest.test.cpp.75
-   OrderedDemo.Shutdown.examples/tests/OrderedTest.test.cpp.83
+   OrderedTest.Init.examples/tests/OrderedTest.test.cpp.53
+   OrderedTest.FirstEvent.examples/tests/OrderedTest.test.cpp.62
+   OrderedTest.SecondEvent.examples/tests/OrderedTest.test.cpp.68
+   OrderedTest.VerifyLog.examples/tests/OrderedTest.test.cpp.75
+   OrderedTest.Shutdown.examples/tests/OrderedTest.test.cpp.83
 
 When to Use Ordered Tests
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -201,7 +201,7 @@ Examples
    * - :source:`CheatSheet.test.cpp <examples/tests/CheatSheet.test.cpp>`
      - :c:macro:`TEST_GROUP`, :c:macro:`TEST`, :cpp:func:`setup() <mu::tiny::test::Test::setup>`, :cpp:func:`teardown() <mu::tiny::test::Test::teardown>`, and :c:macro:`MUTINY_PTR_SET`
    * - :source:`hello.test.c <examples/tests/hello.test.c>` +
-       :source:`hello.test.cpp <examples/tests/hello.test.cpp>`
+       :source:`hello.test.c.cpp <examples/tests/hello.test.c.cpp>`
      - C-wrapper two-file pattern with :c:macro:`TEST_GROUP_SETUP`, :c:macro:`TEST`, and :c:macro:`TEST_C_WRAPPER`
    * - :source:`OrderedTest.test.cpp <examples/tests/OrderedTest.test.cpp>`
      - :c:macro:`TEST_ORDERED` alongside regular :c:macro:`TEST`
