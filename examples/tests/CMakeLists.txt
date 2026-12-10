@@ -31,7 +31,7 @@ add_executable(ExampleTests
     OrderedTest.test.cpp
     Printer.test.cpp
     TeamCityOutputPlugin.cpp
-    TeamCityTestOutput.test.cpp
+    TeamCityOutputPlugin.test.cpp
 )
 
 if(MUTINY_USE_STD_CPP_LIB)
