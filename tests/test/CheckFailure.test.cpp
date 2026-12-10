@@ -4,7 +4,7 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::CheckFailure)
+TEST_GROUP(test::CheckFailure)
 {
   mu::tiny::test::Shell* test;
 
@@ -12,7 +12,7 @@ TEST_GROUP(mu::tiny::test::CheckFailure)
   void teardown() override { delete test; }
 };
 
-TEST(mu::tiny::test::CheckFailure, CheckFailure)
+TEST(test::CheckFailure, CheckFailure)
 {
   mu::tiny::test::CheckFailure f(
       test, fail_file_name, fail_line_number, "CHECK", "chk"
@@ -20,7 +20,7 @@ TEST(mu::tiny::test::CheckFailure, CheckFailure)
   FAILURE_EQUAL("CHECK(chk) failed", f);
 }
 
-TEST(mu::tiny::test::CheckFailure, CheckFailureWithText)
+TEST(test::CheckFailure, CheckFailureWithText)
 {
   mu::tiny::test::CheckFailure f(
       test, fail_file_name, fail_line_number, "CHECK", "chk", "text"

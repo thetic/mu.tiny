@@ -34,7 +34,7 @@ public:
 };
 } // namespace
 
-TEST_GROUP(mu::tiny::test::CommandLineArguments)
+TEST_GROUP(test::CommandLineArguments)
 {
   mu::tiny::test::CommandLineArguments* args;
   OptionsPlugin* plugin;
@@ -57,29 +57,29 @@ TEST_GROUP(mu::tiny::test::CommandLineArguments)
   }
 };
 
-TEST(mu::tiny::test::CommandLineArguments, Create) {}
-TEST(mu::tiny::test::CommandLineArguments, verboseSetMultipleParameters)
+TEST(test::CommandLineArguments, Create) {}
+TEST(test::CommandLineArguments, verboseSetMultipleParameters)
 {
   const char* argv[] = { "tests.exe", "-v" };
   CHECK(new_argument_parser(2, argv));
   CHECK(args->is_verbose());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, veryVerbose)
+TEST(test::CommandLineArguments, veryVerbose)
 {
   const char* argv[] = { "tests.exe", "-vv" };
   CHECK(new_argument_parser(2, argv));
   CHECK(args->is_very_verbose());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setColor)
+TEST(test::CommandLineArguments, setColor)
 {
   const char* argv[] = { "tests.exe", "-c" };
   CHECK(new_argument_parser(2, argv));
   CHECK(args->is_color());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, repeatSet)
+TEST(test::CommandLineArguments, repeatSet)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-r3" };
@@ -87,7 +87,7 @@ TEST(mu::tiny::test::CommandLineArguments, repeatSet)
   CHECK_EQUAL(3U, args->get_repeat_count());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, repeatSetDifferentParameter)
+TEST(test::CommandLineArguments, repeatSetDifferentParameter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-r", "4" };
@@ -95,7 +95,7 @@ TEST(mu::tiny::test::CommandLineArguments, repeatSetDifferentParameter)
   CHECK_EQUAL(4U, args->get_repeat_count());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, repeatSetDefaultsToTwoAndShuffleDisabled)
+TEST(test::CommandLineArguments, repeatSetDefaultsToTwoAndShuffleDisabled)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-r" };
@@ -103,7 +103,7 @@ TEST(mu::tiny::test::CommandLineArguments, repeatSetDefaultsToTwoAndShuffleDisab
   CHECK_EQUAL(2U, args->get_repeat_count());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, reverseEnabled)
+TEST(test::CommandLineArguments, reverseEnabled)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-b" };
@@ -111,7 +111,7 @@ TEST(mu::tiny::test::CommandLineArguments, reverseEnabled)
   CHECK(args->is_reversing());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, shuffleDisabledByDefault)
+TEST(test::CommandLineArguments, shuffleDisabledByDefault)
 {
   int argc = 1;
   const char* argv[] = { "tests.exe" };
@@ -119,7 +119,7 @@ TEST(mu::tiny::test::CommandLineArguments, shuffleDisabledByDefault)
   CHECK(!args->is_shuffling());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, shuffleEnabled)
+TEST(test::CommandLineArguments, shuffleEnabled)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-s" };
@@ -127,7 +127,7 @@ TEST(mu::tiny::test::CommandLineArguments, shuffleEnabled)
   CHECK(args->is_shuffling());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, shuffleWithSeedZeroIsOk)
+TEST(test::CommandLineArguments, shuffleWithSeedZeroIsOk)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-s0" };
@@ -135,7 +135,7 @@ TEST(mu::tiny::test::CommandLineArguments, shuffleWithSeedZeroIsOk)
   CHECK_EQUAL(0U, args->get_shuffle_seed());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, shuffleEnabledSpecificSeedCase1)
+TEST(test::CommandLineArguments, shuffleEnabledSpecificSeedCase1)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-s999" };
@@ -143,7 +143,7 @@ TEST(mu::tiny::test::CommandLineArguments, shuffleEnabledSpecificSeedCase1)
   CHECK_EQUAL(999U, args->get_shuffle_seed());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, shuffleEnabledSpecificSeedCase2)
+TEST(test::CommandLineArguments, shuffleEnabledSpecificSeedCase2)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-s 888" };
@@ -151,7 +151,7 @@ TEST(mu::tiny::test::CommandLineArguments, shuffleEnabledSpecificSeedCase2)
   CHECK_EQUAL(888U, args->get_shuffle_seed());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, shuffleEnabledSpecificSeedCase3)
+TEST(test::CommandLineArguments, shuffleEnabledSpecificSeedCase3)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-s", "777" };
@@ -159,7 +159,7 @@ TEST(mu::tiny::test::CommandLineArguments, shuffleEnabledSpecificSeedCase3)
   CHECK_EQUAL(777U, args->get_shuffle_seed());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, shuffleBeforeDoesNotDisturbOtherSwitch)
+TEST(test::CommandLineArguments, shuffleBeforeDoesNotDisturbOtherSwitch)
 {
   int argc = 4;
   const char* argv[] = { "tests.exe", "-s", "-sg", "group" };
@@ -170,7 +170,7 @@ TEST(mu::tiny::test::CommandLineArguments, shuffleBeforeDoesNotDisturbOtherSwitc
   CHECK(args->is_shuffling());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setGroupFilter)
+TEST(test::CommandLineArguments, setGroupFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-g", "group" };
@@ -178,7 +178,7 @@ TEST(mu::tiny::test::CommandLineArguments, setGroupFilter)
   CHECK_EQUAL(mu::tiny::test::Filter("group"), *args->get_group_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setGroupFilterWithNoValueUsesEmptyFilter)
+TEST(test::CommandLineArguments, setGroupFilterWithNoValueUsesEmptyFilter)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-g" };
@@ -186,14 +186,14 @@ TEST(mu::tiny::test::CommandLineArguments, setGroupFilterWithNoValueUsesEmptyFil
   CHECK_EQUAL(mu::tiny::test::Filter(""), *args->get_group_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setCompleteGroupDotNameFilterInvalidArgument)
+TEST(test::CommandLineArguments, setCompleteGroupDotNameFilterInvalidArgument)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-t", "groupname" };
   CHECK(!new_argument_parser(argc, argv));
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setCompleteGroupDotNameFilter)
+TEST(test::CommandLineArguments, setCompleteGroupDotNameFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-t", "group.name" };
@@ -202,14 +202,14 @@ TEST(mu::tiny::test::CommandLineArguments, setCompleteGroupDotNameFilter)
   CHECK_EQUAL(mu::tiny::test::Filter("name"), *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setCompleteStrictGroupDotNameFilterInvalidArgument)
+TEST(test::CommandLineArguments, setCompleteStrictGroupDotNameFilterInvalidArgument)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-st", "groupname" };
   CHECK(!new_argument_parser(argc, argv));
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setCompleteStrictGroupDotNameFilter)
+TEST(test::CommandLineArguments, setCompleteStrictGroupDotNameFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-st", "group.name" };
@@ -222,14 +222,14 @@ TEST(mu::tiny::test::CommandLineArguments, setCompleteStrictGroupDotNameFilter)
   CHECK_EQUAL(name_filter, *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setCompleteExcludeGroupDotNameFilterInvalidArgument)
+TEST(test::CommandLineArguments, setCompleteExcludeGroupDotNameFilterInvalidArgument)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xt", "groupname" };
   CHECK(!new_argument_parser(argc, argv));
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setCompleteExcludeGroupDotNameFilter)
+TEST(test::CommandLineArguments, setCompleteExcludeGroupDotNameFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xt", "group.name" };
@@ -242,14 +242,14 @@ TEST(mu::tiny::test::CommandLineArguments, setCompleteExcludeGroupDotNameFilter)
   CHECK_EQUAL(name_filter, *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilterInvalidArgument)
+TEST(test::CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilterInvalidArgument)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xst", "groupname" };
   CHECK(!new_argument_parser(argc, argv));
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilter)
+TEST(test::CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xst", "group.name" };
@@ -264,7 +264,7 @@ TEST(mu::tiny::test::CommandLineArguments, setCompleteExcludeStrictGroupDotNameF
   CHECK_EQUAL(name_filter, *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setGroupFilterSameParameter)
+TEST(test::CommandLineArguments, setGroupFilterSameParameter)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-ggroup" };
@@ -272,7 +272,7 @@ TEST(mu::tiny::test::CommandLineArguments, setGroupFilterSameParameter)
   CHECK_EQUAL(mu::tiny::test::Filter("group"), *args->get_group_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setStrictGroupFilter)
+TEST(test::CommandLineArguments, setStrictGroupFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-sg", "group" };
@@ -282,7 +282,7 @@ TEST(mu::tiny::test::CommandLineArguments, setStrictGroupFilter)
   CHECK_EQUAL(group_filter, *args->get_group_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setStrictGroupFilterSameParameter)
+TEST(test::CommandLineArguments, setStrictGroupFilterSameParameter)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-sggroup" };
@@ -292,7 +292,7 @@ TEST(mu::tiny::test::CommandLineArguments, setStrictGroupFilterSameParameter)
   CHECK_EQUAL(group_filter, *args->get_group_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setExcludeGroupFilter)
+TEST(test::CommandLineArguments, setExcludeGroupFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xg", "group" };
@@ -302,7 +302,7 @@ TEST(mu::tiny::test::CommandLineArguments, setExcludeGroupFilter)
   CHECK_EQUAL(group_filter, *args->get_group_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setExcludeGroupFilterSameParameter)
+TEST(test::CommandLineArguments, setExcludeGroupFilterSameParameter)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-xggroup" };
@@ -312,7 +312,7 @@ TEST(mu::tiny::test::CommandLineArguments, setExcludeGroupFilterSameParameter)
   CHECK_EQUAL(group_filter, *args->get_group_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setExcludeStrictGroupFilter)
+TEST(test::CommandLineArguments, setExcludeStrictGroupFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xsg", "group" };
@@ -323,7 +323,7 @@ TEST(mu::tiny::test::CommandLineArguments, setExcludeStrictGroupFilter)
   CHECK_EQUAL(group_filter, *args->get_group_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setExcludeStrictGroupFilterSameParameter)
+TEST(test::CommandLineArguments, setExcludeStrictGroupFilterSameParameter)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-xsggroup" };
@@ -334,7 +334,7 @@ TEST(mu::tiny::test::CommandLineArguments, setExcludeStrictGroupFilterSameParame
   CHECK_EQUAL(group_filter, *args->get_group_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setNameFilter)
+TEST(test::CommandLineArguments, setNameFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-n", "name" };
@@ -342,7 +342,7 @@ TEST(mu::tiny::test::CommandLineArguments, setNameFilter)
   CHECK_EQUAL(mu::tiny::test::Filter("name"), *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setNameFilterSameParameter)
+TEST(test::CommandLineArguments, setNameFilterSameParameter)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-nname" };
@@ -350,7 +350,7 @@ TEST(mu::tiny::test::CommandLineArguments, setNameFilterSameParameter)
   CHECK_EQUAL(mu::tiny::test::Filter("name"), *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setStrictNameFilter)
+TEST(test::CommandLineArguments, setStrictNameFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-sn", "name" };
@@ -360,7 +360,7 @@ TEST(mu::tiny::test::CommandLineArguments, setStrictNameFilter)
   CHECK_EQUAL(name_filter, *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setStrictNameFilterSameParameter)
+TEST(test::CommandLineArguments, setStrictNameFilterSameParameter)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-snname" };
@@ -370,7 +370,7 @@ TEST(mu::tiny::test::CommandLineArguments, setStrictNameFilterSameParameter)
   CHECK_EQUAL(name_filter, *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setExcludeNameFilter)
+TEST(test::CommandLineArguments, setExcludeNameFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xn", "name" };
@@ -380,7 +380,7 @@ TEST(mu::tiny::test::CommandLineArguments, setExcludeNameFilter)
   CHECK_EQUAL(name_filter, *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setExcludeNameFilterSameParameter)
+TEST(test::CommandLineArguments, setExcludeNameFilterSameParameter)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-xnname" };
@@ -390,7 +390,7 @@ TEST(mu::tiny::test::CommandLineArguments, setExcludeNameFilterSameParameter)
   CHECK_EQUAL(name_filter, *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setExcludeStrictNameFilter)
+TEST(test::CommandLineArguments, setExcludeStrictNameFilter)
 {
   int argc = 3;
   const char* argv[] = { "tests.exe", "-xsn", "name" };
@@ -401,7 +401,7 @@ TEST(mu::tiny::test::CommandLineArguments, setExcludeStrictNameFilter)
   CHECK_EQUAL(name_filter, *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setExcludeStrictNameFilterSameParameter)
+TEST(test::CommandLineArguments, setExcludeStrictNameFilterSameParameter)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-xsnname" };
@@ -412,7 +412,7 @@ TEST(mu::tiny::test::CommandLineArguments, setExcludeStrictNameFilterSameParamet
   CHECK_EQUAL(name_filter, *args->get_name_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setTestToRunUsingVerboseOutput)
+TEST(test::CommandLineArguments, setTestToRunUsingVerboseOutput)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "TEST(testgroup, testname) - stuff" };
@@ -426,7 +426,7 @@ TEST(mu::tiny::test::CommandLineArguments, setTestToRunUsingVerboseOutput)
   CHECK_EQUAL(group_filter, *args->get_group_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setTestToRunUsingVerboseOutputOfIgnoreTest)
+TEST(test::CommandLineArguments, setTestToRunUsingVerboseOutputOfIgnoreTest)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe",
@@ -441,7 +441,7 @@ TEST(mu::tiny::test::CommandLineArguments, setTestToRunUsingVerboseOutputOfIgnor
   CHECK_EQUAL(group_filter, *args->get_group_filters());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setPrintGroups)
+TEST(test::CommandLineArguments, setPrintGroups)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-lg" };
@@ -449,7 +449,7 @@ TEST(mu::tiny::test::CommandLineArguments, setPrintGroups)
   CHECK(args->is_listing_test_group_names());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setPrintGroupsAndNames)
+TEST(test::CommandLineArguments, setPrintGroupsAndNames)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-ln" };
@@ -457,7 +457,7 @@ TEST(mu::tiny::test::CommandLineArguments, setPrintGroupsAndNames)
   CHECK(args->is_listing_test_group_and_case_names());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setPrintGroupLocations)
+TEST(test::CommandLineArguments, setPrintGroupLocations)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-lgl" };
@@ -465,14 +465,14 @@ TEST(mu::tiny::test::CommandLineArguments, setPrintGroupLocations)
   CHECK(args->is_listing_test_group_locations());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, weirdParamatersReturnsFalse)
+TEST(test::CommandLineArguments, weirdParamatersReturnsFalse)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-SomethingWeird" };
   CHECK(!new_argument_parser(argc, argv));
 }
 
-TEST(mu::tiny::test::CommandLineArguments, helpPrintsTheHelp)
+TEST(test::CommandLineArguments, helpPrintsTheHelp)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-h" };
@@ -480,7 +480,7 @@ TEST(mu::tiny::test::CommandLineArguments, helpPrintsTheHelp)
   CHECK(args->need_help());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, pluginHelp)
+TEST(test::CommandLineArguments, pluginHelp)
 {
   mu::tiny::test::Registry local_reg;
   local_reg.set_current_registry(&local_reg);
@@ -497,14 +497,14 @@ TEST(mu::tiny::test::CommandLineArguments, pluginHelp)
   );
 }
 
-TEST(mu::tiny::test::CommandLineArguments, pluginKnowsOption)
+TEST(test::CommandLineArguments, pluginKnowsOption)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-pPluginOption" };
   CHECK(new_argument_parser(argc, argv));
 }
 
-TEST(mu::tiny::test::CommandLineArguments, checkDefaultArguments)
+TEST(test::CommandLineArguments, checkDefaultArguments)
 {
   int argc = 1;
   const char* argv[] = { "tests.exe" };
@@ -517,7 +517,7 @@ TEST(mu::tiny::test::CommandLineArguments, checkDefaultArguments)
   CHECK(args->is_rethrowing_exceptions());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, lotsOfGroupsAndTests)
+TEST(test::CommandLineArguments, lotsOfGroupsAndTests)
 {
   int argc = 10;
   const char* argv[] = { "tests.exe", "-sggroup1", "-xntest1",  "-sggroup2",
@@ -538,7 +538,7 @@ TEST(mu::tiny::test::CommandLineArguments, lotsOfGroupsAndTests)
   );
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setOptRun)
+TEST(test::CommandLineArguments, setOptRun)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-rs" };
@@ -546,7 +546,7 @@ TEST(mu::tiny::test::CommandLineArguments, setOptRun)
   CHECK(args->is_run_skipped());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setOptCrashOnFail)
+TEST(test::CommandLineArguments, setOptCrashOnFail)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-f" };
@@ -554,14 +554,14 @@ TEST(mu::tiny::test::CommandLineArguments, setOptCrashOnFail)
   CHECK(args->is_crashing_on_fail());
 }
 
-TEST(mu::tiny::test::CommandLineArguments, testVerboseOutputMissingClosingBracketSucceeds)
+TEST(test::CommandLineArguments, testVerboseOutputMissingClosingBracketSucceeds)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "TEST(Group, Name" };
   CHECK(new_argument_parser(argc, argv));
 }
 
-TEST(mu::tiny::test::CommandLineArguments, setOptRethrowExceptions)
+TEST(test::CommandLineArguments, setOptRethrowExceptions)
 {
   int argc = 2;
   const char* argv[] = { "tests.exe", "-e" };

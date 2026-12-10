@@ -4,7 +4,7 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::FeatureUnsupportedFailure)
+TEST_GROUP(test::FeatureUnsupportedFailure)
 {
   mu::tiny::test::Shell* test;
 
@@ -12,7 +12,7 @@ TEST_GROUP(mu::tiny::test::FeatureUnsupportedFailure)
   void teardown() override { delete test; }
 };
 
-TEST(mu::tiny::test::FeatureUnsupportedFailure, FeatureUnsupported)
+TEST(test::FeatureUnsupportedFailure, FeatureUnsupported)
 {
   mu::tiny::test::FeatureUnsupportedFailure f(
       test, fail_file_name, fail_line_number, "SOME_FEATURE", ""

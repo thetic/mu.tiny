@@ -2,10 +2,10 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::Filter)
+TEST_GROUP(test::Filter)
 {};
 
-TEST(mu::tiny::test::Filter, emptyFilterMatchesEverything)
+TEST(test::Filter, emptyFilterMatchesEverything)
 {
   mu::tiny::test::Filter filter;
   CHECK(filter.match("random_name"));
@@ -13,7 +13,7 @@ TEST(mu::tiny::test::Filter, emptyFilterMatchesEverything)
   CHECK(filter.match("*&%#^&%$(*&^@#(&*@#^(&*$^@#"));
 }
 
-TEST(mu::tiny::test::Filter, defaultAbsoluteMismatches)
+TEST(test::Filter, defaultAbsoluteMismatches)
 {
   mu::tiny::test::Filter filter("filtername");
   CHECK(!filter.match("notevenclose"));
@@ -21,7 +21,7 @@ TEST(mu::tiny::test::Filter, defaultAbsoluteMismatches)
   CHECK(!filter.match(""));
 }
 
-TEST(mu::tiny::test::Filter, strictMatching)
+TEST(test::Filter, strictMatching)
 {
   mu::tiny::test::Filter filter("filter");
   filter.strict_matching();
@@ -30,7 +30,7 @@ TEST(mu::tiny::test::Filter, strictMatching)
   CHECK(!filter.match(" filter"));
 }
 
-TEST(mu::tiny::test::Filter, invertMatching)
+TEST(test::Filter, invertMatching)
 {
   mu::tiny::test::Filter filter("filter");
   filter.invert_matching();
@@ -40,7 +40,7 @@ TEST(mu::tiny::test::Filter, invertMatching)
   CHECK(filter.match(""));
 }
 
-TEST(mu::tiny::test::Filter, invertStrictMatching)
+TEST(test::Filter, invertStrictMatching)
 {
   mu::tiny::test::Filter filter("filter");
   filter.invert_matching();
@@ -50,7 +50,7 @@ TEST(mu::tiny::test::Filter, invertStrictMatching)
   CHECK(filter.match(" filter"));
 }
 
-TEST(mu::tiny::test::Filter, equality)
+TEST(test::Filter, equality)
 {
   mu::tiny::test::Filter filter1("filter");
   mu::tiny::test::Filter filter2("filter");
@@ -59,7 +59,7 @@ TEST(mu::tiny::test::Filter, equality)
   CHECK(!(filter1 == filter3));
 }
 
-TEST(mu::tiny::test::Filter, equalityWithStrictness)
+TEST(test::Filter, equalityWithStrictness)
 {
   mu::tiny::test::Filter filter1("filter");
   mu::tiny::test::Filter filter2("filter");
@@ -67,7 +67,7 @@ TEST(mu::tiny::test::Filter, equalityWithStrictness)
   CHECK(!(filter1 == filter2));
 }
 
-TEST(mu::tiny::test::Filter, equalityWithInvertion)
+TEST(test::Filter, equalityWithInvertion)
 {
   mu::tiny::test::Filter filter1("filter");
   mu::tiny::test::Filter filter2("filter");
@@ -75,7 +75,7 @@ TEST(mu::tiny::test::Filter, equalityWithInvertion)
   CHECK(!(filter1 == filter2));
 }
 
-TEST(mu::tiny::test::Filter, notEqual)
+TEST(test::Filter, notEqual)
 {
   mu::tiny::test::Filter filter1("filter");
   mu::tiny::test::Filter filter2("filter");
@@ -84,13 +84,13 @@ TEST(mu::tiny::test::Filter, notEqual)
   CHECK(!(filter1 != filter2));
 }
 
-TEST(mu::tiny::test::Filter, stringFrom)
+TEST(test::Filter, stringFrom)
 {
   mu::tiny::test::Filter filter("filter");
   STRCMP_EQUAL("Filter: \"filter\"", mu::tiny::string_from(filter).c_str());
 }
 
-TEST(mu::tiny::test::Filter, stringFromWithStrictMatching)
+TEST(test::Filter, stringFromWithStrictMatching)
 {
   mu::tiny::test::Filter filter("filter");
   filter.strict_matching();
@@ -100,7 +100,7 @@ TEST(mu::tiny::test::Filter, stringFromWithStrictMatching)
   );
 }
 
-TEST(mu::tiny::test::Filter, stringFromWithInvertMatching)
+TEST(test::Filter, stringFromWithInvertMatching)
 {
   mu::tiny::test::Filter filter("filter");
   filter.invert_matching();
@@ -110,7 +110,7 @@ TEST(mu::tiny::test::Filter, stringFromWithInvertMatching)
   );
 }
 
-TEST(mu::tiny::test::Filter, stringFromWithStrictInvertMatching)
+TEST(test::Filter, stringFromWithStrictInvertMatching)
 {
   mu::tiny::test::Filter filter("filter");
   filter.strict_matching();
@@ -121,7 +121,7 @@ TEST(mu::tiny::test::Filter, stringFromWithStrictInvertMatching)
   );
 }
 
-TEST(mu::tiny::test::Filter, listOfFilters)
+TEST(test::Filter, listOfFilters)
 {
   mu::tiny::test::Filter* list_of_filters = nullptr;
   mu::tiny::test::Filter first("foo");
@@ -135,7 +135,7 @@ TEST(mu::tiny::test::Filter, listOfFilters)
   CHECK_EQUAL(nullptr, current->get_next());
 }
 
-TEST(mu::tiny::test::Filter, constructors)
+TEST(test::Filter, constructors)
 {
   mu::tiny::test::Filter filter1;
   mu::tiny::test::Filter filter2(mu::tiny::String("a"));

@@ -17,7 +17,7 @@ uint_least64_t mock_get_time_in_millis()
 
 } // namespace
 
-TEST_GROUP(mu::tiny::test::Output)
+TEST_GROUP(test::Output)
 {
   mu::tiny::test::Output* printer;
   mu::tiny::test::StringBufferOutput* mock;
@@ -57,44 +57,44 @@ TEST_GROUP(mu::tiny::test::Output)
   }
 };
 
-TEST(mu::tiny::test::Output, PrintConstCharStar)
+TEST(test::Output, PrintConstCharStar)
 {
   printer->print("hello");
   printer->print("hello\n");
   STRCMP_EQUAL("hellohello\n", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, PrintLong)
+TEST(test::Output, PrintLong)
 {
   printer->print(1234L);
   STRCMP_EQUAL("1234", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, PrintUnsigned)
+TEST(test::Output, PrintUnsigned)
 {
   printer->print(10U);
   STRCMP_EQUAL("10", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, PrintDouble)
+TEST(test::Output, PrintDouble)
 {
   printer->print(12.34);
   STRCMP_EQUAL("12.34", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, StreamOperators)
+TEST(test::Output, StreamOperators)
 {
   *printer << "n=" << 1234;
   STRCMP_EQUAL("n=1234", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, PrintTestEnded)
+TEST(test::Output, PrintTestEnded)
 {
   printer->print_current_test_ended(*result);
   STRCMP_EQUAL(".", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, PrintTestALot)
+TEST(test::Output, PrintTestALot)
 {
   for (int i = 0; i < 60; ++i) {
     printer->print_current_test_ended(*result);
@@ -105,7 +105,7 @@ TEST(mu::tiny::test::Output, PrintTestALot)
   );
 }
 
-TEST(mu::tiny::test::Output, PrintTestALotAndSimulateRepeatRun)
+TEST(test::Output, PrintTestALotAndSimulateRepeatRun)
 {
   for (int i = 0; i < 60; ++i) {
     run_one_test();
@@ -126,7 +126,7 @@ TEST(mu::tiny::test::Output, PrintTestALotAndSimulateRepeatRun)
   );
 }
 
-TEST(mu::tiny::test::Output, SetProgressIndicator)
+TEST(test::Output, SetProgressIndicator)
 {
   printer->set_progress_indicator(".");
   printer->print_current_test_ended(*result);
@@ -138,14 +138,14 @@ TEST(mu::tiny::test::Output, SetProgressIndicator)
   STRCMP_EQUAL(".!.", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, PrintTestVerboseStarted)
+TEST(test::Output, PrintTestVerboseStarted)
 {
   mock->verbose(mu::tiny::test::Output::MutinyVerbosityLevel::verbose);
   printer->print_current_test_started(*tst);
   STRCMP_EQUAL("TEST(group, test)", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, PrintTestVerboseEnded)
+TEST(test::Output, PrintTestVerboseEnded)
 {
   mock->verbose(mu::tiny::test::Output::MutinyVerbosityLevel::verbose);
   result->current_test_started(tst);
@@ -154,7 +154,7 @@ TEST(mu::tiny::test::Output, PrintTestVerboseEnded)
   STRCMP_EQUAL("TEST(group, test) - 5 ms\n", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, printColorWithSuccess)
+TEST(test::Output, printColorWithSuccess)
 {
   mock->color();
   run_one_test();
@@ -166,7 +166,7 @@ TEST(mu::tiny::test::Output, printColorWithSuccess)
   );
 }
 
-TEST(mu::tiny::test::Output, printColorWithFailures)
+TEST(test::Output, printColorWithFailures)
 {
   mock->color();
   run_one_test();
@@ -181,19 +181,19 @@ TEST(mu::tiny::test::Output, printColorWithFailures)
   );
 }
 
-TEST(mu::tiny::test::Output, PrintTestRun)
+TEST(test::Output, PrintTestRun)
 {
   printer->print_test_run(2, 3);
   STRCMP_EQUAL("Test run 2 of 3\n", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, PrintTestRunOnlyOne)
+TEST(test::Output, PrintTestRunOnlyOne)
 {
   printer->print_test_run(1, 1);
   STRCMP_EQUAL("", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, PrintWithFailureInSameFile)
+TEST(test::Output, PrintWithFailureInSameFile)
 {
   printer->print_failure(*f2);
   STRCMP_EQUAL(
@@ -202,7 +202,7 @@ TEST(mu::tiny::test::Output, PrintWithFailureInSameFile)
   );
 }
 
-TEST(mu::tiny::test::Output, PrintFailureWithFailInDifferentFile)
+TEST(test::Output, PrintFailureWithFailInDifferentFile)
 {
   printer->print_failure(*f);
   const char* expected = "\nfile:10: error: Failure in TEST(group, test)"
@@ -210,7 +210,7 @@ TEST(mu::tiny::test::Output, PrintFailureWithFailInDifferentFile)
   STRCMP_EQUAL(expected, mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, PrintFailureWithFailInHelper)
+TEST(test::Output, PrintFailureWithFailInHelper)
 {
   printer->print_failure(*f3);
   const char* expected = "\nfile:10: error: Failure in TEST(group, test)"
@@ -218,13 +218,13 @@ TEST(mu::tiny::test::Output, PrintFailureWithFailInHelper)
   STRCMP_EQUAL(expected, mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, PrintTestStarts)
+TEST(test::Output, PrintTestStarts)
 {
   printer->print_tests_started();
   STRCMP_EQUAL("", mock->get_output().c_str());
 }
 
-TEST(mu::tiny::test::Output, printTestsEnded)
+TEST(test::Output, printTestsEnded)
 {
   result->count_test();
   result->count_check();
@@ -240,7 +240,7 @@ TEST(mu::tiny::test::Output, printTestsEnded)
   );
 }
 
-TEST(mu::tiny::test::Output, printTestsEndedWithFailures)
+TEST(test::Output, printTestsEndedWithFailures)
 {
   result->add_failure(*f);
   printer->flush();
@@ -252,7 +252,7 @@ TEST(mu::tiny::test::Output, printTestsEndedWithFailures)
   );
 }
 
-TEST(mu::tiny::test::Output, printTestsEndedWithNoTestsRunOrSkipped)
+TEST(test::Output, printTestsEndedWithNoTestsRunOrSkipped)
 {
   result->count_test();
   printer->flush();

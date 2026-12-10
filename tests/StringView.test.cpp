@@ -2,9 +2,9 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::StringView){};
+TEST_GROUP(StringView){};
 
-TEST(mu::tiny::StringView, ConstructFromLiteral)
+TEST(StringView, ConstructFromLiteral)
 {
   mu::tiny::StringView sv("hello");
 
@@ -12,7 +12,7 @@ TEST(mu::tiny::StringView, ConstructFromLiteral)
   CHECK_EQUAL(5U, sv.size());
 }
 
-TEST(mu::tiny::StringView, ConstructFromPointerAndLength)
+TEST(StringView, ConstructFromPointerAndLength)
 {
   mu::tiny::StringView sv("hello world", 5);
 
@@ -21,7 +21,7 @@ TEST(mu::tiny::StringView, ConstructFromPointerAndLength)
   CHECK_EQUAL('o', sv[4]);
 }
 
-TEST(mu::tiny::StringView, ConstructFromString)
+TEST(StringView, ConstructFromString)
 {
   mu::tiny::String str("test");
   mu::tiny::StringView sv(str);
@@ -30,7 +30,7 @@ TEST(mu::tiny::StringView, ConstructFromString)
   CHECK_EQUAL(str.size(), sv.size());
 }
 
-TEST(mu::tiny::StringView, EmptyLiteral)
+TEST(StringView, EmptyLiteral)
 {
   mu::tiny::StringView sv("");
 
@@ -38,14 +38,14 @@ TEST(mu::tiny::StringView, EmptyLiteral)
   CHECK_EQUAL(0U, sv.size());
 }
 
-TEST(mu::tiny::StringView, NonEmpty)
+TEST(StringView, NonEmpty)
 {
   mu::tiny::StringView sv("x");
 
   CHECK(!sv.empty());
 }
 
-TEST(mu::tiny::StringView, EqualViews)
+TEST(StringView, EqualViews)
 {
   mu::tiny::StringView a("abc");
   mu::tiny::StringView b("abc");
@@ -54,7 +54,7 @@ TEST(mu::tiny::StringView, EqualViews)
   CHECK(!(a != b));
 }
 
-TEST(mu::tiny::StringView, UnequalViews)
+TEST(StringView, UnequalViews)
 {
   mu::tiny::StringView a("abc");
   mu::tiny::StringView b("xyz");
@@ -63,7 +63,7 @@ TEST(mu::tiny::StringView, UnequalViews)
   CHECK(!(a == b));
 }
 
-TEST(mu::tiny::StringView, UnequalLengths)
+TEST(StringView, UnequalLengths)
 {
   mu::tiny::StringView a("abc");
   mu::tiny::StringView b("ab");
@@ -71,7 +71,7 @@ TEST(mu::tiny::StringView, UnequalLengths)
   CHECK(a != b);
 }
 
-TEST(mu::tiny::StringView, CompareWithLiteral)
+TEST(StringView, CompareWithLiteral)
 {
   mu::tiny::StringView sv("hello");
 
@@ -81,7 +81,7 @@ TEST(mu::tiny::StringView, CompareWithLiteral)
   CHECK("world" != sv);
 }
 
-TEST(mu::tiny::StringView, CompareWithString)
+TEST(StringView, CompareWithString)
 {
   mu::tiny::String str("test");
   mu::tiny::StringView sv("test");
@@ -91,7 +91,7 @@ TEST(mu::tiny::StringView, CompareWithString)
   CHECK(!(sv != str));
 }
 
-TEST(mu::tiny::StringView, StringFromStringView)
+TEST(StringView, StringFromStringView)
 {
   mu::tiny::StringView sv("convert me");
   mu::tiny::String str = mu::tiny::string_from(sv);
@@ -99,7 +99,7 @@ TEST(mu::tiny::StringView, StringFromStringView)
   STRCMP_EQUAL("convert me", str.c_str());
 }
 
-TEST(mu::tiny::StringView, StringPlusEqualsStringView)
+TEST(StringView, StringPlusEqualsStringView)
 {
 #if !MUTINY_USE_STD_STRING
   mu::tiny::String str("hello");
@@ -113,7 +113,7 @@ TEST(mu::tiny::StringView, StringPlusEqualsStringView)
 #endif
 }
 
-TEST(mu::tiny::StringView, StringConstructFromStringView)
+TEST(StringView, StringConstructFromStringView)
 {
 #if !MUTINY_USE_STD_STRING
   mu::tiny::StringView sv("copy me");
@@ -126,7 +126,7 @@ TEST(mu::tiny::StringView, StringConstructFromStringView)
 #endif
 }
 
-TEST(mu::tiny::StringView, StringConstructFromPointerAndLength)
+TEST(StringView, StringConstructFromPointerAndLength)
 {
   mu::tiny::String str("hello", 5);
 

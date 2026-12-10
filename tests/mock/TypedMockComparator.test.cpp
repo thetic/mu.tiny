@@ -25,10 +25,10 @@ mu::tiny::String string_from(const Packet& packet)
 
 } // namespace
 
-TEST_GROUP(mu::tiny::mock::TypedMockComparator)
+TEST_GROUP(mock::TypedMockComparator)
 {};
 
-TEST(mu::tiny::mock::TypedMockComparator, IsEqualUsesOperatorEquals)
+TEST(mock::TypedMockComparator, IsEqualUsesOperatorEquals)
 {
   mu::tiny::mock::TypedMockComparator<Packet> comparator;
   const Packet a = { 1 };
@@ -39,7 +39,7 @@ TEST(mu::tiny::mock::TypedMockComparator, IsEqualUsesOperatorEquals)
   CHECK(!comparator.is_equal(&a, &different));
 }
 
-TEST(mu::tiny::mock::TypedMockComparator, ValueToStringUsesStringFrom)
+TEST(mock::TypedMockComparator, ValueToStringUsesStringFrom)
 {
   mu::tiny::mock::TypedMockComparator<Packet> comparator;
   const Packet packet = { 17 };
@@ -47,7 +47,7 @@ TEST(mu::tiny::mock::TypedMockComparator, ValueToStringUsesStringFrom)
   STRCMP_EQUAL("Packet#17", comparator.value_to_string(&packet).c_str());
 }
 
-TEST(mu::tiny::mock::TypedMockComparator, WorksWithBuiltInTypes)
+TEST(mock::TypedMockComparator, WorksWithBuiltInTypes)
 {
   mu::tiny::mock::TypedMockComparator<int> comparator;
   const int a = 4;
@@ -59,7 +59,7 @@ TEST(mu::tiny::mock::TypedMockComparator, WorksWithBuiltInTypes)
   STRCMP_EQUAL("4", comparator.value_to_string(&a).c_str());
 }
 
-TEST(mu::tiny::mock::TypedMockComparator, WorksThroughTheBaseInterface)
+TEST(mock::TypedMockComparator, WorksThroughTheBaseInterface)
 {
   mu::tiny::mock::TypedMockComparator<Packet> comparator;
   mu::tiny::mock::NamedValueComparator& base = comparator;

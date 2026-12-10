@@ -39,7 +39,7 @@ void check_no_mock_failure_location_failed_test_method()
 
 } // namespace
 
-TEST_GROUP(mu::tiny::mock::Support)
+TEST_GROUP(mock::Support)
 {
   FailureReporterInstaller failure_reporter_installer;
   mu::tiny::test::TestingFixture fixture;
@@ -66,48 +66,48 @@ TEST_GROUP(mu::tiny::mock::Support)
   }
 };
 
-TEST(mu::tiny::mock::Support, setDataForUnsignedIntegerValues)
+TEST(mock::Support, setDataForUnsignedIntegerValues)
 {
   unsigned int expected_data = 7;
   mock().set_data("data", expected_data);
   CHECK_EQUAL(expected_data, mock().get_data("data").get_value<unsigned int>());
 }
 
-TEST(mu::tiny::mock::Support, setDataForIntegerValues)
+TEST(mock::Support, setDataForIntegerValues)
 {
   int expected_data = 10;
   mock().set_data("data", expected_data);
   CHECK_EQUAL(expected_data, mock().get_data("data").get_value<int>());
 }
 
-TEST(mu::tiny::mock::Support, setDataForBooleanValues)
+TEST(mock::Support, setDataForBooleanValues)
 {
   bool expected_data = true;
   mock().set_data("data", expected_data);
   CHECK_EQUAL(expected_data, mock().get_data("data").get_value<bool>());
 }
 
-TEST(mu::tiny::mock::Support, hasDataBeenSet)
+TEST(mock::Support, hasDataBeenSet)
 {
   CHECK(!mock().has_data("data"));
   mock().set_data("data", 10);
   CHECK(mock().has_data("data"));
 }
 
-TEST(mu::tiny::mock::Support, dataCanBeChanged)
+TEST(mock::Support, dataCanBeChanged)
 {
   mock().set_data("data", 10);
   mock().set_data("data", 15);
   CHECK_EQUAL(15, mock().get_data("data").get_value<int>());
 }
 
-TEST(mu::tiny::mock::Support, uninitializedData)
+TEST(mock::Support, uninitializedData)
 {
   CHECK_EQUAL(0, mock().get_data("nonexisting").get_value<int>());
   STRCMP_EQUAL("int", mock().get_data("nonexisting").get_type().c_str());
 }
 
-TEST(mu::tiny::mock::Support, setMultipleData)
+TEST(mock::Support, setMultipleData)
 {
   mock().set_data("data", 1);
   mock().set_data("data2", 10);
@@ -115,47 +115,47 @@ TEST(mu::tiny::mock::Support, setMultipleData)
   CHECK_EQUAL(10, mock().get_data("data2").get_value<int>());
 }
 
-TEST(mu::tiny::mock::Support, setDataString)
+TEST(mock::Support, setDataString)
 {
   mock().set_data("data", "string");
   STRCMP_EQUAL("string", mock().get_data("data").get_value<const char*>());
 }
 
-TEST(mu::tiny::mock::Support, setDataDouble)
+TEST(mock::Support, setDataDouble)
 {
   mock().set_data("data", 1.0);
   CHECK_APPROX(1.0, mock().get_data("data").get_value<double>(), 0.05);
 }
 
-TEST(mu::tiny::mock::Support, setDataLongInt)
+TEST(mock::Support, setDataLongInt)
 {
   long int i = 100;
   mock().set_data("data", i);
   CHECK_EQUAL(i, mock().get_data("data").get_value<long int>());
 }
 
-TEST(mu::tiny::mock::Support, setDataUnsignedLongInt)
+TEST(mock::Support, setDataUnsignedLongInt)
 {
   unsigned long int i = 100;
   mock().set_data("data", i);
   CHECK_EQUAL(i, mock().get_data("data").get_value<unsigned long int>());
 }
 
-TEST(mu::tiny::mock::Support, setDataPointer)
+TEST(mock::Support, setDataPointer)
 {
   void* ptr = reinterpret_cast<void*>(0x001);
   mock().set_data("data", ptr);
   CHECK_EQUAL(ptr, mock().get_data("data").get_value<void*>());
 }
 
-TEST(mu::tiny::mock::Support, setConstDataPointer)
+TEST(mock::Support, setConstDataPointer)
 {
   const void* ptr = reinterpret_cast<const void*>(0x001);
   mock().set_data("data", ptr);
   CHECK_EQUAL(ptr, mock().get_data("data").get_value<const void*>());
 }
 
-TEST(mu::tiny::mock::Support, setDataFunctionPointer)
+TEST(mock::Support, setDataFunctionPointer)
 {
   auto ptr = reinterpret_cast<void (*)()>(0x001);
   mock().set_data("data", ptr);
@@ -167,7 +167,7 @@ TEST(mu::tiny::mock::Support, setDataFunctionPointer)
   );
 }
 
-TEST(mu::tiny::mock::Support, setDataObject)
+TEST(mock::Support, setDataObject)
 {
   void* ptr = reinterpret_cast<void*>(0x001);
   mock().set_data_object("data", "type", ptr);
@@ -175,7 +175,7 @@ TEST(mu::tiny::mock::Support, setDataObject)
   STRCMP_EQUAL("type", mock().get_data("data").get_type().c_str());
 }
 
-TEST(mu::tiny::mock::Support, setDataConstObject)
+TEST(mock::Support, setDataConstObject)
 {
   void* ptr = reinterpret_cast<void*>(0x011);
   mock().set_data_const_object("data", "type", ptr);
@@ -183,7 +183,7 @@ TEST(mu::tiny::mock::Support, setDataConstObject)
   STRCMP_EQUAL("type", mock().get_data("data").get_type().c_str());
 }
 
-TEST(mu::tiny::mock::Support, tracing)
+TEST(mock::Support, tracing)
 {
   mock().tracing(true);
 
@@ -203,7 +203,7 @@ TEST(mu::tiny::mock::Support, tracing)
   STRCMP_CONTAINS("foo", mock().get_trace_output());
 }
 
-TEST(mu::tiny::mock::Support, tracingWorksHierarchically)
+TEST(mock::Support, tracingWorksHierarchically)
 {
   mock("scope").tracing(true);
   mock().tracing(true);
@@ -216,14 +216,14 @@ TEST(mu::tiny::mock::Support, tracingWorksHierarchically)
   STRCMP_CONTAINS("foo", mock().get_trace_output());
 }
 
-TEST(mu::tiny::mock::Support, tracingWithCallOrder)
+TEST(mock::Support, tracingWithCallOrder)
 {
   mock().tracing(true);
   mock().actual_call("func").with_call_order(5);
   STRCMP_CONTAINS("withCallOrder:5", mock().get_trace_output());
 }
 
-TEST(mu::tiny::mock::Support, tracingWithParameterOfType)
+TEST(mock::Support, tracingWithParameterOfType)
 {
   int obj = 0;
   mock().tracing(true);
@@ -232,7 +232,7 @@ TEST(mu::tiny::mock::Support, tracingWithParameterOfType)
   STRCMP_CONTAINS("param:", mock().get_trace_output());
 }
 
-TEST(mu::tiny::mock::Support, tracingOnObject)
+TEST(mock::Support, tracingOnObject)
 {
   int obj = 0;
   mock().tracing(true);
@@ -240,14 +240,14 @@ TEST(mu::tiny::mock::Support, tracingOnObject)
   STRCMP_CONTAINS("onObject:", mock().get_trace_output());
 }
 
-TEST(mu::tiny::mock::Support, tracingHasReturnValueReturnsFalse)
+TEST(mock::Support, tracingHasReturnValueReturnsFalse)
 {
   mock().tracing(true);
   auto& trace = mock().actual_call("func");
   CHECK(!trace.has_return_value());
 }
 
-TEST(mu::tiny::mock::Support, tracingReturnValueReturnsEmpty)
+TEST(mock::Support, tracingReturnValueReturnsEmpty)
 {
   mock().tracing(true);
   auto& trace = mock().actual_call("func");
@@ -255,7 +255,7 @@ TEST(mu::tiny::mock::Support, tracingReturnValueReturnsEmpty)
   STRCMP_EQUAL("", rv.get_name().c_str());
 }
 
-TEST(mu::tiny::mock::Support, ignoredCallAcceptsAllParameterTypes)
+TEST(mock::Support, ignoredCallAcceptsAllParameterTypes)
 {
   int obj = 0;
   unsigned char buf[] = { 0x01, 0x02 };
@@ -269,7 +269,7 @@ TEST(mu::tiny::mock::Support, ignoredCallAcceptsAllParameterTypes)
       .on_object(&obj);
 }
 
-TEST(mu::tiny::mock::Support, ignoredActualCallWithNameAndCallOrderReturnSelf)
+TEST(mock::Support, ignoredActualCallWithNameAndCallOrderReturnSelf)
 {
   mock().ignore_other_calls();
   auto& ignored = mock().actual_call("func");
@@ -277,7 +277,7 @@ TEST(mu::tiny::mock::Support, ignoredActualCallWithNameAndCallOrderReturnSelf)
   CHECK_EQUAL(&ignored, &ignored.with_call_order(0));
 }
 
-TEST(mu::tiny::mock::Support, checkedActualCallWithNameAndCallOrderUseBaseClassNoOps)
+TEST(mock::Support, checkedActualCallWithNameAndCallOrderUseBaseClassNoOps)
 {
   mock().expect_one_call("func");
   auto& call = mock().actual_call("func");
@@ -285,7 +285,7 @@ TEST(mu::tiny::mock::Support, checkedActualCallWithNameAndCallOrderUseBaseClassN
   CHECK_EQUAL(&call, &call.with_call_order(1));
 }
 
-TEST(mu::tiny::mock::Support, ignoredCallReturnValueReturnsEmpty)
+TEST(mock::Support, ignoredCallReturnValueReturnsEmpty)
 {
   mock().ignore_other_calls();
   auto& ignored = mock().actual_call("func");
@@ -293,14 +293,14 @@ TEST(mu::tiny::mock::Support, ignoredCallReturnValueReturnsEmpty)
   STRCMP_EQUAL("", rv.get_name().c_str());
 }
 
-TEST(mu::tiny::mock::Support, expectedCallWithMatchingObjectPasses)
+TEST(mock::Support, expectedCallWithMatchingObjectPasses)
 {
   void* obj = reinterpret_cast<void*>(0x001);
   mock().expect_one_call("boo").on_object(obj);
   mock().actual_call("boo").on_object(obj);
 }
 
-TEST(mu::tiny::mock::Support, callToStringWithRangeCallOrder)
+TEST(mock::Support, callToStringWithRangeCallOrder)
 {
   mock().expect_one_call("func").with_call_order(1, 3);
   mock().check_expectations();
@@ -311,7 +311,7 @@ TEST(mu::tiny::mock::Support, callToStringWithRangeCallOrder)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, callToStringWithMultipleInputParameters)
+TEST(mock::Support, callToStringWithMultipleInputParameters)
 {
   mock().expect_one_call("func").with_parameter("a", 1).with_parameter("b", 2);
   mock().check_expectations();
@@ -322,7 +322,7 @@ TEST(mu::tiny::mock::Support, callToStringWithMultipleInputParameters)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, callToStringWithInputAndOutputParameters)
+TEST(mock::Support, callToStringWithInputAndOutputParameters)
 {
   int val = 0;
   mock()
@@ -336,7 +336,7 @@ TEST(mu::tiny::mock::Support, callToStringWithInputAndOutputParameters)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, callToStringWithMultipleOutputParameters)
+TEST(mock::Support, callToStringWithMultipleOutputParameters)
 {
   int val = 0;
   mock()
@@ -351,7 +351,7 @@ TEST(mu::tiny::mock::Support, callToStringWithMultipleOutputParameters)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, unexpectedAdditionalCallReportsOrdinal)
+TEST(mock::Support, unexpectedAdditionalCallReportsOrdinal)
 {
   mock().expect_one_call("foo");
   mock().actual_call("foo");
@@ -363,7 +363,7 @@ TEST(mu::tiny::mock::Support, unexpectedAdditionalCallReportsOrdinal)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, missingParametersToStringWithMultipleInputParameters)
+TEST(mock::Support, missingParametersToStringWithMultipleInputParameters)
 {
   mock().expect_one_call("func").with_parameter("a", 1).with_parameter("b", 2);
   mock().actual_call("func");
@@ -371,7 +371,7 @@ TEST(mu::tiny::mock::Support, missingParametersToStringWithMultipleInputParamete
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, missingParametersToStringWithInputAndOutputParameters)
+TEST(mock::Support, missingParametersToStringWithInputAndOutputParameters)
 {
   int val = 0;
   mock()
@@ -383,7 +383,7 @@ TEST(mu::tiny::mock::Support, missingParametersToStringWithInputAndOutputParamet
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, actualCallOnNonMatchingObjectGeneratesFailure)
+TEST(mock::Support, actualCallOnNonMatchingObjectGeneratesFailure)
 {
   void* obj1 = reinterpret_cast<void*>(0x001);
   void* obj2 = reinterpret_cast<void*>(0x002);
@@ -393,7 +393,7 @@ TEST(mu::tiny::mock::Support, actualCallOnNonMatchingObjectGeneratesFailure)
   mock().clear();
 }
 
-TEST(mu::tiny::mock::Support, discardingPriorMatchRemovesStillFinalizedExpectation)
+TEST(mock::Support, discardingPriorMatchRemovesStillFinalizedExpectation)
 {
   mock().expect_one_call("func").with_parameter("a", 1);
   mock().expect_one_call("func").with_parameter("a", 1);
@@ -402,14 +402,14 @@ TEST(mu::tiny::mock::Support, discardingPriorMatchRemovesStillFinalizedExpectati
   mock().clear();
 }
 
-TEST(mu::tiny::mock::Support, parametersAfterFailedCallAreIgnored)
+TEST(mock::Support, parametersAfterFailedCallAreIgnored)
 {
   void* obj = reinterpret_cast<void*>(0x001);
   mock().actual_call("nonexistent").with_parameter("a", 1).on_object(obj);
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, outputParameterAfterFailedCallIsNotWritten)
+TEST(mock::Support, outputParameterAfterFailedCallIsNotWritten)
 {
   int val = 99;
   mock().actual_call("nonexistent").with_output_parameter("out", &val);
@@ -417,7 +417,7 @@ TEST(mu::tiny::mock::Support, outputParameterAfterFailedCallIsNotWritten)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, withParameterOfTypeStringOverloadNoComparatorFails)
+TEST(mock::Support, withParameterOfTypeStringOverloadNoComparatorFails)
 {
   int obj = 0;
   mock().expect_one_call("func");
@@ -427,14 +427,14 @@ TEST(mu::tiny::mock::Support, withParameterOfTypeStringOverloadNoComparatorFails
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, returnValueAfterFailedCallReturnsEmpty)
+TEST(mock::Support, returnValueAfterFailedCallReturnsEmpty)
 {
   auto rv = mock().actual_call("nonexistent").return_value();
   STRCMP_EQUAL("no return value", rv.get_name().c_str());
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, threeOutputParametersAllCopied)
+TEST(mock::Support, threeOutputParametersAllCopied)
 {
   int a = 1;
   int b = 2;
@@ -459,7 +459,7 @@ TEST(mu::tiny::mock::Support, threeOutputParametersAllCopied)
   CHECK_EQUAL(3, out_c);
 }
 
-TEST(mu::tiny::mock::Support, getMockSupportScope)
+TEST(mock::Support, getMockSupportScope)
 {
   auto* mock1 = mock().get_mock_support_scope("name");
   auto* mock2 = mock().get_mock_support_scope("differentName");
@@ -470,7 +470,7 @@ TEST(mu::tiny::mock::Support, getMockSupportScope)
   CHECK(mock1 != &mock());
 }
 
-TEST(mu::tiny::mock::Support, usingTwoMockSupportsByName)
+TEST(mock::Support, usingTwoMockSupportsByName)
 {
   mock("first").expect_one_call("boo");
 
@@ -480,7 +480,7 @@ TEST(mu::tiny::mock::Support, usingTwoMockSupportsByName)
   mock("first").clear();
 }
 
-TEST(mu::tiny::mock::Support, EnableDisableWorkHierarchically)
+TEST(mock::Support, EnableDisableWorkHierarchically)
 {
   mock("first");
 
@@ -495,7 +495,7 @@ TEST(mu::tiny::mock::Support, EnableDisableWorkHierarchically)
   mock("first").clear();
 }
 
-TEST(mu::tiny::mock::Support, EnableDisableWorkHierarchicallyWhenSupportIsDynamicallyCreated)
+TEST(mock::Support, EnableDisableWorkHierarchicallyWhenSupportIsDynamicallyCreated)
 {
   mock().disable();
   mock("first").expect_one_call("boo");
@@ -508,7 +508,7 @@ TEST(mu::tiny::mock::Support, EnableDisableWorkHierarchicallyWhenSupportIsDynami
   mock().clear();
 }
 
-TEST(mu::tiny::mock::Support, ExpectedCallsLeftWorksHierarchically)
+TEST(mock::Support, ExpectedCallsLeftWorksHierarchically)
 {
   mock("first").expect_one_call("foobar");
   CHECK(mock().expected_calls_left());
@@ -516,7 +516,7 @@ TEST(mu::tiny::mock::Support, ExpectedCallsLeftWorksHierarchically)
   mock().clear();
 }
 
-TEST(mu::tiny::mock::Support, checkExpectationsWorksHierarchically)
+TEST(mock::Support, checkExpectationsWorksHierarchically)
 {
 
   mock("first").expect_one_call("foobar");
@@ -527,7 +527,7 @@ TEST(mu::tiny::mock::Support, checkExpectationsWorksHierarchically)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, ignoreOtherCallsWorksHierarchically)
+TEST(mock::Support, ignoreOtherCallsWorksHierarchically)
 {
   mock("first");
   mock().ignore_other_calls();
@@ -536,7 +536,7 @@ TEST(mu::tiny::mock::Support, ignoreOtherCallsWorksHierarchically)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::Support, ignoreOtherCallsWorksHierarchicallyWhenDynamicallyCreated)
+TEST(mock::Support, ignoreOtherCallsWorksHierarchicallyWhenDynamicallyCreated)
 {
   mock().ignore_other_calls();
   mock("first").actual_call("boo");
@@ -544,7 +544,7 @@ TEST(mu::tiny::mock::Support, ignoreOtherCallsWorksHierarchicallyWhenDynamically
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::Support, checkExpectationsWorksHierarchicallyForLastCallNotFinished)
+TEST(mock::Support, checkExpectationsWorksHierarchicallyForLastCallNotFinished)
 {
 
   mock("first").expect_one_call("foobar").with_parameter("boo", 1);
@@ -555,7 +555,7 @@ TEST(mu::tiny::mock::Support, checkExpectationsWorksHierarchicallyForLastCallNot
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, reporterIsInheritedInHierarchicalMocks)
+TEST(mock::Support, reporterIsInheritedInHierarchicalMocks)
 {
 
   mock("differentScope").actual_call("foobar");
@@ -564,7 +564,7 @@ TEST(mu::tiny::mock::Support, reporterIsInheritedInHierarchicalMocks)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, ignoredExpectedCallSetupMethodsReturnSelf)
+TEST(mock::Support, ignoredExpectedCallSetupMethodsReturnSelf)
 {
   mock().disable();
   auto& ignored = mock().expect_one_call("func");
@@ -574,7 +574,7 @@ TEST(mu::tiny::mock::Support, ignoredExpectedCallSetupMethodsReturnSelf)
   CHECK_EQUAL(&ignored, &ignored.on_object(static_cast<void*>(nullptr)));
 }
 
-TEST(mu::tiny::mock::Support, ignoredExpectedCallParameterMethodsReturnSelf)
+TEST(mock::Support, ignoredExpectedCallParameterMethodsReturnSelf)
 {
   mock().disable();
   auto& ignored = mock().expect_one_call("func");
@@ -607,7 +607,7 @@ TEST(mu::tiny::mock::Support, ignoredExpectedCallParameterMethodsReturnSelf)
   CHECK_EQUAL(&ignored, &ignored.ignore_other_parameters());
 }
 
-TEST(mu::tiny::mock::Support, ignoredExpectedCallAndReturnValueOverloadsReturnSelf)
+TEST(mock::Support, ignoredExpectedCallAndReturnValueOverloadsReturnSelf)
 {
   mock().disable();
   auto& ignored = mock().expect_one_call("func");
@@ -629,7 +629,7 @@ TEST(mu::tiny::mock::Support, ignoredExpectedCallAndReturnValueOverloadsReturnSe
   );
 }
 
-TEST(mu::tiny::mock::Support, OrderObserved)
+TEST(mock::Support, OrderObserved)
 {
   mock().strict_order();
 
@@ -641,7 +641,7 @@ TEST(mu::tiny::mock::Support, OrderObserved)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::Support, someOrderObserved)
+TEST(mock::Support, someOrderObserved)
 {
   mock().expect_one_call("foo3").with_call_order(3);
   mock().expect_one_call("foo1");
@@ -653,7 +653,7 @@ TEST(mu::tiny::mock::Support, someOrderObserved)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::Support, orderViolated)
+TEST(mock::Support, orderViolated)
 {
   mock().strict_order();
 
@@ -669,7 +669,7 @@ TEST(mu::tiny::mock::Support, orderViolated)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, orderViolatedWorksHierarchically)
+TEST(mock::Support, orderViolatedWorksHierarchically)
 {
   mock().strict_order();
   mock("bla").strict_order();
@@ -687,7 +687,7 @@ TEST(mu::tiny::mock::Support, orderViolatedWorksHierarchically)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, orderViolatedWorksWithExtraUnexpectedCall)
+TEST(mock::Support, orderViolatedWorksWithExtraUnexpectedCall)
 {
   mock().strict_order();
   mock("bla").strict_order();
@@ -708,7 +708,7 @@ TEST(mu::tiny::mock::Support, orderViolatedWorksWithExtraUnexpectedCall)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, orderViolatedWithinAScope)
+TEST(mock::Support, orderViolatedWithinAScope)
 {
   mock().strict_order();
 
@@ -722,7 +722,7 @@ TEST(mu::tiny::mock::Support, orderViolatedWithinAScope)
   clear_mock_failure();
 }
 
-TEST(mu::tiny::mock::Support, orderNotViolatedAcrossScopes)
+TEST(mock::Support, orderNotViolatedAcrossScopes)
 {
   mock("mock1").strict_order();
   mock("mock2").strict_order();
@@ -736,7 +736,7 @@ TEST(mu::tiny::mock::Support, orderNotViolatedAcrossScopes)
   mock("mock2").check_expectations();
 }
 
-TEST(mu::tiny::mock::Support, orderViolatedAcrossScopes)
+TEST(mock::Support, orderViolatedAcrossScopes)
 {
   mock("mock1").strict_order();
   mock("mock2").strict_order();
@@ -750,7 +750,7 @@ TEST(mu::tiny::mock::Support, orderViolatedAcrossScopes)
   mock("mock2").check_expectations();
 }
 
-TEST(mu::tiny::mock::Support, orderUsingNCalls)
+TEST(mock::Support, orderUsingNCalls)
 {
   mock().strict_order();
 
@@ -770,7 +770,7 @@ TEST(mu::tiny::mock::Support, orderUsingNCalls)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::Support, CHECK_EXPECTED_MOCK_FAILURE_LOCATION_failed)
+TEST(mock::Support, CHECK_EXPECTED_MOCK_FAILURE_LOCATION_failed)
 {
   mock().set_mock_failure_standard_reporter(
       FailureReporterForTest::get_reporter()
@@ -790,7 +790,7 @@ TEST(mu::tiny::mock::Support, CHECK_EXPECTED_MOCK_FAILURE_LOCATION_failed)
   );
 }
 
-TEST(mu::tiny::mock::Support, CHECK_NO_MOCK_FAILURE_LOCATION_failed)
+TEST(mock::Support, CHECK_NO_MOCK_FAILURE_LOCATION_failed)
 {
   mock().set_mock_failure_standard_reporter(
       FailureReporterForTest::get_reporter()
@@ -803,7 +803,7 @@ TEST(mu::tiny::mock::Support, CHECK_NO_MOCK_FAILURE_LOCATION_failed)
   );
 }
 
-TEST(mu::tiny::mock::Support, shouldCrashOnFailure)
+TEST(mock::Support, shouldCrashOnFailure)
 {
   use_default_reporter();
   mutiny_has_crashed = false;
@@ -816,7 +816,7 @@ TEST(mu::tiny::mock::Support, shouldCrashOnFailure)
   CHECK(mutiny_has_crashed);
 }
 
-TEST(mu::tiny::mock::Support, ShouldNotCrashOnFailureAfterCrashMethodWasReset)
+TEST(mock::Support, ShouldNotCrashOnFailureAfterCrashMethodWasReset)
 {
   use_default_reporter();
   mutiny_has_crashed = false;
@@ -830,7 +830,7 @@ TEST(mu::tiny::mock::Support, ShouldNotCrashOnFailureAfterCrashMethodWasReset)
   CHECK(!mutiny_has_crashed);
 }
 
-TEST(mu::tiny::mock::Support, shouldCrashOnFailureWithMutinySetting)
+TEST(mock::Support, shouldCrashOnFailureWithMutinySetting)
 {
   use_default_reporter();
   mutiny_has_crashed = false;
@@ -843,7 +843,7 @@ TEST(mu::tiny::mock::Support, shouldCrashOnFailureWithMutinySetting)
   CHECK(mutiny_has_crashed);
 }
 
-TEST(mu::tiny::mock::Support, failedMockShouldFailAgainWhenRepeated)
+TEST(mock::Support, failedMockShouldFailAgainWhenRepeated)
 {
   use_default_reporter();
   fixture.set_test_function(unexpected_call_test_function);

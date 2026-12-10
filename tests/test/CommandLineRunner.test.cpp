@@ -106,7 +106,7 @@ public:
 };
 } // namespace
 
-TEST_GROUP(mu::tiny::test::CommandLineRunner)
+TEST_GROUP(test::CommandLineRunner)
 {
   mu::tiny::test::Registry registry;
   mu::tiny::test::Shell* test1;
@@ -139,7 +139,7 @@ TEST_GROUP(mu::tiny::test::CommandLineRunner)
   }
 };
 
-TEST(mu::tiny::test::CommandLineRunner, ThreeBuiltinPluginsAreInstalledDuringTheRunningTheTests)
+TEST(test::CommandLineRunner, ThreeBuiltinPluginsAreInstalledDuringTheRunningTheTests)
 {
   const char* argv[] = { "tests.exe", "-psomething" };
 
@@ -155,7 +155,7 @@ TEST(mu::tiny::test::CommandLineRunner, ThreeBuiltinPluginsAreInstalledDuringThe
   registry.reset_plugins();
 }
 
-TEST(mu::tiny::test::CommandLineRunner, NoPluginsAreInstalledAtTheEndOfARunWhenTheArgumentsAreInvalid)
+TEST(test::CommandLineRunner, NoPluginsAreInstalledAtTheEndOfARunWhenTheArgumentsAreInvalid)
 {
   const char* argv[] = { "tests.exe", "-fdskjnfkds" };
 
@@ -167,7 +167,7 @@ TEST(mu::tiny::test::CommandLineRunner, NoPluginsAreInstalledAtTheEndOfARunWhenT
   CHECK_EQUAL(0, registry.count_plugins());
 }
 
-TEST(mu::tiny::test::CommandLineRunner, ReturnsOneWhenTheArgumentsAreInvalid)
+TEST(test::CommandLineRunner, ReturnsOneWhenTheArgumentsAreInvalid)
 {
   const char* argv[] = { "tests.exe", "-some-invalid=parameter" };
 
@@ -179,7 +179,7 @@ TEST(mu::tiny::test::CommandLineRunner, ReturnsOneWhenTheArgumentsAreInvalid)
   CHECK_EQUAL(1, returned);
 }
 
-TEST(mu::tiny::test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
+TEST(test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
 {
   const char* argv[] = { "tests.exe", "-h" };
   TestExecutionVerifierShell verifier_test;
@@ -201,7 +201,7 @@ TEST(mu::tiny::test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
   CHECK(!TestExecutionVerifier::was_run_);
 }
 
-TEST(mu::tiny::test::CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
+TEST(test::CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
 {
   const char* argv[] = { "tests.exe", "-h", "-invalid" };
   TestExecutionVerifierShell verifier_test;
@@ -223,7 +223,7 @@ TEST(mu::tiny::test::CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg
   CHECK(!TestExecutionVerifier::was_run_);
 }
 
-TEST(mu::tiny::test::CommandLineRunner, ReturnsZeroWhenNoErrors)
+TEST(test::CommandLineRunner, ReturnsZeroWhenNoErrors)
 {
   const char* argv[] = { "tests.exe" };
 
@@ -235,7 +235,7 @@ TEST(mu::tiny::test::CommandLineRunner, ReturnsZeroWhenNoErrors)
   CHECK_EQUAL(0, returned);
 }
 
-TEST(mu::tiny::test::CommandLineRunner, ReturnsOneWhenNoTestsMatchProvidedFilter)
+TEST(test::CommandLineRunner, ReturnsOneWhenNoTestsMatchProvidedFilter)
 {
   const char* argv[] = { "tests.exe", "-g", "NoSuchGroup" };
 
@@ -247,7 +247,7 @@ TEST(mu::tiny::test::CommandLineRunner, ReturnsOneWhenNoTestsMatchProvidedFilter
   CHECK_EQUAL(1, returned);
 }
 
-TEST(mu::tiny::test::CommandLineRunner, veryVerboseSetOnOutput)
+TEST(test::CommandLineRunner, veryVerboseSetOnOutput)
 {
   const char* argv[] = { "tests.exe", "-vv" };
 
@@ -269,7 +269,7 @@ TEST(mu::tiny::test::CommandLineRunner, veryVerboseSetOnOutput)
   );
 }
 
-TEST(mu::tiny::test::CommandLineRunner, defaultTestsAreRunInOrderTheyAreInRepository)
+TEST(test::CommandLineRunner, defaultTestsAreRunInOrderTheyAreInRepository)
 {
   const char* argv[] = { "tests.exe", "-v" };
 
@@ -285,7 +285,7 @@ TEST(mu::tiny::test::CommandLineRunner, defaultTestsAreRunInOrderTheyAreInReposi
   STRCMP_CONTAINS("test1", output.c_str());
 }
 
-TEST(mu::tiny::test::CommandLineRunner, testsCanBeRunInReverseOrder)
+TEST(test::CommandLineRunner, testsCanBeRunInReverseOrder)
 {
   const char* argv[] = { "tests.exe", "-v", "-b" };
 
@@ -301,7 +301,7 @@ TEST(mu::tiny::test::CommandLineRunner, testsCanBeRunInReverseOrder)
   STRCMP_CONTAINS("test2", output.c_str());
 }
 
-TEST(mu::tiny::test::CommandLineRunner, listTestGroupNamesShouldWorkProperly)
+TEST(test::CommandLineRunner, listTestGroupNamesShouldWorkProperly)
 {
   const char* argv[] = { "tests.exe", "-lg" };
 
@@ -318,7 +318,7 @@ TEST(mu::tiny::test::CommandLineRunner, listTestGroupNamesShouldWorkProperly)
   );
 }
 
-TEST(mu::tiny::test::CommandLineRunner, listTestGroupAndCaseNamesShouldWorkProperly)
+TEST(test::CommandLineRunner, listTestGroupAndCaseNamesShouldWorkProperly)
 {
   const char* argv[] = { "tests.exe", "-ln" };
 
@@ -335,7 +335,7 @@ TEST(mu::tiny::test::CommandLineRunner, listTestGroupAndCaseNamesShouldWorkPrope
   );
 }
 
-TEST(mu::tiny::test::CommandLineRunner, listTestLocationsShouldWorkProperly)
+TEST(test::CommandLineRunner, listTestLocationsShouldWorkProperly)
 {
   const char* argv[] = { "tests.exe", "-ll" };
 
@@ -352,7 +352,7 @@ TEST(mu::tiny::test::CommandLineRunner, listTestLocationsShouldWorkProperly)
   );
 }
 
-TEST(mu::tiny::test::CommandLineRunner, randomShuffleSeedIsPrintedAndRandFuncIsExercised)
+TEST(test::CommandLineRunner, randomShuffleSeedIsPrintedAndRandFuncIsExercised)
 {
   // more than 1 item in test list ensures that shuffle algorithm calls rand_()
   auto* another_test = new mu::tiny::test::Shell("group", "test2", "file", 1);
@@ -365,7 +365,7 @@ TEST(mu::tiny::test::CommandLineRunner, randomShuffleSeedIsPrintedAndRandFuncIsE
   delete another_test;
 }
 
-TEST(mu::tiny::test::CommandLineRunner, specificShuffleSeedIsPrintedVerbose)
+TEST(test::CommandLineRunner, specificShuffleSeedIsPrintedVerbose)
 {
   const char* argv[] = { "tests.exe", "-s2", "-v" };
   mu::tiny::String text = run_and_get_output(3, argv);
@@ -441,7 +441,7 @@ private:
 FakeOutput* FakeOutput::current_fake_ = nullptr;
 } // namespace
 
-TEST(mu::tiny::test::CommandLineRunner, realJunitOutputShouldBeCreatedAndWorkProperly)
+TEST(test::CommandLineRunner, realJunitOutputShouldBeCreatedAndWorkProperly)
 {
   const char* argv[] = {
     "tests.exe",
@@ -465,7 +465,7 @@ TEST(mu::tiny::test::CommandLineRunner, realJunitOutputShouldBeCreatedAndWorkPro
   STRCMP_CONTAINS("TEST(group1, test1)", fake_output.console.c_str());
 }
 
-TEST(mu::tiny::test::CommandLineRunner, junitPackageNameEmptyWhenArgvZeroIsEmpty)
+TEST(test::CommandLineRunner, junitPackageNameEmptyWhenArgvZeroIsEmpty)
 {
   const char* argv[] = {
     "",
@@ -486,7 +486,7 @@ TEST(mu::tiny::test::CommandLineRunner, junitPackageNameEmptyWhenArgvZeroIsEmpty
   );
 }
 
-TEST(mu::tiny::test::CommandLineRunner, SkippedTestWillBeSkippedIfNoOptionSpecified)
+TEST(test::CommandLineRunner, SkippedTestWillBeSkippedIfNoOptionSpecified)
 {
   mu::tiny::test::Registry skipped_registry;
   RunSkippedShell run_skipped_test("group", "test", "file", 1);
@@ -505,7 +505,7 @@ TEST(mu::tiny::test::CommandLineRunner, SkippedTestWillBeSkippedIfNoOptionSpecif
   RunSkippedTest::checker_ = false;
 }
 
-TEST(mu::tiny::test::CommandLineRunner, listOrderedTestLocations)
+TEST(test::CommandLineRunner, listOrderedTestLocations)
 {
   const char* argv[] = { "tests.exe", "-lo" };
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
@@ -514,7 +514,7 @@ TEST(mu::tiny::test::CommandLineRunner, listOrderedTestLocations)
   CHECK_EQUAL(0, command_line_test_runner.run_all_tests_main());
 }
 
-TEST(mu::tiny::test::CommandLineRunner, SkippedTestWillGetRunIfOptionSpecified)
+TEST(test::CommandLineRunner, SkippedTestWillGetRunIfOptionSpecified)
 {
   mu::tiny::test::Registry skipped_registry;
   RunSkippedShell run_skipped_test("group", "test", "file", 1);
@@ -533,7 +533,7 @@ TEST(mu::tiny::test::CommandLineRunner, SkippedTestWillGetRunIfOptionSpecified)
   RunSkippedTest::checker_ = false;
 }
 
-TEST(mu::tiny::test::CommandLineRunner, StaticInstallPluginAddsPluginToCurrentRegistry)
+TEST(test::CommandLineRunner, StaticInstallPluginAddsPluginToCurrentRegistry)
 {
   registry.set_current_registry(&registry);
   mu::tiny::test::CommandLineRunner::install_plugin(*plugin_counting_plugin);

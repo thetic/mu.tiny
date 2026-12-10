@@ -28,7 +28,7 @@ public:
 };
 } // namespace
 
-TEST_GROUP(mu::tiny::test::Result)
+TEST_GROUP(test::Result)
 {
   mu::tiny::test::Output* printer;
   mu::tiny::test::StringBufferOutput* mock;
@@ -49,27 +49,27 @@ TEST_GROUP(mu::tiny::test::Result)
   }
 };
 
-TEST(mu::tiny::test::Result, TestEndedWillPrintResultsAndExecutionTime)
+TEST(test::Result, TestEndedWillPrintResultsAndExecutionTime)
 {
   res->tests_ended();
   CHECK(mu::tiny::string_contains(mock->get_output(), "10 ms"));
 }
 
-TEST(mu::tiny::test::Result, ResultIsOkIfTestIsRunWithNoFailures)
+TEST(test::Result, ResultIsOkIfTestIsRunWithNoFailures)
 {
   res->count_test();
   res->count_run();
   CHECK(!res->is_failure());
 }
 
-TEST(mu::tiny::test::Result, ResultIsOkIfTestIsIgnored)
+TEST(test::Result, ResultIsOkIfTestIsIgnored)
 {
   res->count_test();
   res->count_skipped();
   CHECK(!res->is_failure());
 }
 
-TEST(mu::tiny::test::Result, ResultIsNotOkIfFailures)
+TEST(test::Result, ResultIsNotOkIfFailures)
 {
   res->count_test();
   res->count_run();
@@ -82,18 +82,18 @@ TEST(mu::tiny::test::Result, ResultIsNotOkIfFailures)
   CHECK(res->is_failure());
 }
 
-TEST(mu::tiny::test::Result, ResultIsNotOkIfNoTestsAtAll)
+TEST(test::Result, ResultIsNotOkIfNoTestsAtAll)
 {
   CHECK(res->is_failure());
 }
 
-TEST(mu::tiny::test::Result, ResultIsNotOkIfNoTestsRunOrIgnored)
+TEST(test::Result, ResultIsNotOkIfNoTestsRunOrIgnored)
 {
   res->count_test();
   CHECK(res->is_failure());
 }
 
-TEST(mu::tiny::test::Result, addTestPropertyRoutesToTestOutputPrintTestProperty)
+TEST(test::Result, addTestPropertyRoutesToTestOutputPrintTestProperty)
 {
   PropertyRecordingOutput output;
   mu::tiny::test::Result result(output);
@@ -104,7 +104,7 @@ TEST(mu::tiny::test::Result, addTestPropertyRoutesToTestOutputPrintTestProperty)
   STRCMP_EQUAL("12345", output.recorded_value);
 }
 
-TEST(mu::tiny::test::Result, addTestPropertyOnShellRoutesToResult)
+TEST(test::Result, addTestPropertyOnShellRoutesToResult)
 {
   PropertyRecordingOutput output;
   mu::tiny::test::Result result(output);

@@ -1,9 +1,9 @@
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::SkippedShell)
+TEST_GROUP(test::SkippedShell)
 {};
 
-TEST(mu::tiny::test::SkippedShell, getFormattedName_whenRunSkipped_showsTEST)
+TEST(test::SkippedShell, getFormattedName_whenRunSkipped_showsTEST)
 {
   mu::tiny::test::SkippedShell shell;
   shell.set_group_name("TestGroup");

@@ -14,7 +14,7 @@ public:
 };
 } // namespace
 
-TEST_GROUP(mu::tiny::test::OrderedInstaller)
+TEST_GROUP(test::OrderedInstaller)
 {
   mu::tiny::test::TestingFixture* fixture;
 
@@ -69,7 +69,7 @@ TEST_GROUP(mu::tiny::test::OrderedInstaller)
   }
 };
 
-TEST(mu::tiny::test::OrderedInstaller, TestInstallerSetsFields)
+TEST(test::OrderedInstaller, TestInstallerSetsFields)
 {
   mu::tiny::test::OrderedInstaller installer(
       ordered_test, "testgroup", "testname", "this.cpp", 10, 5
@@ -81,13 +81,13 @@ TEST(mu::tiny::test::OrderedInstaller, TestInstallerSetsFields)
   CHECK_EQUAL(5, ordered_test.get_level());
 }
 
-TEST(mu::tiny::test::OrderedInstaller, InstallOneText)
+TEST(test::OrderedInstaller, InstallOneText)
 {
   install_ordered_test(ordered_test, 5);
   CHECK(first_test() == &ordered_test);
 }
 
-TEST(mu::tiny::test::OrderedInstaller, OrderedTestsAreLast)
+TEST(test::OrderedInstaller, OrderedTestsAreLast)
 {
   install_normal_test(normal_test);
   install_ordered_test(ordered_test, 5);
@@ -95,7 +95,7 @@ TEST(mu::tiny::test::OrderedInstaller, OrderedTestsAreLast)
   CHECK(second_test() == &ordered_test);
 }
 
-TEST(mu::tiny::test::OrderedInstaller, TwoTestsAddedInReverseOrder)
+TEST(test::OrderedInstaller, TwoTestsAddedInReverseOrder)
 {
   install_ordered_test(ordered_test, 5);
   install_ordered_test(ordered_test2, 3);
@@ -103,7 +103,7 @@ TEST(mu::tiny::test::OrderedInstaller, TwoTestsAddedInReverseOrder)
   CHECK(second_test() == &ordered_test);
 }
 
-TEST(mu::tiny::test::OrderedInstaller, TwoTestsAddedInOrder)
+TEST(test::OrderedInstaller, TwoTestsAddedInOrder)
 {
   install_ordered_test(ordered_test2, 3);
   install_ordered_test(ordered_test, 5);
@@ -111,7 +111,7 @@ TEST(mu::tiny::test::OrderedInstaller, TwoTestsAddedInOrder)
   CHECK(second_test() == &ordered_test);
 }
 
-TEST(mu::tiny::test::OrderedInstaller, MultipleOrderedTests)
+TEST(test::OrderedInstaller, MultipleOrderedTests)
 {
   install_normal_test(normal_test);
   install_ordered_test(ordered_test2, 3);
@@ -127,7 +127,7 @@ TEST(mu::tiny::test::OrderedInstaller, MultipleOrderedTests)
   CHECK(first_ordered_test->get_next()->get_next() == &ordered_test3);
 }
 
-TEST(mu::tiny::test::OrderedInstaller, MultipleOrderedTests2)
+TEST(test::OrderedInstaller, MultipleOrderedTests2)
 {
   install_ordered_test(ordered_test, 3);
   install_ordered_test(ordered_test2, 1);

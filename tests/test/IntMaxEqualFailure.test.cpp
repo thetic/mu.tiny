@@ -4,7 +4,7 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::IntMaxEqualFailure)
+TEST_GROUP(test::IntMaxEqualFailure)
 {
   mu::tiny::test::Shell* test;
 
@@ -12,7 +12,7 @@ TEST_GROUP(mu::tiny::test::IntMaxEqualFailure)
   void teardown() override { delete test; }
 };
 
-TEST(mu::tiny::test::IntMaxEqualFailure, LongsEqualFailureWithText)
+TEST(test::IntMaxEqualFailure, LongsEqualFailureWithText)
 {
   mu::tiny::test::IntMaxEqualFailure f(
       test, fail_file_name, fail_line_number, 1, 2, "text"
@@ -24,7 +24,7 @@ TEST(mu::tiny::test::IntMaxEqualFailure, LongsEqualFailureWithText)
   );
 }
 
-TEST(mu::tiny::test::IntMaxEqualFailure, LongsEqualFailure)
+TEST(test::IntMaxEqualFailure, LongsEqualFailure)
 {
   mu::tiny::test::IntMaxEqualFailure f(
       test, fail_file_name, fail_line_number, 1, 2, ""
@@ -32,7 +32,7 @@ TEST(mu::tiny::test::IntMaxEqualFailure, LongsEqualFailure)
   FAILURE_EQUAL("expected <1 (0x1)>\n\tbut was  <2 (0x2)>", f);
 }
 
-TEST(mu::tiny::test::IntMaxEqualFailure, LongLongsEqualFailure)
+TEST(test::IntMaxEqualFailure, LongLongsEqualFailure)
 {
   mu::tiny::test::IntMaxEqualFailure f(
       test, fail_file_name, fail_line_number, 1, 2, ""
@@ -40,7 +40,7 @@ TEST(mu::tiny::test::IntMaxEqualFailure, LongLongsEqualFailure)
   FAILURE_EQUAL("expected <1 (0x1)>\n\tbut was  <2 (0x2)>", f);
 }
 
-TEST(mu::tiny::test::IntMaxEqualFailure, LongsEqualFailureActualLongerThanExpected)
+TEST(test::IntMaxEqualFailure, LongsEqualFailureActualLongerThanExpected)
 {
   mu::tiny::test::IntMaxEqualFailure f(
       test, fail_file_name, fail_line_number, 1, 1000, ""

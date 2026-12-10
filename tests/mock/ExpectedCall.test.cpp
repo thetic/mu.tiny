@@ -13,7 +13,7 @@
 using mu::tiny::mock::mock;
 using mu::tiny::mock::NamedValue;
 
-TEST_GROUP(mu::tiny::mock::ExpectedCall)
+TEST_GROUP(mock::ExpectedCall)
 {
   void teardown() override
   {
@@ -23,7 +23,7 @@ TEST_GROUP(mu::tiny::mock::ExpectedCall)
   }
 };
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneBooleanParameterAndValue)
+TEST(mock::ExpectedCall, expectOneBooleanParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter("parameter", true);
   mock().actual_call("foo").with_parameter("parameter", true);
@@ -31,7 +31,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneBooleanParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneUnsignedIntegerParameterAndValue)
+TEST(mock::ExpectedCall, expectOneUnsignedIntegerParameterAndValue)
 {
   unsigned int value = 14400;
   mock().expect_one_call("foo").with_parameter("parameter", value);
@@ -40,7 +40,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneUnsignedIntegerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneIntegerParameterAndValue)
+TEST(mock::ExpectedCall, expectOneIntegerParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 10);
   mock().actual_call("foo").with_parameter("parameter", 10);
@@ -48,7 +48,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneIntegerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneUnsignedLongLongIntegerParameterAndValue)
+TEST(mock::ExpectedCall, expectOneUnsignedLongLongIntegerParameterAndValue)
 {
   unsigned long long value = 0xFFFFAAAAFFFFAAAAULL;
   mock().expect_one_call("foo").with_parameter("parameter", value);
@@ -57,7 +57,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneUnsignedLongLongIntegerParameterAndV
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneLongLongIntegerParameterAndValue)
+TEST(mock::ExpectedCall, expectOneLongLongIntegerParameterAndValue)
 {
   long long value = 0x7FFFAAAAFFFFAAAAULL;
 
@@ -67,7 +67,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneLongLongIntegerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesIntAndLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesIntAndLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1);
   mock().actual_call("foo").with_parameter("parameter", 1L);
@@ -78,7 +78,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesIntAndLongAreAllowed)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesIntAndUnsignedAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesIntAndUnsignedAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1);
   mock().actual_call("foo").with_parameter("parameter", 1U);
@@ -89,7 +89,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesIntAndUnsignedAreAllowe
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesIntAndUnsignedLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesIntAndUnsignedLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1);
   mock().actual_call("foo").with_parameter("parameter", 1UL);
@@ -100,7 +100,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesIntAndUnsignedLongAreAl
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1U);
   mock().actual_call("foo").with_parameter("parameter", 1L);
@@ -111,7 +111,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndLongAreAllow
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndUnsignedLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndUnsignedLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1U);
   mock().actual_call("foo").with_parameter("parameter", 1UL);
@@ -122,7 +122,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndUnsignedLong
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesLongAndUnsignedLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesLongAndUnsignedLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1L);
   mock().actual_call("foo").with_parameter("parameter", 1UL);
@@ -133,7 +133,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesLongAndUnsignedLongAreA
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesIntAndLongLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesIntAndLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1);
   mock().actual_call("foo").with_parameter("parameter", 1LL);
@@ -144,7 +144,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesIntAndLongLongAreAllowe
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesIntAndUnsignedLongLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesIntAndUnsignedLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1);
   mock().actual_call("foo").with_parameter("parameter", 1ULL);
@@ -155,7 +155,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesIntAndUnsignedLongLongA
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndLongLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1U);
   mock().actual_call("foo").with_parameter("parameter", 1LL);
@@ -166,7 +166,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndLongLongAreA
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndUnsignedLongLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndUnsignedLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1U);
   mock().actual_call("foo").with_parameter("parameter", 1ULL);
@@ -177,7 +177,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedAndUnsignedLong
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedLongAndUnsignedLongLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesUnsignedLongAndUnsignedLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1UL);
   mock().actual_call("foo").with_parameter("parameter", 1ULL);
@@ -188,7 +188,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedLongAndUnsigned
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesLongAndLongLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesLongAndLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1L);
   mock().actual_call("foo").with_parameter("parameter", 1LL);
@@ -199,7 +199,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesLongAndLongLongAreAllow
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesLongAndUnsignedLongLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesLongAndUnsignedLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1L);
   mock().actual_call("foo").with_parameter("parameter", 1ULL);
@@ -210,7 +210,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesLongAndUnsignedLongLong
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedLongAndLongLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesUnsignedLongAndLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1UL);
   mock().actual_call("foo").with_parameter("parameter", 1LL);
@@ -221,7 +221,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesUnsignedLongAndLongLong
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesLongLongAndUnsignedLongLongAreAllowed)
+TEST(mock::ExpectedCall, mismatchedIntegerTypesLongLongAndUnsignedLongLongAreAllowed)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1LL);
   mock().actual_call("foo").with_parameter("parameter", 1ULL);
@@ -232,7 +232,7 @@ TEST(mu::tiny::mock::ExpectedCall, mismatchedIntegerTypesLongLongAndUnsignedLong
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, longAndUnsignedLongWithSameBitRepresentationShouldNotBeTreatedAsEqual)
+TEST(mock::ExpectedCall, longAndUnsignedLongWithSameBitRepresentationShouldNotBeTreatedAsEqual)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -244,7 +244,7 @@ TEST(mu::tiny::mock::ExpectedCall, longAndUnsignedLongWithSameBitRepresentationS
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, unsignedLongAndLongWithSameBitRepresentationShouldnotBeTreatedAsEqual)
+TEST(mock::ExpectedCall, unsignedLongAndLongWithSameBitRepresentationShouldnotBeTreatedAsEqual)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -256,7 +256,7 @@ TEST(mu::tiny::mock::ExpectedCall, unsignedLongAndLongWithSameBitRepresentationS
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneDoubleParameterAndValue)
+TEST(mock::ExpectedCall, expectOneDoubleParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 1.0);
   mock().actual_call("foo").with_parameter("parameter", 1.0);
@@ -264,7 +264,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneDoubleParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneDoubleParameterAndValueAndTolerance)
+TEST(mock::ExpectedCall, expectOneDoubleParameterAndValueAndTolerance)
 {
   mock().expect_one_call("foo").with_parameter("parameter", 100.0, 5.0);
   mock().actual_call("foo").with_parameter("parameter", 96.0);
@@ -272,7 +272,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneDoubleParameterAndValueAndTolerance)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, doubleParameterNotEqualIfOutsideTolerance)
+TEST(mock::ExpectedCall, doubleParameterNotEqualIfOutsideTolerance)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -282,7 +282,7 @@ TEST(mu::tiny::mock::ExpectedCall, doubleParameterNotEqualIfOutsideTolerance)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneStringParameterAndValue)
+TEST(mock::ExpectedCall, expectOneStringParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter("parameter", "string");
   mock().actual_call("foo").with_parameter("parameter", "string");
@@ -290,7 +290,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneStringParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOnePointerParameterAndValue)
+TEST(mock::ExpectedCall, expectOnePointerParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter(
       "parameter", reinterpret_cast<void*>(0x01)
@@ -302,7 +302,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOnePointerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneConstPointerParameterAndValue)
+TEST(mock::ExpectedCall, expectOneConstPointerParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter(
       "parameter", reinterpret_cast<const void*>(0x01)
@@ -314,7 +314,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneConstPointerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneFunctionPointerParameterAndValue)
+TEST(mock::ExpectedCall, expectOneFunctionPointerParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter(
       "parameter", reinterpret_cast<void (*)()>(0x01)
@@ -326,7 +326,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneFunctionPointerParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneMemBufferParameterAndValue)
+TEST(mock::ExpectedCall, expectOneMemBufferParameterAndValue)
 {
   unsigned char mem_buffer1[] = { 0x12, 0x15, 0xFF };
   unsigned char mem_buffer2[] = { 0x12, 0x15, 0xFF };
@@ -340,7 +340,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneMemBufferParameterAndValue)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneMemBufferParameterAndValueFailsDueToContents)
+TEST(mock::ExpectedCall, expectOneMemBufferParameterAndValueFailsDueToContents)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -357,7 +357,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneMemBufferParameterAndValueFailsDueTo
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneMemBufferParameterAndValueFailsDueToSize)
+TEST(mock::ExpectedCall, expectOneMemBufferParameterAndValueFailsDueToSize)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -374,7 +374,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneMemBufferParameterAndValueFailsDueTo
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneStringParameterAndValueFails)
+TEST(mock::ExpectedCall, expectOneStringParameterAndValueFails)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -384,7 +384,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneStringParameterAndValueFails)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneUnsignedIntegerParameterAndFailsDueToParameterName)
+TEST(mock::ExpectedCall, expectOneUnsignedIntegerParameterAndFailsDueToParameterName)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -396,7 +396,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneUnsignedIntegerParameterAndFailsDueT
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneIntegerParameterAndFailsDueToParameterName)
+TEST(mock::ExpectedCall, expectOneIntegerParameterAndFailsDueToParameterName)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -406,7 +406,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneIntegerParameterAndFailsDueToParamet
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneUnsignedIntegerParameterAndFailsDueToValue)
+TEST(mock::ExpectedCall, expectOneUnsignedIntegerParameterAndFailsDueToValue)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -419,7 +419,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneUnsignedIntegerParameterAndFailsDueT
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneIntegerParameterAndFailsDueToValue)
+TEST(mock::ExpectedCall, expectOneIntegerParameterAndFailsDueToValue)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -429,7 +429,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneIntegerParameterAndFailsDueToValue)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectOneIntegerParameterAndFailsDueToTypes)
+TEST(mock::ExpectedCall, expectOneIntegerParameterAndFailsDueToTypes)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -439,7 +439,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectOneIntegerParameterAndFailsDueToTypes)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectMultipleCallsWithDifferentParametersThatHappenOutOfOrder)
+TEST(mock::ExpectedCall, expectMultipleCallsWithDifferentParametersThatHappenOutOfOrder)
 {
   mock().expect_one_call("foo").with_parameter("p1", 1);
   mock().expect_one_call("foo").with_parameter("p1", 2);
@@ -449,7 +449,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectMultipleCallsWithDifferentParametersTha
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectMultipleCallsWithMultipleDifferentParametersThatHappenOutOfOrder)
+TEST(mock::ExpectedCall, expectMultipleCallsWithMultipleDifferentParametersThatHappenOutOfOrder)
 {
   mock().expect_one_call("foo").with_parameter("p1", 1).with_parameter("p2", 2);
   mock().expect_one_call("foo").with_parameter("p1", 1).with_parameter(
@@ -462,7 +462,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectMultipleCallsWithMultipleDifferentParam
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, twiceCalledWithSameParameters)
+TEST(mock::ExpectedCall, twiceCalledWithSameParameters)
 {
   mock().expect_one_call("foo").with_parameter("p1", 1).with_parameter("p2", 2);
   mock().expect_one_call("foo").with_parameter("p1", 1).with_parameter("p2", 2);
@@ -472,7 +472,7 @@ TEST(mu::tiny::mock::ExpectedCall, twiceCalledWithSameParameters)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, calledWithoutParameters)
+TEST(mock::ExpectedCall, calledWithoutParameters)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -483,7 +483,7 @@ TEST(mu::tiny::mock::ExpectedCall, calledWithoutParameters)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, ignoreOtherParameters)
+TEST(mock::ExpectedCall, ignoreOtherParameters)
 {
   mock()
       .expect_one_call("foo")
@@ -494,7 +494,7 @@ TEST(mu::tiny::mock::ExpectedCall, ignoreOtherParameters)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, ignoreOtherParametersButStillPassAll)
+TEST(mock::ExpectedCall, ignoreOtherParametersButStillPassAll)
 {
   mock()
       .expect_one_call("foo")
@@ -505,7 +505,7 @@ TEST(mu::tiny::mock::ExpectedCall, ignoreOtherParametersButStillPassAll)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, ignoreOtherParametersButExpectedParameterDidntHappen)
+TEST(mock::ExpectedCall, ignoreOtherParametersButExpectedParameterDidntHappen)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -523,7 +523,7 @@ TEST(mu::tiny::mock::ExpectedCall, ignoreOtherParametersButExpectedParameterDidn
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, ignoreOtherParametersMultipleCalls)
+TEST(mock::ExpectedCall, ignoreOtherParametersMultipleCalls)
 {
   mock().expect_one_call("foo").ignore_other_parameters();
   mock().expect_one_call("foo").ignore_other_parameters();
@@ -542,7 +542,7 @@ TEST(mu::tiny::mock::ExpectedCall, ignoreOtherParametersMultipleCalls)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, ignoreOtherParametersMultipleCallsButOneDidntHappen)
+TEST(mock::ExpectedCall, ignoreOtherParametersMultipleCallsButOneDidntHappen)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -554,7 +554,7 @@ TEST(mu::tiny::mock::ExpectedCall, ignoreOtherParametersMultipleCallsButOneDidnt
   STRCMP_CONTAINS("boo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, newCallStartsWhileNotAllParametersWerePassed)
+TEST(mock::ExpectedCall, newCallStartsWhileNotAllParametersWerePassed)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -565,7 +565,7 @@ TEST(mu::tiny::mock::ExpectedCall, newCallStartsWhileNotAllParametersWerePassed)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, outputParameterSucceeds)
+TEST(mock::ExpectedCall, outputParameterSucceeds)
 {
   int param = 1;
   int retval = 2;
@@ -582,7 +582,7 @@ TEST(mu::tiny::mock::ExpectedCall, outputParameterSucceeds)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, unmodifiedOutputParameterSucceeds)
+TEST(mock::ExpectedCall, unmodifiedOutputParameterSucceeds)
 {
   int param = 1;
 
@@ -595,7 +595,7 @@ TEST(mu::tiny::mock::ExpectedCall, unmodifiedOutputParameterSucceeds)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, noActualCallForOutputParameter)
+TEST(mock::ExpectedCall, noActualCallForOutputParameter)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -608,7 +608,7 @@ TEST(mu::tiny::mock::ExpectedCall, noActualCallForOutputParameter)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, noActualCallForUnmodifiedOutputParameter)
+TEST(mock::ExpectedCall, noActualCallForUnmodifiedOutputParameter)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -618,7 +618,7 @@ TEST(mu::tiny::mock::ExpectedCall, noActualCallForUnmodifiedOutputParameter)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, unexpectedOutputParameter)
+TEST(mock::ExpectedCall, unexpectedOutputParameter)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -629,7 +629,7 @@ TEST(mu::tiny::mock::ExpectedCall, unexpectedOutputParameter)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, outputParameterMissing)
+TEST(mock::ExpectedCall, outputParameterMissing)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -643,7 +643,7 @@ TEST(mu::tiny::mock::ExpectedCall, outputParameterMissing)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, twoOutputParameters)
+TEST(mock::ExpectedCall, twoOutputParameters)
 {
   int param1 = 55;
   int retval1 = 1;
@@ -676,7 +676,7 @@ TEST(mu::tiny::mock::ExpectedCall, twoOutputParameters)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, twoInterleavedOutputParameters)
+TEST(mock::ExpectedCall, twoInterleavedOutputParameters)
 {
   int param1 = 55;
   int retval1 = 1;
@@ -709,7 +709,7 @@ TEST(mu::tiny::mock::ExpectedCall, twoInterleavedOutputParameters)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, twoDifferentOutputParametersInSameFunctionCallSucceeds)
+TEST(mock::ExpectedCall, twoDifferentOutputParametersInSameFunctionCallSucceeds)
 {
   int param1 = 1;
   int param2 = 1;
@@ -732,7 +732,7 @@ TEST(mu::tiny::mock::ExpectedCall, twoDifferentOutputParametersInSameFunctionCal
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, outputAndIntParametersOfSameNameInDifferentFunctionCallsOfSameFunctionSucceeds)
+TEST(mock::ExpectedCall, outputAndIntParametersOfSameNameInDifferentFunctionCallsOfSameFunctionSucceeds)
 {
   int param = 1;
   int retval = 2;
@@ -749,7 +749,7 @@ TEST(mu::tiny::mock::ExpectedCall, outputAndIntParametersOfSameNameInDifferentFu
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, twoOutputParameterOfSameNameInDifferentFunctionCallsOfSameFunctionSucceeds)
+TEST(mock::ExpectedCall, twoOutputParameterOfSameNameInDifferentFunctionCallsOfSameFunctionSucceeds)
 {
   int param1 = 1;
   int param2 = 1;
@@ -772,7 +772,7 @@ TEST(mu::tiny::mock::ExpectedCall, twoOutputParameterOfSameNameInDifferentFuncti
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, twoOutputParametersOfSameNameInDifferentFunctionsSucceeds)
+TEST(mock::ExpectedCall, twoOutputParametersOfSameNameInDifferentFunctionsSucceeds)
 {
   int param = 1;
   int retval = 2;
@@ -789,7 +789,7 @@ TEST(mu::tiny::mock::ExpectedCall, twoOutputParametersOfSameNameInDifferentFunct
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, outputAndInputParameter)
+TEST(mock::ExpectedCall, outputAndInputParameter)
 {
   int return_value = 5;
   int returned_value = 7;
@@ -808,7 +808,7 @@ TEST(mu::tiny::mock::ExpectedCall, outputAndInputParameter)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, outputParameterTraced)
+TEST(mock::ExpectedCall, outputParameterTraced)
 {
   mock().tracing(true);
 
@@ -822,7 +822,7 @@ TEST(mu::tiny::mock::ExpectedCall, outputParameterTraced)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, outputParameterThatIsIgnoredShouldNotFail)
+TEST(mock::ExpectedCall, outputParameterThatIsIgnoredShouldNotFail)
 {
   int param;
   mock().expect_one_call("function").ignore_other_parameters();
@@ -831,7 +831,7 @@ TEST(mu::tiny::mock::ExpectedCall, outputParameterThatIsIgnoredShouldNotFail)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, outputParameterWithIgnoredParameters)
+TEST(mock::ExpectedCall, outputParameterWithIgnoredParameters)
 {
   int param = 1;
   int retval = 2;
@@ -854,7 +854,7 @@ TEST(mu::tiny::mock::ExpectedCall, outputParameterWithIgnoredParameters)
  * This test checks that the proper output parameters are copied when multiple
  * calls to the same function are expected.
  */
-TEST(mu::tiny::mock::ExpectedCall, properOutputParametersAreCopied)
+TEST(mock::ExpectedCall, properOutputParametersAreCopied)
 {
   int expected_value1 = 1;
   int expected_value2 = 2;
@@ -886,7 +886,7 @@ TEST(mu::tiny::mock::ExpectedCall, properOutputParametersAreCopied)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, ignoreOtherCallsIgnoresWithAllKindsOfParameters)
+TEST(mock::ExpectedCall, ignoreOtherCallsIgnoresWithAllKindsOfParameters)
 {
   mock().ignore_other_calls();
   mock()
@@ -916,7 +916,7 @@ TEST(mu::tiny::mock::ExpectedCall, ignoreOtherCallsIgnoresWithAllKindsOfParamete
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectMultipleCallsWithParameters)
+TEST(mock::ExpectedCall, expectMultipleCallsWithParameters)
 {
   int expected_int = -7;
   unsigned int expected_uint = 7;
@@ -943,7 +943,7 @@ TEST(mu::tiny::mock::ExpectedCall, expectMultipleCallsWithParameters)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, twoOutputParametersSucceeds)
+TEST(mock::ExpectedCall, twoOutputParametersSucceeds)
 {
   int param1 = 1;
   int param2 = 3;
@@ -964,7 +964,7 @@ TEST(mu::tiny::mock::ExpectedCall, twoOutputParametersSucceeds)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, expectMultipleMultipleCallsWithParameters)
+TEST(mock::ExpectedCall, expectMultipleMultipleCallsWithParameters)
 {
   mock()
       .expect_n_calls(2, "boo")
@@ -1046,7 +1046,7 @@ void mock_write_uint64(uint32_t addr, uint64_t value)
 
 } // namespace
 
-TEST(mu::tiny::mock::ExpectedCall, int8EndToEnd)
+TEST(mock::ExpectedCall, int8EndToEnd)
 {
   int8_t expected = -42;
   mock()
@@ -1056,7 +1056,7 @@ TEST(mu::tiny::mock::ExpectedCall, int8EndToEnd)
   CHECK_EQUAL(expected, mock_read_int8(0x10));
 }
 
-TEST(mu::tiny::mock::ExpectedCall, uint16EndToEnd)
+TEST(mock::ExpectedCall, uint16EndToEnd)
 {
   uint16_t expected = 50000;
   mock()
@@ -1066,7 +1066,7 @@ TEST(mu::tiny::mock::ExpectedCall, uint16EndToEnd)
   CHECK_EQUAL(expected, mock_read_uint16(0x20));
 }
 
-TEST(mu::tiny::mock::ExpectedCall, uint32EndToEnd)
+TEST(mock::ExpectedCall, uint32EndToEnd)
 {
   uint32_t expected = 0xDEADBEEF;
   mock()
@@ -1076,7 +1076,7 @@ TEST(mu::tiny::mock::ExpectedCall, uint32EndToEnd)
   CHECK_EQUAL(expected, mock_read_uint32(0x40000000));
 }
 
-TEST(mu::tiny::mock::ExpectedCall, int64EndToEnd)
+TEST(mock::ExpectedCall, int64EndToEnd)
 {
   int64_t expected = -4000000000LL;
   mock()
@@ -1086,7 +1086,7 @@ TEST(mu::tiny::mock::ExpectedCall, int64EndToEnd)
   CHECK_EQUAL(expected, mock_read_int64(0x80));
 }
 
-TEST(mu::tiny::mock::ExpectedCall, uint64ParameterEndToEnd)
+TEST(mock::ExpectedCall, uint64ParameterEndToEnd)
 {
   uint64_t value = 0xFFFFAAAAFFFFAAAAULL;
   mock()
@@ -1100,7 +1100,7 @@ TEST(mu::tiny::mock::ExpectedCall, uint64ParameterEndToEnd)
 // return_value<T>() for every fixed-width type
 // ---------------------------------------------------------------------------
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueInt8)
+TEST(mock::ExpectedCall, returnValueInt8)
 {
   int8_t expected = -128;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1108,7 +1108,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueInt8)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueUint8)
+TEST(mock::ExpectedCall, returnValueUint8)
 {
   uint8_t expected = 255;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1116,7 +1116,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueUint8)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueInt16)
+TEST(mock::ExpectedCall, returnValueInt16)
 {
   int16_t expected = -32768;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1124,7 +1124,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueInt16)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueUint16)
+TEST(mock::ExpectedCall, returnValueUint16)
 {
   uint16_t expected = 65535;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1132,7 +1132,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueUint16)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueInt32)
+TEST(mock::ExpectedCall, returnValueInt32)
 {
   int32_t expected = -2000000000L;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1140,7 +1140,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueInt32)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueUint32)
+TEST(mock::ExpectedCall, returnValueUint32)
 {
   uint32_t expected = 4000000000U;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1148,7 +1148,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueUint32)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueInt64)
+TEST(mock::ExpectedCall, returnValueInt64)
 {
   int64_t expected = -4000000000LL;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1156,7 +1156,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueInt64)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueUint64)
+TEST(mock::ExpectedCall, returnValueUint64)
 {
   uint64_t expected = 0xDEADBEEFDEADBEEFULL;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1168,7 +1168,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueUint64)
 // return_value_or_default<T>() for every fixed-width type — value set
 // ---------------------------------------------------------------------------
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultInt8WhenSet)
+TEST(mock::ExpectedCall, returnValueOrDefaultInt8WhenSet)
 {
   int8_t expected = -1;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1176,7 +1176,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultInt8WhenSet)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultUint16WhenSet)
+TEST(mock::ExpectedCall, returnValueOrDefaultUint16WhenSet)
 {
   uint16_t expected = 12345;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1184,7 +1184,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultUint16WhenSet)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultInt64WhenSet)
+TEST(mock::ExpectedCall, returnValueOrDefaultInt64WhenSet)
 {
   int64_t expected = -4000000000LL;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1192,7 +1192,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultInt64WhenSet)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultUint64WhenSet)
+TEST(mock::ExpectedCall, returnValueOrDefaultUint64WhenSet)
 {
   uint64_t expected = 0xDEADBEEFDEADBEEFULL;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1204,7 +1204,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultUint64WhenSet)
 // return_value_or_default<T>() — no value set, falls back to default
 // ---------------------------------------------------------------------------
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultInt8Fallback)
+TEST(mock::ExpectedCall, returnValueOrDefaultInt8Fallback)
 {
   int8_t fallback = -99;
   mock().expect_one_call("foo");
@@ -1213,7 +1213,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultInt8Fallback)
   CHECK_EQUAL(fallback, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultUint32Fallback)
+TEST(mock::ExpectedCall, returnValueOrDefaultUint32Fallback)
 {
   uint32_t fallback = 0xCAFEBABE;
   mock().expect_one_call("foo");
@@ -1222,7 +1222,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultUint32Fallback)
   CHECK_EQUAL(fallback, actual);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultInt64Fallback)
+TEST(mock::ExpectedCall, returnValueOrDefaultInt64Fallback)
 {
   int64_t fallback = -9999999999LL;
   mock().expect_one_call("foo");
@@ -1235,7 +1235,7 @@ TEST(mu::tiny::mock::ExpectedCall, returnValueOrDefaultInt64Fallback)
 // get_value<T>() on NamedValue for every fixed-width type
 // ---------------------------------------------------------------------------
 
-TEST(mu::tiny::mock::ExpectedCall, getValueInt8)
+TEST(mock::ExpectedCall, getValueInt8)
 {
   int8_t expected = -42;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1243,7 +1243,7 @@ TEST(mu::tiny::mock::ExpectedCall, getValueInt8)
   CHECK_EQUAL(expected, nv.get_value<int8_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, getValueUint8)
+TEST(mock::ExpectedCall, getValueUint8)
 {
   uint8_t expected = 255;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1251,7 +1251,7 @@ TEST(mu::tiny::mock::ExpectedCall, getValueUint8)
   CHECK_EQUAL(expected, nv.get_value<uint8_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, getValueInt16)
+TEST(mock::ExpectedCall, getValueInt16)
 {
   int16_t expected = -32768;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1259,7 +1259,7 @@ TEST(mu::tiny::mock::ExpectedCall, getValueInt16)
   CHECK_EQUAL(expected, nv.get_value<int16_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, getValueUint16)
+TEST(mock::ExpectedCall, getValueUint16)
 {
   uint16_t expected = 65535;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1267,7 +1267,7 @@ TEST(mu::tiny::mock::ExpectedCall, getValueUint16)
   CHECK_EQUAL(expected, nv.get_value<uint16_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, getValueInt32)
+TEST(mock::ExpectedCall, getValueInt32)
 {
   int32_t expected = -2000000000L;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1275,7 +1275,7 @@ TEST(mu::tiny::mock::ExpectedCall, getValueInt32)
   CHECK_EQUAL(expected, nv.get_value<int32_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, getValueUint32)
+TEST(mock::ExpectedCall, getValueUint32)
 {
   uint32_t expected = 4000000000U;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1283,7 +1283,7 @@ TEST(mu::tiny::mock::ExpectedCall, getValueUint32)
   CHECK_EQUAL(expected, nv.get_value<uint32_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, getValueInt64)
+TEST(mock::ExpectedCall, getValueInt64)
 {
   int64_t expected = -4000000000LL;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1291,7 +1291,7 @@ TEST(mu::tiny::mock::ExpectedCall, getValueInt64)
   CHECK_EQUAL(expected, nv.get_value<int64_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, getValueUint64)
+TEST(mock::ExpectedCall, getValueUint64)
 {
   uint64_t expected = 0xDEADBEEFDEADBEEFULL;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1303,7 +1303,7 @@ TEST(mu::tiny::mock::ExpectedCall, getValueUint64)
 // Support::return_value<T>() and return_value_or_default<T>()
 // ---------------------------------------------------------------------------
 
-TEST(mu::tiny::mock::ExpectedCall, supportReturnValueInt32)
+TEST(mock::ExpectedCall, supportReturnValueInt32)
 {
   int32_t expected = -100000;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1311,7 +1311,7 @@ TEST(mu::tiny::mock::ExpectedCall, supportReturnValueInt32)
   CHECK_EQUAL(expected, mock().return_value<int32_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, supportReturnValueUint64)
+TEST(mock::ExpectedCall, supportReturnValueUint64)
 {
   uint64_t expected = 0xFFFFAAAAFFFFAAAAULL;
   mock().expect_one_call("foo").and_return_value(expected);
@@ -1319,7 +1319,7 @@ TEST(mu::tiny::mock::ExpectedCall, supportReturnValueUint64)
   CHECK_EQUAL(expected, mock().return_value<uint64_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, supportReturnValueOrDefaultFallback)
+TEST(mock::ExpectedCall, supportReturnValueOrDefaultFallback)
 {
   uint32_t fallback = 99;
   mock().expect_one_call("foo");
@@ -1331,14 +1331,14 @@ TEST(mu::tiny::mock::ExpectedCall, supportReturnValueOrDefaultFallback)
 // set_data / get_data with long long, unsigned long long, and fixed-width
 // ---------------------------------------------------------------------------
 
-TEST(mu::tiny::mock::ExpectedCall, setDataLongLong)
+TEST(mock::ExpectedCall, setDataLongLong)
 {
   long long expected = 0x7FFFAAAAFFFFAAAALL;
   mock().set_data("data", expected);
   CHECK_EQUAL(expected, mock().get_data("data").get_value<long long>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, setDataUnsignedLongLong)
+TEST(mock::ExpectedCall, setDataUnsignedLongLong)
 {
   unsigned long long expected = 0xFFFFAAAAFFFFAAAAULL;
   mock().set_data("data", expected);
@@ -1347,14 +1347,14 @@ TEST(mu::tiny::mock::ExpectedCall, setDataUnsignedLongLong)
   );
 }
 
-TEST(mu::tiny::mock::ExpectedCall, setDataInt64RetrieveViaTemplate)
+TEST(mock::ExpectedCall, setDataInt64RetrieveViaTemplate)
 {
   int64_t expected = -4000000000LL;
   mock().set_data("data", expected);
   CHECK_EQUAL(expected, mock().get_data("data").get_value<int64_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, setDataUint32RetrieveViaTemplate)
+TEST(mock::ExpectedCall, setDataUint32RetrieveViaTemplate)
 {
   uint32_t expected = 0xDEADBEEF;
   mock().set_data("data", expected);
@@ -1365,7 +1365,7 @@ TEST(mu::tiny::mock::ExpectedCall, setDataUint32RetrieveViaTemplate)
 // NamedValue::set_value<T>() for every fixed-width type
 // ---------------------------------------------------------------------------
 
-TEST(mu::tiny::mock::ExpectedCall, setValueInt8)
+TEST(mock::ExpectedCall, setValueInt8)
 {
   int8_t expected = INT8_C(-42);
   NamedValue nv("x");
@@ -1373,7 +1373,7 @@ TEST(mu::tiny::mock::ExpectedCall, setValueInt8)
   CHECK_EQUAL(expected, nv.get_value<int8_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, setValueUint8)
+TEST(mock::ExpectedCall, setValueUint8)
 {
   uint8_t expected = UINT8_C(255);
   NamedValue nv("x");
@@ -1381,7 +1381,7 @@ TEST(mu::tiny::mock::ExpectedCall, setValueUint8)
   CHECK_EQUAL(expected, nv.get_value<uint8_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, setValueInt16)
+TEST(mock::ExpectedCall, setValueInt16)
 {
   int16_t expected = INT16_C(-32768);
   NamedValue nv("x");
@@ -1389,7 +1389,7 @@ TEST(mu::tiny::mock::ExpectedCall, setValueInt16)
   CHECK_EQUAL(expected, nv.get_value<int16_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, setValueUint16)
+TEST(mock::ExpectedCall, setValueUint16)
 {
   uint16_t expected = UINT16_C(65535);
   NamedValue nv("x");
@@ -1397,7 +1397,7 @@ TEST(mu::tiny::mock::ExpectedCall, setValueUint16)
   CHECK_EQUAL(expected, nv.get_value<uint16_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, setValueInt32)
+TEST(mock::ExpectedCall, setValueInt32)
 {
   int32_t expected = INT32_C(-2000000000);
   NamedValue nv("x");
@@ -1405,7 +1405,7 @@ TEST(mu::tiny::mock::ExpectedCall, setValueInt32)
   CHECK_EQUAL(expected, nv.get_value<int32_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, setValueUint32)
+TEST(mock::ExpectedCall, setValueUint32)
 {
   uint32_t expected = UINT32_C(4000000000);
   NamedValue nv("x");
@@ -1413,7 +1413,7 @@ TEST(mu::tiny::mock::ExpectedCall, setValueUint32)
   CHECK_EQUAL(expected, nv.get_value<uint32_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, setValueInt64)
+TEST(mock::ExpectedCall, setValueInt64)
 {
   int64_t expected = INT64_C(-4000000000);
   NamedValue nv("x");
@@ -1421,7 +1421,7 @@ TEST(mu::tiny::mock::ExpectedCall, setValueInt64)
   CHECK_EQUAL(expected, nv.get_value<int64_t>());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, setValueUint64)
+TEST(mock::ExpectedCall, setValueUint64)
 {
   uint64_t expected = UINT64_C(0xDEADBEEFDEADBEEF);
   NamedValue nv("x");
@@ -1467,7 +1467,7 @@ public:
 };
 } // namespace
 
-TEST(mu::tiny::mock::ExpectedCall, customObjectParameterFailsWhenNotHavingAComparisonRepository)
+TEST(mock::ExpectedCall, customObjectParameterFailsWhenNotHavingAComparisonRepository)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -1486,7 +1486,7 @@ TEST(mu::tiny::mock::ExpectedCall, customObjectParameterFailsWhenNotHavingACompa
   CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, customObjectParameterFailsWhenNotHavingACopierRepository)
+TEST(mock::ExpectedCall, customObjectParameterFailsWhenNotHavingACopierRepository)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -1509,7 +1509,7 @@ TEST(mu::tiny::mock::ExpectedCall, customObjectParameterFailsWhenNotHavingACopie
   CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, customObjectParameterSucceeds)
+TEST(mock::ExpectedCall, customObjectParameterSucceeds)
 {
   MyTypeForTesting object(1);
   MyTypeForTestingComparator comparator;
@@ -1542,7 +1542,7 @@ mu::tiny::String my_type_value_to_string(const void* object)
 }
 } // namespace
 
-TEST(mu::tiny::mock::ExpectedCall, customObjectWithFunctionComparator)
+TEST(mock::ExpectedCall, customObjectWithFunctionComparator)
 {
   MyTypeForTesting object(1);
   mu::tiny::mock::FunctionComparator comparator(
@@ -1562,7 +1562,7 @@ TEST(mu::tiny::mock::ExpectedCall, customObjectWithFunctionComparator)
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, customObjectWithFunctionComparatorThatFailsCoversValueToString)
+TEST(mock::ExpectedCall, customObjectWithFunctionComparatorThatFailsCoversValueToString)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -1580,7 +1580,7 @@ TEST(mu::tiny::mock::ExpectedCall, customObjectWithFunctionComparatorThatFailsCo
   STRCMP_CONTAINS("function", mock_failure_string().c_str());
 }
 
-TEST(mu::tiny::mock::ExpectedCall, customTypeOutputParameterSucceeds)
+TEST(mock::ExpectedCall, customTypeOutputParameterSucceeds)
 {
   MyTypeForTesting expected_object(55);
   MyTypeForTesting actual_object(99);
@@ -1605,7 +1605,7 @@ TEST(mu::tiny::mock::ExpectedCall, customTypeOutputParameterSucceeds)
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, noActualCallForCustomTypeOutputParameter)
+TEST(mock::ExpectedCall, noActualCallForCustomTypeOutputParameter)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -1623,7 +1623,7 @@ TEST(mu::tiny::mock::ExpectedCall, noActualCallForCustomTypeOutputParameter)
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, unexpectedCustomTypeOutputParameter)
+TEST(mock::ExpectedCall, unexpectedCustomTypeOutputParameter)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -1642,7 +1642,7 @@ TEST(mu::tiny::mock::ExpectedCall, unexpectedCustomTypeOutputParameter)
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, customTypeOutputParameterMissing)
+TEST(mock::ExpectedCall, customTypeOutputParameterMissing)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -1661,7 +1661,7 @@ TEST(mu::tiny::mock::ExpectedCall, customTypeOutputParameterMissing)
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, customTypeOutputParameterOfWrongType)
+TEST(mock::ExpectedCall, customTypeOutputParameterOfWrongType)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -1683,7 +1683,7 @@ TEST(mu::tiny::mock::ExpectedCall, customTypeOutputParameterOfWrongType)
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, noCopierForCustomTypeOutputParameter)
+TEST(mock::ExpectedCall, noCopierForCustomTypeOutputParameter)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -1706,7 +1706,7 @@ TEST(mu::tiny::mock::ExpectedCall, noCopierForCustomTypeOutputParameter)
   CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, twoCustomTypeOutputParameters)
+TEST(mock::ExpectedCall, twoCustomTypeOutputParameters)
 {
   MyTypeForTesting expected_object1(545);
   MyTypeForTesting actual_object1(979);
@@ -1749,7 +1749,7 @@ TEST(mu::tiny::mock::ExpectedCall, twoCustomTypeOutputParameters)
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, twoInterleavedCustomTypeOutputParameters)
+TEST(mock::ExpectedCall, twoInterleavedCustomTypeOutputParameters)
 {
   MyTypeForTesting expected_object1(9545);
   MyTypeForTesting actual_object1(79);
@@ -1792,7 +1792,7 @@ TEST(mu::tiny::mock::ExpectedCall, twoInterleavedCustomTypeOutputParameters)
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, twoDifferentCustomTypeOutputParametersInSameFunctionCallSucceeds)
+TEST(mock::ExpectedCall, twoDifferentCustomTypeOutputParametersInSameFunctionCallSucceeds)
 {
   MyTypeForTesting expected_object1(11);
   MyTypeForTesting actual_object1(22);
@@ -1825,7 +1825,7 @@ TEST(mu::tiny::mock::ExpectedCall, twoDifferentCustomTypeOutputParametersInSameF
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, customTypeOutputAndInputParametersOfSameNameInDifferentFunctionCallsOfSameFunctionSucceeds)
+TEST(mock::ExpectedCall, customTypeOutputAndInputParametersOfSameNameInDifferentFunctionCallsOfSameFunctionSucceeds)
 {
   MyTypeForTesting expected_object1(911);
   MyTypeForTesting actual_object1(6576878);
@@ -1858,7 +1858,7 @@ TEST(mu::tiny::mock::ExpectedCall, customTypeOutputAndInputParametersOfSameNameI
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, twoCustomTypeOutputParametersOfSameNameInDifferentFunctionsSucceeds)
+TEST(mock::ExpectedCall, twoCustomTypeOutputParametersOfSameNameInDifferentFunctionsSucceeds)
 {
   MyTypeForTesting expected_object1(657);
   MyTypeForTesting actual_object1(984465);
@@ -1891,7 +1891,7 @@ TEST(mu::tiny::mock::ExpectedCall, twoCustomTypeOutputParametersOfSameNameInDiff
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, customTypeOutputAndInputParameterOfSameTypeInSameFunctionCall)
+TEST(mock::ExpectedCall, customTypeOutputAndInputParameterOfSameTypeInSameFunctionCall)
 {
   MyTypeForTesting expected_object1(45);
   MyTypeForTesting actual_object1(45);
@@ -1924,7 +1924,7 @@ TEST(mu::tiny::mock::ExpectedCall, customTypeOutputAndInputParameterOfSameTypeIn
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, customTypeOutputParameterTraced)
+TEST(mock::ExpectedCall, customTypeOutputParameterTraced)
 {
   MyTypeForTesting actual_object(676789);
   MyTypeForTestingCopier copier;
@@ -1946,7 +1946,7 @@ TEST(mu::tiny::mock::ExpectedCall, customTypeOutputParameterTraced)
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, customTypeOutputParameterWithIgnoredParameters)
+TEST(mock::ExpectedCall, customTypeOutputParameterWithIgnoredParameters)
 {
   MyTypeForTesting expected_object(444537909);
   MyTypeForTesting actual_object(98765);
@@ -1980,7 +1980,7 @@ void my_type_copy(void* dst, const void* src)
 }
 } // namespace
 
-TEST(mu::tiny::mock::ExpectedCall, customObjectWithFunctionCopier)
+TEST(mock::ExpectedCall, customObjectWithFunctionCopier)
 {
   MyTypeForTesting expected_object(9874452);
   MyTypeForTesting actual_object(2034);
@@ -2005,7 +2005,7 @@ TEST(mu::tiny::mock::ExpectedCall, customObjectWithFunctionCopier)
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, removingComparatorsWorksHierachically)
+TEST(mock::ExpectedCall, removingComparatorsWorksHierachically)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -2028,7 +2028,7 @@ TEST(mu::tiny::mock::ExpectedCall, removingComparatorsWorksHierachically)
   CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, removingCopiersWorksHierachically)
+TEST(mock::ExpectedCall, removingCopiersWorksHierachically)
 {
   FailureReporterInstaller failure_reporter_installer;
   MyTypeForTesting object(1);
@@ -2051,7 +2051,7 @@ TEST(mu::tiny::mock::ExpectedCall, removingCopiersWorksHierachically)
   CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
 }
 
-TEST(mu::tiny::mock::ExpectedCall, installComparatorWorksHierarchicalOnBothExistingAndDynamicallyCreatedMockSupports)
+TEST(mock::ExpectedCall, installComparatorWorksHierarchicalOnBothExistingAndDynamicallyCreatedMockSupports)
 {
   MyTypeForTesting object(1);
   MyTypeForTestingComparator comparator;
@@ -2075,7 +2075,7 @@ TEST(mu::tiny::mock::ExpectedCall, installComparatorWorksHierarchicalOnBothExist
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, installComparatorsWorksHierarchical)
+TEST(mock::ExpectedCall, installComparatorsWorksHierarchical)
 {
   MyTypeForTesting object(1);
   MyTypeForTestingComparator comparator;
@@ -2095,7 +2095,7 @@ TEST(mu::tiny::mock::ExpectedCall, installComparatorsWorksHierarchical)
   mock().remove_all_comparators_and_copiers();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, installCopiersWorksHierarchically)
+TEST(mock::ExpectedCall, installCopiersWorksHierarchically)
 {
   MyTypeForTesting object(1);
   MyTypeForTestingCopier copier;
@@ -2144,7 +2144,7 @@ void function_with_const_param(const SomeClass param)
 }
 } // namespace
 
-TEST(mu::tiny::mock::ExpectedCall, shouldSupportConstParameters)
+TEST(mock::ExpectedCall, shouldSupportConstParameters)
 {
   StubComparator comparator;
   mock().install_comparator("SomeClass", comparator);
@@ -2158,7 +2158,7 @@ TEST(mu::tiny::mock::ExpectedCall, shouldSupportConstParameters)
   mock().check_expectations();
 }
 
-TEST(mu::tiny::mock::ExpectedCall, customObjectParameterWithStringTypeAndNameArgSucceeds)
+TEST(mock::ExpectedCall, customObjectParameterWithStringTypeAndNameArgSucceeds)
 {
   MyTypeForTesting object(1);
   MyTypeForTestingComparator comparator;

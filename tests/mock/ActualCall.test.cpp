@@ -3,7 +3,7 @@
 
 using mu::tiny::mock::mock;
 
-TEST_GROUP(mu::tiny::mock::ActualCall)
+TEST_GROUP(mock::ActualCall)
 {
   void teardown() override
   {
@@ -12,13 +12,13 @@ TEST_GROUP(mu::tiny::mock::ActualCall)
   }
 };
 
-TEST(mu::tiny::mock::ActualCall, returnValueWithNoActualCallReturnsEmptyNamedValue)
+TEST(mock::ActualCall, returnValueWithNoActualCallReturnsEmptyNamedValue)
 {
   auto rv = mock().return_value();
   STRCMP_EQUAL("", rv.get_name().c_str());
 }
 
-TEST(mu::tiny::mock::ActualCall, hasReturnValue)
+TEST(mock::ActualCall, hasReturnValue)
 {
   CHECK(!mock().has_return_value());
   mock().expect_one_call("foo");
@@ -30,7 +30,7 @@ TEST(mu::tiny::mock::ActualCall, hasReturnValue)
   CHECK(mock().has_return_value());
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedIntegerReturnValue)
+TEST(mock::ActualCall, UnsignedIntegerReturnValue)
 {
   unsigned int expected_value = 7;
 
@@ -49,7 +49,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedIntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<unsigned int>());
 }
 
-TEST(mu::tiny::mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedInt)
+TEST(mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedInt)
 {
   int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -59,7 +59,7 @@ TEST(mu::tiny::mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedI
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, IntReturnValueCanBeRetrievedAsLongInt)
+TEST(mock::ActualCall, IntReturnValueCanBeRetrievedAsLongInt)
 {
   int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -69,7 +69,7 @@ TEST(mu::tiny::mock::ActualCall, IntReturnValueCanBeRetrievedAsLongInt)
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsLongInt)
+TEST(mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsLongInt)
 {
   unsigned int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -79,7 +79,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsLongInt)
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedLongInt)
+TEST(mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedLongInt)
 {
   int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -89,7 +89,7 @@ TEST(mu::tiny::mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedL
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsUnsignedLongInt)
+TEST(mock::ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsUnsignedLongInt)
 {
   long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -99,7 +99,7 @@ TEST(mu::tiny::mock::ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsUnsig
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsUnsignedLongInt)
+TEST(mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsUnsignedLongInt)
 {
   unsigned int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -109,7 +109,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsUnsignedL
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
+TEST(mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
 {
   int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -119,7 +119,7 @@ TEST(mu::tiny::mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsUnsignedL
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
+TEST(mock::ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
 {
   long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -129,7 +129,7 @@ TEST(mu::tiny::mock::ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsUnsig
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, PositiveLongLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
+TEST(mock::ActualCall, PositiveLongLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
 {
   long long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -139,7 +139,7 @@ TEST(mu::tiny::mock::ActualCall, PositiveLongLongIntReturnValueCanBeRetrievedAsU
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
+TEST(mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
 {
   unsigned int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -149,7 +149,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsUnsignedL
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
+TEST(mock::ActualCall, UnsignedLongIntReturnValueCanBeRetrievedAsUnsignedLongLongInt)
 {
   unsigned long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -159,7 +159,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedLongIntReturnValueCanBeRetrievedAsUnsig
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedLongLongIntReturnValueCanBeRetrieved)
+TEST(mock::ActualCall, UnsignedLongLongIntReturnValueCanBeRetrieved)
 {
   unsigned long long int expected_value = 2ULL;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -169,7 +169,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedLongLongIntReturnValueCanBeRetrieved)
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsLongLongInt)
+TEST(mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsLongLongInt)
 {
   int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -179,7 +179,7 @@ TEST(mu::tiny::mock::ActualCall, PositiveIntReturnValueCanBeRetrievedAsLongLongI
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsLongLongInt)
+TEST(mock::ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsLongLongInt)
 {
   long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -189,7 +189,7 @@ TEST(mu::tiny::mock::ActualCall, PositiveLongIntReturnValueCanBeRetrievedAsLongL
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsLongLongInt)
+TEST(mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsLongLongInt)
 {
   unsigned int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -199,7 +199,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedIntReturnValueCanBeRetrievedAsLongLongI
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedLongIntReturnValueCanBeRetrievedAsLongLongInt)
+TEST(mock::ActualCall, UnsignedLongIntReturnValueCanBeRetrievedAsLongLongInt)
 {
   unsigned long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -209,7 +209,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedLongIntReturnValueCanBeRetrievedAsLongL
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, LongLongIntReturnValueCanBeRetrieved)
+TEST(mock::ActualCall, LongLongIntReturnValueCanBeRetrieved)
 {
   long long int expected_value = 2LL;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -219,7 +219,7 @@ TEST(mu::tiny::mock::ActualCall, LongLongIntReturnValueCanBeRetrieved)
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedIntegerReturnValueSetsDifferentValues)
+TEST(mock::ActualCall, UnsignedIntegerReturnValueSetsDifferentValues)
 {
   unsigned int expected_value = 1;
   unsigned int another_expected_value = 2;
@@ -241,7 +241,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedIntegerReturnValueSetsDifferentValues)
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(mock::ActualCall, UnsignedIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   unsigned int ret_value = 1;
   unsigned int another_ret_value = 2;
@@ -279,7 +279,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedIntegerReturnValueSetsDifferentValuesWh
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenADoubleReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenADoubleReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   double default_return_value = 10.7;
   double expected_return_value = default_return_value + 1.3;
@@ -299,7 +299,7 @@ TEST(mu::tiny::mock::ActualCall, WhenADoubleReturnValueIsExpectedAndAlsoThereIsA
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoDoubleReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoDoubleReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   double default_return_value = 7.7;
   mock().expect_one_call("foo");
@@ -317,7 +317,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoDoubleReturnValueIsExpectedButThereIsADef
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenAUnsignedIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenAUnsignedIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   unsigned int default_return_value = 10;
   unsigned int expected_return_value = default_return_value + 1;
@@ -334,7 +334,7 @@ TEST(mu::tiny::mock::ActualCall, WhenAUnsignedIntegerReturnValueIsExpectedAndAls
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoUnsignedIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoUnsignedIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   unsigned int default_return_value = 10;
   mock().expect_one_call("foo");
@@ -350,7 +350,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoUnsignedIntegerReturnValueIsExpectedButTh
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenAUnsignedLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenAUnsignedLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   unsigned long int default_return_value = 121487;
   unsigned long int expected_return_value = default_return_value + 1;
@@ -367,7 +367,7 @@ TEST(mu::tiny::mock::ActualCall, WhenAUnsignedLongIntegerReturnValueIsExpectedAn
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoUnsignedLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoUnsignedLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   unsigned long int default_return_value = 7710144;
   mock().expect_one_call("foo");
@@ -383,7 +383,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoUnsignedLongIntegerReturnValueIsExpectedB
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenALongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenALongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   long int default_return_value = 748797;
   long int expected_return_value = default_return_value + 1;
@@ -400,7 +400,7 @@ TEST(mu::tiny::mock::ActualCall, WhenALongIntegerReturnValueIsExpectedAndAlsoThe
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   long int default_return_value = 123659;
   mock().expect_one_call("foo");
@@ -416,7 +416,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoLongIntegerReturnValueIsExpectedButThereI
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenAUnsignedLongLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenAUnsignedLongLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   unsigned long long int default_return_value = 2ULL;
   unsigned long long int expected_return_value = default_return_value - 1;
@@ -433,7 +433,7 @@ TEST(mu::tiny::mock::ActualCall, WhenAUnsignedLongLongIntegerReturnValueIsExpect
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoUnsignedLongLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoUnsignedLongLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   unsigned long long int default_return_value = 2ULL;
   mock().expect_one_call("foo");
@@ -449,7 +449,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoUnsignedLongLongIntegerReturnValueIsExpec
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenALongLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenALongLongIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   long long int default_return_value = 2LL;
   long long int expected_return_value = default_return_value - 1;
@@ -466,7 +466,7 @@ TEST(mu::tiny::mock::ActualCall, WhenALongLongIntegerReturnValueIsExpectedAndAls
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoLongLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoLongLongIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   long long int default_return_value = 2LL;
   mock().expect_one_call("foo");
@@ -482,7 +482,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoLongLongIntegerReturnValueIsExpectedButTh
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenABooleanReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenABooleanReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   bool default_return_value = true;
   bool expected_return_value = false;
@@ -499,7 +499,7 @@ TEST(mu::tiny::mock::ActualCall, WhenABooleanReturnValueIsExpectedAndAlsoThereIs
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoBooleanReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoBooleanReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   bool default_return_value = true;
   mock().expect_one_call("foo");
@@ -515,7 +515,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoBooleanReturnValueIsExpectedButThereIsADe
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenAIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenAIntegerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   int default_return_value = 777;
   int expected_return_value = default_return_value + 1;
@@ -532,7 +532,7 @@ TEST(mu::tiny::mock::ActualCall, WhenAIntegerReturnValueIsExpectedAndAlsoThereIs
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoIntegerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   int default_return_value = 777;
   mock().expect_one_call("foo");
@@ -548,7 +548,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoIntegerReturnValueIsExpectedButThereIsADe
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, BooleanReturnValue)
+TEST(mock::ActualCall, BooleanReturnValue)
 {
   bool expected_value = true;
   mock().expect_one_call("foo").and_return_value(true);
@@ -561,7 +561,7 @@ TEST(mu::tiny::mock::ActualCall, BooleanReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<bool>());
 }
 
-TEST(mu::tiny::mock::ActualCall, BooleanReturnValueSetsDifferentValues)
+TEST(mock::ActualCall, BooleanReturnValueSetsDifferentValues)
 {
   bool expected_value = true;
   bool another_expected_value = false;
@@ -580,7 +580,7 @@ TEST(mu::tiny::mock::ActualCall, BooleanReturnValueSetsDifferentValues)
   CHECK_EQUAL(another_expected_value, mock().return_value().get_value<bool>());
 }
 
-TEST(mu::tiny::mock::ActualCall, BooleanReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(mock::ActualCall, BooleanReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   bool ret_value = true;
   bool another_ret_value = false;
@@ -616,7 +616,7 @@ TEST(mu::tiny::mock::ActualCall, BooleanReturnValueSetsDifferentValuesWhileParam
   CHECK_EQUAL(another_ret_value, mock().return_value().get_value<bool>());
 }
 
-TEST(mu::tiny::mock::ActualCall, IntegerReturnValue)
+TEST(mock::ActualCall, IntegerReturnValue)
 {
   int expected_value = 1;
   mock().expect_one_call("foo").and_return_value(1);
@@ -629,7 +629,7 @@ TEST(mu::tiny::mock::ActualCall, IntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<int>());
 }
 
-TEST(mu::tiny::mock::ActualCall, IntegerReturnValueSetsDifferentValues)
+TEST(mock::ActualCall, IntegerReturnValueSetsDifferentValues)
 {
   int expected_value = 1;
   int another_expected_value = -1;
@@ -648,7 +648,7 @@ TEST(mu::tiny::mock::ActualCall, IntegerReturnValueSetsDifferentValues)
   CHECK_EQUAL(another_expected_value, mock().return_value().get_value<int>());
 }
 
-TEST(mu::tiny::mock::ActualCall, IntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(mock::ActualCall, IntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   int ret_value = 1;
   int another_ret_value = -1;
@@ -684,7 +684,7 @@ TEST(mu::tiny::mock::ActualCall, IntegerReturnValueSetsDifferentValuesWhileParam
   CHECK_EQUAL(another_ret_value, mock().return_value().get_value<int>());
 }
 
-TEST(mu::tiny::mock::ActualCall, LongIntegerReturnValue)
+TEST(mock::ActualCall, LongIntegerReturnValue)
 {
   long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -696,7 +696,7 @@ TEST(mu::tiny::mock::ActualCall, LongIntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<long int>());
 }
 
-TEST(mu::tiny::mock::ActualCall, LongIntegerReturnValueSetsDifferentValues)
+TEST(mock::ActualCall, LongIntegerReturnValueSetsDifferentValues)
 {
   long int expected_value = 1;
   long int another_expected_value = 2;
@@ -718,7 +718,7 @@ TEST(mu::tiny::mock::ActualCall, LongIntegerReturnValueSetsDifferentValues)
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, LongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(mock::ActualCall, LongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   long int ret_value = 1;
   long int another_ret_value = 2;
@@ -754,7 +754,7 @@ TEST(mu::tiny::mock::ActualCall, LongIntegerReturnValueSetsDifferentValuesWhileP
   CHECK_EQUAL(another_ret_value, mock().return_value().get_value<long int>());
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedLongIntegerReturnValue)
+TEST(mock::ActualCall, UnsignedLongIntegerReturnValue)
 {
   unsigned long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -772,7 +772,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedLongIntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<unsigned long int>());
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedLongIntegerReturnValueSetsDifferentValues)
+TEST(mock::ActualCall, UnsignedLongIntegerReturnValueSetsDifferentValues)
 {
   unsigned long int expected_value = 1;
   unsigned long int another_expected_value = 2;
@@ -797,7 +797,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedLongIntegerReturnValueSetsDifferentValu
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(mock::ActualCall, UnsignedLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   unsigned long int ret_value = 1;
   unsigned long int another_ret_value = 2;
@@ -835,7 +835,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedLongIntegerReturnValueSetsDifferentValu
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, LongLongIntegerReturnValue)
+TEST(mock::ActualCall, LongLongIntegerReturnValue)
 {
   long long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -851,7 +851,7 @@ TEST(mu::tiny::mock::ActualCall, LongLongIntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<long long>());
 }
 
-TEST(mu::tiny::mock::ActualCall, LongLongIntegerReturnValueSetsDifferentValues)
+TEST(mock::ActualCall, LongLongIntegerReturnValueSetsDifferentValues)
 {
   long long int expected_value = 1;
   long long int another_expected_value = 2;
@@ -873,7 +873,7 @@ TEST(mu::tiny::mock::ActualCall, LongLongIntegerReturnValueSetsDifferentValues)
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, LongLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(mock::ActualCall, LongLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   long long int ret_value = 1;
   long long int another_ret_value = 2;
@@ -909,7 +909,7 @@ TEST(mu::tiny::mock::ActualCall, LongLongIntegerReturnValueSetsDifferentValuesWh
   CHECK_EQUAL(another_ret_value, mock().return_value().get_value<long long>());
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedLongLongIntegerReturnValue)
+TEST(mock::ActualCall, UnsignedLongLongIntegerReturnValue)
 {
   unsigned long long int expected_value = 7;
   mock().expect_one_call("foo").and_return_value(expected_value);
@@ -927,7 +927,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedLongLongIntegerReturnValue)
   CHECK_EQUAL(expected_value, mock().return_value<unsigned long long>());
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedLongLongIntegerReturnValueSetsDifferentValues)
+TEST(mock::ActualCall, UnsignedLongLongIntegerReturnValueSetsDifferentValues)
 {
   unsigned long long int expected_value = 1;
   unsigned long long int another_expected_value = 2;
@@ -952,7 +952,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedLongLongIntegerReturnValueSetsDifferent
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, UnsignedLongLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
+TEST(mock::ActualCall, UnsignedLongLongIntegerReturnValueSetsDifferentValuesWhileParametersAreIgnored)
 {
   unsigned long long int ret_value = 1;
   unsigned long long int another_ret_value = 2;
@@ -990,7 +990,7 @@ TEST(mu::tiny::mock::ActualCall, UnsignedLongLongIntegerReturnValueSetsDifferent
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, MatchingReturnValueOnWhileSignature)
+TEST(mock::ActualCall, MatchingReturnValueOnWhileSignature)
 {
   mock().expect_one_call("foo").with_parameter("p1", 1).and_return_value(1);
   mock().expect_one_call("foo").with_parameter("p1", 2).and_return_value(2);
@@ -1031,7 +1031,7 @@ TEST(mu::tiny::mock::ActualCall, MatchingReturnValueOnWhileSignature)
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenAStringReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenAStringReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   const char* default_return_value = "default";
   const char* expected_return_value = "expected";
@@ -1048,7 +1048,7 @@ TEST(mu::tiny::mock::ActualCall, WhenAStringReturnValueIsExpectedAndAlsoThereIsA
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoStringReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoStringReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   const char* default_return_value = "default";
   mock().expect_one_call("foo");
@@ -1064,7 +1064,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoStringReturnValueIsExpectedButThereIsADef
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, StringReturnValue)
+TEST(mock::ActualCall, StringReturnValue)
 {
   mock().expect_one_call("foo").and_return_value("hello world");
   mu::tiny::mock::ActualCall& actual_call = mock().actual_call("foo");
@@ -1078,7 +1078,7 @@ TEST(mu::tiny::mock::ActualCall, StringReturnValue)
   STRCMP_EQUAL("hello world", mock().return_value<const char*>());
 }
 
-TEST(mu::tiny::mock::ActualCall, DoubleReturnValue)
+TEST(mock::ActualCall, DoubleReturnValue)
 {
   double expected_return_value = 7.8;
   mock().expect_one_call("foo").and_return_value(expected_return_value);
@@ -1097,7 +1097,7 @@ TEST(mu::tiny::mock::ActualCall, DoubleReturnValue)
   CHECK_APPROX(expected_return_value, mock().return_value<double>(), 0.05);
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenAConstPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenAConstPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   const void* default_return_value = reinterpret_cast<void*>(0x7778);
   const void* expected_return_value = reinterpret_cast<void*>(0x144010);
@@ -1114,7 +1114,7 @@ TEST(mu::tiny::mock::ActualCall, WhenAConstPointerReturnValueIsExpectedAndAlsoTh
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoConstPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoConstPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   const void* default_return_value = reinterpret_cast<void*>(0x11);
   mock().expect_one_call("foo");
@@ -1130,7 +1130,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoConstPointerReturnValueIsExpectedButThere
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenAPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenAPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   void* default_return_value = reinterpret_cast<void*>(0x777);
   void* expected_return_value = reinterpret_cast<void*>(0x144000);
@@ -1147,7 +1147,7 @@ TEST(mu::tiny::mock::ActualCall, WhenAPointerReturnValueIsExpectedAndAlsoThereIs
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   void* default_return_value = reinterpret_cast<void*>(0x10);
   mock().expect_one_call("foo");
@@ -1163,7 +1163,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoPointerReturnValueIsExpectedButThereIsADe
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenAFunctionPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
+TEST(mock::ActualCall, WhenAFunctionPointerReturnValueIsExpectedAndAlsoThereIsADefaultShouldlIgnoreTheDefault)
 {
   auto default_return_value = reinterpret_cast<void (*)()>(0x777);
   auto expected_return_value = reinterpret_cast<void (*)()>(0x144000);
@@ -1187,7 +1187,7 @@ TEST(mu::tiny::mock::ActualCall, WhenAFunctionPointerReturnValueIsExpectedAndAls
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, WhenNoFunctionPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
+TEST(mock::ActualCall, WhenNoFunctionPointerReturnValueIsExpectedButThereIsADefaultShouldlUseTheDefaultValue)
 {
   auto default_return_value = reinterpret_cast<void (*)()>(0x10);
   mock().expect_one_call("foo");
@@ -1210,7 +1210,7 @@ TEST(mu::tiny::mock::ActualCall, WhenNoFunctionPointerReturnValueIsExpectedButTh
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, PointerReturnValue)
+TEST(mock::ActualCall, PointerReturnValue)
 {
   void* ptr = reinterpret_cast<void*>(0x00107);
   mock().expect_one_call("foo").and_return_value(ptr);
@@ -1221,7 +1221,7 @@ TEST(mu::tiny::mock::ActualCall, PointerReturnValue)
   CHECK_EQUAL(ptr, mock().return_value<void*>());
 }
 
-TEST(mu::tiny::mock::ActualCall, ConstPointerReturnValue)
+TEST(mock::ActualCall, ConstPointerReturnValue)
 {
   const void* ptr = reinterpret_cast<const void*>(0x001074);
   mock().expect_one_call("foo").and_return_value(ptr);
@@ -1231,7 +1231,7 @@ TEST(mu::tiny::mock::ActualCall, ConstPointerReturnValue)
   CHECK_EQUAL(ptr, mock().return_value<const void*>());
 }
 
-TEST(mu::tiny::mock::ActualCall, FunctionPointerReturnValue)
+TEST(mock::ActualCall, FunctionPointerReturnValue)
 {
   auto ptr = reinterpret_cast<void (*)()>(0x00107);
   mock().expect_one_call("foo").and_return_value(ptr);
@@ -1252,7 +1252,7 @@ TEST(mu::tiny::mock::ActualCall, FunctionPointerReturnValue)
   );
 }
 
-TEST(mu::tiny::mock::ActualCall, whenCallingDisabledOrIgnoredActualCallsThenTheyDontReturnPreviousCallsValues)
+TEST(mock::ActualCall, whenCallingDisabledOrIgnoredActualCallsThenTheyDontReturnPreviousCallsValues)
 {
   mock().expect_one_call("boo").ignore_other_parameters().and_return_value(10);
   mock().ignore_other_calls();
@@ -1262,7 +1262,7 @@ TEST(mu::tiny::mock::ActualCall, whenCallingDisabledOrIgnoredActualCallsThenThey
   CHECK(!mock().has_return_value());
 }
 
-TEST(mu::tiny::mock::ActualCall, ignoredActualCallReturnValueOrDefaultReturnsDefault)
+TEST(mock::ActualCall, ignoredActualCallReturnValueOrDefaultReturnsDefault)
 {
   mock().ignore_other_calls();
   auto& ignored = mock().actual_call("func");

@@ -25,7 +25,7 @@ mu::tiny::String int_to_string(const void* object)
 
 } // namespace
 
-TEST_GROUP(mu::tiny::mock::FunctionComparator)
+TEST_GROUP(mock::FunctionComparator)
 {
   mu::tiny::mock::FunctionComparator comparator{ ints_equal, int_to_string };
 
@@ -37,7 +37,7 @@ TEST_GROUP(mu::tiny::mock::FunctionComparator)
   }
 };
 
-TEST(mu::tiny::mock::FunctionComparator, IsEqualReturnsTrueWhenTheFunctionDoes)
+TEST(mock::FunctionComparator, IsEqualReturnsTrueWhenTheFunctionDoes)
 {
   const int a = 5;
   const int b = 5;
@@ -45,7 +45,7 @@ TEST(mu::tiny::mock::FunctionComparator, IsEqualReturnsTrueWhenTheFunctionDoes)
   CHECK(comparator.is_equal(&a, &b));
 }
 
-TEST(mu::tiny::mock::FunctionComparator, IsEqualReturnsFalseWhenTheFunctionDoes)
+TEST(mock::FunctionComparator, IsEqualReturnsFalseWhenTheFunctionDoes)
 {
   const int a = 5;
   const int b = 6;
@@ -53,7 +53,7 @@ TEST(mu::tiny::mock::FunctionComparator, IsEqualReturnsFalseWhenTheFunctionDoes)
   CHECK(!comparator.is_equal(&a, &b));
 }
 
-TEST(mu::tiny::mock::FunctionComparator, IsEqualPassesBothObjectsToTheFunctionInOrder)
+TEST(mock::FunctionComparator, IsEqualPassesBothObjectsToTheFunctionInOrder)
 {
   const int a = 1;
   const int b = 2;
@@ -64,7 +64,7 @@ TEST(mu::tiny::mock::FunctionComparator, IsEqualPassesBothObjectsToTheFunctionIn
   CHECK(last_object2 == &b);
 }
 
-TEST(mu::tiny::mock::FunctionComparator, ValueToStringReturnsWhatTheFunctionReturns)
+TEST(mock::FunctionComparator, ValueToStringReturnsWhatTheFunctionReturns)
 {
   const int value = 42;
 
@@ -72,7 +72,7 @@ TEST(mu::tiny::mock::FunctionComparator, ValueToStringReturnsWhatTheFunctionRetu
   CHECK(last_stringified == &value);
 }
 
-TEST(mu::tiny::mock::FunctionComparator, WorksThroughTheBaseInterface)
+TEST(mock::FunctionComparator, WorksThroughTheBaseInterface)
 {
   mu::tiny::mock::NamedValueComparator& base = comparator;
   const int a = 7;

@@ -73,7 +73,7 @@ public:
   void copy(void* /*out*/, const void* /*in*/) override {}
 };
 
-TEST_GROUP(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository)
+TEST_GROUP(mock::NamedValueComparatorsAndCopiersRepository)
 {
   void teardown() override
   {
@@ -82,13 +82,13 @@ TEST_GROUP(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository)
   }
 };
 
-TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, getComparatorForNonExistingName)
+TEST(mock::NamedValueComparatorsAndCopiersRepository, getComparatorForNonExistingName)
 {
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
   CHECK_EQUAL(nullptr, repository.get_comparator_for_type("typeName"));
 }
 
-TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, installComparator)
+TEST(mock::NamedValueComparatorsAndCopiersRepository, installComparator)
 {
   TypeForTestingExpectedFunctionCallComparator comparator;
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
@@ -96,7 +96,7 @@ TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, installComparato
   CHECK_EQUAL(&comparator, repository.get_comparator_for_type("typeName"));
 }
 
-TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, installMultipleComparators)
+TEST(mock::NamedValueComparatorsAndCopiersRepository, installMultipleComparators)
 {
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
 
@@ -114,13 +114,13 @@ TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, installMultipleC
   CHECK_EQUAL(&comparator1, repository.get_comparator_for_type("type1"));
 }
 
-TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, getCopierForNonExistingName)
+TEST(mock::NamedValueComparatorsAndCopiersRepository, getCopierForNonExistingName)
 {
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
   CHECK_EQUAL(nullptr, repository.get_copier_for_type("typeName"));
 }
 
-TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, installCopier)
+TEST(mock::NamedValueComparatorsAndCopiersRepository, installCopier)
 {
   TypeForTestingExpectedFunctionCallCopier copier;
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
@@ -128,7 +128,7 @@ TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, installCopier)
   CHECK_EQUAL(&copier, repository.get_copier_for_type("typeName"));
 }
 
-TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, installMultipleCopiers)
+TEST(mock::NamedValueComparatorsAndCopiersRepository, installMultipleCopiers)
 {
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
 
@@ -146,7 +146,7 @@ TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, installMultipleC
   CHECK_EQUAL(&copier1, repository.get_copier_for_type("type1"));
 }
 
-TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, installMultipleHandlers)
+TEST(mock::NamedValueComparatorsAndCopiersRepository, installMultipleHandlers)
 {
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
 
@@ -173,7 +173,7 @@ TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, installMultipleH
   CHECK_EQUAL(&copier1, repository.get_copier_for_type("type1"));
 }
 
-TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, InstallCopierAndRetrieveIt)
+TEST(mock::NamedValueComparatorsAndCopiersRepository, InstallCopierAndRetrieveIt)
 {
   MyCopier copier;
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
@@ -182,7 +182,7 @@ TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, InstallCopierAnd
   repository.clear();
 }
 
-TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, ComparatorAndCopierByTheSameNameShouldBothBeFound)
+TEST(mock::NamedValueComparatorsAndCopiersRepository, ComparatorAndCopierByTheSameNameShouldBothBeFound)
 {
   MyComparator comparator;
   MyCopier copier;
@@ -194,7 +194,7 @@ TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, ComparatorAndCop
   repository.clear();
 }
 
-TEST(mu::tiny::mock::NamedValueComparatorsAndCopiersRepository, InstallComparatorsAndCopiersFromRepository)
+TEST(mock::NamedValueComparatorsAndCopiersRepository, InstallComparatorsAndCopiersFromRepository)
 {
   MyComparator comparator;
   MyCopier copier;

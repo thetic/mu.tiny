@@ -117,7 +117,7 @@ public:
 
 } // namespace
 
-TEST_GROUP(mu::tiny::test::Registry)
+TEST_GROUP(test::Registry)
 {
   mu::tiny::test::Registry* my_registry;
   mu::tiny::test::StringBufferOutput* output;
@@ -164,30 +164,30 @@ TEST_GROUP(mu::tiny::test::Registry)
   }
 };
 
-TEST(mu::tiny::test::Registry, registryMyRegistryAndReset)
+TEST(test::Registry, registryMyRegistryAndReset)
 {
   CHECK(my_registry->get_current_registry() == my_registry);
 }
 
-TEST(mu::tiny::test::Registry, emptyRegistryIsEmpty)
+TEST(test::Registry, emptyRegistryIsEmpty)
 {
   CHECK(my_registry->count_tests() == 0);
 }
 
-TEST(mu::tiny::test::Registry, addOneTestIsNotEmpty)
+TEST(test::Registry, addOneTestIsNotEmpty)
 {
   my_registry->add_test(test1);
   CHECK(my_registry->count_tests() == 1);
 }
 
-TEST(mu::tiny::test::Registry, addOneTwoTests)
+TEST(test::Registry, addOneTwoTests)
 {
   my_registry->add_test(test1);
   my_registry->add_test(test2);
   CHECK(my_registry->count_tests() == 2);
 }
 
-TEST(mu::tiny::test::Registry, runTwoTests)
+TEST(test::Registry, runTwoTests)
 {
   my_registry->add_test(test1);
   my_registry->add_test(test2);
@@ -198,7 +198,7 @@ TEST(mu::tiny::test::Registry, runTwoTests)
   CHECK(test2->has_run);
 }
 
-TEST(mu::tiny::test::Registry, runTwoTestsCheckResultFunctionsCalled)
+TEST(test::Registry, runTwoTestsCheckResultFunctionsCalled)
 {
   my_registry->add_test(test1);
   my_registry->add_test(test2);
@@ -211,7 +211,7 @@ TEST(mu::tiny::test::Registry, runTwoTestsCheckResultFunctionsCalled)
   CHECK_EQUAL(2, mock_result->count_current_test_ended);
 }
 
-TEST(mu::tiny::test::Registry, runThreeTestsandTwoGroupsCheckResultFunctionsCalled)
+TEST(test::Registry, runThreeTestsandTwoGroupsCheckResultFunctionsCalled)
 {
   add_and_run_all_tests();
   CHECK_EQUAL(2, mock_result->count_current_group_started);
@@ -220,7 +220,7 @@ TEST(mu::tiny::test::Registry, runThreeTestsandTwoGroupsCheckResultFunctionsCall
   CHECK_EQUAL(3, mock_result->count_current_test_ended);
 }
 
-TEST(mu::tiny::test::Registry, unDoTest)
+TEST(test::Registry, unDoTest)
 {
   my_registry->add_test(test1);
   CHECK(my_registry->count_tests() == 1);
@@ -228,14 +228,14 @@ TEST(mu::tiny::test::Registry, unDoTest)
   CHECK(my_registry->count_tests() == 0);
 }
 
-TEST(mu::tiny::test::Registry, unDoButNoTest)
+TEST(test::Registry, unDoButNoTest)
 {
   CHECK(my_registry->count_tests() == 0);
   my_registry->un_do_last_add_test();
   CHECK(my_registry->count_tests() == 0);
 }
 
-TEST(mu::tiny::test::Registry, reallyUndoLastTest)
+TEST(test::Registry, reallyUndoLastTest)
 {
   my_registry->add_test(test1);
   my_registry->add_test(test2);
@@ -247,12 +247,12 @@ TEST(mu::tiny::test::Registry, reallyUndoLastTest)
   CHECK(!test2->has_run);
 }
 
-TEST(mu::tiny::test::Registry, findTestWithNameDoesntExist)
+TEST(test::Registry, findTestWithNameDoesntExist)
 {
   CHECK(my_registry->find_test_with_name("ThisTestDoesntExists") == nullptr);
 }
 
-TEST(mu::tiny::test::Registry, findTestWithName)
+TEST(test::Registry, findTestWithName)
 {
   test1->set_test_name("NameOfATestThatDoesExist");
   test2->set_test_name("SomeOtherTest");
@@ -263,14 +263,14 @@ TEST(mu::tiny::test::Registry, findTestWithName)
   );
 }
 
-TEST(mu::tiny::test::Registry, findTestWithGroupDoesntExist)
+TEST(test::Registry, findTestWithGroupDoesntExist)
 {
   CHECK(
       my_registry->find_test_with_group("ThisTestGroupDoesntExists") == nullptr
   );
 }
 
-TEST(mu::tiny::test::Registry, findTestWithGroup)
+TEST(test::Registry, findTestWithGroup)
 {
   test1->set_group_name("GroupOfATestThatDoesExist");
   test2->set_group_name("SomeOtherGroup");
@@ -281,7 +281,7 @@ TEST(mu::tiny::test::Registry, findTestWithGroup)
   );
 }
 
-TEST(mu::tiny::test::Registry, nameFilterWorks)
+TEST(test::Registry, nameFilterWorks)
 {
   test1->set_test_name("testname");
   test2->set_test_name("noname");
@@ -292,7 +292,7 @@ TEST(mu::tiny::test::Registry, nameFilterWorks)
   CHECK(!test2->has_run);
 }
 
-TEST(mu::tiny::test::Registry, groupFilterWorks)
+TEST(test::Registry, groupFilterWorks)
 {
   test1->set_group_name("groupname");
   test2->set_group_name("noname");
@@ -303,14 +303,14 @@ TEST(mu::tiny::test::Registry, groupFilterWorks)
   CHECK(!test2->has_run);
 }
 
-TEST(mu::tiny::test::Registry, CurrentRepetitionIsCorrectNone)
+TEST(test::Registry, CurrentRepetitionIsCorrectNone)
 {
   CHECK(0 == my_registry->get_current_repetition());
   my_registry->run_all_tests(*result);
   CHECK_EQUAL(1, my_registry->get_current_repetition());
 }
 
-TEST(mu::tiny::test::Registry, CurrentRepetitionIsCorrectTwo)
+TEST(test::Registry, CurrentRepetitionIsCorrectTwo)
 {
   CHECK(0 == my_registry->get_current_repetition());
   my_registry->run_all_tests(*result);
@@ -318,7 +318,7 @@ TEST(mu::tiny::test::Registry, CurrentRepetitionIsCorrectTwo)
   CHECK_EQUAL(2, my_registry->get_current_repetition());
 }
 
-TEST(mu::tiny::test::Registry, ResetPluginsWorks)
+TEST(test::Registry, ResetPluginsWorks)
 {
   MyTestPluginDummy plugin1("Plugin-1");
   MyTestPluginDummy plugin2("Plugin-2");
@@ -329,7 +329,7 @@ TEST(mu::tiny::test::Registry, ResetPluginsWorks)
   CHECK_EQUAL(0, my_registry->count_plugins());
 }
 
-TEST(mu::tiny::test::Registry, listTestGroupNames_shouldListBackwardsGroup1AfterGroup11AndGroup2OnlyOnce)
+TEST(test::Registry, listTestGroupNames_shouldListBackwardsGroup1AfterGroup11AndGroup2OnlyOnce)
 {
   test1->set_group_name("GROUP_1");
   my_registry->add_test(test1);
@@ -345,7 +345,7 @@ TEST(mu::tiny::test::Registry, listTestGroupNames_shouldListBackwardsGroup1After
   STRCMP_EQUAL("GROUP_2 GROUP_11 GROUP_1", s.c_str());
 }
 
-TEST(mu::tiny::test::Registry, listTestGroupAndCaseNames_shouldListBackwardsGroupATestaAfterGroupAtestaa)
+TEST(test::Registry, listTestGroupAndCaseNames_shouldListBackwardsGroupATestaAfterGroupAtestaa)
 {
   test1->set_group_name("GROUP_A");
   test1->set_test_name("test_a");
@@ -362,7 +362,7 @@ TEST(mu::tiny::test::Registry, listTestGroupAndCaseNames_shouldListBackwardsGrou
   STRCMP_EQUAL("GROUP_A.test_aa GROUP_B.test_b GROUP_A.test_a", s.c_str());
 }
 
-TEST(mu::tiny::test::Registry, listTestLocations_shouldListBackwardsGroupATestaAfterGroupAtestaa)
+TEST(test::Registry, listTestLocations_shouldListBackwardsGroupATestaAfterGroupAtestaa)
 {
   test1->set_group_name("GROUP_A");
   test1->set_test_name("test_a");
@@ -391,7 +391,7 @@ TEST(mu::tiny::test::Registry, listTestLocations_shouldListBackwardsGroupATestaA
   );
 }
 
-TEST(mu::tiny::test::Registry, listOrderedTestLocations_onlyIncludesOrderedTests)
+TEST(test::Registry, listOrderedTestLocations_onlyIncludesOrderedTests)
 {
   ordered_test->set_group_name("GROUP_A");
   ordered_test->set_test_name("test_a");
@@ -409,7 +409,7 @@ TEST(mu::tiny::test::Registry, listOrderedTestLocations_onlyIncludesOrderedTests
   );
 }
 
-TEST(mu::tiny::test::Registry, listTestGroupLocations_outputsGroupFileLine)
+TEST(test::Registry, listTestGroupLocations_outputsGroupFileLine)
 {
   mu::tiny::test::GroupLocation* saved_head =
       mu::tiny::test::GroupLocation::get_head();
@@ -427,21 +427,21 @@ TEST(mu::tiny::test::Registry, listTestGroupLocations_outputsGroupFileLine)
   mu::tiny::test::GroupLocation::set_head(saved_head);
 }
 
-TEST(mu::tiny::test::Registry, shuffleEmptyListIsNoOp)
+TEST(test::Registry, shuffleEmptyListIsNoOp)
 {
   CHECK(my_registry->get_first_test() == nullptr);
   my_registry->shuffle_tests(0);
   CHECK(my_registry->get_first_test() == nullptr);
 }
 
-TEST(mu::tiny::test::Registry, shuffleSingleTestIsNoOp)
+TEST(test::Registry, shuffleSingleTestIsNoOp)
 {
   my_registry->add_test(test1);
   my_registry->shuffle_tests(0);
   CHECK(my_registry->get_first_test() == test1);
 }
 
-SKIPPED_TEST(mu::tiny::test::Registry, shuffleTestList)
+SKIPPED_TEST(test::Registry, shuffleTestList)
 {
   MUTINY_PTR_SET(mu::tiny::test::rand, get_zero);
   my_registry->add_test(test3);
@@ -470,7 +470,7 @@ SKIPPED_TEST(mu::tiny::test::Registry, shuffleTestList)
   CHECK(third_after->get_next() == nullptr);
 }
 
-TEST(mu::tiny::test::Registry, reverseTests)
+TEST(test::Registry, reverseTests)
 {
   my_registry->add_test(test1);
   my_registry->add_test(test2);
@@ -480,14 +480,14 @@ TEST(mu::tiny::test::Registry, reverseTests)
   CHECK(test1 == my_registry->get_first_test());
 }
 
-TEST(mu::tiny::test::Registry, reverseZeroTests)
+TEST(test::Registry, reverseZeroTests)
 {
   my_registry->reverse_tests();
 
   CHECK(nullptr == my_registry->get_first_test());
 }
 
-TEST(mu::tiny::test::Registry, shuffleKeepsOrderedTestsLastInLevelOrder)
+TEST(test::Registry, shuffleKeepsOrderedTestsLastInLevelOrder)
 {
   MockOrderedTest ordered_a;
   MockOrderedTest ordered_b;
@@ -516,7 +516,7 @@ TEST(mu::tiny::test::Registry, shuffleKeepsOrderedTestsLastInLevelOrder)
   }
 }
 
-TEST(mu::tiny::test::Registry, reverseKeepsOrderedTestsLastInLevelOrder)
+TEST(test::Registry, reverseKeepsOrderedTestsLastInLevelOrder)
 {
   MockOrderedTest ordered_a;
   MockOrderedTest ordered_b;

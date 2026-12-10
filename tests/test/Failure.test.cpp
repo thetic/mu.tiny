@@ -2,7 +2,7 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::Failure)
+TEST_GROUP(test::Failure)
 {
   mu::tiny::test::Shell* test;
 
@@ -10,7 +10,7 @@ TEST_GROUP(mu::tiny::test::Failure)
   void teardown() override { delete test; }
 };
 
-TEST(mu::tiny::test::Failure, CreateFailure)
+TEST(test::Failure, CreateFailure)
 {
   mu::tiny::test::Failure f1(
       test, fail_file_name, fail_line_number, "the failure message"
@@ -19,7 +19,7 @@ TEST(mu::tiny::test::Failure, CreateFailure)
   mu::tiny::test::Failure f3(test, fail_file_name, fail_line_number);
 }
 
-TEST(mu::tiny::test::Failure, GetTestFileAndLineFromFailure)
+TEST(test::Failure, GetTestFileAndLineFromFailure)
 {
   mu::tiny::test::Failure f1(
       test, fail_file_name, fail_line_number, "the failure message"

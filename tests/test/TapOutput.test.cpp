@@ -198,7 +198,7 @@ void mock_tap_fputs(const char* str, mu::tiny::test::Output::File file)
 
 } // namespace
 
-TEST_GROUP(mu::tiny::test::TapOutput)
+TEST_GROUP(test::TapOutput)
 {
   mu::tiny::test::TapOutputPlugin* plugin;
   mu::tiny::test::Output* output;
@@ -232,13 +232,13 @@ TEST_GROUP(mu::tiny::test::TapOutput)
   }
 };
 
-TEST(mu::tiny::test::TapOutput, headerLineIsVersion13)
+TEST(test::TapOutput, headerLineIsVersion13)
 {
   test_case_runner->start().with_group("group").with_test("test").end();
   STRCMP_EQUAL("TAP version 13\n", tap_buffer->line(1));
 }
 
-TEST(mu::tiny::test::TapOutput, planLineReflectsTestCount)
+TEST(test::TapOutput, planLineReflectsTestCount)
 {
   test_case_runner->start()
       .with_group("group")
@@ -249,13 +249,13 @@ TEST(mu::tiny::test::TapOutput, planLineReflectsTestCount)
   STRCMP_EQUAL("1..3\n", tap_buffer->line(2));
 }
 
-TEST(mu::tiny::test::TapOutput, singlePassingTestEmitsOkLine)
+TEST(test::TapOutput, singlePassingTestEmitsOkLine)
 {
   test_case_runner->start().with_group("MyGroup").with_test("MyTest").end();
   STRCMP_EQUAL("ok 1 - MyGroup.MyTest\n", tap_buffer->line(3));
 }
 
-TEST(mu::tiny::test::TapOutput, multiplePassingTestsNumberedSequentially)
+TEST(test::TapOutput, multiplePassingTestsNumberedSequentially)
 {
   test_case_runner->start()
       .with_group("group")
@@ -266,7 +266,7 @@ TEST(mu::tiny::test::TapOutput, multiplePassingTestsNumberedSequentially)
   STRCMP_EQUAL("ok 2 - group.second\n", tap_buffer->line(4));
 }
 
-TEST(mu::tiny::test::TapOutput, failingTestEmitsNotOkLine)
+TEST(test::TapOutput, failingTestEmitsNotOkLine)
 {
   test_case_runner->start()
       .with_group("group")
@@ -276,7 +276,7 @@ TEST(mu::tiny::test::TapOutput, failingTestEmitsNotOkLine)
   STRCMP_EQUAL("not ok 1 - group.failTest\n", tap_buffer->line(3));
 }
 
-TEST(mu::tiny::test::TapOutput, failingTestYamlBlockContainsMessage)
+TEST(test::TapOutput, failingTestYamlBlockContainsMessage)
 {
   test_case_runner->start()
       .with_group("group")
@@ -292,7 +292,7 @@ TEST(mu::tiny::test::TapOutput, failingTestYamlBlockContainsMessage)
   STRCMP_EQUAL("  ...\n", tap_buffer->line(10));
 }
 
-TEST(mu::tiny::test::TapOutput, ignoredTestEmitsOkWithSkipDirective)
+TEST(test::TapOutput, ignoredTestEmitsOkWithSkipDirective)
 {
   test_case_runner->start()
       .with_group("group")
@@ -303,7 +303,7 @@ TEST(mu::tiny::test::TapOutput, ignoredTestEmitsOkWithSkipDirective)
   );
 }
 
-TEST(mu::tiny::test::TapOutput, skippedTestEmitsOkWithSkipDirectiveAndMessage)
+TEST(test::TapOutput, skippedTestEmitsOkWithSkipDirectiveAndMessage)
 {
   test_case_runner->start()
       .with_group("group")
@@ -315,7 +315,7 @@ TEST(mu::tiny::test::TapOutput, skippedTestEmitsOkWithSkipDirectiveAndMessage)
   );
 }
 
-TEST(mu::tiny::test::TapOutput, testsAcrossGroupsNumberedGlobally)
+TEST(test::TapOutput, testsAcrossGroupsNumberedGlobally)
 {
   test_case_runner->start()
       .with_group("groupA")
@@ -328,7 +328,7 @@ TEST(mu::tiny::test::TapOutput, testsAcrossGroupsNumberedGlobally)
   STRCMP_EQUAL("ok 2 - groupB.testB\n", tap_buffer->line(4));
 }
 
-TEST(mu::tiny::test::TapOutput, messageSpecialCharsAreYamlEscaped)
+TEST(test::TapOutput, messageSpecialCharsAreYamlEscaped)
 {
   test_case_runner->start()
       .with_group("group")
@@ -341,7 +341,7 @@ TEST(mu::tiny::test::TapOutput, messageSpecialCharsAreYamlEscaped)
   );
 }
 
-TEST(mu::tiny::test::TapOutput, messageNewlineIsYamlEscaped)
+TEST(test::TapOutput, messageNewlineIsYamlEscaped)
 {
   test_case_runner->start()
       .with_group("group")
@@ -351,7 +351,7 @@ TEST(mu::tiny::test::TapOutput, messageNewlineIsYamlEscaped)
   STRCMP_EQUAL("  message: \"line1\\nline2\"\n", tap_buffer->line(5));
 }
 
-TEST(mu::tiny::test::TapOutput, messageCarriageReturnIsYamlEscaped)
+TEST(test::TapOutput, messageCarriageReturnIsYamlEscaped)
 {
   test_case_runner->start()
       .with_group("group")
@@ -361,7 +361,7 @@ TEST(mu::tiny::test::TapOutput, messageCarriageReturnIsYamlEscaped)
   STRCMP_EQUAL("  message: \"line1\\rline2\"\n", tap_buffer->line(5));
 }
 
-TEST(mu::tiny::test::TapOutput, messageTabIsYamlEscaped)
+TEST(test::TapOutput, messageTabIsYamlEscaped)
 {
   test_case_runner->start()
       .with_group("group")
@@ -371,7 +371,7 @@ TEST(mu::tiny::test::TapOutput, messageTabIsYamlEscaped)
   STRCMP_EQUAL("  message: \"col1\\tcol2\"\n", tap_buffer->line(5));
 }
 
-TEST(mu::tiny::test::TapOutput, secondRunResetsResults)
+TEST(test::TapOutput, secondRunResetsResults)
 {
   test_case_runner->start().with_group("g").with_test("first").end();
   tap_buffer->clear();
@@ -382,7 +382,7 @@ TEST(mu::tiny::test::TapOutput, secondRunResetsResults)
   STRCMP_EQUAL("ok 1 - g.second\n", tap_buffer->line(3));
 }
 
-TEST(mu::tiny::test::TapOutput, parseArguments_ptapIsRecognised)
+TEST(test::TapOutput, parseArguments_ptapIsRecognised)
 {
   mu::tiny::test::TapOutputPlugin p;
   const char* argv[] = { "-ptap" };
@@ -392,7 +392,7 @@ TEST(mu::tiny::test::TapOutput, parseArguments_ptapIsRecognised)
   delete created;
 }
 
-TEST(mu::tiny::test::TapOutput, parseArguments_otherArgReturnsFalse)
+TEST(test::TapOutput, parseArguments_otherArgReturnsFalse)
 {
   mu::tiny::test::TapOutputPlugin p;
   const char* argv[] = { "-pjunit" };
@@ -400,18 +400,18 @@ TEST(mu::tiny::test::TapOutput, parseArguments_otherArgReturnsFalse)
   CHECK(p.create_output() == nullptr);
 }
 
-TEST(mu::tiny::test::TapOutput, getHelpMentionsPtap)
+TEST(test::TapOutput, getHelpMentionsPtap)
 {
   mu::tiny::test::TapOutputPlugin p;
   STRCMP_CONTAINS("-ptap", p.get_help().c_str());
 }
 
-TEST(mu::tiny::test::TapOutput, needsNoConsoleCompanion)
+TEST(test::TapOutput, needsNoConsoleCompanion)
 {
   CHECK(!output->needs_console_companion());
 }
 
-TEST(mu::tiny::test::TapOutput, printBufferIsNoOp)
+TEST(test::TapOutput, printBufferIsNoOp)
 {
   test_case_runner->start().with_group("group").with_test("test").end();
   tap_buffer->clear();
@@ -419,7 +419,7 @@ TEST(mu::tiny::test::TapOutput, printBufferIsNoOp)
   STRCMP_EQUAL("", tap_buffer->content().c_str());
 }
 
-TEST(mu::tiny::test::TapOutput, unexpectedExceptionEmitsNotOkWithCommentSeverity)
+TEST(test::TapOutput, unexpectedExceptionEmitsNotOkWithCommentSeverity)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   test_case_runner->start()

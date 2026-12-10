@@ -4,7 +4,7 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::CheckEqualFailure)
+TEST_GROUP(test::CheckEqualFailure)
 {
   mu::tiny::test::Shell* test;
 
@@ -12,7 +12,7 @@ TEST_GROUP(mu::tiny::test::CheckEqualFailure)
   void teardown() override { delete test; }
 };
 
-TEST(mu::tiny::test::CheckEqualFailure, CheckEqualFailureWithText)
+TEST(test::CheckEqualFailure, CheckEqualFailureWithText)
 {
   mu::tiny::test::CheckEqualFailure f(
       test, fail_file_name, fail_line_number, "expected", "actual", "text"
@@ -27,7 +27,7 @@ TEST(mu::tiny::test::CheckEqualFailure, CheckEqualFailureWithText)
   );
 }
 
-TEST(mu::tiny::test::CheckEqualFailure, CheckEqualFailure)
+TEST(test::CheckEqualFailure, CheckEqualFailure)
 {
   mu::tiny::test::CheckEqualFailure f(
       test, fail_file_name, fail_line_number, "expected", "actual", ""
@@ -41,7 +41,7 @@ TEST(mu::tiny::test::CheckEqualFailure, CheckEqualFailure)
   );
 }
 
-TEST(mu::tiny::test::CheckEqualFailure, CheckEqualFailureIdenticalRepresentations)
+TEST(test::CheckEqualFailure, CheckEqualFailureIdenticalRepresentations)
 {
   mu::tiny::test::CheckEqualFailure f(
       test, fail_file_name, fail_line_number, "1", "1", ""
@@ -53,7 +53,7 @@ TEST(mu::tiny::test::CheckEqualFailure, CheckEqualFailureIdenticalRepresentation
   );
 }
 
-TEST(mu::tiny::test::CheckEqualFailure, WithShortEscapeControlChar)
+TEST(test::CheckEqualFailure, WithShortEscapeControlChar)
 {
   mu::tiny::test::CheckEqualFailure f(
       test, fail_file_name, fail_line_number, "a\tb", "a\nb", ""
@@ -62,7 +62,7 @@ TEST(mu::tiny::test::CheckEqualFailure, WithShortEscapeControlChar)
   STRCMP_CONTAINS("\\n", f.get_message().c_str());
 }
 
-TEST(mu::tiny::test::CheckEqualFailure, DoesNotEscapeBytesAbove0x7F)
+TEST(test::CheckEqualFailure, DoesNotEscapeBytesAbove0x7F)
 {
   mu::tiny::test::CheckEqualFailure f(
       test, fail_file_name, fail_line_number, "a\xC3\xA9z", "b\xC3\xA9z", ""
@@ -71,7 +71,7 @@ TEST(mu::tiny::test::CheckEqualFailure, DoesNotEscapeBytesAbove0x7F)
   CHECK(mu::tiny::string_contains(f.get_message(), "\\x") == false);
 }
 
-TEST(mu::tiny::test::CheckEqualFailure, WithHexEscapeControlChar)
+TEST(test::CheckEqualFailure, WithHexEscapeControlChar)
 {
   mu::tiny::test::CheckEqualFailure f(
       test, fail_file_name, fail_line_number, "a\x01z", "b\x01z", ""
