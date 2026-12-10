@@ -63,7 +63,7 @@ target_link_libraries(mutiny_test
 )
 
 include(mu.tiny)
-mutiny_discover_tests(mutiny_test)
+mutiny_discover_tests(mutiny_test NAME mu::tiny)
 
 get_cmake_property(_mutiny_is_multi_config GENERATOR_IS_MULTI_CONFIG)
 set(_mutiny_try_compile_arg "")

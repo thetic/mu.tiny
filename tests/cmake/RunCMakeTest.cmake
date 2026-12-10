@@ -86,3 +86,12 @@ run_cmake_script(DiscoveryExtraArgs
     "-DARGS=--custom-arg"
     "-DCTEST_FILE=${RunCMake_BINARY_DIR}/DiscoveryExtraArgs-generated.cmake"
 )
+
+# NAME_PREFIX is prepended to the CTest name but not to the selected group
+run_cmake_script(DiscoveryPrefix
+    ${discovery_common}
+    "-DTESTS_DETAILED=OFF"
+    "-DARGS=-v"
+    "-DNAME_PREFIX=ns::"
+    "-DCTEST_FILE=${RunCMake_BINARY_DIR}/DiscoveryPrefix-generated.cmake"
+)
