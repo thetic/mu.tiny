@@ -34,7 +34,8 @@ endif()
 macro(add_test_to_script TEST_NAME TEST_LOCATION SELECT_ARG)
     set(_test_args ${ARGS})
     if(JUNIT_REPORT)
-        list(APPEND _test_args "-pjunit=${TARGET_NAME}.${TEST_NAME}")
+        set(_junit_name "${TARGET_NAME}.${TEST_NAME}")
+        list(APPEND _test_args "-pjunit=${_junit_name}")
     endif()
     # NAME_PREFIX only changes the CTest name; the executable is still given the
     # group's own name.

@@ -119,7 +119,10 @@ Key points:
 - The top-level ``<testsuites>`` element carries totals across all groups.
 - Each group produces one ``<testsuite>`` child.
 - ``classname`` is ``<package>.<group>`` where ``<package>`` is the name
-  passed to ``-pjunit``.
+  passed to ``-pjunit``.  Each ``::`` in a qualified name is written as ``.``,
+  so the group ``mock::Support`` in package ``my_tests`` has the class name
+  ``my_tests.mock.Support``.  The report file name follows the same rule.  The
+  ``<testsuite>`` ``name`` keeps the group's own name, ``mock::Support``.
 - ``file`` and ``line`` attributes locate each test in the source tree.
 - :c:macro:`TEST_PROPERTY` annotations appear as ``<property>`` elements
   inside a ``<properties>`` block within ``<testcase>``.

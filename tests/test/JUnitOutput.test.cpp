@@ -874,6 +874,43 @@ TEST(test::JUnitOutput, packageNameWithReservedCharsEncodedInFileName)
   CHECK(file_system.file_exists("group_weird_name.xml"));
 }
 
+TEST(test::JUnitOutput, qualifiedPackageNameIsDottedInFileName)
+{
+  init("-pjunit=target.ns::Group");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+  CHECK(file_system.file_exists("target.ns.Group.xml"));
+}
+
+TEST(test::JUnitOutput, qualifiedGroupNameIsDottedInClassName)
+{
+  init("-pjunit=packagename");
+  test_case_runner->start()
+      .with_group("ns::inner::groupname")
+      .with_test("testname")
+      .end();
+
+  output_file = file_system.file("packagename.xml");
+  STRCMP_EQUAL(
+      "<testcase classname=\"packagename.ns.inner.groupname\" "
+      "name=\"testname\" assertions=\"0\" time=\"0.000\" file=\"file\" "
+      "line=\"1\">\n",
+      output_file->line(4)
+  );
+}
+
+TEST(test::JUnitOutput, qualifiedPackageNameIsDottedInClassName)
+{
+  init("-pjunit=target.ns::Group");
+  test_case_runner->start().with_group("ns::Group").with_test("testname").end();
+
+  output_file = file_system.file("target.ns.Group.xml");
+  STRCMP_EQUAL(
+      "<testcase classname=\"target.ns.Group.ns.Group\" name=\"testname\" "
+      "assertions=\"0\" time=\"0.000\" file=\"file\" line=\"1\">\n",
+      output_file->line(4)
+  );
+}
+
 TEST(test::JUnitOutput, TestCaseBlockWithAPackageName)
 {
   init("-pjunit=packagename");
