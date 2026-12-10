@@ -3,13 +3,10 @@
 
 #include <stdint.h>
 
-TEST_GROUP_C_WRAPPER(MockDocumentation_C)
-{};
-
-TEST_C_WRAPPER(MockDocumentation_C, CInterface)
-
 TEST_GROUP(MockDocumentation)
 {};
+
+TEST_C_WRAPPER(MockDocumentation, CInterface)
 
 namespace {
 void production_code()

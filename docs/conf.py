@@ -18,6 +18,8 @@ release = version
 
 exclude_patterns = [".venv"]
 
+myst_heading_anchors = 3
+
 extensions = [
     "breathe",
     "exhale",
