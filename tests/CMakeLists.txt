@@ -73,7 +73,7 @@ if(CMAKE_TRY_COMPILE_TARGET_TYPE)
     )
 endif()
 add_test(
-    NAME mutiny_discover_tests
+    NAME mu::tiny::cmake
     COMMAND ${CMAKE_COMMAND}
         -D "RunCMake_GENERATOR=${CMAKE_GENERATOR}"
         -D "RunCMake_GENERATOR_PLATFORM=${CMAKE_GENERATOR_PLATFORM}"
