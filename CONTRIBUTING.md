@@ -63,7 +63,7 @@ New warning flags are checked for compiler support before being applied.
 
 ## Adding Tests
 
-All new code must have test coverage. Tests live in `tests/src/`. Each test file maps 1-to-1 with the header it tests (`foo.test.cpp` tests `foo.hpp`). One `TEST_GROUP` per file, named after the file's basename.
+All new code must have test coverage. Tests live in `tests/`, whose layout mirrors `include/mu/tiny/` (`tests/test/Foo.test.cpp` tests `include/mu/tiny/test/Foo.hpp`). Each test file maps 1-to-1 with the header it tests. One `TEST_GROUP` per file, named after the file's basename and qualified with its namespace, e.g. `TEST_GROUP(mu::tiny::test::Foo)`.
 
 When testing framework internals (behaviors that are supposed to fail), use `TestingFixture` to run a nested test scenario rather than making your outer test fail.
 
