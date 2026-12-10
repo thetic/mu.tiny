@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.10)
+project(test LANGUAGES CXX)
+list(APPEND CMAKE_MODULE_PATH "${MUTINY_MODULE_PATH}")
+include(mu.tiny)
+add_executable(MyTests "${CMAKE_CURRENT_LIST_DIR}/../empty.cpp")
+mutiny_discover_tests(MyTests NAME "")
+get_target_property(p MyTests MUTINY_DISCOVER_NAME_PREFIX)
+message(STATUS "NAME_PREFIX: [${p}]")

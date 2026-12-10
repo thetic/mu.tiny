@@ -149,6 +149,20 @@ function(mutiny_discover_tests target)
         set(_DETAILED ${MUTINY_TESTS_DETAILED})
     endif()
 
+    # cmake_parse_arguments() leaves a keyword's variable undefined when its
+    # value is an empty string, so recognize `NAME ""` from the arguments.
+    list(FIND ARGN NAME _name_index)
+    if(NOT DEFINED _NAME AND NOT _name_index EQUAL -1)
+        math(EXPR _name_value_index "${_name_index} + 1")
+        list(LENGTH ARGN _argn_length)
+        if(_name_value_index LESS _argn_length)
+            list(GET ARGN ${_name_value_index} _name_value)
+            if(_name_value STREQUAL "")
+                set(_NAME "")
+            endif()
+        endif()
+    endif()
+
     set(_name_prefix_arg)
     if(DEFINED _NAME)
         if(_NAME STREQUAL "")
@@ -157,6 +171,9 @@ function(mutiny_discover_tests target)
             set(_name_prefix "${_NAME}::")
         endif()
         set(_name_prefix_arg -D "NAME_PREFIX=${_name_prefix}")
+        set_target_properties(${target} PROPERTIES
+            MUTINY_DISCOVER_NAME_PREFIX "${_name_prefix}"
+        )
     endif()
 
     set_target_properties(${target} PROPERTIES
