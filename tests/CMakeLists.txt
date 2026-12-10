@@ -6,11 +6,12 @@ add_executable(mutiny_test
     mock/ExpectedCall.test.cpp
     mock/FunctionComparator.test.cpp
     mock/FunctionCopier.test.cpp
-    mock/mock_c.test.cpp
-    mock/mock_support.c
+    mock/mock.test.c
+    mock/mock.test.c.cpp
     mock/MockFailureReporter.cpp
     mock/NamedValue.test.cpp
     mock/NamedValueComparatorsAndCopiersRepository.test.cpp
+    mock/nested_test.c.cpp
     mock/Support.test.cpp
     mock/SupportPlugin.test.cpp
     mock/TypedMockComparator.test.cpp
