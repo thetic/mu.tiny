@@ -75,7 +75,7 @@ public:
 
 } // namespace
 
-TEST_GROUP(mu::tiny::test::CompositeOutput)
+TEST_GROUP(test::CompositeOutput)
 {
   mu::tiny::test::Registry registry;
   CompanionPlugin* plugin;
@@ -108,54 +108,54 @@ TEST_GROUP(mu::tiny::test::CompositeOutput)
  * runner to create a CompositeOutput and call verbose() and color() on it.
  * The test body confirms the composite was actually created.
  */
-TEST(mu::tiny::test::CompositeOutput, verboseAndColorCoveredByRunner)
+TEST(test::CompositeOutput, verboseAndColorCoveredByRunner)
 {
   CHECK(runner->composite != nullptr);
 }
 
-TEST(mu::tiny::test::CompositeOutput, printBuffer)
+TEST(test::CompositeOutput, printBuffer)
 {
   runner->console->flush();
   runner->composite->print_buffer("hello");
   STRCMP_CONTAINS("hello", runner->console->get_output().c_str());
 }
 
-TEST(mu::tiny::test::CompositeOutput, printString)
+TEST(test::CompositeOutput, printString)
 {
   runner->console->flush();
   runner->composite->print("world");
   STRCMP_CONTAINS("world", runner->console->get_output().c_str());
 }
 
-TEST(mu::tiny::test::CompositeOutput, printLong)
+TEST(test::CompositeOutput, printLong)
 {
   runner->console->flush();
   runner->composite->print(42L);
   STRCMP_CONTAINS("42", runner->console->get_output().c_str());
 }
 
-TEST(mu::tiny::test::CompositeOutput, printInt)
+TEST(test::CompositeOutput, printInt)
 {
   runner->console->flush();
   runner->composite->print(7);
   STRCMP_CONTAINS("7", runner->console->get_output().c_str());
 }
 
-TEST(mu::tiny::test::CompositeOutput, printUnsigned)
+TEST(test::CompositeOutput, printUnsigned)
 {
   runner->console->flush();
   runner->composite->print(7U);
   STRCMP_CONTAINS("7", runner->console->get_output().c_str());
 }
 
-TEST(mu::tiny::test::CompositeOutput, printDouble)
+TEST(test::CompositeOutput, printDouble)
 {
   runner->console->flush();
   runner->composite->print(2.5);
   STRCMP_CONTAINS("2.5", runner->console->get_output().c_str());
 }
 
-TEST(mu::tiny::test::CompositeOutput, printFailure)
+TEST(test::CompositeOutput, printFailure)
 {
   mu::tiny::test::Shell fail_shell("FG", "FT", "fail.cpp", 1);
   mu::tiny::test::Failure failure(&fail_shell, "fail.cpp", 1, "the message");
@@ -164,7 +164,7 @@ TEST(mu::tiny::test::CompositeOutput, printFailure)
   STRCMP_CONTAINS("the message", runner->console->get_output().c_str());
 }
 
-TEST(mu::tiny::test::CompositeOutput, setProgressIndicator)
+TEST(test::CompositeOutput, setProgressIndicator)
 {
   runner->composite->set_progress_indicator("?");
   /* Verify the indicator propagated to both children by printing it. */
@@ -179,14 +179,14 @@ TEST(mu::tiny::test::CompositeOutput, setProgressIndicator)
  * through the framework, but we also call it directly to keep the test
  * self-contained.
  */
-TEST(mu::tiny::test::CompositeOutput, printVeryVerbose)
+TEST(test::CompositeOutput, printVeryVerbose)
 {
   runner->console->flush();
   runner->composite->print_very_verbose("vv-line");
   STRCMP_CONTAINS("vv-line", runner->console->get_output().c_str());
 }
 
-TEST(mu::tiny::test::CompositeOutput, flush)
+TEST(test::CompositeOutput, flush)
 {
   /* Ensure the console has accumulated output before flushing. */
   runner->composite->print_buffer("pre-flush");

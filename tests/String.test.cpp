@@ -24,10 +24,10 @@ int wrapped_up_vsn_printf(char* buf, size_t n, const char* format, ...)
 
 } // namespace
 
-TEST_GROUP(mu::tiny::String)
+TEST_GROUP(String)
 {};
 
-TEST(mu::tiny::String, CreateRepeatedChar)
+TEST(String, CreateRepeatedChar)
 {
   mu::tiny::String expected("aaaa");
   mu::tiny::String actual(4, 'a');
@@ -35,7 +35,7 @@ TEST(mu::tiny::String, CreateRepeatedChar)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::String, CreateRepeatedCharZero)
+TEST(String, CreateRepeatedCharZero)
 {
   mu::tiny::String expected("");
   mu::tiny::String actual(0, 'x'); // NOLINT(bugprone-string-constructor)
@@ -43,7 +43,7 @@ TEST(mu::tiny::String, CreateRepeatedCharZero)
   CHECK_EQUAL(expected, actual);
 }
 
-TEST(mu::tiny::String, Copy)
+TEST(String, Copy)
 {
   mu::tiny::String s1("hello");
   mu::tiny::String s2(s1);
@@ -51,7 +51,7 @@ TEST(mu::tiny::String, Copy)
   CHECK_EQUAL(s1, s2);
 }
 
-TEST(mu::tiny::String, Assignment)
+TEST(String, Assignment)
 {
   mu::tiny::String s1("hello");
   mu::tiny::String s2("goodbye");
@@ -61,7 +61,7 @@ TEST(mu::tiny::String, Assignment)
   CHECK_EQUAL(s1, s2);
 }
 
-TEST(mu::tiny::String, Equality)
+TEST(String, Equality)
 {
   mu::tiny::String s1("hello");
   mu::tiny::String s2("hello");
@@ -69,7 +69,7 @@ TEST(mu::tiny::String, Equality)
   CHECK(s1 == s2);
 }
 
-TEST(mu::tiny::String, InEquality)
+TEST(String, InEquality)
 {
   mu::tiny::String s1("hello");
   mu::tiny::String s2("goodbye");
@@ -77,21 +77,21 @@ TEST(mu::tiny::String, InEquality)
   CHECK(s1 != s2);
 }
 
-TEST(mu::tiny::String, c_str)
+TEST(String, c_str)
 {
   mu::tiny::String s1("hello");
 
   STRCMP_EQUAL("hello", s1.c_str());
 }
 
-TEST(mu::tiny::String, Size)
+TEST(String, Size)
 {
   mu::tiny::String s1("hello!");
 
   CHECK_EQUAL(size_t{ 6 }, s1.size());
 }
 
-TEST(mu::tiny::String, Addition)
+TEST(String, Addition)
 {
   mu::tiny::String s1("hello!");
   mu::tiny::String s2("goodbye!");
@@ -102,7 +102,7 @@ TEST(mu::tiny::String, Addition)
   CHECK_EQUAL(s3, s4);
 }
 
-TEST(mu::tiny::String, Concatenation)
+TEST(String, Concatenation)
 {
   mu::tiny::String s1("hello!");
   mu::tiny::String s2("goodbye!");
@@ -119,7 +119,7 @@ TEST(mu::tiny::String, Concatenation)
   CHECK_EQUAL(s5, s4);
 }
 
-TEST(mu::tiny::String, stringContains)
+TEST(String, stringContains)
 {
   mu::tiny::String s("hello!");
   mu::tiny::String empty("");
@@ -138,7 +138,7 @@ TEST(mu::tiny::String, stringContains)
   CHECK(!mu::tiny::string_contains(empty, s));
 }
 
-TEST(mu::tiny::String, startsWith)
+TEST(String, startsWith)
 {
   mu::tiny::String hi("Hi you!");
   mu::tiny::String part("Hi");
@@ -148,7 +148,7 @@ TEST(mu::tiny::String, startsWith)
   CHECK(!mu::tiny::string_starts_with(diff, hi));
 }
 
-TEST(mu::tiny::String, stringEndsWith)
+TEST(String, stringEndsWith)
 {
   mu::tiny::String str("Hello World");
   CHECK(mu::tiny::string_ends_with(str, "World"));
@@ -166,41 +166,41 @@ TEST(mu::tiny::String, stringEndsWith)
   CHECK(mu::tiny::string_ends_with(str4, "ha"));
 }
 
-TEST(mu::tiny::String, stringReplaceCharWithChar)
+TEST(String, stringReplaceCharWithChar)
 {
   mu::tiny::String str("abcabcabca");
   mu::tiny::string_replace(str, 'a', 'b');
   STRCMP_EQUAL("bbcbbcbbcb", str.c_str());
 }
 
-TEST(mu::tiny::String, stringReplaceEmptyStringWithEmptyString)
+TEST(String, stringReplaceEmptyStringWithEmptyString)
 {
   mu::tiny::String str;
   mu::tiny::string_replace(str, "", "");
   STRCMP_EQUAL("", str.c_str());
 }
 
-TEST(mu::tiny::String, stringReplaceWholeString)
+TEST(String, stringReplaceWholeString)
 {
   mu::tiny::String str("boo");
   mu::tiny::string_replace(str, "boo", "");
   STRCMP_EQUAL("", str.c_str());
 }
 
-TEST(mu::tiny::String, stringReplaceStringWithString)
+TEST(String, stringReplaceStringWithString)
 {
   mu::tiny::String str("boo baa boo baa boo");
   mu::tiny::string_replace(str, "boo", "boohoo");
   STRCMP_EQUAL("boohoo baa boohoo baa boohoo", str.c_str());
 }
 
-TEST(mu::tiny::String, subStringFromEmptyString)
+TEST(String, subStringFromEmptyString)
 {
   mu::tiny::String str("");
   STRCMP_EQUAL("", str.substr(0, 1).c_str());
 }
 
-TEST(mu::tiny::String, subStringFromEmptyStringWithNonZeroPos)
+TEST(String, subStringFromEmptyStringWithNonZeroPos)
 {
   mu::tiny::String str("");
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
@@ -210,37 +210,37 @@ TEST(mu::tiny::String, subStringFromEmptyStringWithNonZeroPos)
 #endif
 }
 
-TEST(mu::tiny::String, subStringFromSmallString)
+TEST(String, subStringFromSmallString)
 {
   mu::tiny::String str("H");
   STRCMP_EQUAL("H", str.substr(0, 1).c_str());
 }
 
-TEST(mu::tiny::String, subStringFromPos0)
+TEST(String, subStringFromPos0)
 {
   mu::tiny::String str("Hello World");
   STRCMP_EQUAL("Hello", str.substr(0, 5).c_str());
 }
 
-TEST(mu::tiny::String, subStringFromPos1)
+TEST(String, subStringFromPos1)
 {
   mu::tiny::String str("Hello World");
   STRCMP_EQUAL("ello ", str.substr(1, 5).c_str());
 }
 
-TEST(mu::tiny::String, subStringFromPos5WithAmountLargerThanString)
+TEST(String, subStringFromPos5WithAmountLargerThanString)
 {
   mu::tiny::String str("Hello World");
   STRCMP_EQUAL("World", str.substr(6, 10).c_str());
 }
 
-TEST(mu::tiny::String, subStringFromPos6ToEndOfString)
+TEST(String, subStringFromPos6ToEndOfString)
 {
   mu::tiny::String str("Hello World");
   STRCMP_EQUAL("World", str.substr(6).c_str());
 }
 
-TEST(mu::tiny::String, findNormal)
+TEST(String, findNormal)
 {
   mu::tiny::String str("Hello World");
   CHECK_EQUAL(size_t{ 0 }, str.find('H'));
@@ -248,7 +248,7 @@ TEST(mu::tiny::String, findNormal)
   CHECK_EQUAL(mu::tiny::String::npos, str.find('!'));
 }
 
-TEST(mu::tiny::String, findCharFromPos)
+TEST(String, findCharFromPos)
 {
   mu::tiny::String str("Hello World");
   CHECK_EQUAL(size_t{ 2 }, str.find('l', 0));
@@ -256,7 +256,7 @@ TEST(mu::tiny::String, findCharFromPos)
   CHECK_EQUAL(mu::tiny::String::npos, str.find('l', 10));
 }
 
-TEST(mu::tiny::String, findSubstring)
+TEST(String, findSubstring)
 {
   mu::tiny::String str("Hello World");
   CHECK_EQUAL(size_t{ 0 }, str.find("Hello"));
@@ -264,7 +264,7 @@ TEST(mu::tiny::String, findSubstring)
   CHECK_EQUAL(mu::tiny::String::npos, str.find("xyz"));
 }
 
-TEST(mu::tiny::String, findSubstringFromPos)
+TEST(String, findSubstringFromPos)
 {
   mu::tiny::String str("abcabc");
   CHECK_EQUAL(size_t{ 0 }, str.find("abc", 0));
@@ -272,14 +272,14 @@ TEST(mu::tiny::String, findSubstringFromPos)
   CHECK_EQUAL(mu::tiny::String::npos, str.find("abc", 4));
 }
 
-TEST(mu::tiny::String, findEmptySubstring)
+TEST(String, findEmptySubstring)
 {
   mu::tiny::String str("Hello");
   CHECK_EQUAL(size_t{ 0 }, str.find(""));
   CHECK_EQUAL(size_t{ 3 }, str.find("", 3));
 }
 
-TEST(mu::tiny::String, clear)
+TEST(String, clear)
 {
   mu::tiny::String str("Hello");
   str.clear();
@@ -287,7 +287,7 @@ TEST(mu::tiny::String, clear)
   CHECK_EQUAL(size_t{ 0 }, str.size());
 }
 
-TEST(mu::tiny::String, lessThan)
+TEST(String, lessThan)
 {
   mu::tiny::String a("abc");
   mu::tiny::String b("abd");
@@ -297,19 +297,19 @@ TEST(mu::tiny::String, lessThan)
   CHECK(!(a < c));
 }
 
-TEST(mu::tiny::String, dataConst)
+TEST(String, dataConst)
 {
   const mu::tiny::String str("Hello");
   STRCMP_EQUAL("Hello", str.data());
 }
 
-TEST(mu::tiny::String, index)
+TEST(String, index)
 {
   mu::tiny::String str("Hello World");
   CHECK_EQUAL('H', str[0]);
 }
 
-TEST(mu::tiny::String, NULLReportsNullString)
+TEST(String, NULLReportsNullString)
 {
   STRCMP_EQUAL(
       "(null)",
@@ -317,7 +317,7 @@ TEST(mu::tiny::String, NULLReportsNullString)
   );
 }
 
-TEST(mu::tiny::String, Booleans)
+TEST(String, Booleans)
 {
   mu::tiny::String s1(mu::tiny::string_from(true));
   mu::tiny::String s2(mu::tiny::string_from(false));
@@ -325,13 +325,13 @@ TEST(mu::tiny::String, Booleans)
   CHECK(s2 == "false");
 }
 
-TEST(mu::tiny::String, Pointers)
+TEST(String, Pointers)
 {
   mu::tiny::String s(mu::tiny::string_from(reinterpret_cast<void*>(0x1234)));
   STRCMP_EQUAL("0x1234", s.c_str());
 }
 
-TEST(mu::tiny::String, FunctionPointers)
+TEST(String, FunctionPointers)
 {
   mu::tiny::String s(
       mu::tiny::string_from(reinterpret_cast<void (*)()>(0x1234))
@@ -339,94 +339,94 @@ TEST(mu::tiny::String, FunctionPointers)
   STRCMP_EQUAL("0x1234", s.c_str());
 }
 
-TEST(mu::tiny::String, Characters)
+TEST(String, Characters)
 {
   mu::tiny::String s(mu::tiny::string_from('a'));
   STRCMP_EQUAL("a", s.c_str());
 }
 
-TEST(mu::tiny::String, NegativeSignedBytes)
+TEST(String, NegativeSignedBytes)
 {
   STRCMP_EQUAL(
       "-15", mu::tiny::string_from(static_cast<signed char>(-15)).c_str()
   );
 }
 
-TEST(mu::tiny::String, UnsignedBytes)
+TEST(String, UnsignedBytes)
 {
   STRCMP_EQUAL(
       "200", mu::tiny::string_from(static_cast<unsigned char>(200)).c_str()
   );
 }
 
-TEST(mu::tiny::String, PositiveSignedBytes)
+TEST(String, PositiveSignedBytes)
 {
   STRCMP_EQUAL("4", mu::tiny::string_from(4).c_str());
 }
 
-TEST(mu::tiny::String, LongInts)
+TEST(String, LongInts)
 {
   mu::tiny::String s(mu::tiny::string_from(1L));
   CHECK(s == "1");
 }
 
-TEST(mu::tiny::String, UnsignedLongInts)
+TEST(String, UnsignedLongInts)
 {
   mu::tiny::String s(mu::tiny::string_from(1UL));
   mu::tiny::String s2(mu::tiny::string_from(1UL));
   CHECK(s == s2);
 }
 
-TEST(mu::tiny::String, LongLongInts)
+TEST(String, LongLongInts)
 {
   mu::tiny::String s(mu::tiny::string_from(1LL));
   CHECK(s == "1");
 }
 
-TEST(mu::tiny::String, UnsignedLongLongInts)
+TEST(String, UnsignedLongLongInts)
 {
   mu::tiny::String s(mu::tiny::string_from(1ULL));
   mu::tiny::String s2(mu::tiny::string_from(1ULL));
   CHECK(s == s2);
 }
 
-TEST(mu::tiny::String, Floats)
+TEST(String, Floats)
 {
   mu::tiny::String s(mu::tiny::string_from(1.2F));
   STRCMP_EQUAL("1.2", s.c_str());
 }
 
-TEST(mu::tiny::String, Doubles)
+TEST(String, Doubles)
 {
   mu::tiny::String s(mu::tiny::string_from(1.2));
   STRCMP_EQUAL("1.2", s.c_str());
 }
 
-TEST(mu::tiny::String, NaN)
+TEST(String, NaN)
 {
   mu::tiny::String s(mu::tiny::string_from(NAN));
   STRCMP_EQUAL("Nan - Not a number", s.c_str());
 }
 
-TEST(mu::tiny::String, Inf)
+TEST(String, Inf)
 {
   mu::tiny::String s(mu::tiny::string_from(INFINITY));
   STRCMP_EQUAL("Inf - Infinity", s.c_str());
 }
 
-TEST(mu::tiny::String, SmallDoubles)
+TEST(String, SmallDoubles)
 {
   mu::tiny::String s(mu::tiny::string_from(1.2e-10));
   STRCMP_CONTAINS("1.2e", s.c_str());
 }
 
-TEST(mu::tiny::String, Sizes)
+TEST(String, Sizes)
 {
   size_t size = 10;
   STRCMP_EQUAL("10", mu::tiny::string_from(static_cast<int>(size)).c_str());
 }
 
-TEST(mu::tiny::String, nullptr_type)
+TEST(String, nullptr_type)
 {
 #if MUTINY_USE_STD_CPP_LIB
   mu::tiny::String s(mu::tiny::string_from(nullptr));
@@ -436,7 +436,7 @@ TEST(mu::tiny::String, nullptr_type)
 #endif
 }
 
-TEST(mu::tiny::String, HexStrings)
+TEST(String, HexStrings)
 {
   STRCMP_EQUAL(
       "f3", mu::tiny::hex_string_from(static_cast<signed char>(-13)).c_str()
@@ -457,14 +457,14 @@ TEST(mu::tiny::String, HexStrings)
   STRCMP_EQUAL("fffd", h3.c_str());
 }
 
-TEST(mu::tiny::String, StringFromFormat)
+TEST(String, StringFromFormat)
 {
   mu::tiny::String h1 =
       mu::tiny::string_from_format("%s %s! %d", "Hello", "World", 2009);
   STRCMP_EQUAL("Hello World! 2009", h1.c_str());
 }
 
-TEST(mu::tiny::String, StringFromFormatpointer)
+TEST(String, StringFromFormatpointer)
 {
   // this is not a great test. but %p is odd on mingw and even more odd on
   // Solaris.
@@ -485,7 +485,7 @@ TEST(mu::tiny::String, StringFromFormatpointer)
   }
 }
 
-TEST(mu::tiny::String, StringFromFormatLarge)
+TEST(String, StringFromFormatLarge)
 {
   const char* s =
       "ThisIsAPrettyLargeStringAndIfWeAddThisManyTimesToABufferItWillbeFull";
@@ -498,12 +498,12 @@ TEST(mu::tiny::String, StringFromFormatLarge)
   );
 }
 
-TEST(mu::tiny::String, StringFromConstString)
+TEST(String, StringFromConstString)
 {
   STRCMP_EQUAL("bla", mu::tiny::string_from(mu::tiny::String("bla")).c_str());
 }
 
-TEST(mu::tiny::String, PlatformSpecificSprintf_fits)
+TEST(String, PlatformSpecificSprintf_fits)
 {
   char buf[10];
 
@@ -512,7 +512,7 @@ TEST(mu::tiny::String, PlatformSpecificSprintf_fits)
   CHECK_EQUAL(5, count);
 }
 
-TEST(mu::tiny::String, PlatformSpecificSprintf_doesNotFit)
+TEST(String, PlatformSpecificSprintf_doesNotFit)
 {
   char buf[10];
 
@@ -521,13 +521,13 @@ TEST(mu::tiny::String, PlatformSpecificSprintf_doesNotFit)
   CHECK_EQUAL(11, count);
 }
 
-TEST(mu::tiny::String, NullParameters2)
+TEST(String, NullParameters2)
 {
   auto* arr = new mu::tiny::String[100];
   delete[] arr;
 }
 
-TEST(mu::tiny::String, 64BitAddressPrintsCorrectly)
+TEST(String, 64BitAddressPrintsCorrectly)
 {
   const bool small_pointer = sizeof(void*) < sizeof(uint64_t);
   if (small_pointer) {
@@ -539,7 +539,7 @@ TEST(mu::tiny::String, 64BitAddressPrintsCorrectly)
   STRCMP_EQUAL(expected.c_str(), actual.c_str());
 }
 
-TEST(mu::tiny::String, BracketsFormattedHexStringFromForLongOnDifferentPlatform)
+TEST(String, BracketsFormattedHexStringFromForLongOnDifferentPlatform)
 {
   long value = -1;
   const char* expected = sizeof(long) == sizeof(uint64_t)
@@ -551,7 +551,7 @@ TEST(mu::tiny::String, BracketsFormattedHexStringFromForLongOnDifferentPlatform)
   );
 }
 
-TEST(mu::tiny::String, BuildStringFromUnsignedLongInteger)
+TEST(String, BuildStringFromUnsignedLongInteger)
 {
   unsigned long int i = 0xffffffff;
 
@@ -560,7 +560,7 @@ TEST(mu::tiny::String, BuildStringFromUnsignedLongInteger)
   CHECK_EQUAL(expected_string, result);
 }
 
-TEST(mu::tiny::String, BuildStringFromUnsignedInteger)
+TEST(String, BuildStringFromUnsignedInteger)
 {
   unsigned int i = 0xff;
 
@@ -569,7 +569,7 @@ TEST(mu::tiny::String, BuildStringFromUnsignedInteger)
   CHECK_EQUAL(expected_string, result);
 }
 
-TEST(mu::tiny::String, fromStdString)
+TEST(String, fromStdString)
 {
 #if MUTINY_USE_STD_CPP_LIB
   std::string s("hello");
@@ -581,7 +581,7 @@ TEST(mu::tiny::String, fromStdString)
 #endif
 }
 
-TEST(mu::tiny::String, CHECK_EQUAL_unsigned_long)
+TEST(String, CHECK_EQUAL_unsigned_long)
 {
 #if MUTINY_USE_STD_CPP_LIB
   unsigned long i = 0xffffffffUL;
@@ -591,7 +591,7 @@ TEST(mu::tiny::String, CHECK_EQUAL_unsigned_long)
 #endif
 }
 
-TEST(mu::tiny::String, unsigned_long)
+TEST(String, unsigned_long)
 {
 #if MUTINY_USE_STD_CPP_LIB
   unsigned long i = 0xffffffffUL;
@@ -604,7 +604,7 @@ TEST(mu::tiny::String, unsigned_long)
 #endif
 }
 
-TEST(mu::tiny::String, Binary)
+TEST(String, Binary)
 {
   const unsigned char value[] = { 0x00, 0x01, 0x2A, 0xFF };
   const char expected_string[] = "00 01 2A FF";
@@ -623,7 +623,7 @@ TEST(mu::tiny::String, Binary)
   );
 }
 
-TEST(mu::tiny::String, BinaryWithSize)
+TEST(String, BinaryWithSize)
 {
   const unsigned char value[] = { 0x12, 0xFE, 0xA1 };
   const char expected_string[] = "Size = 3 | HexContents = 12 FE A1";
@@ -647,7 +647,7 @@ TEST(mu::tiny::String, BinaryWithSize)
   );
 }
 
-TEST(mu::tiny::String, BinaryWithSizeLargerThan128)
+TEST(String, BinaryWithSizeLargerThan128)
 {
   unsigned char value[129] = {};
   value[127] = 0x00;
@@ -659,7 +659,7 @@ TEST(mu::tiny::String, BinaryWithSizeLargerThan128)
   );
 }
 
-TEST(mu::tiny::String, StringFromOrdinalNumberOnes)
+TEST(String, StringFromOrdinalNumberOnes)
 {
   STRCMP_EQUAL("2nd", mu::tiny::string_from_ordinal_number(2).c_str());
   STRCMP_EQUAL("3rd", mu::tiny::string_from_ordinal_number(3).c_str());
@@ -669,7 +669,7 @@ TEST(mu::tiny::String, StringFromOrdinalNumberOnes)
   STRCMP_EQUAL("7th", mu::tiny::string_from_ordinal_number(7).c_str());
 }
 
-TEST(mu::tiny::String, StringFromOrdinalNumberTens)
+TEST(String, StringFromOrdinalNumberTens)
 {
   STRCMP_EQUAL("10th", mu::tiny::string_from_ordinal_number(10).c_str());
   STRCMP_EQUAL("11th", mu::tiny::string_from_ordinal_number(11).c_str());
@@ -679,7 +679,7 @@ TEST(mu::tiny::String, StringFromOrdinalNumberTens)
   STRCMP_EQUAL("18th", mu::tiny::string_from_ordinal_number(18).c_str());
 }
 
-TEST(mu::tiny::String, StringFromOrdinalNumberOthers)
+TEST(String, StringFromOrdinalNumberOthers)
 {
   STRCMP_EQUAL("21st", mu::tiny::string_from_ordinal_number(21).c_str());
   STRCMP_EQUAL("22nd", mu::tiny::string_from_ordinal_number(22).c_str());
@@ -690,7 +690,7 @@ TEST(mu::tiny::String, StringFromOrdinalNumberOthers)
   STRCMP_EQUAL("101st", mu::tiny::string_from_ordinal_number(101).c_str());
 }
 
-TEST(mu::tiny::String, BracketsFormattedHexStringFromForSignedChar)
+TEST(String, BracketsFormattedHexStringFromForSignedChar)
 {
   signed char value = 'c';
 
@@ -699,7 +699,7 @@ TEST(mu::tiny::String, BracketsFormattedHexStringFromForSignedChar)
   );
 }
 
-TEST(mu::tiny::String, BracketsFormattedHexStringFromForUnsignedInt)
+TEST(String, BracketsFormattedHexStringFromForUnsignedInt)
 {
   unsigned int value = 1;
 
@@ -708,7 +708,7 @@ TEST(mu::tiny::String, BracketsFormattedHexStringFromForUnsignedInt)
   );
 }
 
-TEST(mu::tiny::String, BracketsFormattedHexStringFromForUnsignedLong)
+TEST(String, BracketsFormattedHexStringFromForUnsignedLong)
 {
   unsigned long value = 1;
 
@@ -717,7 +717,7 @@ TEST(mu::tiny::String, BracketsFormattedHexStringFromForUnsignedLong)
   );
 }
 
-TEST(mu::tiny::String, BracketsFormattedHexStringFromForInt)
+TEST(String, BracketsFormattedHexStringFromForInt)
 {
   int value = -1;
   const char* expected =
@@ -728,7 +728,7 @@ TEST(mu::tiny::String, BracketsFormattedHexStringFromForInt)
   );
 }
 
-TEST(mu::tiny::String, BracketsFormattedHexStringFromForLong)
+TEST(String, BracketsFormattedHexStringFromForLong)
 {
   long value = 1;
 
@@ -736,7 +736,7 @@ TEST(mu::tiny::String, BracketsFormattedHexStringFromForLong)
       "(0x1)", mu::tiny::brackets_formatted_hex_string_from(value).c_str()
   );
 }
-TEST(mu::tiny::String, BracketsFormattedHexStringFromForLongLong)
+TEST(String, BracketsFormattedHexStringFromForLongLong)
 {
   long long value = 1;
 
@@ -744,7 +744,7 @@ TEST(mu::tiny::String, BracketsFormattedHexStringFromForLongLong)
       "(0x1)", mu::tiny::brackets_formatted_hex_string_from(value).c_str()
   );
 }
-TEST(mu::tiny::String, BracketsFormattedHexStringFromForULongLong)
+TEST(String, BracketsFormattedHexStringFromForULongLong)
 {
   unsigned long long value = 1;
 
@@ -753,22 +753,22 @@ TEST(mu::tiny::String, BracketsFormattedHexStringFromForULongLong)
   );
 }
 
-TEST(mu::tiny::String, StartsWithEmptyPrefixIsAlwaysTrue)
+TEST(String, StartsWithEmptyPrefixIsAlwaysTrue)
 {
   CHECK(mu::tiny::string_starts_with("anything", ""));
 }
 
-TEST(mu::tiny::String, StartsWithOnEmptyStringIsAlwaysFalse)
+TEST(String, StartsWithOnEmptyStringIsAlwaysFalse)
 {
   CHECK(!mu::tiny::string_starts_with("", "abc"));
 }
 
-TEST(mu::tiny::String, EndsWithEmptySuffixIsAlwaysTrue)
+TEST(String, EndsWithEmptySuffixIsAlwaysTrue)
 {
   CHECK(mu::tiny::string_ends_with("anything", ""));
 }
 
-TEST(mu::tiny::String, HexStringFromPositiveSignedChar)
+TEST(String, HexStringFromPositiveSignedChar)
 {
   signed char value = 13;
   STRCMP_EQUAL("d", mu::tiny::hex_string_from(value).c_str());

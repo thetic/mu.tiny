@@ -13,7 +13,7 @@
 
 using mu::tiny::mock::mock;
 
-TEST_GROUP(mu::tiny::mock::SupportPlugin)
+TEST_GROUP(mock::SupportPlugin)
 {
   mu::tiny::test::StringBufferOutput output;
 
@@ -37,13 +37,13 @@ TEST_GROUP(mu::tiny::mock::SupportPlugin)
   }
 };
 
-TEST(mu::tiny::mock::SupportPlugin, canBeDeletedThroughBasePointer)
+TEST(mock::SupportPlugin, canBeDeletedThroughBasePointer)
 {
   mu::tiny::test::Plugin* p = new mu::tiny::mock::SupportPlugin;
   delete p;
 }
 
-TEST(mu::tiny::mock::SupportPlugin, checkExpectationsAndClearAtEnd)
+TEST(mock::SupportPlugin, checkExpectationsAndClearAtEnd)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -56,7 +56,7 @@ TEST(mu::tiny::mock::SupportPlugin, checkExpectationsAndClearAtEnd)
   CHECK_NO_MOCK_FAILURE();
 }
 
-TEST(mu::tiny::mock::SupportPlugin, checkExpectationsWorksAlsoWithHierachicalObjects)
+TEST(mock::SupportPlugin, checkExpectationsWorksAlsoWithHierachicalObjects)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -84,7 +84,7 @@ public:
   }
 };
 
-TEST(mu::tiny::mock::SupportPlugin, installComparatorRecordsTheComparatorButNotInstallsItYet)
+TEST(mock::SupportPlugin, installComparatorRecordsTheComparatorButNotInstallsItYet)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -110,7 +110,7 @@ public:
   }
 };
 
-TEST(mu::tiny::mock::SupportPlugin, installCopierRecordsTheCopierButNotInstallsItYet)
+TEST(mock::SupportPlugin, installCopierRecordsTheCopierButNotInstallsItYet)
 {
   FailureReporterInstaller failure_reporter_installer;
 
@@ -129,7 +129,7 @@ TEST(mu::tiny::mock::SupportPlugin, installCopierRecordsTheCopierButNotInstallsI
   plugin.clear();
 }
 
-TEST(mu::tiny::mock::SupportPlugin, preTestActionWillEnableMultipleComparatorsToTheGlobalMockSupportSpace)
+TEST(mock::SupportPlugin, preTestActionWillEnableMultipleComparatorsToTheGlobalMockSupportSpace)
 {
   DummyComparator comparator;
   DummyComparator comparator2;
@@ -164,7 +164,7 @@ void fail_twice_function()
 }
 } // namespace
 
-TEST(mu::tiny::mock::SupportPlugin, shouldNotFailAgainWhenTestAlreadyFailed)
+TEST(mock::SupportPlugin, shouldNotFailAgainWhenTestAlreadyFailed)
 {
   mu::tiny::test::TestingFixture fixture;
   fixture.install_plugin(&plugin);

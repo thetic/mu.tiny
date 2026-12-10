@@ -10,7 +10,7 @@ class InstallerShell : public mu::tiny::test::Shell
 {};
 } // namespace
 
-TEST_GROUP(mu::tiny::test::Installer)
+TEST_GROUP(test::Installer)
 {
   mu::tiny::test::Registry registry;
   InstallerShell shell;
@@ -20,7 +20,7 @@ TEST_GROUP(mu::tiny::test::Installer)
   void teardown() override { registry.set_current_registry(nullptr); }
 };
 
-TEST(mu::tiny::test::Installer, RegistersTheShellInTheCurrentRegistry)
+TEST(test::Installer, RegistersTheShellInTheCurrentRegistry)
 {
   mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 42);
 
@@ -28,7 +28,7 @@ TEST(mu::tiny::test::Installer, RegistersTheShellInTheCurrentRegistry)
   CHECK(registry.get_first_test() == &shell);
 }
 
-TEST(mu::tiny::test::Installer, SetsTheNameAndLocationOfTheShell)
+TEST(test::Installer, SetsTheNameAndLocationOfTheShell)
 {
   mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 42);
 
@@ -38,7 +38,7 @@ TEST(mu::tiny::test::Installer, SetsTheNameAndLocationOfTheShell)
   CHECK_EQUAL(42, shell.get_line_number());
 }
 
-TEST(mu::tiny::test::Installer, TheLastInstalledShellComesFirst)
+TEST(test::Installer, TheLastInstalledShellComesFirst)
 {
   mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 1);
   mu::tiny::test::Installer other_installer(
@@ -49,7 +49,7 @@ TEST(mu::tiny::test::Installer, TheLastInstalledShellComesFirst)
   CHECK(registry.get_first_test() == &other_shell);
 }
 
-TEST(mu::tiny::test::Installer, UnDoRemovesTheLastInstalledShell)
+TEST(test::Installer, UnDoRemovesTheLastInstalledShell)
 {
   mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 1);
   mu::tiny::test::Installer other_installer(
@@ -62,7 +62,7 @@ TEST(mu::tiny::test::Installer, UnDoRemovesTheLastInstalledShell)
   CHECK(registry.get_first_test() == &shell);
 }
 
-TEST(mu::tiny::test::Installer, UnDoOfTheOnlyShellEmptiesTheRegistry)
+TEST(test::Installer, UnDoOfTheOnlyShellEmptiesTheRegistry)
 {
   mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 1);
 
@@ -72,7 +72,7 @@ TEST(mu::tiny::test::Installer, UnDoOfTheOnlyShellEmptiesTheRegistry)
   CHECK(registry.get_first_test() == nullptr);
 }
 
-TEST(mu::tiny::test::Installer, LeavesTheDefaultRegistryAloneWhileAnotherIsCurrent)
+TEST(test::Installer, LeavesTheDefaultRegistryAloneWhileAnotherIsCurrent)
 {
   registry.set_current_registry(nullptr);
   mu::tiny::test::Registry* default_registry =

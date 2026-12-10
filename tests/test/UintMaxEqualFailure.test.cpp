@@ -4,7 +4,7 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::UintMaxEqualFailure)
+TEST_GROUP(test::UintMaxEqualFailure)
 {
   mu::tiny::test::Shell* test;
 
@@ -12,7 +12,7 @@ TEST_GROUP(mu::tiny::test::UintMaxEqualFailure)
   void teardown() override { delete test; }
 };
 
-TEST(mu::tiny::test::UintMaxEqualFailure, UnsignedLongLongsEqualFailure)
+TEST(test::UintMaxEqualFailure, UnsignedLongLongsEqualFailure)
 {
   mu::tiny::test::UintMaxEqualFailure f(
       test, fail_file_name, fail_line_number, 1, 2, ""

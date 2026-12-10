@@ -10,7 +10,7 @@
 #endif
 #endif
 
-TEST_GROUP(mu::tiny::test::UnexpectedExceptionFailure)
+TEST_GROUP(test::UnexpectedExceptionFailure)
 {
   mu::tiny::test::Shell* test;
 
@@ -18,7 +18,7 @@ TEST_GROUP(mu::tiny::test::UnexpectedExceptionFailure)
   void teardown() override { delete test; }
 };
 
-TEST(mu::tiny::test::UnexpectedExceptionFailure, UnknownException)
+TEST(test::UnexpectedExceptionFailure, UnknownException)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   mu::tiny::test::UnexpectedExceptionFailure f(test);
@@ -28,7 +28,7 @@ TEST(mu::tiny::test::UnexpectedExceptionFailure, UnknownException)
 #endif
 }
 
-TEST(mu::tiny::test::UnexpectedExceptionFailure, StandardException)
+TEST(test::UnexpectedExceptionFailure, StandardException)
 {
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
   std::runtime_error e("Some error");

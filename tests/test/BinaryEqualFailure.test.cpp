@@ -4,7 +4,7 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::BinaryEqualFailure)
+TEST_GROUP(test::BinaryEqualFailure)
 {
   mu::tiny::test::Shell* test;
 
@@ -12,7 +12,7 @@ TEST_GROUP(mu::tiny::test::BinaryEqualFailure)
   void teardown() override { delete test; }
 };
 
-TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualWithText)
+TEST(test::BinaryEqualFailure, BinaryEqualWithText)
 {
   const unsigned char expected_data[] = { 0x00 };
   const unsigned char actual_data[] = { 0x01 };
@@ -35,7 +35,7 @@ TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualWithText)
   );
 }
 
-TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualOneByte)
+TEST(test::BinaryEqualFailure, BinaryEqualOneByte)
 {
   const unsigned char expected_data[] = { 0x00 };
   const unsigned char actual_data[] = { 0x01 };
@@ -57,7 +57,7 @@ TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualOneByte)
   );
 }
 
-TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualTwoBytes)
+TEST(test::BinaryEqualFailure, BinaryEqualTwoBytes)
 {
   const unsigned char expected_data[] = { 0x00, 0x01 };
   const unsigned char actual_data[] = { 0x00, 0x02 };
@@ -79,7 +79,7 @@ TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualTwoBytes)
   );
 }
 
-TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualThreeBytes)
+TEST(test::BinaryEqualFailure, BinaryEqualThreeBytes)
 {
   const unsigned char expected_data[] = { 0x00, 0x01, 0x00 };
   const unsigned char actual_data[] = { 0x00, 0x02, 0x00 };
@@ -101,7 +101,7 @@ TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualThreeBytes)
   );
 }
 
-TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualFullWidth)
+TEST(test::BinaryEqualFailure, BinaryEqualFullWidth)
 {
   const unsigned char expected_data[] = { 0x00, 0x00, 0x00, 0x01,
                                           0x00, 0x00, 0x00 };
@@ -126,7 +126,7 @@ TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualFullWidth)
   );
 }
 
-TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualLast)
+TEST(test::BinaryEqualFailure, BinaryEqualLast)
 {
   const unsigned char expected_data[] = { 0x00, 0x00, 0x00, 0x00,
                                           0x00, 0x00, 0x00 };
@@ -151,7 +151,7 @@ TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualLast)
   );
 }
 
-TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualActualNull)
+TEST(test::BinaryEqualFailure, BinaryEqualActualNull)
 {
   const unsigned char expected_data[] = { 0x00, 0x00, 0x00, 0x00,
                                           0x00, 0x00, 0x00 };
@@ -167,7 +167,7 @@ TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualActualNull)
   FAILURE_EQUAL("expected <00 00 00 00 00 00 00>\n\tbut was  <(null)>", f);
 }
 
-TEST(mu::tiny::test::BinaryEqualFailure, BinaryEqualExpectedNull)
+TEST(test::BinaryEqualFailure, BinaryEqualExpectedNull)
 {
   const unsigned char actual_data[] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01

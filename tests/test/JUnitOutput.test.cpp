@@ -382,7 +382,7 @@ void mock_f_close(mu::tiny::test::Output::File file)
 
 } // namespace
 
-TEST_GROUP(mu::tiny::test::JUnitOutput)
+TEST_GROUP(test::JUnitOutput)
 {
   mu::tiny::test::JUnitOutputPlugin* plugin;
   mu::tiny::test::Output* output;
@@ -432,7 +432,7 @@ TEST_GROUP(mu::tiny::test::JUnitOutput)
   }
 };
 
-TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneTestOnlyWriteToOneFile)
+TEST(test::JUnitOutput, withOneTestGroupAndOneTestOnlyWriteToOneFile)
 {
   test_case_runner->start().with_group("groupname").with_test("testname").end();
 
@@ -440,7 +440,7 @@ TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneTestOnlyWriteToOneFile)
   CHECK(file_system.file_exists("mutiny.xml"));
 }
 
-TEST(mu::tiny::test::JUnitOutput, withReservedCharactersInPackageNameUsesUnderscoresForFileName)
+TEST(test::JUnitOutput, withReservedCharactersInPackageNameUsesUnderscoresForFileName)
 {
   init("-pjunit=p/a\\c?k%a*g:e|n\"a<m>e.");
   test_case_runner->start().with_group("groupname").with_test("testname").end();
@@ -448,7 +448,7 @@ TEST(mu::tiny::test::JUnitOutput, withReservedCharactersInPackageNameUsesUndersc
   CHECK(file_system.file_exists("p_a_c_k_a_g_e_n_a_m_e..xml"));
 }
 
-TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneTestOutputsValidXMLFiles)
+TEST(test::JUnitOutput, withOneTestGroupAndOneTestOutputsValidXMLFiles)
 {
   test_case_runner->start().with_group("groupname").with_test("testname").end();
 
@@ -458,7 +458,7 @@ TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneTestOutputsValidXMLFiles
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneTestOutputsTestSuiteStartAndEndBlocks)
+TEST(test::JUnitOutput, withOneTestGroupAndOneTestOutputsTestSuiteStartAndEndBlocks)
 {
   test_case_runner->start().with_group("groupname").with_test("testname").end();
 
@@ -478,7 +478,7 @@ TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneTestOutputsTestSuiteStar
   STRCMP_EQUAL("</testsuites>\n", output_file->line_from_the_back(1));
 }
 
-TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneTestFileHasNoSuiteLevelPropertiesBlock)
+TEST(test::JUnitOutput, withOneTestGroupAndOneTestFileHasNoSuiteLevelPropertiesBlock)
 {
   test_case_runner->start().with_group("groupname").with_test("testname").end();
 
@@ -490,7 +490,7 @@ TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneTestFileHasNoSuiteLevelP
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneTestFileShouldContainsATestCaseBlock)
+TEST(test::JUnitOutput, withOneTestGroupAndOneTestFileShouldContainsATestCaseBlock)
 {
   test_case_runner->start().with_group("groupname").with_test("testname").end();
 
@@ -503,7 +503,7 @@ TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneTestFileShouldContainsAT
   STRCMP_EQUAL("</testcase>\n", output_file->line(5));
 }
 
-TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndTwoTestCasesCreateCorrectTestgroupBlockAndCorrectTestCaseBlock)
+TEST(test::JUnitOutput, withOneTestGroupAndTwoTestCasesCreateCorrectTestgroupBlockAndCorrectTestCaseBlock)
 {
   test_case_runner->start()
       .with_group("twoTestsGroup")
@@ -532,7 +532,7 @@ TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndTwoTestCasesCreateCorrectTe
   STRCMP_EQUAL("</testcase>\n", output_file->line(7));
 }
 
-TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndTimeHasElapsedAndTimestampChanged)
+TEST(test::JUnitOutput, withOneTestGroupAndTimeHasElapsedAndTimestampChanged)
 {
   test_case_runner->start()
       .at_time("2013-07-04T22:28:00")
@@ -551,7 +551,7 @@ TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndTimeHasElapsedAndTimestampC
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndMultipleTestCasesWithElapsedTime)
+TEST(test::JUnitOutput, withOneTestGroupAndMultipleTestCasesWithElapsedTime)
 {
   test_case_runner->start()
       .with_group("twoTestsGroup")
@@ -584,7 +584,7 @@ TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndMultipleTestCasesWithElapse
   STRCMP_EQUAL("</testcase>\n", output_file->line(7));
 }
 
-TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneFailingTest)
+TEST(test::JUnitOutput, withOneTestGroupAndOneFailingTest)
 {
   test_case_runner->start()
       .with_group("testGroupWithFailingTest")
@@ -615,7 +615,7 @@ TEST(mu::tiny::test::JUnitOutput, withOneTestGroupAndOneFailingTest)
   STRCMP_EQUAL("</testcase>\n", output_file->line(8));
 }
 
-TEST(mu::tiny::test::JUnitOutput, withTwoTestGroupAndOneFailingTest)
+TEST(test::JUnitOutput, withTwoTestGroupAndOneFailingTest)
 {
   test_case_runner->start()
       .with_group("testGroupWithFailingTest")
@@ -644,7 +644,7 @@ TEST(mu::tiny::test::JUnitOutput, withTwoTestGroupAndOneFailingTest)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, testFailureWithLessThanAndGreaterThanInsideIt)
+TEST(test::JUnitOutput, testFailureWithLessThanAndGreaterThanInsideIt)
 {
   test_case_runner->start()
       .with_group("testGroupWithFailingTest")
@@ -660,7 +660,7 @@ TEST(mu::tiny::test::JUnitOutput, testFailureWithLessThanAndGreaterThanInsideIt)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, testFailureWithQuotesInIt)
+TEST(test::JUnitOutput, testFailureWithQuotesInIt)
 {
   test_case_runner->start()
       .with_group("testGroupWithFailingTest")
@@ -676,7 +676,7 @@ TEST(mu::tiny::test::JUnitOutput, testFailureWithQuotesInIt)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, testFailureWithNewlineInIt)
+TEST(test::JUnitOutput, testFailureWithNewlineInIt)
 {
   test_case_runner->start()
       .with_group("testGroupWithFailingTest")
@@ -692,7 +692,7 @@ TEST(mu::tiny::test::JUnitOutput, testFailureWithNewlineInIt)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, testFailureWithDifferentFileAndLine)
+TEST(test::JUnitOutput, testFailureWithDifferentFileAndLine)
 {
   test_case_runner->start()
       .with_group("testGroupWithFailingTest")
@@ -708,7 +708,7 @@ TEST(mu::tiny::test::JUnitOutput, testFailureWithDifferentFileAndLine)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, testFailureWithAmpersandsAndLessThan)
+TEST(test::JUnitOutput, testFailureWithAmpersandsAndLessThan)
 {
   test_case_runner->start()
       .with_group("testGroupWithFailingTest")
@@ -724,7 +724,7 @@ TEST(mu::tiny::test::JUnitOutput, testFailureWithAmpersandsAndLessThan)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, testFailureWithAmpersands)
+TEST(test::JUnitOutput, testFailureWithAmpersands)
 {
   test_case_runner->start()
       .with_group("testGroupWithFailingTest")
@@ -740,7 +740,7 @@ TEST(mu::tiny::test::JUnitOutput, testFailureWithAmpersands)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, aCoupleOfTestFailures)
+TEST(test::JUnitOutput, aCoupleOfTestFailures)
 {
   test_case_runner->start()
       .with_group("testGroup")
@@ -765,7 +765,7 @@ TEST(mu::tiny::test::JUnitOutput, aCoupleOfTestFailures)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, testFailuresInSeparateGroups)
+TEST(test::JUnitOutput, testFailuresInSeparateGroups)
 {
   test_case_runner->start()
       .with_group("testGroup")
@@ -789,7 +789,7 @@ TEST(mu::tiny::test::JUnitOutput, testFailuresInSeparateGroups)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, twoTestGroupsWriteToOneFile)
+TEST(test::JUnitOutput, twoTestGroupsWriteToOneFile)
 {
   test_case_runner->start()
       .with_group("firstTestGroup")
@@ -802,7 +802,7 @@ TEST(mu::tiny::test::JUnitOutput, twoTestGroupsWriteToOneFile)
   CHECK(file_system.file("mutiny.xml") != nullptr);
 }
 
-TEST(mu::tiny::test::JUnitOutput, testsuitesSummaryAggregatesAcrossGroups)
+TEST(test::JUnitOutput, testsuitesSummaryAggregatesAcrossGroups)
 {
   test_case_runner->start()
       .with_group("groupA")
@@ -823,7 +823,7 @@ TEST(mu::tiny::test::JUnitOutput, testsuitesSummaryAggregatesAcrossGroups)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, interleavedGroupsAreMergedIntoOneTestSuiteBlock)
+TEST(test::JUnitOutput, interleavedGroupsAreMergedIntoOneTestSuiteBlock)
 {
   // With shuffled (-s) execution, tests from the same group are not
   // necessarily contiguous. groupA is visited, then groupB, then groupA
@@ -867,14 +867,14 @@ TEST(mu::tiny::test::JUnitOutput, interleavedGroupsAreMergedIntoOneTestSuiteBloc
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, packageNameWithReservedCharsEncodedInFileName)
+TEST(test::JUnitOutput, packageNameWithReservedCharsEncodedInFileName)
 {
   init("-pjunit=group/weird/name");
   test_case_runner->start().with_group("groupname").with_test("testname").end();
   CHECK(file_system.file_exists("group_weird_name.xml"));
 }
 
-TEST(mu::tiny::test::JUnitOutput, TestCaseBlockWithAPackageName)
+TEST(test::JUnitOutput, TestCaseBlockWithAPackageName)
 {
   init("-pjunit=packagename");
   test_case_runner->start().with_group("groupname").with_test("testname").end();
@@ -888,7 +888,7 @@ TEST(mu::tiny::test::JUnitOutput, TestCaseBlockWithAPackageName)
   STRCMP_EQUAL("</testcase>\n", output_file->line(5));
 }
 
-TEST(mu::tiny::test::JUnitOutput, defaultPackageName_usedWhenNoPjunitSuffix)
+TEST(test::JUnitOutput, defaultPackageName_usedWhenNoPjunitSuffix)
 {
   init("-pjunit", "mypackage");
   test_case_runner->start().with_group("groupname").with_test("testname").end();
@@ -901,7 +901,7 @@ TEST(mu::tiny::test::JUnitOutput, defaultPackageName_usedWhenNoPjunitSuffix)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, defaultPackageName_overriddenByExplicitSuffix)
+TEST(test::JUnitOutput, defaultPackageName_overriddenByExplicitSuffix)
 {
   init("-pjunit=explicit", "mydefault");
   test_case_runner->start().with_group("groupname").with_test("testname").end();
@@ -914,7 +914,7 @@ TEST(mu::tiny::test::JUnitOutput, defaultPackageName_overriddenByExplicitSuffix)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, emptyDefaultPackageName_producesNoPrefix)
+TEST(test::JUnitOutput, emptyDefaultPackageName_producesNoPrefix)
 {
   init("-pjunit");
   test_case_runner->start().with_group("groupname").with_test("testname").end();
@@ -927,7 +927,7 @@ TEST(mu::tiny::test::JUnitOutput, emptyDefaultPackageName_producesNoPrefix)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, TestCaseBlockForSkippedTest)
+TEST(test::JUnitOutput, TestCaseBlockForSkippedTest)
 {
   init("-pjunit=packagename");
   test_case_runner->start()
@@ -945,7 +945,7 @@ TEST(mu::tiny::test::JUnitOutput, TestCaseBlockForSkippedTest)
   STRCMP_EQUAL("</testcase>\n", output_file->line(6));
 }
 
-TEST(mu::tiny::test::JUnitOutput, TestCaseWithTestLocation)
+TEST(test::JUnitOutput, TestCaseWithTestLocation)
 {
   init("-pjunit=packagename");
   test_case_runner->start()
@@ -963,7 +963,7 @@ TEST(mu::tiny::test::JUnitOutput, TestCaseWithTestLocation)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, MultipleTestCaseWithTestLocations)
+TEST(test::JUnitOutput, MultipleTestCaseWithTestLocations)
 {
   test_case_runner->start()
       .with_group("twoTestsGroup")
@@ -990,7 +990,7 @@ TEST(mu::tiny::test::JUnitOutput, MultipleTestCaseWithTestLocations)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, TestCaseBlockWithAssertions)
+TEST(test::JUnitOutput, TestCaseBlockWithAssertions)
 {
   init("-pjunit=packagename");
   test_case_runner->start()
@@ -1007,7 +1007,7 @@ TEST(mu::tiny::test::JUnitOutput, TestCaseBlockWithAssertions)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, MultipleTestCaseBlocksWithAssertions)
+TEST(test::JUnitOutput, MultipleTestCaseBlocksWithAssertions)
 {
   test_case_runner->start()
       .with_group("twoTestsGroup")
@@ -1030,7 +1030,7 @@ TEST(mu::tiny::test::JUnitOutput, MultipleTestCaseBlocksWithAssertions)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, MultipleTestCasesInDifferentGroupsWithAssertions)
+TEST(test::JUnitOutput, MultipleTestCasesInDifferentGroupsWithAssertions)
 {
   test_case_runner->start()
       .with_group("groupOne")
@@ -1055,7 +1055,7 @@ TEST(mu::tiny::test::JUnitOutput, MultipleTestCasesInDifferentGroupsWithAssertio
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, testWithNoOutputEmitsNoTestCaseSystemOut)
+TEST(test::JUnitOutput, testWithNoOutputEmitsNoTestCaseSystemOut)
 {
   test_case_runner->start().with_group("groupname").with_test("testname").end();
 
@@ -1063,7 +1063,7 @@ TEST(mu::tiny::test::JUnitOutput, testWithNoOutputEmitsNoTestCaseSystemOut)
   STRCMP_EQUAL("</testcase>\n", output_file->line(5));
 }
 
-TEST(mu::tiny::test::JUnitOutput, unexpectedExceptionCountsAsErrorNotFailure)
+TEST(test::JUnitOutput, unexpectedExceptionCountsAsErrorNotFailure)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   test_case_runner->start()
@@ -1084,7 +1084,7 @@ TEST(mu::tiny::test::JUnitOutput, unexpectedExceptionCountsAsErrorNotFailure)
 #endif
 }
 
-TEST(mu::tiny::test::JUnitOutput, unexpectedExceptionEmitsErrorElement)
+TEST(test::JUnitOutput, unexpectedExceptionEmitsErrorElement)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   test_case_runner->start()
@@ -1108,7 +1108,7 @@ TEST(mu::tiny::test::JUnitOutput, unexpectedExceptionEmitsErrorElement)
 #endif
 }
 
-TEST(mu::tiny::test::JUnitOutput, errorCountResetBetweenGroups)
+TEST(test::JUnitOutput, errorCountResetBetweenGroups)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   test_case_runner->start()
@@ -1131,7 +1131,7 @@ TEST(mu::tiny::test::JUnitOutput, errorCountResetBetweenGroups)
 #endif
 }
 
-TEST(mu::tiny::test::JUnitOutput, mixedErrorAndFailureCountedSeparately)
+TEST(test::JUnitOutput, mixedErrorAndFailureCountedSeparately)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   test_case_runner->start()
@@ -1154,7 +1154,7 @@ TEST(mu::tiny::test::JUnitOutput, mixedErrorAndFailureCountedSeparately)
 #endif
 }
 
-TEST(mu::tiny::test::JUnitOutput, testWithOnePropertyEmitsPropertiesBlock)
+TEST(test::JUnitOutput, testWithOnePropertyEmitsPropertiesBlock)
 {
   test_case_runner->start()
       .with_group("propGroup")
@@ -1176,7 +1176,7 @@ TEST(mu::tiny::test::JUnitOutput, testWithOnePropertyEmitsPropertiesBlock)
   STRCMP_EQUAL("</testcase>\n", output_file->line(8));
 }
 
-TEST(mu::tiny::test::JUnitOutput, testWithMultiplePropertiesEmitsAllInOrder)
+TEST(test::JUnitOutput, testWithMultiplePropertiesEmitsAllInOrder)
 {
   test_case_runner->start()
       .with_group("propGroup")
@@ -1196,7 +1196,7 @@ TEST(mu::tiny::test::JUnitOutput, testWithMultiplePropertiesEmitsAllInOrder)
   STRCMP_EQUAL("</properties>\n", output_file->line(8));
 }
 
-TEST(mu::tiny::test::JUnitOutput, testWithNoPropertiesEmitsNoPropertiesBlock)
+TEST(test::JUnitOutput, testWithNoPropertiesEmitsNoPropertiesBlock)
 {
   test_case_runner->start()
       .with_group("noPropGroup")
@@ -1212,7 +1212,7 @@ TEST(mu::tiny::test::JUnitOutput, testWithNoPropertiesEmitsNoPropertiesBlock)
   STRCMP_EQUAL("</testcase>\n", output_file->line(5));
 }
 
-TEST(mu::tiny::test::JUnitOutput, testPropertyNameAndValueAreXmlEncoded)
+TEST(test::JUnitOutput, testPropertyNameAndValueAreXmlEncoded)
 {
   test_case_runner->start()
       .with_group("encodeGroup")
@@ -1227,7 +1227,7 @@ TEST(mu::tiny::test::JUnitOutput, testPropertyNameAndValueAreXmlEncoded)
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, propertiesAccumulateCorrectlyAcrossGroups)
+TEST(test::JUnitOutput, propertiesAccumulateCorrectlyAcrossGroups)
 {
   test_case_runner->start()
       .with_group("groupA")
@@ -1248,7 +1248,7 @@ TEST(mu::tiny::test::JUnitOutput, propertiesAccumulateCorrectlyAcrossGroups)
   STRCMP_EQUAL("</testcase>\n", output_file->line(12));
 }
 
-TEST(mu::tiny::test::JUnitOutput, TestCaseBlockForSkippedTestWithMessage)
+TEST(test::JUnitOutput, TestCaseBlockForSkippedTestWithMessage)
 {
   init("-pjunit=packagename");
   test_case_runner->start()
@@ -1267,7 +1267,7 @@ TEST(mu::tiny::test::JUnitOutput, TestCaseBlockForSkippedTestWithMessage)
   STRCMP_EQUAL("</testcase>\n", output_file->line(6));
 }
 
-TEST(mu::tiny::test::JUnitOutput, TestCaseBlockForSkippedTestEscapesXmlInMessage)
+TEST(test::JUnitOutput, TestCaseBlockForSkippedTestEscapesXmlInMessage)
 {
   test_case_runner->start()
       .with_group("groupname")
@@ -1282,14 +1282,14 @@ TEST(mu::tiny::test::JUnitOutput, TestCaseBlockForSkippedTestEscapesXmlInMessage
   );
 }
 
-TEST(mu::tiny::test::JUnitOutput, parseArguments_pjunitWithoutName_succeeds)
+TEST(test::JUnitOutput, parseArguments_pjunitWithoutName_succeeds)
 {
   mu::tiny::test::JUnitOutputPlugin p;
   const char* argv[] = { "-pjunit" };
   CHECK(p.parse_arguments(1, argv));
 }
 
-TEST(mu::tiny::test::JUnitOutput, parseArguments_pjunitWithInvalidSuffix_returnsFalse)
+TEST(test::JUnitOutput, parseArguments_pjunitWithInvalidSuffix_returnsFalse)
 {
   mu::tiny::test::JUnitOutputPlugin p;
   const char* argv[] = { "-pjunitX" };

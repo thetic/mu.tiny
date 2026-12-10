@@ -38,7 +38,7 @@ public:
 };
 } // namespace
 
-TEST_GROUP(mu::tiny::test::SetPointerPlugin)
+TEST_GROUP(test::SetPointerPlugin)
 {
   mu::tiny::test::SetPointerPlugin* plugin;
   mu::tiny::test::Registry* my_registry;
@@ -90,7 +90,7 @@ public:
   }
 };
 
-TEST(mu::tiny::test::SetPointerPlugin, installTwoFunctionPointer)
+TEST(test::SetPointerPlugin, installTwoFunctionPointer)
 {
   auto* tst = new FunctionPointerShell();
 
@@ -137,7 +137,7 @@ public:
   }
 };
 
-TEST(mu::tiny::test::SetPointerPlugin, installTooMuchFunctionPointer)
+TEST(test::SetPointerPlugin, installTooMuchFunctionPointer)
 {
   auto* tst = new MaxFunctionPointerShell(
       mu::tiny::test::SetPointerPlugin::max_set + 1
@@ -150,14 +150,14 @@ TEST(mu::tiny::test::SetPointerPlugin, installTooMuchFunctionPointer)
   delete tst;
 }
 
-XFAIL_TEST(mu::tiny::test::SetPointerPlugin, tooManyPtrSets)
+XFAIL_TEST(test::SetPointerPlugin, tooManyPtrSets)
 {
   for (size_t i{ 0 }; i <= mu::tiny::test::SetPointerPlugin::max_set; ++i) {
     MUTINY_PTR_SET(fp1, stub_func1);
   }
 }
 
-TEST(mu::tiny::test::SetPointerPlugin, doublePointer)
+TEST(test::SetPointerPlugin, doublePointer)
 {
   auto* doubletst = new SetDoublePointerShell();
   my_registry->add_test(doubletst);

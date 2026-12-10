@@ -4,7 +4,7 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::StringEqualNoCaseFailure)
+TEST_GROUP(test::StringEqualNoCaseFailure)
 {
   mu::tiny::test::Shell* test;
 
@@ -12,7 +12,7 @@ TEST_GROUP(mu::tiny::test::StringEqualNoCaseFailure)
   void teardown() override { delete test; }
 };
 
-TEST(mu::tiny::test::StringEqualNoCaseFailure, StringsEqualNoCaseFailureWithText)
+TEST(test::StringEqualNoCaseFailure, StringsEqualNoCaseFailureWithText)
 {
   mu::tiny::test::StringEqualNoCaseFailure f(
       test, fail_file_name, fail_line_number, "ABC", "abd", "text"
@@ -27,7 +27,7 @@ TEST(mu::tiny::test::StringEqualNoCaseFailure, StringsEqualNoCaseFailureWithText
   );
 }
 
-TEST(mu::tiny::test::StringEqualNoCaseFailure, StringsEqualNoCaseFailure)
+TEST(test::StringEqualNoCaseFailure, StringsEqualNoCaseFailure)
 {
   mu::tiny::test::StringEqualNoCaseFailure f(
       test, fail_file_name, fail_line_number, "ABC", "abd", ""
@@ -41,7 +41,7 @@ TEST(mu::tiny::test::StringEqualNoCaseFailure, StringsEqualNoCaseFailure)
   );
 }
 
-TEST(mu::tiny::test::StringEqualNoCaseFailure, StringsEqualNoCaseFailureWithActualAsNull)
+TEST(test::StringEqualNoCaseFailure, StringsEqualNoCaseFailureWithActualAsNull)
 {
   mu::tiny::test::StringEqualNoCaseFailure f(
       test, fail_file_name, fail_line_number, "ABC", nullptr, ""
@@ -53,7 +53,7 @@ TEST(mu::tiny::test::StringEqualNoCaseFailure, StringsEqualNoCaseFailureWithActu
   );
 }
 
-TEST(mu::tiny::test::StringEqualNoCaseFailure, StringsEqualNoCaseFailureWithExpectedAsNull)
+TEST(test::StringEqualNoCaseFailure, StringsEqualNoCaseFailureWithExpectedAsNull)
 {
   mu::tiny::test::StringEqualNoCaseFailure f(
       test, fail_file_name, fail_line_number, nullptr, "abd", ""
@@ -65,7 +65,7 @@ TEST(mu::tiny::test::StringEqualNoCaseFailure, StringsEqualNoCaseFailureWithExpe
   );
 }
 
-TEST(mu::tiny::test::StringEqualNoCaseFailure, StringsEqualNoCaseFailure2)
+TEST(test::StringEqualNoCaseFailure, StringsEqualNoCaseFailure2)
 {
   mu::tiny::test::StringEqualNoCaseFailure f(
       test, fail_file_name, fail_line_number, "ac", "AB", ""

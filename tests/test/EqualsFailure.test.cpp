@@ -4,7 +4,7 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::EqualsFailure)
+TEST_GROUP(test::EqualsFailure)
 {
   mu::tiny::test::Shell* test;
 
@@ -12,7 +12,7 @@ TEST_GROUP(mu::tiny::test::EqualsFailure)
   void teardown() override { delete test; }
 };
 
-TEST(mu::tiny::test::EqualsFailure, EqualsFailureWithText)
+TEST(test::EqualsFailure, EqualsFailureWithText)
 {
   mu::tiny::test::EqualsFailure f(
       test, fail_file_name, fail_line_number, "expected", "actual", "text"
@@ -24,7 +24,7 @@ TEST(mu::tiny::test::EqualsFailure, EqualsFailureWithText)
   );
 }
 
-TEST(mu::tiny::test::EqualsFailure, EqualsFailure)
+TEST(test::EqualsFailure, EqualsFailure)
 {
   mu::tiny::test::EqualsFailure f(
       test, fail_file_name, fail_line_number, "expected", "actual", ""
@@ -32,7 +32,7 @@ TEST(mu::tiny::test::EqualsFailure, EqualsFailure)
   FAILURE_EQUAL("expected <expected>\n\tbut was  <actual>", f);
 }
 
-TEST(mu::tiny::test::EqualsFailure, EqualsFailureWithNullAsActual)
+TEST(test::EqualsFailure, EqualsFailureWithNullAsActual)
 {
   mu::tiny::test::EqualsFailure f(
       test, fail_file_name, fail_line_number, "expected", nullptr, ""
@@ -40,7 +40,7 @@ TEST(mu::tiny::test::EqualsFailure, EqualsFailureWithNullAsActual)
   FAILURE_EQUAL("expected <expected>\n\tbut was  <(null)>", f);
 }
 
-TEST(mu::tiny::test::EqualsFailure, EqualsFailureWithNullAsExpected)
+TEST(test::EqualsFailure, EqualsFailureWithNullAsExpected)
 {
   mu::tiny::test::EqualsFailure f(
       test, fail_file_name, fail_line_number, nullptr, "actual", ""

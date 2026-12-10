@@ -21,10 +21,10 @@ struct CountingAssignable
 
 } // namespace
 
-TEST_GROUP(mu::tiny::mock::TypedMockCopier)
+TEST_GROUP(mock::TypedMockCopier)
 {};
 
-TEST(mu::tiny::mock::TypedMockCopier, CopyAssignsTheSourceToTheDestination)
+TEST(mock::TypedMockCopier, CopyAssignsTheSourceToTheDestination)
 {
   mu::tiny::mock::TypedMockCopier<CountingAssignable> copier;
   CountingAssignable source = { 11, 0 };
@@ -35,7 +35,7 @@ TEST(mu::tiny::mock::TypedMockCopier, CopyAssignsTheSourceToTheDestination)
   CHECK_EQUAL(11, destination.value);
 }
 
-TEST(mu::tiny::mock::TypedMockCopier, CopyUsesTheAssignmentOperatorOnce)
+TEST(mock::TypedMockCopier, CopyUsesTheAssignmentOperatorOnce)
 {
   mu::tiny::mock::TypedMockCopier<CountingAssignable> copier;
   CountingAssignable source = { 1, 0 };
@@ -47,7 +47,7 @@ TEST(mu::tiny::mock::TypedMockCopier, CopyUsesTheAssignmentOperatorOnce)
   CHECK_EQUAL(0, source.assignments);
 }
 
-TEST(mu::tiny::mock::TypedMockCopier, WorksWithBuiltInTypes)
+TEST(mock::TypedMockCopier, WorksWithBuiltInTypes)
 {
   mu::tiny::mock::TypedMockCopier<int> copier;
   const int source = 8;
@@ -58,7 +58,7 @@ TEST(mu::tiny::mock::TypedMockCopier, WorksWithBuiltInTypes)
   CHECK_EQUAL(8, destination);
 }
 
-TEST(mu::tiny::mock::TypedMockCopier, WorksThroughTheBaseInterface)
+TEST(mock::TypedMockCopier, WorksThroughTheBaseInterface)
 {
   mu::tiny::mock::TypedMockCopier<int> copier;
   mu::tiny::mock::NamedValueCopier& base = copier;

@@ -16,12 +16,12 @@ class FailingExpectFailTestShell : public mu::tiny::test::ExpectFailShell
 
 } // namespace
 
-TEST_GROUP(mu::tiny::test::ExpectFailShell)
+TEST_GROUP(test::ExpectFailShell)
 {
   mu::tiny::test::TestingFixture fixture;
 };
 
-TEST(mu::tiny::test::ExpectFailShell, innerTestFails_outerCountsRunNotFailure)
+TEST(test::ExpectFailShell, innerTestFails_outerCountsRunNotFailure)
 {
   FailingExpectFailTestShell shell;
   fixture.add_test(&shell);
@@ -31,7 +31,7 @@ TEST(mu::tiny::test::ExpectFailShell, innerTestFails_outerCountsRunNotFailure)
   CHECK_EQUAL(0U, fixture.get_failure_count());
 }
 
-TEST(mu::tiny::test::ExpectFailShell, innerTestPasses_outerCountsRunAndFailure)
+TEST(test::ExpectFailShell, innerTestPasses_outerCountsRunAndFailure)
 {
   mu::tiny::test::ExpectFailShell shell;
   fixture.add_test(&shell);
@@ -41,13 +41,13 @@ TEST(mu::tiny::test::ExpectFailShell, innerTestPasses_outerCountsRunAndFailure)
   CHECK_EQUAL(1U, fixture.get_failure_count());
 }
 
-TEST(mu::tiny::test::ExpectFailShell, willRun_alwaysReturnsTrue)
+TEST(test::ExpectFailShell, willRun_alwaysReturnsTrue)
 {
   mu::tiny::test::ExpectFailShell shell;
   CHECK(shell.will_run());
 }
 
-TEST(mu::tiny::test::ExpectFailShell, getFormattedName_showsXFAIL_TEST)
+TEST(test::ExpectFailShell, getFormattedName_showsXFAIL_TEST)
 {
   mu::tiny::test::ExpectFailShell shell;
   shell.set_group_name("TestGroup");
@@ -57,7 +57,7 @@ TEST(mu::tiny::test::ExpectFailShell, getFormattedName_showsXFAIL_TEST)
   );
 }
 
-TEST(mu::tiny::test::ExpectFailShell, verbose_printsXFAIL_TEST)
+TEST(test::ExpectFailShell, verbose_printsXFAIL_TEST)
 {
   FailingExpectFailTestShell shell;
   fixture.add_test(&shell);
@@ -66,7 +66,7 @@ TEST(mu::tiny::test::ExpectFailShell, verbose_printsXFAIL_TEST)
   fixture.assert_print_contains("XFAIL_TEST");
 }
 
-TEST(mu::tiny::test::ExpectFailShell, fourArgConstructor_setsGroupTestFileAndLine)
+TEST(test::ExpectFailShell, fourArgConstructor_setsGroupTestFileAndLine)
 {
   mu::tiny::test::ExpectFailShell shell("MyGroup", "MyTest", "myfile.cpp", 42);
   STRCMP_EQUAL("MyGroup", shell.get_group());

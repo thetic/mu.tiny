@@ -74,7 +74,7 @@ public:
 #define CHECK_TEST_FAILS_PROPER_WITH_TEXT(text)                                \
   fixture.check_test_fails_with_proper_test_location(text, __FILE__, __LINE__)
 
-TEST_GROUP(mu::tiny::test::Shell)
+TEST_GROUP(test::Shell)
 {
   mu::tiny::test::TestingFixture fixture;
 };
@@ -176,7 +176,7 @@ void thrown_standard_exception_method()
 
 } // namespace
 
-TEST(mu::tiny::test::Shell, compareDoubles)
+TEST(test::Shell, compareDoubles)
 {
   CHECK(mu::tiny::test::approx_equal(1.0, 1.001, 0.01));
   CHECK(!mu::tiny::test::approx_equal(1.0, 1.1, 0.05));
@@ -184,14 +184,14 @@ TEST(mu::tiny::test::Shell, compareDoubles)
   CHECK(mu::tiny::test::approx_equal(a, a, 0.000000001));
 }
 
-TEST(mu::tiny::test::Shell, compareDoublesNaN)
+TEST(test::Shell, compareDoublesNaN)
 {
   CHECK(!mu::tiny::test::approx_equal(static_cast<double>(NAN), 1.001, 0.01));
   CHECK(!mu::tiny::test::approx_equal(1.0, static_cast<double>(NAN), 0.01));
   CHECK(!mu::tiny::test::approx_equal(1.0, 1.001, static_cast<double>(NAN)));
 }
 
-TEST(mu::tiny::test::Shell, compareDoublesInf)
+TEST(test::Shell, compareDoublesInf)
 {
   CHECK(
       !mu::tiny::test::approx_equal(static_cast<double>(INFINITY), 1.0, 0.01)
@@ -214,20 +214,20 @@ TEST(mu::tiny::test::Shell, compareDoublesInf)
   );
 }
 
-TEST(mu::tiny::test::Shell, compareFloats)
+TEST(test::Shell, compareFloats)
 {
   CHECK(mu::tiny::test::approx_equal(1.0F, 1.001F, 0.01F));
   CHECK(!mu::tiny::test::approx_equal(1.0F, 1.1F, 0.05F));
 }
 
-TEST(mu::tiny::test::Shell, compareFloatsNaN)
+TEST(test::Shell, compareFloatsNaN)
 {
   CHECK(!mu::tiny::test::approx_equal(NAN, 1.0F, 0.01F));
   CHECK(!mu::tiny::test::approx_equal(1.0F, NAN, 0.01F));
   CHECK(!mu::tiny::test::approx_equal(1.0F, 1.001F, NAN));
 }
 
-TEST(mu::tiny::test::Shell, compareIntegers)
+TEST(test::Shell, compareIntegers)
 {
   CHECK(mu::tiny::test::approx_equal(1000, 1001, 10));
   CHECK(!mu::tiny::test::approx_equal(1000, 1020, 10));
@@ -239,21 +239,21 @@ TEST(mu::tiny::test::Shell, compareIntegers)
   CHECK(!mu::tiny::test::approx_equal(5U, 3U, 1U));
 }
 
-TEST(mu::tiny::test::Shell, FailWillIncreaseTheAmountOfChecks)
+TEST(test::Shell, FailWillIncreaseTheAmountOfChecks)
 {
   fixture.set_test_function(fail_method);
   fixture.run_all_tests();
   CHECK_EQUAL(1U, fixture.get_check_count());
 }
 
-TEST(mu::tiny::test::Shell, PassedCheckEqualWillIncreaseTheAmountOfChecks)
+TEST(test::Shell, PassedCheckEqualWillIncreaseTheAmountOfChecks)
 {
   fixture.set_test_function(passing_check_equal_test_method);
   fixture.run_all_tests();
   CHECK_EQUAL(1U, fixture.get_check_count());
 }
 
-TEST(mu::tiny::test::Shell, SetTestFunctionExecFunctionOverloadRunsTheFunction)
+TEST(test::Shell, SetTestFunctionExecFunctionOverloadRunsTheFunction)
 {
   PassingExecFunction exec_func;
   fixture.set_test_function(&exec_func);
@@ -261,12 +261,12 @@ TEST(mu::tiny::test::Shell, SetTestFunctionExecFunctionOverloadRunsTheFunction)
   CHECK(exec_func.has_run);
 }
 
-SKIPPED_TEST(mu::tiny::test::Shell, SkipTestAccessingFixture)
+SKIPPED_TEST(test::Shell, SkipTestAccessingFixture)
 {
   CHECK(fixture.get_check_count() == 0);
 }
 
-TEST(mu::tiny::test::Shell, MacrosUsedInSetup)
+TEST(test::Shell, MacrosUsedInSetup)
 {
   fixture.set_setup(fail_method);
   fixture.set_test_function(simple_passing_method);
@@ -274,7 +274,7 @@ TEST(mu::tiny::test::Shell, MacrosUsedInSetup)
   CHECK_EQUAL(1U, fixture.get_failure_count());
 }
 
-TEST(mu::tiny::test::Shell, MacrosUsedInTearDown)
+TEST(test::Shell, MacrosUsedInTearDown)
 {
   fixture.set_teardown(fail_method);
   fixture.set_test_function(simple_passing_method);
@@ -282,14 +282,14 @@ TEST(mu::tiny::test::Shell, MacrosUsedInTearDown)
   CHECK_EQUAL(1U, fixture.get_failure_count());
 }
 
-TEST(mu::tiny::test::Shell, ExitLeavesQuietly)
+TEST(test::Shell, ExitLeavesQuietly)
 {
   fixture.set_test_function(exit_test_method);
   fixture.run_all_tests();
   CHECK_EQUAL(0U, fixture.get_failure_count());
 }
 
-TEST(mu::tiny::test::Shell, FailWillNotCrashIfNotEnabled)
+TEST(test::Shell, FailWillNotCrashIfNotEnabled)
 {
   mutiny_has_crashed = false;
   mu::tiny::test::Shell::set_crash_method(crash_method);
@@ -303,7 +303,7 @@ TEST(mu::tiny::test::Shell, FailWillNotCrashIfNotEnabled)
   mu::tiny::test::Shell::reset_crash_method();
 }
 
-TEST(mu::tiny::test::Shell, FailWillCrashIfEnabled)
+TEST(test::Shell, FailWillCrashIfEnabled)
 {
   mutiny_has_crashed = false;
   mu::tiny::test::Shell::set_crash_on_fail();
@@ -318,7 +318,7 @@ TEST(mu::tiny::test::Shell, FailWillCrashIfEnabled)
   mu::tiny::test::Shell::reset_crash_method();
 }
 
-TEST(mu::tiny::test::Shell, TeardownCalledAfterTestFailure)
+TEST(test::Shell, TeardownCalledAfterTestFailure)
 {
   teardown_called = 0;
   fixture.set_teardown(teardown_method);
@@ -328,7 +328,7 @@ TEST(mu::tiny::test::Shell, TeardownCalledAfterTestFailure)
   CHECK_EQUAL(1, teardown_called);
 }
 
-TEST(mu::tiny::test::Shell, TestStopsAfterTestFailure)
+TEST(test::Shell, TestStopsAfterTestFailure)
 {
   stop_after_failure = 0;
   fixture.set_test_function(stop_after_failure_method);
@@ -338,7 +338,7 @@ TEST(mu::tiny::test::Shell, TestStopsAfterTestFailure)
   CHECK_EQUAL(0, stop_after_failure);
 }
 
-TEST(mu::tiny::test::Shell, TestStopsAfterSetupFailure)
+TEST(test::Shell, TestStopsAfterSetupFailure)
 {
   stop_after_failure = 0;
   fixture.set_setup(stop_after_failure_method);
@@ -349,7 +349,7 @@ TEST(mu::tiny::test::Shell, TestStopsAfterSetupFailure)
   CHECK_EQUAL(0, stop_after_failure);
 }
 
-TEST(mu::tiny::test::Shell, SkipTestStopsExecutionWithNoFailure)
+TEST(test::Shell, SkipTestStopsExecutionWithNoFailure)
 {
   code_after_skip = 0;
   fixture.set_test_function(skip_test_method);
@@ -358,7 +358,7 @@ TEST(mu::tiny::test::Shell, SkipTestStopsExecutionWithNoFailure)
   CHECK_EQUAL(0, code_after_skip);
 }
 
-TEST(mu::tiny::test::Shell, SkipTestIfTrueStopsExecutionWithNoFailure)
+TEST(test::Shell, SkipTestIfTrueStopsExecutionWithNoFailure)
 {
   code_after_skip_if_true = 0;
   fixture.set_test_function(skip_test_if_true_method);
@@ -367,7 +367,7 @@ TEST(mu::tiny::test::Shell, SkipTestIfTrueStopsExecutionWithNoFailure)
   CHECK_EQUAL(0, code_after_skip_if_true);
 }
 
-TEST(mu::tiny::test::Shell, SkipTestIfFalseContinuesExecution)
+TEST(test::Shell, SkipTestIfFalseContinuesExecution)
 {
   code_after_skip_if_false = 0;
   fixture.set_test_function(skip_test_if_false_method);
@@ -376,7 +376,7 @@ TEST(mu::tiny::test::Shell, SkipTestIfFalseContinuesExecution)
   CHECK_EQUAL(1, code_after_skip_if_false);
 }
 
-TEST(mu::tiny::test::Shell, TestStopsAfterUnknownExceptionIsThrown)
+TEST(test::Shell, TestStopsAfterUnknownExceptionIsThrown)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   bool initial_rethrow_exceptions =
@@ -397,7 +397,7 @@ TEST(mu::tiny::test::Shell, TestStopsAfterUnknownExceptionIsThrown)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, NoExceptionIsRethrownIfEnabledButNotThrown)
+TEST(test::Shell, NoExceptionIsRethrownIfEnabledButNotThrown)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   bool initial_rethrow_exceptions =
@@ -421,7 +421,7 @@ TEST(mu::tiny::test::Shell, NoExceptionIsRethrownIfEnabledButNotThrown)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, UnknownExceptionIsRethrownIfEnabled)
+TEST(test::Shell, UnknownExceptionIsRethrownIfEnabled)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   bool initial_rethrow_exceptions =
@@ -449,7 +449,7 @@ TEST(mu::tiny::test::Shell, UnknownExceptionIsRethrownIfEnabled)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, TestStopsAfterStandardExceptionIsThrown)
+TEST(test::Shell, TestStopsAfterStandardExceptionIsThrown)
 {
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
   bool initial_rethrow_exceptions =
@@ -476,7 +476,7 @@ TEST(mu::tiny::test::Shell, TestStopsAfterStandardExceptionIsThrown)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, StandardExceptionIsRethrownIfEnabled)
+TEST(test::Shell, StandardExceptionIsRethrownIfEnabled)
 {
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
   bool initial_rethrow_exceptions =
@@ -504,7 +504,7 @@ TEST(mu::tiny::test::Shell, StandardExceptionIsRethrownIfEnabled)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, TeardownStopsAfterUnknownExceptionIsThrown)
+TEST(test::Shell, TeardownStopsAfterUnknownExceptionIsThrown)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   bool initial_rethrow_exceptions =
@@ -525,7 +525,7 @@ TEST(mu::tiny::test::Shell, TeardownStopsAfterUnknownExceptionIsThrown)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, TeardownUnknownExceptionIsRethrownIfEnabled)
+TEST(test::Shell, TeardownUnknownExceptionIsRethrownIfEnabled)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   bool initial_rethrow_exceptions =
@@ -553,7 +553,7 @@ TEST(mu::tiny::test::Shell, TeardownUnknownExceptionIsRethrownIfEnabled)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, TeardownStopsAfterStandardExceptionIsThrown)
+TEST(test::Shell, TeardownStopsAfterStandardExceptionIsThrown)
 {
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
   bool initial_rethrow_exceptions =
@@ -580,7 +580,7 @@ TEST(mu::tiny::test::Shell, TeardownStopsAfterStandardExceptionIsThrown)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, TeardownStandardExceptionIsRethrownIfEnabled)
+TEST(test::Shell, TeardownStandardExceptionIsRethrownIfEnabled)
 {
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
   bool initial_rethrow_exceptions =
@@ -608,7 +608,7 @@ TEST(mu::tiny::test::Shell, TeardownStandardExceptionIsRethrownIfEnabled)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, veryVebose)
+TEST(test::Shell, veryVebose)
 {
   mu::tiny::test::Shell shell("Group", "name", __FILE__, __LINE__);
   mu::tiny::test::StringBufferOutput normal_output;
@@ -627,7 +627,7 @@ TEST(mu::tiny::test::Shell, veryVebose)
 class DefaultTestShell : public mu::tiny::test::Shell
 {};
 
-TEST(mu::tiny::test::Shell, this_test_covers_the_TestShell_createTest_and_Utest_testBody_methods)
+TEST(test::Shell, this_test_covers_the_TestShell_createTest_and_Utest_testBody_methods)
 {
   DefaultTestShell shell;
   fixture.add_test(&shell);
@@ -635,7 +635,7 @@ TEST(mu::tiny::test::Shell, this_test_covers_the_TestShell_createTest_and_Utest_
   CHECK_EQUAL(2U, fixture.get_test_count());
 }
 
-TEST(mu::tiny::test::Shell, getSkipCountReturnsNumberOfSkippedTests)
+TEST(test::Shell, getSkipCountReturnsNumberOfSkippedTests)
 {
   mu::tiny::test::SkippedShell skipped;
   fixture.add_test(&skipped);
@@ -643,7 +643,7 @@ TEST(mu::tiny::test::Shell, getSkipCountReturnsNumberOfSkippedTests)
   CHECK_EQUAL(1U, fixture.get_skip_count());
 }
 
-TEST(mu::tiny::test::Shell, checkTestFailsWithProperTestLocationFailsWhenFailureCountIsNotOne)
+TEST(test::Shell, checkTestFailsWithProperTestLocationFailsWhenFailureCountIsNotOne)
 {
   mu::tiny::test::TestingFixture inner;
   inner.set_test_function([]() {
@@ -655,7 +655,7 @@ TEST(mu::tiny::test::Shell, checkTestFailsWithProperTestLocationFailsWhenFailure
   CHECK(inner.has_test_failed());
 }
 
-TEST(mu::tiny::test::Shell, checkTestFailsWithProperTestLocationFailsWhenLineWasExecutedAfterCheck)
+TEST(test::Shell, checkTestFailsWithProperTestLocationFailsWhenLineWasExecutedAfterCheck)
 {
   mu::tiny::test::TestingFixture inner;
   inner.set_test_function([]() {
@@ -688,7 +688,7 @@ void destructor_called_for_local_objects()
 }
 } // namespace
 
-TEST(mu::tiny::test::Shell, DestructorIsCalledForLocalObjectsWhenTheTestFails)
+TEST(test::Shell, DestructorIsCalledForLocalObjectsWhenTheTestFails)
 {
   SKIP_TEST_IF(!MUTINY_HAVE_EXCEPTIONS, "Exceptions not supported");
   fixture.set_test_function(destructor_called_for_local_objects);
@@ -1017,52 +1017,52 @@ void failing_test_method_wrong_throw_with_check_throws()
 
 } // namespace
 
-TEST(mu::tiny::test::Shell, FAILMakesTheTestFailPrintsTheRightResultAndStopsExecuting)
+TEST(test::Shell, FAILMakesTheTestFailPrintsTheRightResultAndStopsExecuting)
 {
   fixture.run_test_with_method(failing_test_method_with_fail);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("This test fails");
 }
 
-TEST(mu::tiny::test::Shell, FAILWillPrintTheFileThatItFailed)
+TEST(test::Shell, FAILWillPrintTheFileThatItFailed)
 {
   fixture.run_test_with_method(failing_test_method_with_fail);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT(__FILE__);
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK)
+TEST(test::Shell, FailureWithCHECK)
 {
   fixture.run_test_with_method(failing_test_method_with_check);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("CHECK(false) failed");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_TEXT)
+TEST(test::Shell, FailureWithCHECK_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_check_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("CHECK(false) failed");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_EQUAL)
+TEST(test::Shell, FailureWithCHECK_EQUAL)
 {
   fixture.run_test_with_method(failing_test_method_with_check_equal);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <1>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <2>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_COMPARE)
+TEST(test::Shell, FailureWithCHECK_COMPARE)
 {
   fixture.run_test_with_method(failing_test_method_with_check_compare);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("CHECK_COMPARE(0.5 >= 0.8)");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_COMPARE_TEXT)
+TEST(test::Shell, FailureWithCHECK_COMPARE_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_check_compare_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("CHECK_COMPARE(0.5 >= 0.8)");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("small bigger than big");
 }
 
-TEST(mu::tiny::test::Shell, passingCheckEqualWillNotBeEvaluatedMultipleTimesWithCHECK_EQUAL)
+TEST(test::Shell, passingCheckEqualWillNotBeEvaluatedMultipleTimesWithCHECK_EQUAL)
 {
   count_in_counting_method = 0;
   CHECK_EQUAL(0, counting_method());
@@ -1070,7 +1070,7 @@ TEST(mu::tiny::test::Shell, passingCheckEqualWillNotBeEvaluatedMultipleTimesWith
   CHECK_EQUAL(1, count_in_counting_method);
 }
 
-TEST(mu::tiny::test::Shell, passingCheckCompareWillNotBeEvaluatedMultipleTimesWithCHECK_COMPARE)
+TEST(test::Shell, passingCheckCompareWillNotBeEvaluatedMultipleTimesWithCHECK_COMPARE)
 {
   count_in_counting_method = 0;
   CHECK_COMPARE(counting_method(), <, 10);
@@ -1078,13 +1078,13 @@ TEST(mu::tiny::test::Shell, passingCheckCompareWillNotBeEvaluatedMultipleTimesWi
   CHECK_EQUAL(1, count_in_counting_method);
 }
 
-TEST(mu::tiny::test::Shell, failing_CHECK_EQUAL_withParamatersThatDontChangeWillNotGiveAnyWarning)
+TEST(test::Shell, failing_CHECK_EQUAL_withParamatersThatDontChangeWillNotGiveAnyWarning)
 {
   fixture.run_test_with_method(failing_test_method_with_check_equal);
   fixture.assert_print_contains_not("WARNING");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_EQUAL_TEXT)
+TEST(test::Shell, FailureWithCHECK_EQUAL_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_check_equal_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <1>");
@@ -1092,14 +1092,14 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_EQUAL_TEXT)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithBYTES_EQUAL)
+TEST(test::Shell, FailureWithBYTES_EQUAL)
 {
   fixture.run_test_with_method(failing_test_method_with_bytes_equal);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <a>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <b>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithBYTES_EQUAL_TEXT)
+TEST(test::Shell, FailureWithBYTES_EQUAL_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_bytes_equal_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <a>");
@@ -1107,14 +1107,14 @@ TEST(mu::tiny::test::Shell, FailureWithBYTES_EQUAL_TEXT)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSIGNED_BYTES_EQUAL)
+TEST(test::Shell, FailureWithSIGNED_BYTES_EQUAL)
 {
   fixture.run_test_with_method(failing_test_method_with_signed_bytes_equal);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <-1>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <-2>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSIGNED_BYTES_EQUAL_TEXT)
+TEST(test::Shell, FailureWithSIGNED_BYTES_EQUAL_TEXT)
 {
   fixture.run_test_with_method(
       failing_test_method_with_signed_bytes_equal_text
@@ -1124,14 +1124,14 @@ TEST(mu::tiny::test::Shell, FailureWithSIGNED_BYTES_EQUAL_TEXT)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_EQUAL_Pointer)
+TEST(test::Shell, FailureWithCHECK_EQUAL_Pointer)
 {
   fixture.run_test_with_method(failing_test_method_with_check_equal_pointer);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <0xa5a5>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <0xf0f0>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_EQUAL_PointerText)
+TEST(test::Shell, FailureWithCHECK_EQUAL_PointerText)
 {
   fixture.run_test_with_method(
       failing_test_method_with_check_equal_pointer_text
@@ -1141,7 +1141,7 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_EQUAL_PointerText)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_EQUAL_FunctionPointer)
+TEST(test::Shell, FailureWithCHECK_EQUAL_FunctionPointer)
 {
   fixture.run_test_with_method(
       failing_test_method_with_check_equal_function_pointer
@@ -1150,7 +1150,7 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_EQUAL_FunctionPointer)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <0xf0f0>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_EQUAL_FunctionPointerText)
+TEST(test::Shell, FailureWithCHECK_EQUAL_FunctionPointerText)
 {
   fixture.run_test_with_method(
       failing_test_method_with_check_equal_function_pointer_text
@@ -1160,14 +1160,14 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_EQUAL_FunctionPointerText)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_EQUAL_Float)
+TEST(test::Shell, FailureWithCHECK_EQUAL_Float)
 {
   fixture.run_test_with_method(failing_test_method_with_check_equal_float);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <1.5>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <2.5>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROX)
+TEST(test::Shell, FailureWithCHECK_APPROX)
 {
   fixture.run_test_with_method(failing_test_method_with_check_approx);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <0.12>");
@@ -1175,7 +1175,7 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROX)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("threshold used was <0.3>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROX_TEXT)
+TEST(test::Shell, FailureWithCHECK_APPROX_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_check_approx_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <0.12>");
@@ -1184,7 +1184,7 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROX_TEXT)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROXFloat)
+TEST(test::Shell, FailureWithCHECK_APPROXFloat)
 {
   fixture.run_test_with_method(failing_test_method_with_check_approx_float);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <1>");
@@ -1192,7 +1192,7 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROXFloat)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("threshold used was <0.5>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROXInt)
+TEST(test::Shell, FailureWithCHECK_APPROXInt)
 {
   fixture.run_test_with_method(failing_test_method_with_check_approx_int);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <1000>");
@@ -1200,7 +1200,7 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROXInt)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("threshold used was <10>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROXIntReversed)
+TEST(test::Shell, FailureWithCHECK_APPROXIntReversed)
 {
   fixture.run_test_with_method(
       failing_test_method_with_check_approx_int_reversed
@@ -1210,7 +1210,7 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROXIntReversed)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("threshold used was <10>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROXUnsigned)
+TEST(test::Shell, FailureWithCHECK_APPROXUnsigned)
 {
   fixture.run_test_with_method(failing_test_method_with_check_approx_unsigned);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <5>");
@@ -1218,7 +1218,7 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROXUnsigned)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("threshold used was <1>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROXNegative)
+TEST(test::Shell, FailureWithCHECK_APPROXNegative)
 {
   fixture.run_test_with_method(failing_test_method_with_check_approx_negative);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <-10>");
@@ -1226,7 +1226,7 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_APPROXNegative)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("threshold used was <5>");
 }
 
-TEST(mu::tiny::test::Shell, SuccessPrintsNothing)
+TEST(test::Shell, SuccessPrintsNothing)
 {
   fixture.run_test_with_method(passing_test_method);
 
@@ -1235,12 +1235,12 @@ TEST(mu::tiny::test::Shell, SuccessPrintsNothing)
   CHECK(line_of_code_executed_after_check);
 }
 
-TEST(mu::tiny::test::Shell, allMacrosFromFunctionThatReturnsAValue)
+TEST(test::Shell, allMacrosFromFunctionThatReturnsAValue)
 {
   function_that_returns_a_value();
 }
 
-TEST(mu::tiny::test::Shell, MEMCMP_EQUALFailureWithUnequalInput)
+TEST(test::Shell, MEMCMP_EQUALFailureWithUnequalInput)
 {
   fixture.run_test_with_method(
       memcmp_equal_failing_test_method_with_unequal_input
@@ -1250,7 +1250,7 @@ TEST(mu::tiny::test::Shell, MEMCMP_EQUALFailureWithUnequalInput)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("difference starts at position 2");
 }
 
-TEST(mu::tiny::test::Shell, MEMCMP_EQUALFailureWithNullExpected)
+TEST(test::Shell, MEMCMP_EQUALFailureWithNullExpected)
 {
   fixture.run_test_with_method(
       memcmp_equal_failing_test_method_with_null_expected
@@ -1259,7 +1259,7 @@ TEST(mu::tiny::test::Shell, MEMCMP_EQUALFailureWithNullExpected)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <00 01 02 03>");
 }
 
-TEST(mu::tiny::test::Shell, MEMCMP_EQUALFailureWithNullActual)
+TEST(test::Shell, MEMCMP_EQUALFailureWithNullActual)
 {
   fixture.run_test_with_method(
       memcmp_equal_failing_test_method_with_null_actual
@@ -1268,25 +1268,25 @@ TEST(mu::tiny::test::Shell, MEMCMP_EQUALFailureWithNullActual)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <(null)>");
 }
 
-TEST(mu::tiny::test::Shell, MEMCMP_EQUALNullExpectedNullActual)
+TEST(test::Shell, MEMCMP_EQUALNullExpectedNullActual)
 {
   MEMCMP_EQUAL(nullptr, nullptr, 0);
   MEMCMP_EQUAL(nullptr, nullptr, 1024);
 }
 
-TEST(mu::tiny::test::Shell, MEMCMP_EQUALNullPointerSkippedInExpectationWhenSize0)
+TEST(test::Shell, MEMCMP_EQUALNullPointerSkippedInExpectationWhenSize0)
 {
   unsigned char actual_data[] = { 0x00, 0x01, 0x03, 0x03 };
   MEMCMP_EQUAL(nullptr, actual_data, 0);
 }
 
-TEST(mu::tiny::test::Shell, MEMCMP_EQUALNullPointerSkippedInActualWhenSize0)
+TEST(test::Shell, MEMCMP_EQUALNullPointerSkippedInActualWhenSize0)
 {
   unsigned char expected_data[] = { 0x00, 0x01, 0x02, 0x03 };
   MEMCMP_EQUAL(expected_data, nullptr, 0);
 }
 
-TEST(mu::tiny::test::Shell, FailureWithMEMCMP_EQUAL_TEXT)
+TEST(test::Shell, FailureWithMEMCMP_EQUAL_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_memcmp_equal_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <00 01 02 03>");
@@ -1295,7 +1295,7 @@ TEST(mu::tiny::test::Shell, FailureWithMEMCMP_EQUAL_TEXT)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, TestENUMS_EQUAL_INTWithScopedIntEnum)
+TEST(test::Shell, TestENUMS_EQUAL_INTWithScopedIntEnum)
 {
   fixture.run_test_with_method(
       enums_equal_int_with_scoped_int_enum_test_method
@@ -1304,7 +1304,7 @@ TEST(mu::tiny::test::Shell, TestENUMS_EQUAL_INTWithScopedIntEnum)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <0>");
 }
 
-TEST(mu::tiny::test::Shell, TestENUMS_EQUAL_INT_TEXTWithScopedIntEnum)
+TEST(test::Shell, TestENUMS_EQUAL_INT_TEXTWithScopedIntEnum)
 {
   fixture.run_test_with_method(
       enums_equal_int_text_with_scoped_int_enum_test_method
@@ -1314,7 +1314,7 @@ TEST(mu::tiny::test::Shell, TestENUMS_EQUAL_INT_TEXTWithScopedIntEnum)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, TestENUMS_EQUAL_TYPEWithScopedLongEnum)
+TEST(test::Shell, TestENUMS_EQUAL_TYPEWithScopedLongEnum)
 {
   fixture.run_test_with_method(
       enums_equal_type_with_scoped_long_enum_test_method
@@ -1323,7 +1323,7 @@ TEST(mu::tiny::test::Shell, TestENUMS_EQUAL_TYPEWithScopedLongEnum)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <0>");
 }
 
-TEST(mu::tiny::test::Shell, TestENUMS_EQUAL_TYPE_TEXTWithScopedLongEnum)
+TEST(test::Shell, TestENUMS_EQUAL_TYPE_TEXTWithScopedLongEnum)
 {
   fixture.run_test_with_method(
       enums_equal_type_text_with_scoped_long_enum_test_method
@@ -1333,14 +1333,14 @@ TEST(mu::tiny::test::Shell, TestENUMS_EQUAL_TYPE_TEXTWithScopedLongEnum)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, TestENUMS_EQUAL_INTWithUnscopedEnum)
+TEST(test::Shell, TestENUMS_EQUAL_INTWithUnscopedEnum)
 {
   fixture.run_test_with_method(enums_equal_int_with_unscoped_enum_test_method);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <1>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <0>");
 }
 
-TEST(mu::tiny::test::Shell, TestENUMS_EQUAL_INT_TEXTWithUnscopedEnum)
+TEST(test::Shell, TestENUMS_EQUAL_INT_TEXTWithUnscopedEnum)
 {
   fixture.run_test_with_method(
       enums_equal_int_text_with_unscoped_enum_test_method
@@ -1350,7 +1350,7 @@ TEST(mu::tiny::test::Shell, TestENUMS_EQUAL_INT_TEXTWithUnscopedEnum)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_THROWS_whenDoesntThrow)
+TEST(test::Shell, FailureWithCHECK_THROWS_whenDoesntThrow)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   fixture.run_test_with_method(failing_test_method_no_throw_with_check_throws);
@@ -1362,7 +1362,7 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_THROWS_whenDoesntThrow)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, SuccessWithCHECK_THROWS)
+TEST(test::Shell, SuccessWithCHECK_THROWS)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   fixture.run_test_with_method(
@@ -1374,7 +1374,7 @@ TEST(mu::tiny::test::Shell, SuccessWithCHECK_THROWS)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, FailureWithCHECK_THROWS_whenWrongThrow)
+TEST(test::Shell, FailureWithCHECK_THROWS_whenWrongThrow)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   fixture.run_test_with_method(
@@ -1388,7 +1388,7 @@ TEST(mu::tiny::test::Shell, FailureWithCHECK_THROWS_whenWrongThrow)
 #endif
 }
 
-TEST(mu::tiny::test::Shell, MultipleCHECK_THROWS_inOneScope)
+TEST(test::Shell, MultipleCHECK_THROWS_inOneScope)
 {
 #if MUTINY_HAVE_EXCEPTIONS
   CHECK_THROWS(int, throw 4);
@@ -1492,25 +1492,25 @@ void compare_n_first_chars_with_last_char_different()
 
 } // namespace
 
-TEST(mu::tiny::test::Shell, FailureWithSTRCMP_EQUALAndActualIsNULL)
+TEST(test::Shell, FailureWithSTRCMP_EQUALAndActualIsNULL)
 {
   fixture.run_test_with_method(strcmp_equal_with_actual_is_null_test_method);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <(null)>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSTRCMP_EQUALAndExpectedIsNULL)
+TEST(test::Shell, FailureWithSTRCMP_EQUALAndExpectedIsNULL)
 {
   fixture.run_test_with_method(strcmp_equal_with_expected_is_null_test_method);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <(null)>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSTRCMP_CONTAINSAndActualIsNULL)
+TEST(test::Shell, FailureWithSTRCMP_CONTAINSAndActualIsNULL)
 {
   fixture.run_test_with_method(strcmp_contains_with_actual_is_null_test_method);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("did not contain  <ok>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSTRCMP_CONTAINSAndExpectedIsNULL)
+TEST(test::Shell, FailureWithSTRCMP_CONTAINSAndExpectedIsNULL)
 {
   fixture.run_test_with_method(
       strcmp_contains_with_expected_is_null_test_method
@@ -1518,31 +1518,31 @@ TEST(mu::tiny::test::Shell, FailureWithSTRCMP_CONTAINSAndExpectedIsNULL)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("did not contain  <(null)>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSTRNCMP_EQUALAndActualIsNULL)
+TEST(test::Shell, FailureWithSTRNCMP_EQUALAndActualIsNULL)
 {
   fixture.run_test_with_method(strncmp_equal_with_actual_is_null_test_method);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <(null)>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSTRNCMP_EQUALAndExpectedIsNULL)
+TEST(test::Shell, FailureWithSTRNCMP_EQUALAndExpectedIsNULL)
 {
   fixture.run_test_with_method(strncmp_equal_with_expected_is_null_test_method);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <(null)>");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSTRCMP_EQUAL)
+TEST(test::Shell, FailureWithSTRCMP_EQUAL)
 {
   fixture.run_test_with_method(failing_test_method_with_strcmp_equal);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <hello>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <hell>");
 }
 
-TEST(mu::tiny::test::Shell, STRCMP_EQUALBothNullPasses)
+TEST(test::Shell, STRCMP_EQUALBothNullPasses)
 {
   STRCMP_EQUAL(nullptr, nullptr);
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSTRCMP_EQUAL_TEXT)
+TEST(test::Shell, FailureWithSTRCMP_EQUAL_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_strcmp_equal_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <hello>");
@@ -1550,19 +1550,19 @@ TEST(mu::tiny::test::Shell, FailureWithSTRCMP_EQUAL_TEXT)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSTRNCMP_EQUAL)
+TEST(test::Shell, FailureWithSTRNCMP_EQUAL)
 {
   fixture.run_test_with_method(failing_test_method_with_strncmp_equal);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <hello>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("but was  <hallo>");
 }
 
-TEST(mu::tiny::test::Shell, STRNCMP_EQUALBothNullPasses)
+TEST(test::Shell, STRNCMP_EQUALBothNullPasses)
 {
   STRNCMP_EQUAL(nullptr, nullptr, 0);
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSTRNCMP_EQUAL_TEXT)
+TEST(test::Shell, FailureWithSTRNCMP_EQUAL_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_strncmp_equal_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <hello>");
@@ -1570,19 +1570,19 @@ TEST(mu::tiny::test::Shell, FailureWithSTRNCMP_EQUAL_TEXT)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSTRCMP_CONTAINS)
+TEST(test::Shell, FailureWithSTRCMP_CONTAINS)
 {
   fixture.run_test_with_method(failing_test_method_with_strcmp_contains);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("actual <world>");
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("did not contain  <hello>");
 }
 
-TEST(mu::tiny::test::Shell, STRCMP_CONTAINSBothNullPasses)
+TEST(test::Shell, STRCMP_CONTAINSBothNullPasses)
 {
   STRCMP_CONTAINS(nullptr, nullptr);
 }
 
-TEST(mu::tiny::test::Shell, FailureWithSTRCMP_CONTAINS_TEXT)
+TEST(test::Shell, FailureWithSTRCMP_CONTAINS_TEXT)
 {
   fixture.run_test_with_method(failing_test_method_with_strcmp_contains_text);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("actual <world>");
@@ -1590,7 +1590,7 @@ TEST(mu::tiny::test::Shell, FailureWithSTRCMP_CONTAINS_TEXT)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("Failed because it failed");
 }
 
-TEST(mu::tiny::test::Shell, NFirstCharsComparison)
+TEST(test::Shell, NFirstCharsComparison)
 {
   STRNCMP_EQUAL("Hello World!", "Hello Peter!", 0);
   STRNCMP_EQUAL("Hello World!", "Hello Peter!", 1);
@@ -1598,7 +1598,7 @@ TEST(mu::tiny::test::Shell, NFirstCharsComparison)
   STRNCMP_EQUAL("Hello World!", "Hello", 5);
 }
 
-TEST(mu::tiny::test::Shell, CompareNFirstCharsWithUpperAndLowercase)
+TEST(test::Shell, CompareNFirstCharsWithUpperAndLowercase)
 {
   fixture.run_test_with_method(compare_n_first_chars_with_upper_and_lowercase);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <hello world!>");
@@ -1606,7 +1606,7 @@ TEST(mu::tiny::test::Shell, CompareNFirstCharsWithUpperAndLowercase)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("difference starts at position 0");
 }
 
-TEST(mu::tiny::test::Shell, CompareNFirstCharsWithDifferenceInTheMiddle)
+TEST(test::Shell, CompareNFirstCharsWithDifferenceInTheMiddle)
 {
   fixture.run_test_with_method(
       compare_n_first_chars_with_difference_in_the_middle
@@ -1616,7 +1616,7 @@ TEST(mu::tiny::test::Shell, CompareNFirstCharsWithDifferenceInTheMiddle)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("difference starts at position 6");
 }
 
-TEST(mu::tiny::test::Shell, CompareNFirstCharsWithEmptyString)
+TEST(test::Shell, CompareNFirstCharsWithEmptyString)
 {
   fixture.run_test_with_method(compare_n_first_chars_with_empty_string);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <>");
@@ -1624,7 +1624,7 @@ TEST(mu::tiny::test::Shell, CompareNFirstCharsWithEmptyString)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("difference starts at position 0");
 }
 
-TEST(mu::tiny::test::Shell, CompareNFirstCharsWithLastCharDifferent)
+TEST(test::Shell, CompareNFirstCharsWithLastCharDifferent)
 {
   fixture.run_test_with_method(compare_n_first_chars_with_last_char_different);
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("expected <Not empty string?>");
@@ -1632,7 +1632,7 @@ TEST(mu::tiny::test::Shell, CompareNFirstCharsWithLastCharDifferent)
   CHECK_TEST_FAILS_PROPER_WITH_TEXT("difference starts at position 16");
 }
 
-TEST(mu::tiny::test::Shell, addTestPropertyCRoutesGetCurrentToOutput)
+TEST(test::Shell, addTestPropertyCRoutesGetCurrentToOutput)
 {
   PropertyCapturingFixture property_fixture;
   property_fixture.set_test_function([] {
@@ -1645,7 +1645,7 @@ TEST(mu::tiny::test::Shell, addTestPropertyCRoutesGetCurrentToOutput)
   STRCMP_EQUAL("123", property_fixture.capture->recorded_value);
 }
 
-TEST(mu::tiny::test::Shell, UniquePtrConversationToBool)
+TEST(test::Shell, UniquePtrConversationToBool)
 {
 #if MUTINY_USE_STD_CPP_LIB && __cplusplus >= 201402L
   auto const a_null = std::unique_ptr<int>(nullptr);

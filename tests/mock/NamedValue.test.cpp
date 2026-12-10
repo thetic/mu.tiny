@@ -35,7 +35,7 @@ public:
 
 } // namespace
 
-TEST_GROUP(mu::tiny::mock::NamedValue)
+TEST_GROUP(mock::NamedValue)
 {
   mu::tiny::mock::NamedValue* value;
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository* saved_repository;
@@ -56,7 +56,7 @@ TEST_GROUP(mu::tiny::mock::NamedValue)
   }
 };
 
-TEST(mu::tiny::mock::NamedValue, DefaultToleranceUsedWhenNoToleranceGiven)
+TEST(mock::NamedValue, DefaultToleranceUsedWhenNoToleranceGiven)
 {
   value->set_value(0.2);
   CHECK_APPROX(
@@ -66,7 +66,7 @@ TEST(mu::tiny::mock::NamedValue, DefaultToleranceUsedWhenNoToleranceGiven)
   );
 }
 
-TEST(mu::tiny::mock::NamedValue, GivenToleranceUsed)
+TEST(mock::NamedValue, GivenToleranceUsed)
 {
   value->set_value(0.2, 3.2);
   STRCMP_EQUAL("double", value->get_type().c_str());
@@ -74,7 +74,7 @@ TEST(mu::tiny::mock::NamedValue, GivenToleranceUsed)
   CHECK_APPROX(3.2, value->get_double_tolerance(), 0.0);
 }
 
-TEST(mu::tiny::mock::NamedValue, DoublesEqualIfWithinTolerance)
+TEST(mock::NamedValue, DoublesEqualIfWithinTolerance)
 {
   value->set_value(5.0, 0.4);
   mu::tiny::mock::NamedValue other("param2");
@@ -83,7 +83,7 @@ TEST(mu::tiny::mock::NamedValue, DoublesEqualIfWithinTolerance)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, DoublesNotEqualIfOutsideTolerance)
+TEST(mock::NamedValue, DoublesNotEqualIfOutsideTolerance)
 {
   value->set_value(5.0, 0.4);
   mu::tiny::mock::NamedValue other("param2");
@@ -94,18 +94,18 @@ TEST(mu::tiny::mock::NamedValue, DoublesNotEqualIfOutsideTolerance)
 
 // ─── name / size ────────────────────────────────────────────────────────────
 
-TEST(mu::tiny::mock::NamedValue, GetNameReturnsConstructorArg)
+TEST(mock::NamedValue, GetNameReturnsConstructorArg)
 {
   STRCMP_EQUAL("param", value->get_name().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetNameOverridesConstructorArg)
+TEST(mock::NamedValue, SetNameOverridesConstructorArg)
 {
   value->set_name("newName");
   STRCMP_EQUAL("newName", value->get_name().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetSizeChangesGetSize)
+TEST(mock::NamedValue, SetSizeChangesGetSize)
 {
   value->set_value<int>(1);
   value->set_size(7);
@@ -114,63 +114,63 @@ TEST(mu::tiny::mock::NamedValue, SetSizeChangesGetSize)
 
 // ─── primitive set / get / type ─────────────────────────────────────────────
 
-TEST(mu::tiny::mock::NamedValue, SetGetBool)
+TEST(mock::NamedValue, SetGetBool)
 {
   value->set_value<bool>(true);
   STRCMP_EQUAL("bool", value->get_type().c_str());
   CHECK(value->get_value<bool>());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetGetInt)
+TEST(mock::NamedValue, SetGetInt)
 {
   value->set_value<int>(42);
   STRCMP_EQUAL("int", value->get_type().c_str());
   CHECK_EQUAL(42, value->get_value<int>());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetGetUnsignedInt)
+TEST(mock::NamedValue, SetGetUnsignedInt)
 {
   value->set_value<unsigned int>(100U);
   STRCMP_EQUAL("unsigned int", value->get_type().c_str());
   CHECK_EQUAL(100U, value->get_value<unsigned int>());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetGetLongInt)
+TEST(mock::NamedValue, SetGetLongInt)
 {
   value->set_value<long int>(77L);
   STRCMP_EQUAL("long int", value->get_type().c_str());
   CHECK_EQUAL(77L, value->get_value<long int>());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetGetUnsignedLongInt)
+TEST(mock::NamedValue, SetGetUnsignedLongInt)
 {
   value->set_value<unsigned long int>(888UL);
   STRCMP_EQUAL("unsigned long int", value->get_type().c_str());
   CHECK_EQUAL(888UL, value->get_value<unsigned long int>());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetGetLongLong)
+TEST(mock::NamedValue, SetGetLongLong)
 {
   value->set_value<long long>(777LL);
   STRCMP_EQUAL("long long int", value->get_type().c_str());
   CHECK_EQUAL(777LL, value->get_value<long long>());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetGetUnsignedLongLong)
+TEST(mock::NamedValue, SetGetUnsignedLongLong)
 {
   value->set_value<unsigned long long>(888ULL);
   STRCMP_EQUAL("unsigned long long int", value->get_type().c_str());
   CHECK_EQUAL(888ULL, value->get_value<unsigned long long>());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetGetConstChar)
+TEST(mock::NamedValue, SetGetConstChar)
 {
   value->set_value<const char*>("hello");
   STRCMP_EQUAL("const char*", value->get_type().c_str());
   STRCMP_EQUAL("hello", value->get_value<const char*>());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetGetVoidPointer)
+TEST(mock::NamedValue, SetGetVoidPointer)
 {
   void* ptr = reinterpret_cast<void*>(0x123);
   value->set_value<void*>(ptr);
@@ -178,7 +178,7 @@ TEST(mu::tiny::mock::NamedValue, SetGetVoidPointer)
   CHECK_EQUAL(ptr, value->get_value<void*>());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetGetConstVoidPointer)
+TEST(mock::NamedValue, SetGetConstVoidPointer)
 {
   const void* ptr = reinterpret_cast<const void*>(0x456);
   value->set_value<const void*>(ptr);
@@ -186,7 +186,7 @@ TEST(mu::tiny::mock::NamedValue, SetGetConstVoidPointer)
   CHECK_EQUAL(ptr, value->get_value<const void*>());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetGetFunctionPointer)
+TEST(mock::NamedValue, SetGetFunctionPointer)
 {
   auto fp = reinterpret_cast<mu::tiny::mock::NamedValue::FunctionPointerValue>(
       0xdead
@@ -200,7 +200,7 @@ TEST(mu::tiny::mock::NamedValue, SetGetFunctionPointer)
 
 // ─── memory buffer ───────────────────────────────────────────────────────────
 
-TEST(mu::tiny::mock::NamedValue, SetGetMemoryBuffer)
+TEST(mock::NamedValue, SetGetMemoryBuffer)
 {
   const unsigned char buf[] = { 0x01, 0x02, 0x03 };
   value->set_memory_buffer(buf, sizeof(buf));
@@ -211,7 +211,7 @@ TEST(mu::tiny::mock::NamedValue, SetGetMemoryBuffer)
 
 // ─── object pointers ─────────────────────────────────────────────────────────
 
-TEST(mu::tiny::mock::NamedValue, SetConstObjectPointerStoresPointerAndMarksConst)
+TEST(mock::NamedValue, SetConstObjectPointerStoresPointerAndMarksConst)
 {
   int obj = 42;
   value->set_const_object_pointer("MyType", &obj);
@@ -224,7 +224,7 @@ TEST(mu::tiny::mock::NamedValue, SetConstObjectPointerStoresPointerAndMarksConst
   CHECK_EQUAL(nullptr, value->get_copier());
 }
 
-TEST(mu::tiny::mock::NamedValue, SetObjectPointerStoresPointerAndMarksNonConst)
+TEST(mock::NamedValue, SetObjectPointerStoresPointerAndMarksNonConst)
 {
   int obj = 7;
   value->set_object_pointer("MyType", &obj);
@@ -235,7 +235,7 @@ TEST(mu::tiny::mock::NamedValue, SetObjectPointerStoresPointerAndMarksNonConst)
 
 // ─── move constructor ────────────────────────────────────────────────────────
 
-TEST(mu::tiny::mock::NamedValue, MoveConstructorTransfersNameTypeAndValue)
+TEST(mock::NamedValue, MoveConstructorTransfersNameTypeAndValue)
 {
   value->set_value<int>(99);
   mu::tiny::mock::NamedValue moved(
@@ -248,7 +248,7 @@ TEST(mu::tiny::mock::NamedValue, MoveConstructorTransfersNameTypeAndValue)
 
 // ─── equals: same-type primitives ────────────────────────────────────────────
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnBool)
+TEST(mock::NamedValue, EqualsOnBool)
 {
   value->set_value<bool>(true);
   mu::tiny::mock::NamedValue other("other");
@@ -258,7 +258,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnBool)
   CHECK(!value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnInt)
+TEST(mock::NamedValue, EqualsOnInt)
 {
   value->set_value<int>(5);
   mu::tiny::mock::NamedValue other("other");
@@ -268,7 +268,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnInt)
   CHECK(!value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnUnsignedInt)
+TEST(mock::NamedValue, EqualsOnUnsignedInt)
 {
   value->set_value<unsigned int>(5U);
   mu::tiny::mock::NamedValue other("other");
@@ -276,7 +276,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnUnsignedInt)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnLongInt)
+TEST(mock::NamedValue, EqualsOnLongInt)
 {
   value->set_value<long int>(5L);
   mu::tiny::mock::NamedValue other("other");
@@ -284,7 +284,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnLongInt)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnUnsignedLongInt)
+TEST(mock::NamedValue, EqualsOnUnsignedLongInt)
 {
   value->set_value<unsigned long int>(5UL);
   mu::tiny::mock::NamedValue other("other");
@@ -292,7 +292,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnUnsignedLongInt)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnLongLong)
+TEST(mock::NamedValue, EqualsOnLongLong)
 {
   value->set_value<long long>(5LL);
   mu::tiny::mock::NamedValue other("other");
@@ -300,7 +300,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnLongLong)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnUnsignedLongLong)
+TEST(mock::NamedValue, EqualsOnUnsignedLongLong)
 {
   value->set_value<unsigned long long>(5ULL);
   mu::tiny::mock::NamedValue other("other");
@@ -308,7 +308,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnUnsignedLongLong)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnConstChar)
+TEST(mock::NamedValue, EqualsOnConstChar)
 {
   value->set_value<const char*>("hello");
   mu::tiny::mock::NamedValue other("other");
@@ -318,7 +318,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnConstChar)
   CHECK(!value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnVoidPointer)
+TEST(mock::NamedValue, EqualsOnVoidPointer)
 {
   void* ptr = reinterpret_cast<void*>(0x100);
   value->set_value<void*>(ptr);
@@ -329,7 +329,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnVoidPointer)
   CHECK(!value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnConstVoidPointer)
+TEST(mock::NamedValue, EqualsOnConstVoidPointer)
 {
   const void* ptr = reinterpret_cast<const void*>(0x100);
   value->set_value<const void*>(ptr);
@@ -338,7 +338,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnConstVoidPointer)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnFunctionPointer)
+TEST(mock::NamedValue, EqualsOnFunctionPointer)
 {
   auto fp = reinterpret_cast<mu::tiny::mock::NamedValue::FunctionPointerValue>(
       0xdead
@@ -349,7 +349,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnFunctionPointer)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnMemoryBufferSameContents)
+TEST(mock::NamedValue, EqualsOnMemoryBufferSameContents)
 {
   const unsigned char buf[] = { 0x01, 0x02 };
   value->set_memory_buffer(buf, sizeof(buf));
@@ -358,7 +358,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnMemoryBufferSameContents)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsOnMemoryBufferDifferentSize)
+TEST(mock::NamedValue, EqualsOnMemoryBufferDifferentSize)
 {
   const unsigned char buf[] = { 0x01, 0x02 };
   value->set_memory_buffer(buf, 2);
@@ -367,7 +367,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsOnMemoryBufferDifferentSize)
   CHECK(!value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsTypeMismatchReturnsFalse)
+TEST(mock::NamedValue, EqualsTypeMismatchReturnsFalse)
 {
   value->set_value<bool>(false);
   mu::tiny::mock::NamedValue other("other");
@@ -375,7 +375,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsTypeMismatchReturnsFalse)
   CHECK(!value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsObjectTypeWithoutComparatorReturnsFalse)
+TEST(mock::NamedValue, EqualsObjectTypeWithoutComparatorReturnsFalse)
 {
   int obj = 1;
   value->set_const_object_pointer("MyType", &obj);
@@ -391,7 +391,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsObjectTypeWithoutComparatorReturnsFalse)
 // the if-else chain that is only reached when this==actual and p==expected.
 // The tests below exercise those complementary branches.
 
-TEST(mu::tiny::mock::NamedValue, EqualsIntAgainstLongInt)
+TEST(mock::NamedValue, EqualsIntAgainstLongInt)
 {
   value->set_value<int>(5);
   mu::tiny::mock::NamedValue other("other");
@@ -399,7 +399,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsIntAgainstLongInt)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsIntAgainstUnsignedInt)
+TEST(mock::NamedValue, EqualsIntAgainstUnsignedInt)
 {
   value->set_value<int>(5);
   mu::tiny::mock::NamedValue other("other");
@@ -407,7 +407,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsIntAgainstUnsignedInt)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsIntAgainstUnsignedLongInt)
+TEST(mock::NamedValue, EqualsIntAgainstUnsignedLongInt)
 {
   value->set_value<int>(5);
   mu::tiny::mock::NamedValue other("other");
@@ -415,7 +415,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsIntAgainstUnsignedLongInt)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsUnsignedIntAgainstLongInt)
+TEST(mock::NamedValue, EqualsUnsignedIntAgainstLongInt)
 {
   value->set_value<unsigned int>(5U);
   mu::tiny::mock::NamedValue other("other");
@@ -423,7 +423,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsUnsignedIntAgainstLongInt)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsUnsignedIntAgainstUnsignedLongInt)
+TEST(mock::NamedValue, EqualsUnsignedIntAgainstUnsignedLongInt)
 {
   value->set_value<unsigned int>(5U);
   mu::tiny::mock::NamedValue other("other");
@@ -431,7 +431,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsUnsignedIntAgainstUnsignedLongInt)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsLongIntAgainstUnsignedLongInt)
+TEST(mock::NamedValue, EqualsLongIntAgainstUnsignedLongInt)
 {
   value->set_value<long int>(5L);
   mu::tiny::mock::NamedValue other("other");
@@ -439,7 +439,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsLongIntAgainstUnsignedLongInt)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsIntAgainstLongLong)
+TEST(mock::NamedValue, EqualsIntAgainstLongLong)
 {
   value->set_value<int>(5);
   mu::tiny::mock::NamedValue other("other");
@@ -447,7 +447,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsIntAgainstLongLong)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsLongIntAgainstLongLong)
+TEST(mock::NamedValue, EqualsLongIntAgainstLongLong)
 {
   value->set_value<long int>(5L);
   mu::tiny::mock::NamedValue other("other");
@@ -455,7 +455,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsLongIntAgainstLongLong)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsUnsignedIntAgainstLongLong)
+TEST(mock::NamedValue, EqualsUnsignedIntAgainstLongLong)
 {
   value->set_value<unsigned int>(5U);
   mu::tiny::mock::NamedValue other("other");
@@ -463,7 +463,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsUnsignedIntAgainstLongLong)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsUnsignedLongIntAgainstLongLong)
+TEST(mock::NamedValue, EqualsUnsignedLongIntAgainstLongLong)
 {
   value->set_value<unsigned long int>(5UL);
   mu::tiny::mock::NamedValue other("other");
@@ -471,7 +471,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsUnsignedLongIntAgainstLongLong)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsLongLongAgainstUnsignedLongLong)
+TEST(mock::NamedValue, EqualsLongLongAgainstUnsignedLongLong)
 {
   value->set_value<long long>(5LL);
   mu::tiny::mock::NamedValue other("other");
@@ -479,7 +479,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsLongLongAgainstUnsignedLongLong)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsIntAgainstUnsignedLongLong)
+TEST(mock::NamedValue, EqualsIntAgainstUnsignedLongLong)
 {
   value->set_value<int>(5);
   mu::tiny::mock::NamedValue other("other");
@@ -487,7 +487,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsIntAgainstUnsignedLongLong)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsUnsignedIntAgainstUnsignedLongLong)
+TEST(mock::NamedValue, EqualsUnsignedIntAgainstUnsignedLongLong)
 {
   value->set_value<unsigned int>(5U);
   mu::tiny::mock::NamedValue other("other");
@@ -495,7 +495,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsUnsignedIntAgainstUnsignedLongLong)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsLongIntAgainstUnsignedLongLong)
+TEST(mock::NamedValue, EqualsLongIntAgainstUnsignedLongLong)
 {
   value->set_value<long int>(5L);
   mu::tiny::mock::NamedValue other("other");
@@ -503,7 +503,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsLongIntAgainstUnsignedLongLong)
   CHECK(value->equals(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsUnsignedLongIntAgainstUnsignedLongLong)
+TEST(mock::NamedValue, EqualsUnsignedLongIntAgainstUnsignedLongLong)
 {
   value->set_value<unsigned long int>(5UL);
   mu::tiny::mock::NamedValue other("other");
@@ -513,61 +513,61 @@ TEST(mu::tiny::mock::NamedValue, EqualsUnsignedLongIntAgainstUnsignedLongLong)
 
 // ─── to_string ───────────────────────────────────────────────────────────────
 
-TEST(mu::tiny::mock::NamedValue, ToStringBool)
+TEST(mock::NamedValue, ToStringBool)
 {
   value->set_value<bool>(true);
   STRCMP_EQUAL("true", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringInt)
+TEST(mock::NamedValue, ToStringInt)
 {
   value->set_value<int>(10);
   STRCMP_EQUAL("10 (0xa)", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringUnsignedInt)
+TEST(mock::NamedValue, ToStringUnsignedInt)
 {
   value->set_value<unsigned int>(7U);
   STRCMP_EQUAL("7 (0x7)", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringLongInt)
+TEST(mock::NamedValue, ToStringLongInt)
 {
   value->set_value<long int>(777L);
   STRCMP_CONTAINS("777", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringUnsignedLongInt)
+TEST(mock::NamedValue, ToStringUnsignedLongInt)
 {
   value->set_value<unsigned long int>(888UL);
   STRCMP_CONTAINS("888", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringLongLong)
+TEST(mock::NamedValue, ToStringLongLong)
 {
   value->set_value<long long>(777LL);
   STRCMP_CONTAINS("777", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringUnsignedLongLong)
+TEST(mock::NamedValue, ToStringUnsignedLongLong)
 {
   value->set_value<unsigned long long>(888ULL);
   STRCMP_CONTAINS("888", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringConstChar)
+TEST(mock::NamedValue, ToStringConstChar)
 {
   value->set_value<const char*>("hello world");
   STRCMP_EQUAL("hello world", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringVoidPointer)
+TEST(mock::NamedValue, ToStringVoidPointer)
 {
   value->set_value<void*>(reinterpret_cast<void*>(0x100));
   STRCMP_CONTAINS("0x100", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringFunctionPointer)
+TEST(mock::NamedValue, ToStringFunctionPointer)
 {
   value->set_value<mu::tiny::mock::NamedValue::FunctionPointerValue>(
       reinterpret_cast<mu::tiny::mock::NamedValue::FunctionPointerValue>(0x100)
@@ -575,26 +575,26 @@ TEST(mu::tiny::mock::NamedValue, ToStringFunctionPointer)
   STRCMP_CONTAINS("0x100", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringConstVoidPointer)
+TEST(mock::NamedValue, ToStringConstVoidPointer)
 {
   value->set_value<const void*>(reinterpret_cast<const void*>(0x200));
   STRCMP_CONTAINS("0x200", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringDouble)
+TEST(mock::NamedValue, ToStringDouble)
 {
   value->set_value(3.14, 0.0);
   STRCMP_CONTAINS("3.14", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringMemoryBuffer)
+TEST(mock::NamedValue, ToStringMemoryBuffer)
 {
   const unsigned char buf[] = { 0xAB, 0xCD };
   value->set_memory_buffer(buf, sizeof(buf));
   STRCMP_CONTAINS("AB CD", value->to_string().c_str());
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringObjectWithoutComparatorReportsTypeName)
+TEST(mock::NamedValue, ToStringObjectWithoutComparatorReportsTypeName)
 {
   int obj = 1;
   value->set_const_object_pointer("MyType", &obj);
@@ -605,7 +605,7 @@ TEST(mu::tiny::mock::NamedValue, ToStringObjectWithoutComparatorReportsTypeName)
 
 // ─── compatible_for_copying ──────────────────────────────────────────────────
 
-TEST(mu::tiny::mock::NamedValue, CompatibleForCopyingWhenSameType)
+TEST(mock::NamedValue, CompatibleForCopyingWhenSameType)
 {
   value->set_value<int>(1);
   mu::tiny::mock::NamedValue other("other");
@@ -613,7 +613,7 @@ TEST(mu::tiny::mock::NamedValue, CompatibleForCopyingWhenSameType)
   CHECK(value->compatible_for_copying(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, CompatibleForCopyingConstVoidAgainstVoid)
+TEST(mock::NamedValue, CompatibleForCopyingConstVoidAgainstVoid)
 {
   value->set_value<const void*>(nullptr);
   mu::tiny::mock::NamedValue other("other");
@@ -621,7 +621,7 @@ TEST(mu::tiny::mock::NamedValue, CompatibleForCopyingConstVoidAgainstVoid)
   CHECK(value->compatible_for_copying(other));
 }
 
-TEST(mu::tiny::mock::NamedValue, NotCompatibleForCopyingDifferentTypes)
+TEST(mock::NamedValue, NotCompatibleForCopyingDifferentTypes)
 {
   value->set_value<int>(1);
   mu::tiny::mock::NamedValue other("other");
@@ -631,7 +631,7 @@ TEST(mu::tiny::mock::NamedValue, NotCompatibleForCopyingDifferentTypes)
 
 // ─── repository ──────────────────────────────────────────────────────────────
 
-TEST(mu::tiny::mock::NamedValue, SetAndGetDefaultRepository)
+TEST(mock::NamedValue, SetAndGetDefaultRepository)
 {
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
   mu::tiny::mock::NamedValue::set_default_comparators_and_copiers_repository(
@@ -644,7 +644,7 @@ TEST(mu::tiny::mock::NamedValue, SetAndGetDefaultRepository)
   );
 }
 
-TEST(mu::tiny::mock::NamedValue, ComparatorAndCopierAttachedViaDefaultRepository)
+TEST(mock::NamedValue, ComparatorAndCopierAttachedViaDefaultRepository)
 {
   IntComparator comparator;
   IntCopier copier;
@@ -662,7 +662,7 @@ TEST(mu::tiny::mock::NamedValue, ComparatorAndCopierAttachedViaDefaultRepository
   CHECK_EQUAL(&copier, named.get_copier());
 }
 
-TEST(mu::tiny::mock::NamedValue, ObjectPointerAlsoLooksUpComparatorAndCopier)
+TEST(mock::NamedValue, ObjectPointerAlsoLooksUpComparatorAndCopier)
 {
   IntComparator comparator;
   IntCopier copier;
@@ -680,7 +680,7 @@ TEST(mu::tiny::mock::NamedValue, ObjectPointerAlsoLooksUpComparatorAndCopier)
   CHECK_EQUAL(&copier, named.get_copier());
 }
 
-TEST(mu::tiny::mock::NamedValue, EqualsObjectTypeWithComparator)
+TEST(mock::NamedValue, EqualsObjectTypeWithComparator)
 {
   IntComparator comparator;
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
@@ -705,7 +705,7 @@ TEST(mu::tiny::mock::NamedValue, EqualsObjectTypeWithComparator)
   CHECK(!v1.equals(v3));
 }
 
-TEST(mu::tiny::mock::NamedValue, ToStringObjectTypeWithComparator)
+TEST(mock::NamedValue, ToStringObjectTypeWithComparator)
 {
   IntComparator comparator;
   mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;

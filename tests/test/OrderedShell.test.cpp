@@ -9,7 +9,7 @@ class PlainShell : public mu::tiny::test::Shell
 {};
 } // namespace
 
-TEST_GROUP(mu::tiny::test::OrderedShell)
+TEST_GROUP(test::OrderedShell)
 {
   mu::tiny::test::Registry registry;
   mu::tiny::test::OrderedShell ordered_shell;
@@ -31,25 +31,25 @@ TEST_GROUP(mu::tiny::test::OrderedShell)
   }
 };
 
-TEST(mu::tiny::test::OrderedShell, IsOrdered)
+TEST(test::OrderedShell, IsOrdered)
 {
   CHECK(ordered_shell.is_ordered());
   CHECK(!plain_shell.is_ordered());
 }
 
-TEST(mu::tiny::test::OrderedShell, LevelDefaultsToZero)
+TEST(test::OrderedShell, LevelDefaultsToZero)
 {
   CHECK_EQUAL(0, ordered_shell.get_level());
 }
 
-TEST(mu::tiny::test::OrderedShell, SetLevelChangesTheLevel)
+TEST(test::OrderedShell, SetLevelChangesTheLevel)
 {
   ordered_shell.set_level(7);
 
   CHECK_EQUAL(7, ordered_shell.get_level());
 }
 
-TEST(mu::tiny::test::OrderedShell, HeadFollowsSetOrderedTestHead)
+TEST(test::OrderedShell, HeadFollowsSetOrderedTestHead)
 {
   CHECK(mu::tiny::test::OrderedShell::first_ordered_test());
   CHECK(mu::tiny::test::OrderedShell::get_ordered_test_head() == nullptr);
@@ -62,7 +62,7 @@ TEST(mu::tiny::test::OrderedShell, HeadFollowsSetOrderedTestHead)
   );
 }
 
-TEST(mu::tiny::test::OrderedShell, AddOrderedTestLinksTheNextOrderedShell)
+TEST(test::OrderedShell, AddOrderedTestLinksTheNextOrderedShell)
 {
   mu::tiny::test::OrderedShell* result =
       ordered_shell.add_ordered_test(&other_ordered_shell);
@@ -73,7 +73,7 @@ TEST(mu::tiny::test::OrderedShell, AddOrderedTestLinksTheNextOrderedShell)
   CHECK(other_ordered_shell.get_next_ordered_test() == nullptr);
 }
 
-TEST(mu::tiny::test::OrderedShell, AddToHeadRegistersTheShellAndMakesItTheHead)
+TEST(test::OrderedShell, AddToHeadRegistersTheShellAndMakesItTheHead)
 {
   mu::tiny::test::OrderedShell::add_ordered_test_to_head(&ordered_shell);
 
@@ -84,7 +84,7 @@ TEST(mu::tiny::test::OrderedShell, AddToHeadRegistersTheShellAndMakesItTheHead)
   CHECK_EQUAL(size_t{ 1 }, registry.count_tests());
 }
 
-TEST(mu::tiny::test::OrderedShell, AddToHeadChainsTheOldHead)
+TEST(test::OrderedShell, AddToHeadChainsTheOldHead)
 {
   mu::tiny::test::OrderedShell::add_ordered_test_to_head(&ordered_shell);
   mu::tiny::test::OrderedShell::add_ordered_test_to_head(&other_ordered_shell);

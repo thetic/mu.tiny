@@ -63,7 +63,7 @@ public:
 
 } // namespace
 
-TEST_GROUP(mu::tiny::test::Plugin)
+TEST_GROUP(test::Plugin)
 {
   DummyPlugin* first_plugin;
   DummyPluginWhichAcceptsParameters* second_plugin;
@@ -93,25 +93,25 @@ TEST_GROUP(mu::tiny::test::Plugin)
 
 #define GENERIC_PLUGIN "GenericPlugin"
 
-TEST(mu::tiny::test::Plugin, PluginHasName)
+TEST(test::Plugin, PluginHasName)
 {
   STRCMP_EQUAL(GENERIC_PLUGIN, first_plugin->get_name().c_str());
 }
 
-TEST(mu::tiny::test::Plugin, InstallPlugin)
+TEST(test::Plugin, InstallPlugin)
 {
   CHECK_EQUAL(first_plugin, registry->get_first_plugin());
   CHECK_EQUAL(1, registry->count_plugins());
 }
 
-TEST(mu::tiny::test::Plugin, InstallMultiplePlugins)
+TEST(test::Plugin, InstallMultiplePlugins)
 {
   registry->install_plugin(third_plugin);
   CHECK_EQUAL(third_plugin, registry->get_first_plugin());
   CHECK_EQUAL(2, registry->count_plugins());
 }
 
-TEST(mu::tiny::test::Plugin, ActionsAllRun)
+TEST(test::Plugin, ActionsAllRun)
 {
   gen_fixture->run_all_tests();
   gen_fixture->run_all_tests();
@@ -119,7 +119,7 @@ TEST(mu::tiny::test::Plugin, ActionsAllRun)
   CHECK_EQUAL(2, first_plugin->post_action);
 }
 
-TEST(mu::tiny::test::Plugin, Sequence)
+TEST(test::Plugin, Sequence)
 {
   registry->install_plugin(third_plugin);
   gen_fixture->run_all_tests();
@@ -138,14 +138,14 @@ struct DefaultPlugin : public mu::tiny::test::Plugin
   }
 };
 
-TEST(mu::tiny::test::Plugin, DefaultPostTestActionDoesntDoAnything)
+TEST(test::Plugin, DefaultPostTestActionDoesntDoAnything)
 {
   DefaultPlugin default_plugin;
   registry->install_plugin(&default_plugin);
   gen_fixture->run_all_tests();
 }
 
-TEST(mu::tiny::test::Plugin, DisablesPluginsDontRun)
+TEST(test::Plugin, DisablesPluginsDontRun)
 {
   registry->install_plugin(third_plugin);
   third_plugin->disable();
@@ -158,7 +158,7 @@ TEST(mu::tiny::test::Plugin, DisablesPluginsDontRun)
   CHECK(third_plugin->is_enabled());
 }
 
-TEST(mu::tiny::test::Plugin, ParseArgumentsForUnknownArgumentsFails)
+TEST(test::Plugin, ParseArgumentsForUnknownArgumentsFails)
 {
   registry->install_plugin(second_plugin);
   const char* cmd_line[] = { "nonsense", "andmorenonsense" };
@@ -169,7 +169,7 @@ TEST(mu::tiny::test::Plugin, ParseArgumentsForUnknownArgumentsFails)
   ); /* cover non-const wrapper, too */
 }
 
-TEST(mu::tiny::test::Plugin, ParseArgumentsContinuesAndSucceedsWhenAPluginCanParse)
+TEST(test::Plugin, ParseArgumentsContinuesAndSucceedsWhenAPluginCanParse)
 {
   registry->install_plugin(second_plugin);
   const char* cmd_line[] = { "-paccept", "andmorenonsense" };

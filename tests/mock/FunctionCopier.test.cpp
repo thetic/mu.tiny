@@ -18,7 +18,7 @@ void copy_int(void* destination, const void* source)
 
 } // namespace
 
-TEST_GROUP(mu::tiny::mock::FunctionCopier)
+TEST_GROUP(mock::FunctionCopier)
 {
   mu::tiny::mock::FunctionCopier copier{ copy_int };
 
@@ -29,7 +29,7 @@ TEST_GROUP(mu::tiny::mock::FunctionCopier)
   }
 };
 
-TEST(mu::tiny::mock::FunctionCopier, CopyCallsTheFunctionToCopyTheValue)
+TEST(mock::FunctionCopier, CopyCallsTheFunctionToCopyTheValue)
 {
   const int source = 9;
   int destination = 0;
@@ -39,7 +39,7 @@ TEST(mu::tiny::mock::FunctionCopier, CopyCallsTheFunctionToCopyTheValue)
   CHECK_EQUAL(9, destination);
 }
 
-TEST(mu::tiny::mock::FunctionCopier, CopyPassesTheDestinationFirstAndTheSourceSecond)
+TEST(mock::FunctionCopier, CopyPassesTheDestinationFirstAndTheSourceSecond)
 {
   const int source = 1;
   int destination = 0;
@@ -50,7 +50,7 @@ TEST(mu::tiny::mock::FunctionCopier, CopyPassesTheDestinationFirstAndTheSourceSe
   CHECK(last_source == &source);
 }
 
-TEST(mu::tiny::mock::FunctionCopier, WorksThroughTheBaseInterface)
+TEST(mock::FunctionCopier, WorksThroughTheBaseInterface)
 {
   mu::tiny::mock::NamedValueCopier& base = copier;
   const int source = 3;

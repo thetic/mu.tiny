@@ -4,7 +4,7 @@
 
 #include "mu/tiny/test.hpp"
 
-TEST_GROUP(mu::tiny::test::StringEqualFailure)
+TEST_GROUP(test::StringEqualFailure)
 {
   mu::tiny::test::Shell* test;
 
@@ -12,7 +12,7 @@ TEST_GROUP(mu::tiny::test::StringEqualFailure)
   void teardown() override { delete test; }
 };
 
-TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureWithText)
+TEST(test::StringEqualFailure, StringsEqualFailureWithText)
 {
   mu::tiny::test::StringEqualFailure f(
       test, fail_file_name, fail_line_number, "abc", "abd", "text"
@@ -27,7 +27,7 @@ TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureWithText)
   );
 }
 
-TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailure)
+TEST(test::StringEqualFailure, StringsEqualFailure)
 {
   mu::tiny::test::StringEqualFailure f(
       test, fail_file_name, fail_line_number, "abc", "abd", ""
@@ -41,7 +41,7 @@ TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailure)
   );
 }
 
-TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureAtTheEnd)
+TEST(test::StringEqualFailure, StringsEqualFailureAtTheEnd)
 {
   mu::tiny::test::StringEqualFailure f(
       test, fail_file_name, fail_line_number, "abc", "ab", ""
@@ -55,7 +55,7 @@ TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureAtTheEnd)
   );
 }
 
-TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureNewVariantAtTheEnd)
+TEST(test::StringEqualFailure, StringsEqualFailureNewVariantAtTheEnd)
 {
   mu::tiny::test::StringEqualFailure f(
       test,
@@ -74,7 +74,7 @@ TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureNewVariantAtTheEnd)
   );
 }
 
-TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureWithNewLinesAndTabs)
+TEST(test::StringEqualFailure, StringsEqualFailureWithNewLinesAndTabs)
 {
   mu::tiny::test::StringEqualFailure f(
       test,
@@ -94,7 +94,7 @@ TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureWithNewLinesAndTabs)
   );
 }
 
-TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureInTheMiddle)
+TEST(test::StringEqualFailure, StringsEqualFailureInTheMiddle)
 {
   mu::tiny::test::StringEqualFailure f(
       test, fail_file_name, fail_line_number, "aa", "ab", ""
@@ -108,7 +108,7 @@ TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureInTheMiddle)
   );
 }
 
-TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureAtTheBeginning)
+TEST(test::StringEqualFailure, StringsEqualFailureAtTheBeginning)
 {
   mu::tiny::test::StringEqualFailure f(
       test, fail_file_name, fail_line_number, "aaa", "bbb", ""
@@ -122,7 +122,7 @@ TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureAtTheBeginning)
   );
 }
 
-TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureWithNullAsActual)
+TEST(test::StringEqualFailure, StringsEqualFailureWithNullAsActual)
 {
   mu::tiny::test::StringEqualFailure f(
       test, fail_file_name, fail_line_number, "abc", nullptr, ""
@@ -134,7 +134,7 @@ TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureWithNullAsActual)
   );
 }
 
-TEST(mu::tiny::test::StringEqualFailure, StringsEqualFailureWithNullAsExpected)
+TEST(test::StringEqualFailure, StringsEqualFailureWithNullAsExpected)
 {
   mu::tiny::test::StringEqualFailure f(
       test, fail_file_name, fail_line_number, nullptr, "abd", ""

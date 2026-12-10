@@ -41,7 +41,7 @@ void crash_method()
 
 } // namespace
 
-TEST_GROUP(mu::tiny::test::Terminator)
+TEST_GROUP(test::Terminator)
 {
   mu::tiny::test::TestingFixture* fixture;
   void setup() override
@@ -52,7 +52,7 @@ TEST_GROUP(mu::tiny::test::Terminator)
   void teardown() override { delete fixture; }
 };
 
-TEST(mu::tiny::test::Terminator, checkFail)
+TEST(test::Terminator, checkFail)
 {
   fixture->set_test_function(fail_method);
   fixture->run_all_tests();
@@ -62,7 +62,7 @@ TEST(mu::tiny::test::Terminator, checkFail)
   CHECK(!has_destructor_of_the_destructor_checked_been_called);
 }
 
-TEST(mu::tiny::test::Terminator, doesNotCrashIfNotSetToCrash)
+TEST(test::Terminator, doesNotCrashIfNotSetToCrash)
 {
   mutiny_has_crashed = false;
   mu::tiny::test::Shell::set_crash_method(crash_method);
@@ -77,7 +77,7 @@ TEST(mu::tiny::test::Terminator, doesNotCrashIfNotSetToCrash)
   mu::tiny::test::Shell::reset_crash_method();
 }
 
-TEST(mu::tiny::test::Terminator, doesCrashIfSetToCrash)
+TEST(test::Terminator, doesCrashIfSetToCrash)
 {
   mutiny_has_crashed = false;
   mu::tiny::test::Shell::set_crash_on_fail();

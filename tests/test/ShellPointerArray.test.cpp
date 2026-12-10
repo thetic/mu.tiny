@@ -12,7 +12,7 @@ int get_one()
 }
 } // namespace
 
-TEST_GROUP(mu::tiny::test::ShellPointerArray)
+TEST_GROUP(test::ShellPointerArray)
 {
   mu::tiny::test::Shell* test0;
   mu::tiny::test::Shell* test1;
@@ -36,14 +36,14 @@ TEST_GROUP(mu::tiny::test::ShellPointerArray)
   }
 };
 
-TEST(mu::tiny::test::ShellPointerArray, empty)
+TEST(test::ShellPointerArray, empty)
 {
   mu::tiny::test::ShellPointerArray tests(nullptr);
   tests.shuffle(0);
   CHECK(nullptr == tests.get_first_test());
 }
 
-TEST(mu::tiny::test::ShellPointerArray, testsAreInOrder)
+TEST(test::ShellPointerArray, testsAreInOrder)
 {
   mu::tiny::test::ShellPointerArray tests(test0);
   CHECK(tests.get(0) == test0);
@@ -51,7 +51,7 @@ TEST(mu::tiny::test::ShellPointerArray, testsAreInOrder)
   CHECK(tests.get(2) == test2);
 }
 
-TEST(mu::tiny::test::ShellPointerArray, relinkingTestsWillKeepThemTheSameWhenNothingWasDone)
+TEST(test::ShellPointerArray, relinkingTestsWillKeepThemTheSameWhenNothingWasDone)
 {
   mu::tiny::test::ShellPointerArray tests(test0);
   tests.relink_tests_in_order();
@@ -60,7 +60,7 @@ TEST(mu::tiny::test::ShellPointerArray, relinkingTestsWillKeepThemTheSameWhenNot
   CHECK(tests.get(2) == test2);
 }
 
-TEST(mu::tiny::test::ShellPointerArray, firstTestisNotTheFirstTestWithSeed1234)
+TEST(test::ShellPointerArray, firstTestisNotTheFirstTestWithSeed1234)
 {
   MUTINY_PTR_SET(mu::tiny::test::rand, get_zero);
 
@@ -69,7 +69,7 @@ TEST(mu::tiny::test::ShellPointerArray, firstTestisNotTheFirstTestWithSeed1234)
   CHECK(tests.get_first_test() != test0);
 }
 
-TEST(mu::tiny::test::ShellPointerArray, ShuffleListTestWithRandomAlwaysReturningZero)
+TEST(test::ShellPointerArray, ShuffleListTestWithRandomAlwaysReturningZero)
 {
   MUTINY_PTR_SET(mu::tiny::test::rand, get_zero);
 
@@ -82,7 +82,7 @@ TEST(mu::tiny::test::ShellPointerArray, ShuffleListTestWithRandomAlwaysReturning
 
 // swaps with 4 mod 3 (1) then 4 mod 2 (0): 1, [2], [0] --> [1], [0], 2 --> 0,
 // 1, 2
-TEST(mu::tiny::test::ShellPointerArray, ShuffleListTestWithRandomAlwaysReturningOne)
+TEST(test::ShellPointerArray, ShuffleListTestWithRandomAlwaysReturningOne)
 {
   MUTINY_PTR_SET(mu::tiny::test::rand, get_one);
 
@@ -93,7 +93,7 @@ TEST(mu::tiny::test::ShellPointerArray, ShuffleListTestWithRandomAlwaysReturning
   CHECK(tests.get(2) == test1);
 }
 
-TEST(mu::tiny::test::ShellPointerArray, reverse)
+TEST(test::ShellPointerArray, reverse)
 {
   MUTINY_PTR_SET(mu::tiny::test::rand, get_one);
 
