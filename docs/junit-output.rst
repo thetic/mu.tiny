@@ -79,8 +79,7 @@ CTest runs each test group as a separate process and gives each one a unique
 ``-pjunit=<target>.<group>`` argument, producing files such as
 ``my_tests.Widget.xml`` and ``my_tests.Engine.xml``.  This avoids collisions
 when CTest runs tests in parallel.  The ``NAME`` argument does not change these
-names, and each ``:`` in a qualified group name becomes ``_`` so the file name
-is valid on every platform (``my_tests.mock__Support.xml``).
+names.
 
 When :cmake:variable:`MUTINY_TESTS_DETAILED` is also enabled, non-ordered
 tests run individually and each receives ``-pjunit=<target>.<group>.<test>``,
@@ -120,7 +119,10 @@ Key points:
 - The top-level ``<testsuites>`` element carries totals across all groups.
 - Each group produces one ``<testsuite>`` child.
 - ``classname`` is ``<package>.<group>`` where ``<package>`` is the name
-  passed to ``-pjunit``.
+  passed to ``-pjunit``.  Each ``::`` in a qualified name is written as ``.``,
+  so the group ``mock::Support`` in package ``my_tests`` has the class name
+  ``my_tests.mock.Support``.  The report file name follows the same rule.  The
+  ``<testsuite>`` ``name`` keeps the group's own name, ``mock::Support``.
 - ``file`` and ``line`` attributes locate each test in the source tree.
 - :c:macro:`TEST_PROPERTY` annotations appear as ``<property>`` elements
   inside a ``<properties>`` block within ``<testcase>``.
