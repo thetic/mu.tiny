@@ -6,6 +6,10 @@ endif()
 
 set(script)
 
+if(NOT DEFINED NAME_PREFIX)
+    set(NAME_PREFIX "${TARGET_NAME}.")
+endif()
+
 function(add_command NAME)
     set(_args "")
     # use ARGV* instead of ARGN, because ARGN splits arrays into multiple arguments
@@ -30,11 +34,16 @@ endif()
 macro(add_test_to_script TEST_NAME TEST_LOCATION SELECT_ARG)
     set(_test_args ${ARGS})
     if(JUNIT_REPORT)
-        list(APPEND _test_args "-pjunit=${TARGET_NAME}.${TEST_NAME}")
+        # Group names may contain "::", which is not valid in a file name.
+        string(REPLACE ":" "_" _junit_name "${TARGET_NAME}.${TEST_NAME}")
+        list(APPEND _test_args "-pjunit=${_junit_name}")
     endif()
+    # NAME_PREFIX only changes the CTest name; the executable is still given the
+    # group's own name.
+    set(_ctest_name "${NAME_PREFIX}${TEST_NAME}")
     add_command(
         add_test
-        "${TARGET_NAME}.${TEST_NAME}"
+        "${_ctest_name}"
         ${EMULATOR}
         "${EXECUTABLE}"
         ${_test_args}
@@ -43,7 +52,7 @@ macro(add_test_to_script TEST_NAME TEST_LOCATION SELECT_ARG)
     )
     add_command(
         set_tests_properties
-        "${TARGET_NAME}.${TEST_NAME}"
+        "${_ctest_name}"
         PROPERTIES
         DEF_SOURCE_LINE
         "${TEST_LOCATION}"

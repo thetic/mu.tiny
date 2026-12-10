@@ -48,7 +48,8 @@ Commands
 
      mutiny_discover_tests(target
                            [DETAILED <bool>]
-                           [EXTRA_ARGS <arg>...])
+                           [EXTRA_ARGS <arg>...]
+                           [NAME <name>])
 
   ``mutiny_discover_tests()`` adds a post-build command on *target* that runs
   the executable to list its test groups and names, then writes a generated
@@ -66,6 +67,16 @@ Commands
 
   ``EXTRA_ARGS <arg>...``
     Override :variable:`MUTINY_EXTRA_ARGS` for this target.
+
+  ``NAME <name>``
+    Replaces the target name that starts each CTest test name.  By default a
+    test is named ``<target>.<group>[.<test>]``; with ``NAME`` it is named
+    ``<name>::<group>[.<test>]``.  Use it to name tests after a namespace
+    instead of the executable, e.g. ``NAME mu::tiny`` names the group
+    ``mock::Support`` as ``mu::tiny::mock::Support``.  An empty *name* leaves
+    the bare group name.  It affects only the CTest name: the group is still
+    selected with its own name.  Test names must be unique within the project,
+    so a name shared between targets can collide.
 
   **Cross-compilation:** when
   :variable:`CMAKE_CROSSCOMPILING <cmake:variable:CMAKE_CROSSCOMPILING>` is
@@ -90,7 +101,7 @@ function(mutiny_discover_tests target)
         return()
     endif()
 
-    set(oneValueArgs DETAILED)
+    set(oneValueArgs DETAILED NAME)
     set(multiValueArgs EXTRA_ARGS)
     cmake_parse_arguments(
         ""
@@ -138,6 +149,16 @@ function(mutiny_discover_tests target)
         set(_DETAILED ${MUTINY_TESTS_DETAILED})
     endif()
 
+    set(_name_prefix_arg)
+    if(DEFINED _NAME)
+        if(_NAME STREQUAL "")
+            set(_name_prefix "")
+        else()
+            set(_name_prefix "${_NAME}::")
+        endif()
+        set(_name_prefix_arg -D "NAME_PREFIX=${_name_prefix}")
+    endif()
+
     set_target_properties(${target} PROPERTIES
         MUTINY_DISCOVER_ARGS    "${_EXTRA_ARGS}"
         MUTINY_DISCOVER_DETAILED "${_DETAILED}"
@@ -168,6 +189,7 @@ function(mutiny_discover_tests target)
             -D "TESTS_DETAILED:BOOL=${_DETAILED}"
             -D "EXECUTABLE=$<TARGET_FILE:${target}>"
             -D "TARGET_NAME=${target}"
+            ${_name_prefix_arg}
             -D "EMULATOR=${emulator}"
             -D "ARGS=${_EXTRA_ARGS}"
             -D "JUNIT_REPORT:BOOL=${MUTINY_JUNIT_REPORT}"
