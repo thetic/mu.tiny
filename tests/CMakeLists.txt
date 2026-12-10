@@ -51,8 +51,8 @@ add_executable(mutiny_test
     test/StringEqualNoCaseFailure.test.cpp
     test/TapOutput.test.cpp
     test/Terminator.test.cpp
-    test/test_c.test.c
-    test/test_c.test.cpp
+    test/test.test.c
+    test/test.test.c.cpp
     test/UintMaxEqualFailure.test.cpp
     test/UnexpectedExceptionFailure.test.cpp
 )

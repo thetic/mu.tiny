@@ -6,12 +6,12 @@
 static int setup_teardown_was_called_in_test_group_in_c = 0;
 static int test_was_called_in_test_group_in_c = 0;
 
-TEST_GROUP_SETUP(test_c)
+TEST_GROUP_SETUP(test)
 {
   setup_teardown_was_called_in_test_group_in_c++;
 }
 
-TEST_GROUP_TEARDOWN(test_c)
+TEST_GROUP_TEARDOWN(test)
 {
   CHECK(setup_teardown_was_called_in_test_group_in_c == 1);
   setup_teardown_was_called_in_test_group_in_c--;
@@ -19,291 +19,291 @@ TEST_GROUP_TEARDOWN(test_c)
   test_was_called_in_test_group_in_c--;
 }
 
-TEST(test_c, checkThatTheTestHasRun)
+TEST(test, checkThatTheTestHasRun)
 {
   test_was_called_in_test_group_in_c++;
 }
 
-SKIPPED_TEST(test_c, skipMacroForCFile)
+SKIPPED_TEST(test, skipMacroForCFile)
 {
   test_was_called_in_test_group_in_c++;
 }
 
-TEST(test_c, skip)
+TEST(test, skip)
 {
   test_was_called_in_test_group_in_c++;
   SKIP_TEST("skipped in C");
   FAIL_TEST("should have been skipped");
 }
 
-TEST(test_c, skipIfTrue)
+TEST(test, skipIfTrue)
 {
   test_was_called_in_test_group_in_c++;
   SKIP_TEST_IF(1, "skipped in C");
   FAIL_TEST("should have been skipped");
 }
 
-TEST(test_c, skipIfFalse)
+TEST(test, skipIfFalse)
 {
   test_was_called_in_test_group_in_c++;
   SKIP_TEST_IF(0, "not skipped in C");
 }
 
-TEST(test_c, bool)
+TEST(test, bool)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_BOOL(1, 1);
   CHECK_EQUAL_BOOL(1, 2);
 }
 
-TEST(test_c, boolText)
+TEST(test, boolText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_BOOL_TEXT(1, 1, "Text");
   CHECK_EQUAL_BOOL_TEXT(1, 2, "Text");
 }
 
-TEST(test_c, int)
+TEST(test, int)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_INT(2, 2);
 }
 
-TEST(test_c, intText)
+TEST(test, intText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_INT_TEXT(2, 2, "Text");
 }
 
-TEST(test_c, unsignedInt)
+TEST(test, unsignedInt)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UINT(2, 2);
 }
 
-TEST(test_c, unsignedIntText)
+TEST(test, unsignedIntText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UINT_TEXT(2, 2, "Text");
 }
 
-TEST(test_c, long)
+TEST(test, long)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONG(2, 2);
 }
 
-TEST(test_c, longText)
+TEST(test, longText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONG_TEXT(2, 2, "Text");
 }
 
-TEST(test_c, ulong)
+TEST(test, ulong)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONG(2, 2);
 }
 
-TEST(test_c, ulongText)
+TEST(test, ulongText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONG_TEXT(2, 2, "Text");
 }
 
-TEST(test_c, longLong)
+TEST(test, longLong)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONGLONG(2, 2);
 }
 
-TEST(test_c, longLongText)
+TEST(test, longLongText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONGLONG_TEXT(2, 2, "Text");
 }
 
-TEST(test_c, uLongLong)
+TEST(test, uLongLong)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONGLONG(2, 2);
 }
 
-TEST(test_c, uLongLongText)
+TEST(test, uLongLongText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONGLONG_TEXT(2, 2, "Text");
 }
 
-TEST(test_c, real)
+TEST(test, real)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_DOUBLE(1.0, 1.1, 0.5);
 }
 
-TEST(test_c, realText)
+TEST(test, realText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_DOUBLE_TEXT(1.0, 1.1, 0.5, "Text");
 }
 
-TEST(test_c, char)
+TEST(test, char)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_CHAR('a', 'a');
 }
 
-TEST(test_c, charText)
+TEST(test, charText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_CHAR_TEXT('a', 'a', "Text");
 }
 
-TEST(test_c, uByte)
+TEST(test, uByte)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UBYTE(254, 254);
 }
 
-TEST(test_c, uByteText)
+TEST(test, uByteText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UBYTE_TEXT(254, 254, "Text");
 }
 
-TEST(test_c, sByte)
+TEST(test, sByte)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_SBYTE(-3, -3);
 }
 
-TEST(test_c, sbyteText)
+TEST(test, sbyteText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_SBYTE_TEXT(-3, -3, "Text");
 }
 
-TEST(test_c, string)
+TEST(test, string)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_STRING("Hello", "Hello");
 }
 
-TEST(test_c, stringText)
+TEST(test, stringText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_STRING_TEXT("Hello", "Hello", "Text");
 }
 
-TEST(test_c, pointer)
+TEST(test, pointer)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_POINTER(NULL, NULL);
 }
 
-TEST(test_c, pointerText)
+TEST(test, pointerText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_POINTER_TEXT(NULL, NULL, "Text");
 }
 
-TEST(test_c, memcmp)
+TEST(test, memcmp)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_MEMCMP("TEST", "TEST", 5);
 }
 
-TEST(test_c, memcmpText)
+TEST(test, memcmpText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_MEMCMP_TEXT("TEST", "TEST", 5, "Text");
 }
 
-TEST(test_c, genericBool)
+TEST(test, genericBool)
 {
   bool actual = true;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(true, actual);
 }
 
-TEST(test_c, genericInt)
+TEST(test, genericInt)
 {
   int actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2, actual);
 }
 
-TEST(test_c, genericIntText)
+TEST(test, genericIntText)
 {
   int actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_TEXT(2, actual, "Text");
 }
 
-TEST(test_c, genericUInt)
+TEST(test, genericUInt)
 {
   unsigned int actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2U, actual);
 }
 
-TEST(test_c, genericLong)
+TEST(test, genericLong)
 {
   long actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2L, actual);
 }
 
-TEST(test_c, genericULong)
+TEST(test, genericULong)
 {
   unsigned long actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2UL, actual);
 }
 
-TEST(test_c, genericLongLong)
+TEST(test, genericLongLong)
 {
   long long actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2LL, actual);
 }
 
-TEST(test_c, genericULongLong)
+TEST(test, genericULongLong)
 {
   unsigned long long actual = 2;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2ULL, actual);
 }
 
-TEST(test_c, genericChar)
+TEST(test, genericChar)
 {
   char actual = 'a';
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL('a', actual);
 }
 
-TEST(test_c, genericUByte)
+TEST(test, genericUByte)
 {
   unsigned char actual = 254;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL((unsigned char)254, actual);
 }
 
-TEST(test_c, genericSByte)
+TEST(test, genericSByte)
 {
   signed char actual = -3;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL((signed char)-3, actual);
 }
 
-TEST(test_c, genericString)
+TEST(test, genericString)
 {
   const char* actual = "Hello";
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL("Hello", actual);
 }
 
-TEST(test_c, genericPointer)
+TEST(test, genericPointer)
 {
   int x = 0;
   int* actual = &x;
@@ -311,221 +311,221 @@ TEST(test_c, genericPointer)
   CHECK_EQUAL(actual, actual);
 }
 
-XFAIL_TEST(test_c, genericIntFail)
+XFAIL_TEST(test, genericIntFail)
 {
   int actual = 3;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL(2, actual);
 }
 
-XFAIL_TEST(test_c, genericStringFail)
+XFAIL_TEST(test, genericStringFail)
 {
   const char* actual = "World";
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL("Hello", actual);
 }
 
-TEST(test_c, check)
+TEST(test, check)
 {
   test_was_called_in_test_group_in_c++;
   CHECK(true);
 }
 
-TEST(test_c, checkText)
+TEST(test, checkText)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_TEXT(true, "Text");
 }
 
-XFAIL_TEST(test_c, boolFail)
+XFAIL_TEST(test, boolFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_BOOL(1, 0);
 }
 
-XFAIL_TEST(test_c, boolTextFail)
+XFAIL_TEST(test, boolTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_BOOL_TEXT(1, 0, "Text");
 }
 
-XFAIL_TEST(test_c, intFail)
+XFAIL_TEST(test, intFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_INT(2, 3);
 }
 
-XFAIL_TEST(test_c, intTextFail)
+XFAIL_TEST(test, intTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_INT_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(test_c, unsignedIntFail)
+XFAIL_TEST(test, unsignedIntFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UINT(2, 3);
 }
 
-XFAIL_TEST(test_c, unsignedIntTextFail)
+XFAIL_TEST(test, unsignedIntTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UINT_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(test_c, longFail)
+XFAIL_TEST(test, longFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONG(2, 3);
 }
 
-XFAIL_TEST(test_c, longTextFail)
+XFAIL_TEST(test, longTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(test_c, ulongFail)
+XFAIL_TEST(test, ulongFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONG(2, 3);
 }
 
-XFAIL_TEST(test_c, ulongTextFail)
+XFAIL_TEST(test, ulongTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(test_c, longLongFail)
+XFAIL_TEST(test, longLongFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONGLONG(2, 3);
 }
 
-XFAIL_TEST(test_c, longLongTextFail)
+XFAIL_TEST(test, longLongTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_LONGLONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(test_c, uLongLongFail)
+XFAIL_TEST(test, uLongLongFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONGLONG(2, 3);
 }
 
-XFAIL_TEST(test_c, uLongLongTextFail)
+XFAIL_TEST(test, uLongLongTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_ULONGLONG_TEXT(2, 3, "Text");
 }
 
-XFAIL_TEST(test_c, realFail)
+XFAIL_TEST(test, realFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_DOUBLE(1.0, 3.0, 0.5);
 }
 
-XFAIL_TEST(test_c, realTextFail)
+XFAIL_TEST(test, realTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_DOUBLE_TEXT(1.0, 3.0, 0.5, "Text");
 }
 
-XFAIL_TEST(test_c, charFail)
+XFAIL_TEST(test, charFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_CHAR('a', 'b');
 }
 
-XFAIL_TEST(test_c, charTextFail)
+XFAIL_TEST(test, charTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_CHAR_TEXT('a', 'b', "Text");
 }
 
-XFAIL_TEST(test_c, uByteFail)
+XFAIL_TEST(test, uByteFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UBYTE(254, 253);
 }
 
-XFAIL_TEST(test_c, uByteTextFail)
+XFAIL_TEST(test, uByteTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_UBYTE_TEXT(254, 253, "Text");
 }
 
-XFAIL_TEST(test_c, sByteFail)
+XFAIL_TEST(test, sByteFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_SBYTE(-3, -4);
 }
 
-XFAIL_TEST(test_c, sbyteTextFail)
+XFAIL_TEST(test, sbyteTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_SBYTE_TEXT(-3, -4, "Text");
 }
 
-XFAIL_TEST(test_c, stringFail)
+XFAIL_TEST(test, stringFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_STRING("Hello", "World");
 }
 
-XFAIL_TEST(test_c, stringTextFail)
+XFAIL_TEST(test, stringTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_STRING_TEXT("Hello", "World", "Text");
 }
 
-XFAIL_TEST(test_c, pointerFail)
+XFAIL_TEST(test, pointerFail)
 {
   int x = 0;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_POINTER(NULL, &x);
 }
 
-XFAIL_TEST(test_c, pointerTextFail)
+XFAIL_TEST(test, pointerTextFail)
 {
   int x = 0;
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_POINTER_TEXT(NULL, &x, "Text");
 }
 
-XFAIL_TEST(test_c, memcmpFail)
+XFAIL_TEST(test, memcmpFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_MEMCMP("ABCD", "TEST", 4);
 }
 
-XFAIL_TEST(test_c, memcmpTextFail)
+XFAIL_TEST(test, memcmpTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_EQUAL_MEMCMP_TEXT("ABCD", "TEST", 4, "Text");
 }
 
-XFAIL_TEST(test_c, failText)
+XFAIL_TEST(test, failText)
 {
   test_was_called_in_test_group_in_c++;
   FAIL_TEST("expected failure");
 }
 
-XFAIL_TEST(test_c, fail)
+XFAIL_TEST(test, fail)
 {
   test_was_called_in_test_group_in_c++;
   FAIL_TEST("");
 }
 
-XFAIL_TEST(test_c, checkFail)
+XFAIL_TEST(test, checkFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK(false);
 }
 
-XFAIL_TEST(test_c, checkTextFail)
+XFAIL_TEST(test, checkTextFail)
 {
   test_was_called_in_test_group_in_c++;
   CHECK_TEXT(false, "Text");
