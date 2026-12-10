@@ -34,6 +34,15 @@ be overridden per target through the matching keyword argument of
   produced per CTest test, avoiding
   collisions when tests run in parallel.  Default: ``OFF``.
 
+.. variable:: MUTINY_SKIP_RETURN_CODE
+
+  Integer from 1 to 255, or empty to disable.  When set, each discovered test
+  is run with :option:`-skip-code=\<n\>` and given the CTest property
+  :prop_test:`SKIP_RETURN_CODE <cmake:prop_test:SKIP_RETURN_CODE>`, so CTest
+  reports a test that ran nothing but skipped tests as skipped instead of
+  passed.  Choose a code the test executable does not otherwise return.  Default:
+  empty.
+
 .. variable:: MUTINY_EXTRA_ARGS
 
   Semicolon-separated list of extra command-line arguments forwarded to each
@@ -51,7 +60,8 @@ Commands
      mutiny_discover_tests(target
                            [DETAILED <bool>]
                            [EXTRA_ARGS <arg>...]
-                           [NAME <name>])
+                           [NAME <name>]
+                           [SKIP_RETURN_CODE <code>])
 
   ``mutiny_discover_tests()`` adds a post-build command on *target* that runs
   the executable to list its test groups and names, then writes a generated
@@ -69,6 +79,10 @@ Commands
 
   ``EXTRA_ARGS <arg>...``
     Override :variable:`MUTINY_EXTRA_ARGS` for this target.
+
+  ``SKIP_RETURN_CODE <code>``
+    Override :variable:`MUTINY_SKIP_RETURN_CODE` for this target.  *code* is
+    an integer from 1 to 255.
 
   ``NAME <name>``
     Replaces the target name that starts each CTest test name.  By default a
@@ -94,6 +108,9 @@ set(_MUTINY_DISCOVERY_SCRIPT ${CMAKE_CURRENT_LIST_DIR}/_mutiny_discovery.cmake
 
 option(MUTINY_TESTS_DETAILED "Run discovered tests individually")
 option(MUTINY_JUNIT_REPORT "Output JUnit test reports")
+set(MUTINY_SKIP_RETURN_CODE "" CACHE STRING
+    "Exit code that reports a skipped test to CTest; empty to disable"
+)
 set(MUTINY_EXTRA_ARGS "-v" CACHE STRING
     "Default extra arguments passed to each discovered test run"
 )
@@ -103,7 +120,7 @@ function(mutiny_discover_tests target)
         return()
     endif()
 
-    set(oneValueArgs DETAILED NAME)
+    set(oneValueArgs DETAILED NAME SKIP_RETURN_CODE)
     set(multiValueArgs EXTRA_ARGS)
     cmake_parse_arguments(
         ""
@@ -151,6 +168,21 @@ function(mutiny_discover_tests target)
         set(_DETAILED ${MUTINY_TESTS_DETAILED})
     endif()
 
+    if(NOT DEFINED _SKIP_RETURN_CODE)
+        set(_SKIP_RETURN_CODE "${MUTINY_SKIP_RETURN_CODE}")
+    endif()
+    set(_skip_return_code_arg)
+    if(NOT _SKIP_RETURN_CODE STREQUAL "")
+        if(NOT _SKIP_RETURN_CODE MATCHES "^[1-9][0-9]*$" OR
+           _SKIP_RETURN_CODE GREATER 255)
+            message(FATAL_ERROR
+                "SKIP_RETURN_CODE must be an integer from 1 to 255, not "
+                "\"${_SKIP_RETURN_CODE}\"."
+            )
+        endif()
+        set(_skip_return_code_arg -D "SKIP_RETURN_CODE=${_SKIP_RETURN_CODE}")
+    endif()
+
     # cmake_parse_arguments() leaves a keyword's variable undefined when its
     # value is an empty string, so recognize `NAME ""` from the arguments.
     list(FIND ARGN NAME _name_index)
@@ -181,6 +213,7 @@ function(mutiny_discover_tests target)
     set_target_properties(${target} PROPERTIES
         MUTINY_DISCOVER_ARGS    "${_EXTRA_ARGS}"
         MUTINY_DISCOVER_DETAILED "${_DETAILED}"
+        MUTINY_DISCOVER_SKIP_RETURN_CODE "${_SKIP_RETURN_CODE}"
     )
 
     set(CTEST_INCLUDE_FILE "${CMAKE_CURRENT_BINARY_DIR}/${target}_include.cmake")
@@ -209,6 +242,7 @@ function(mutiny_discover_tests target)
             -D "EXECUTABLE=$<TARGET_FILE:${target}>"
             -D "TARGET_NAME=${target}"
             ${_name_prefix_arg}
+            ${_skip_return_code_arg}
             -D "EMULATOR=${emulator}"
             -D "ARGS=${_EXTRA_ARGS}"
             -D "JUNIT_REPORT:BOOL=${MUTINY_JUNIT_REPORT}"

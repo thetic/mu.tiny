@@ -121,6 +121,8 @@ int CommandLineRunner::run_all_tests()
   unsigned int loop_count = 0;
   unsigned int failed_test_count = 0;
   unsigned int failed_execution_count = 0;
+  unsigned int ran_test_count = 0;
+  unsigned int skipped_test_count = 0;
   auto repeat_count = arguments_->get_repeat_count();
 
   if (arguments_->is_listing_test_group_names()) {
@@ -172,9 +174,16 @@ int CommandLineRunner::run_all_tests()
     Result tr(*output_);
     registry_->run_all_tests(tr);
     failed_test_count += tr.get_failure_count();
+    ran_test_count += tr.get_run_count();
+    skipped_test_count += tr.get_skipped_count();
     if (tr.is_failure()) {
       failed_execution_count++;
     }
+  }
+  if (failed_test_count == 0 && failed_execution_count == 0 &&
+      ran_test_count == 0 && skipped_test_count != 0 &&
+      arguments_->has_skip_return_code()) {
+    return arguments_->get_skip_return_code();
   }
   return static_cast<int>(
       failed_test_count != 0 ? failed_test_count : failed_execution_count

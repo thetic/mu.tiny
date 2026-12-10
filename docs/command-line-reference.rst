@@ -82,6 +82,21 @@ Plugin flags begin with ``-p``. The plugin must be installed in
    Write TAP version 13 output to stdout (requires :cpp:class:`TapOutputPlugin <mu::tiny::test::TapOutputPlugin>`).
    See :doc:`tap-output`.
 
+Exit Code Flags
+---------------
+
+.. option:: -skip-code=<n>
+
+   Exit with ``<n>`` (1 to 255) when the run executed no tests and skipped at
+   least one (see :c:macro:`SKIPPED_TEST`), instead of exiting ``0``.  Pass the
+   same value as the
+   :cmake:prop_test:`SKIP_RETURN_CODE <cmake:prop_test:SKIP_RETURN_CODE>`
+   property so CTest reports the test as skipped; ``mutiny_discover_tests`` does this when its
+   ``SKIP_RETURN_CODE`` argument or :cmake:variable:`MUTINY_SKIP_RETURN_CODE`
+   is set.  A run that executes any test, or that fails, is unaffected, and so
+   is a run that matched no tests, which still fails.  The last ``-skip-code``
+   wins; an invalid value is an error.
+
 Filter Flags
 ------------
 

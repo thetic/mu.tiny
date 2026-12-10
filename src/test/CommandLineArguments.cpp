@@ -148,6 +148,9 @@ int CommandLineArguments::parse_prefix_arg(
 )
 {
   String argument(argv[0]);
+  if (string_starts_with(argument, "-skip-code=")) {
+    return set_skip_return_code(argv[0]);
+  }
   if (string_starts_with(argument, "-r")) {
     return set_repeat_count(argc, argv);
   }
@@ -260,6 +263,10 @@ String CommandLineArguments::help()
 
   help_str +=
       "\n"
+      "Options that control the exit code:\n"
+      "  -skip-code=<n>    - exit with <n> (1-255) when no test ran and some "
+      "were skipped\n"
+      "\n"
       "Options that control which tests are run:\n"
       "  -g <group>        - only run tests whose group contains <group>\n"
       "  -n <name>         - only run tests whose name contains <name>\n"
@@ -351,6 +358,31 @@ bool CommandLineArguments::is_listing_test_group_locations() const
 bool CommandLineArguments::is_run_skipped() const
 {
   return run_skipped_;
+}
+
+bool CommandLineArguments::has_skip_return_code() const
+{
+  return has_skip_return_code_;
+}
+
+int CommandLineArguments::get_skip_return_code() const
+{
+  return skip_return_code_;
+}
+
+int CommandLineArguments::set_skip_return_code(const char* argument)
+{
+  constexpr size_t prefix_length = sizeof("-skip-code=") - 1;
+  constexpr long max_exit_code = 255;
+  const char* value = argument + prefix_length;
+  char* end = nullptr;
+  const long code = ::strtol(value, &end, decimal_base);
+  if (*value == '\0' || *end != '\0' || code < 1 || code > max_exit_code) {
+    return -1;
+  }
+  has_skip_return_code_ = true;
+  skip_return_code_ = static_cast<int>(code);
+  return 0;
 }
 
 unsigned int CommandLineArguments::get_repeat_count() const

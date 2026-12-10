@@ -65,6 +65,59 @@ TEST(test::CommandLineArguments, verboseSetMultipleParameters)
   CHECK(args->is_verbose());
 }
 
+TEST(test::CommandLineArguments, skipCodeIsOffByDefault)
+{
+  const char* argv[] = { "tests.exe" };
+  CHECK(new_argument_parser(1, argv));
+  CHECK(!args->has_skip_return_code());
+}
+
+TEST(test::CommandLineArguments, skipCodeSetsTheReturnCode)
+{
+  const char* argv[] = { "tests.exe", "-skip-code=77" };
+  CHECK(new_argument_parser(2, argv));
+  CHECK(args->has_skip_return_code());
+  CHECK_EQUAL(77, args->get_skip_return_code());
+}
+
+TEST(test::CommandLineArguments, theLastSkipCodeWins)
+{
+  const char* argv[] = { "tests.exe", "-skip-code=3", "-skip-code=4" };
+  CHECK(new_argument_parser(3, argv));
+  CHECK_EQUAL(4, args->get_skip_return_code());
+}
+
+TEST(test::CommandLineArguments, skipCodeLimits)
+{
+  const char* low[] = { "tests.exe", "-skip-code=1" };
+  CHECK(new_argument_parser(2, low));
+  delete args;
+  const char* high[] = { "tests.exe", "-skip-code=255" };
+  CHECK(new_argument_parser(2, high));
+  CHECK_EQUAL(255, args->get_skip_return_code());
+}
+
+TEST(test::CommandLineArguments, invalidSkipCodesAreRejected)
+{
+  const char* empty[] = { "tests.exe", "-skip-code=" };
+  CHECK(!new_argument_parser(2, empty));
+  delete args;
+  const char* zero[] = { "tests.exe", "-skip-code=0" };
+  CHECK(!new_argument_parser(2, zero));
+  delete args;
+  const char* too_big[] = { "tests.exe", "-skip-code=256" };
+  CHECK(!new_argument_parser(2, too_big));
+  delete args;
+  const char* negative[] = { "tests.exe", "-skip-code=-1" };
+  CHECK(!new_argument_parser(2, negative));
+  delete args;
+  const char* text[] = { "tests.exe", "-skip-code=7x" };
+  CHECK(!new_argument_parser(2, text));
+  delete args;
+  const char* no_equals[] = { "tests.exe", "-skip-code" };
+  CHECK(!new_argument_parser(2, no_equals));
+}
+
 TEST(test::CommandLineArguments, veryVerbose)
 {
   const char* argv[] = { "tests.exe", "-vv" };

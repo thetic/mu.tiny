@@ -42,6 +42,12 @@ macro(add_test_to_script TEST_NAME TEST_LOCATION SELECT_ARG)
             "-pjunit-file=${NAME_PREFIX}${TEST_NAME}"
         )
     endif()
+    set(_test_properties DEF_SOURCE_LINE "${TEST_LOCATION}")
+    if(DEFINED SKIP_RETURN_CODE AND NOT SKIP_RETURN_CODE STREQUAL "")
+        # The executable exits with this code when it only skipped tests.
+        list(APPEND _test_args "-skip-code=${SKIP_RETURN_CODE}")
+        list(APPEND _test_properties SKIP_RETURN_CODE "${SKIP_RETURN_CODE}")
+    endif()
     # NAME_PREFIX only changes the CTest name; the executable is still given the
     # group's own name.
     set(_ctest_name "${NAME_PREFIX}${TEST_NAME}")
@@ -58,8 +64,7 @@ macro(add_test_to_script TEST_NAME TEST_LOCATION SELECT_ARG)
         set_tests_properties
         "${_ctest_name}"
         PROPERTIES
-        DEF_SOURCE_LINE
-        "${TEST_LOCATION}"
+        ${_test_properties}
     )
 endmacro()
 

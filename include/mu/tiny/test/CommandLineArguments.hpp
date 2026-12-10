@@ -72,6 +72,10 @@ public:
   bool is_listing_test_group_locations() const;
   /** @return true if `-rs` (run skipped tests) was passed. */
   bool is_run_skipped() const;
+  /** @return true if `-skip-code=<n>` was passed. */
+  bool has_skip_return_code() const;
+  /** @return The exit code for a run that only skipped tests (`-skip-code`). */
+  int get_skip_return_code() const;
   /** @return The number of times to repeat the full test suite (`-r N`). */
   unsigned int get_repeat_count() const;
   /** @return true if `-s` (shuffle) was passed. */
@@ -105,6 +109,8 @@ private:
   bool list_ordered_test_locations_{ false };
   bool list_test_group_locations_{ false };
   bool run_skipped_{ false };
+  bool has_skip_return_code_{ false };
+  int skip_return_code_{ 0 };
   bool reversing_{ false };
   bool crash_on_fail_{ false };
   bool rethrow_exceptions_{ true };
@@ -114,6 +120,7 @@ private:
   unsigned int shuffle_seed_{ 0 };
   Filter* group_filters_{ nullptr };
   Filter* name_filters_{ nullptr };
+  int set_skip_return_code(const char* argument);
   int set_repeat_count(int argc, const char* const* argv);
   int set_shuffle(int argc, const char* const* argv);
   int add_group_filter(int argc, const char* const* argv);

@@ -505,6 +505,45 @@ TEST(test::CommandLineRunner, SkippedTestWillBeSkippedIfNoOptionSpecified)
   RunSkippedTest::checker_ = false;
 }
 
+namespace {
+int run_only_a_skipped_test(int argc, const char* const* argv)
+{
+  mu::tiny::test::Registry skipped_registry;
+  RunSkippedShell run_skipped_test("group", "test", "file", 1);
+  skipped_registry.add_test(&run_skipped_test);
+  CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
+      argc, argv, &skipped_registry
+  );
+  const int result = command_line_test_runner.run_all_tests_main();
+  RunSkippedTest::checker_ = false;
+  return result;
+}
+} // namespace
+
+TEST(test::CommandLineRunner, aRunOfOnlySkippedTestsExitsZeroByDefault)
+{
+  const char* argv[] = { "tests.exe" };
+  CHECK_EQUAL(0, run_only_a_skipped_test(1, argv));
+}
+
+TEST(test::CommandLineRunner, aRunOfOnlySkippedTestsExitsWithTheSkipCode)
+{
+  const char* argv[] = { "tests.exe", "-skip-code=77" };
+  CHECK_EQUAL(77, run_only_a_skipped_test(2, argv));
+}
+
+TEST(test::CommandLineRunner, skippedTestsRunWithRsDoNotUseTheSkipCode)
+{
+  const char* argv[] = { "tests.exe", "-skip-code=77", "-rs" };
+  CHECK_EQUAL(0, run_only_a_skipped_test(3, argv));
+}
+
+TEST(test::CommandLineRunner, aSkipCodeDoesNotHideARunThatMatchedNoTests)
+{
+  const char* argv[] = { "tests.exe", "-skip-code=77", "-sg", "nothing" };
+  CHECK(run_only_a_skipped_test(4, argv) != 77);
+}
+
 TEST(test::CommandLineRunner, listOrderedTestLocations)
 {
   const char* argv[] = { "tests.exe", "-lo" };
