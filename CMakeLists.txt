@@ -173,6 +173,7 @@ target_sources(mutiny
             include/mu/tiny/test/FeatureUnsupportedFailure.hpp
             include/mu/tiny/test/Filter.hpp
             include/mu/tiny/test/GroupLocation.hpp
+            include/mu/tiny/test/GroupName.hpp
             include/mu/tiny/test/Installer.hpp
             include/mu/tiny/test/IntMaxEqualFailure.hpp
             include/mu/tiny/test/JUnitOutputPlugin.hpp

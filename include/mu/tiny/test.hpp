@@ -15,6 +15,7 @@
 #include "mu/tiny/test/ExpectFailShell.hpp"   // IWYU pragma: export
 #include "mu/tiny/test/Failure.hpp"           // IWYU pragma: export
 #include "mu/tiny/test/GroupLocation.hpp"     // IWYU pragma: export
+#include "mu/tiny/test/GroupName.hpp"         // IWYU pragma: export
 #include "mu/tiny/test/Installer.hpp"         // IWYU pragma: export
 #include "mu/tiny/test/Plugin.hpp"            // IWYU pragma: export
 #include "mu/tiny/test/Result.hpp"            // IWYU pragma: export
@@ -38,14 +39,38 @@
  * body may also declare helper member variables and methods accessible to all
  * tests in the group.
  *
- * @param testGroup  Identifier for the group (used in filtering and output).
+ * The group may be named with a qualified name, e.g.
+ * `TEST_GROUP(net::tcp::Socket)`, which is then its reported and filterable
+ * name; tests refer to it by the same name (`TEST(net::tcp::Socket,
+ * Connects)`). Write the qualified name the same way everywhere (whitespace is
+ * ignored, and removed from the reported name). Declare the group and its tests
+ * in the same scope; qualified names are for use outside the namespace they
+ * name.
+ *
+ * @param testGroup  Name of the group, optionally qualified with `::` (used in
+ *                   filtering and output).
  */
 #define TEST_GROUP(testGroup)                                                  \
-  extern mu::tiny::test::GroupLocation externTestGroup##testGroup;             \
-  mu::tiny::test::GroupLocation externTestGroup##testGroup(                    \
-      #testGroup, __FILE__, __LINE__                                           \
+  MUTINY_GROUP_BASE_DECLARATIONS;                                              \
+  template<>                                                                   \
+  struct MutinyGroupName<MUTINY_HASH(testGroup)>                               \
+  {                                                                            \
+    static const char* get() noexcept                                          \
+    {                                                                          \
+      static constexpr mu::tiny::test::StrippedName<sizeof(#testGroup)> name = \
+          mu::tiny::test::strip_name<sizeof(#testGroup)>(#testGroup);          \
+      return name.text;                                                        \
+    }                                                                          \
+  };                                                                           \
+  namespace {                                                                  \
+  mu::tiny::test::GroupLocation MUTINY_UNIQUE(mutiny_group_location_)(         \
+      MutinyGroupName<MUTINY_HASH(testGroup)>::get(),                          \
+      __FILE__,                                                                \
+      __LINE__                                                                 \
   );                                                                           \
-  struct TEST_GROUP_##MutinyGroup##testGroup : public mu::tiny::test::Test
+  } /* namespace */                                                            \
+  template<>                                                                   \
+  struct MutinyGroupBase<MUTINY_HASH(testGroup)> : public mu::tiny::test::Test
 
 /**
  * @brief Define an individual test.
@@ -59,40 +84,15 @@
  * @param testName   Unique name within the group.
  */
 #define TEST(testGroup, testName)                                              \
-  /* External declarations for strict compilers */                             \
-  class TEST_##testGroup##_##testName##_Test;                                  \
-  class TEST_##testGroup##_##testName##_TestShell;                             \
-  extern TEST_##testGroup##_##testName##_TestShell                             \
-      TEST_##testGroup##_##testName##_TestShell_instance;                      \
-                                                                               \
-  class TEST_##testGroup##_##testName##_Test                                   \
-    : public TEST_GROUP_##MutinyGroup##testGroup                               \
-  {                                                                            \
-  public:                                                                      \
-    TEST_##testGroup##_##testName##_Test() noexcept                            \
-      : TEST_GROUP_##MutinyGroup##testGroup()                                  \
-    {                                                                          \
-    }                                                                          \
-    void test_body() override;                                                 \
-  };                                                                           \
-  class TEST_##testGroup##_##testName##_TestShell                              \
-    : public mu::tiny::test::Shell                                             \
-  {                                                                            \
-    virtual mu::tiny::test::Test* create_test() override                       \
-    {                                                                          \
-      return new TEST_##testGroup##_##testName##_Test;                         \
-    }                                                                          \
-  } TEST_##testGroup##_##testName##_TestShell_instance;                        \
-  namespace {                                                                  \
-  mu::tiny::test::Installer TEST_##testGroup##_##testName##_Installer(         \
-      TEST_##testGroup##_##testName##_TestShell_instance,                      \
-      #testGroup,                                                              \
-      #testName,                                                               \
+  MUTINY_TEST_IMPL(                                                            \
+      Test,                                                                    \
+      mu::tiny::test::Shell,                                                   \
+      mu::tiny::test::Installer,                                               \
+      testGroup,                                                               \
+      testName,                                                                \
       __FILE__,                                                                \
       __LINE__                                                                 \
-  );                                                                           \
-  } /* namespace */                                                            \
-  void TEST_##testGroup##_##testName##_Test::test_body()
+  )
 
 /**
  * @brief Define a test that is skipped during a test run.
@@ -104,41 +104,15 @@
  * @param testName   Name of the test.
  */
 #define SKIPPED_TEST(testGroup, testName)                                      \
-  /* External declarations for strict compilers */                             \
-  class SKIP##testGroup##_##testName##_TestShell;                              \
-  extern SKIP##testGroup##_##testName##_TestShell                              \
-      SKIP##testGroup##_##testName##_TestShell_instance;                       \
-                                                                               \
-  class SKIP##testGroup##_##testName##_Test                                    \
-    : public TEST_GROUP_##MutinyGroup##testGroup                               \
-  {                                                                            \
-  public:                                                                      \
-    SKIP##testGroup##_##testName##_Test() noexcept                             \
-      : TEST_GROUP_##MutinyGroup##testGroup()                                  \
-    {                                                                          \
-    }                                                                          \
-                                                                               \
-  public:                                                                      \
-    void test_body() override;                                                 \
-  };                                                                           \
-  class SKIP##testGroup##_##testName##_TestShell                               \
-    : public mu::tiny::test::SkippedShell                                      \
-  {                                                                            \
-    virtual mu::tiny::test::Test* create_test() override                       \
-    {                                                                          \
-      return new SKIP##testGroup##_##testName##_Test;                          \
-    }                                                                          \
-  } SKIP##testGroup##_##testName##_TestShell_instance;                         \
-  namespace {                                                                  \
-  mu::tiny::test::Installer TEST_##testGroup##testName##_Installer(            \
-      SKIP##testGroup##_##testName##_TestShell_instance,                       \
-      #testGroup,                                                              \
-      #testName,                                                               \
+  MUTINY_TEST_IMPL(                                                            \
+      Skipped,                                                                 \
+      mu::tiny::test::SkippedShell,                                            \
+      mu::tiny::test::Installer,                                               \
+      testGroup,                                                               \
+      testName,                                                                \
       __FILE__,                                                                \
       __LINE__                                                                 \
-  );                                                                           \
-  } /* namespace */                                                            \
-  void SKIP##testGroup##_##testName##_Test::test_body()
+  )
 
 /**
  * @brief Define a test that is expected to fail.
@@ -152,39 +126,15 @@
  * @param testName   Name of the test.
  */
 #define XFAIL_TEST(testGroup, testName)                                        \
-  /* External declarations for strict compilers */                             \
-  class EXPECT_FAIL##testGroup##_##testName##_TestShell;                       \
-  extern EXPECT_FAIL##testGroup##_##testName##_TestShell                       \
-      EXPECT_FAIL##testGroup##_##testName##_TestShell_instance;                \
-                                                                               \
-  class EXPECT_FAIL##testGroup##_##testName##_Test                             \
-    : public TEST_GROUP_##MutinyGroup##testGroup                               \
-  {                                                                            \
-  public:                                                                      \
-    EXPECT_FAIL##testGroup##_##testName##_Test() noexcept                      \
-      : TEST_GROUP_##MutinyGroup##testGroup()                                  \
-    {                                                                          \
-    }                                                                          \
-    void test_body() override;                                                 \
-  };                                                                           \
-  class EXPECT_FAIL##testGroup##_##testName##_TestShell                        \
-    : public mu::tiny::test::ExpectFailShell                                   \
-  {                                                                            \
-    virtual mu::tiny::test::Test* create_test() override                       \
-    {                                                                          \
-      return new EXPECT_FAIL##testGroup##_##testName##_Test;                   \
-    }                                                                          \
-  } EXPECT_FAIL##testGroup##_##testName##_TestShell_instance;                  \
-  namespace {                                                                  \
-  mu::tiny::test::Installer EXPECT_FAIL##testGroup##_##testName##_Installer(   \
-      EXPECT_FAIL##testGroup##_##testName##_TestShell_instance,                \
-      #testGroup,                                                              \
-      #testName,                                                               \
+  MUTINY_TEST_IMPL(                                                            \
+      Xfail,                                                                   \
+      mu::tiny::test::ExpectFailShell,                                         \
+      mu::tiny::test::Installer,                                               \
+      testGroup,                                                               \
+      testName,                                                                \
       __FILE__,                                                                \
       __LINE__                                                                 \
-  );                                                                           \
-  } /* namespace */                                                            \
-  void EXPECT_FAIL##testGroup##_##testName##_Test::test_body()
+  )
 
 /**
  * @brief Attach a key/value property to the currently running test.

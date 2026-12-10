@@ -27,6 +27,23 @@ All tests in the group share a fresh instance of the struct (constructed
 before :cpp:func:`setup() <mu::tiny::test::Test::setup>`, destroyed after
 :cpp:func:`teardown() <mu::tiny::test::Test::teardown>`).
 
+A group may be named with a qualified name, which becomes its reported and
+filterable name (``-sg net::tcp::Socket``), so same-named groups in different
+namespaces stay distinct. Declare it outside the namespace it names, and refer to
+it by the same name in :c:macro:`TEST`:
+
+.. code-block:: cpp
+
+   TEST_GROUP(net::tcp::Socket) {};
+
+   TEST(net::tcp::Socket, Connects) { /* ... */ }
+
+The name is not an identifier, so it must be written identically at every use
+(whitespace is ignored and removed from the reported name). Two different names
+that hash to the same value produce a redefinition error at compile time;
+rename one of them. A ``TEST_GROUP`` inside an anonymous namespace cannot be
+mixed with one at global scope in the same file.
+
 ``TEST(group, name)``
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -150,7 +167,8 @@ C Wrapper Macros
 ----------------
 
 These bridge C test files into the C++ test runner. See
-:doc:`testing-in-c` for full details.
+:doc:`testing-in-c` for full details. The group names passed to them must be
+unqualified, because the C function names are built from the group name.
 
 .. list-table::
    :header-rows: 1
