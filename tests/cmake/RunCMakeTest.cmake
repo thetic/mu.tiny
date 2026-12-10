@@ -39,6 +39,7 @@ run_cmake(ExtraArgsArgOverridesCache -DMUTINY_EXTRA_ARGS=--custom-arg)
 
 # Cross-compilation
 run_cmake(CrossCompilingNoEmulator)
+run_cmake(CrossCompilingNoEmulatorName)
 run_cmake(CrossCompilingWithEmulator -DCMAKE_SYSTEM_NAME=Generic)
 
 # ── _mutiny_discovery.cmake script tests ───────────────────────────────────────

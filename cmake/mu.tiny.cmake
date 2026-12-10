@@ -91,7 +91,9 @@ Commands
   :variable:`CMAKE_CROSSCOMPILING <cmake:variable:CMAKE_CROSSCOMPILING>` is
   set, the target must have a
   :prop_tgt:`CROSSCOMPILING_EMULATOR <cmake:prop_tgt:CROSSCOMPILING_EMULATOR>`
-  defined; if absent, discovery is skipped with a warning.
+  defined; if absent, no tests can be discovered.  A warning is issued and a
+  single disabled test named after *target* (and ``NAME``) is registered, so
+  CTest reports it as not run instead of finding no tests.
 
 #]=======================================================================]
 
@@ -143,13 +145,6 @@ function(mutiny_discover_tests target)
         TARGET ${target}
         PROPERTY CROSSCOMPILING_EMULATOR
     )
-    if(CMAKE_CROSSCOMPILING)
-        if(NOT emulator)
-            message(WARNING "Cannot discover cross compiled tests without an emulator")
-            return()
-        endif()
-    endif()
-
     if(NOT DEFINED _EXTRA_ARGS)
         set(_EXTRA_ARGS ${MUTINY_EXTRA_ARGS})
     endif()
@@ -183,6 +178,19 @@ function(mutiny_discover_tests target)
         set_target_properties(${target} PROPERTIES
             MUTINY_DISCOVER_NAME_PREFIX "${_name_prefix}"
         )
+    endif()
+
+    if(CMAKE_CROSSCOMPILING AND NOT emulator)
+        message(WARNING "Cannot discover cross compiled tests without an emulator")
+        # Register one disabled test, so CTest reports that tests exist but
+        # could not be listed, instead of finding no tests at all.
+        add_test(
+            NAME "${_name_prefix}${target}"
+            COMMAND "${CMAKE_COMMAND}" -E echo
+                "Tests of ${target} were not discovered: no emulator"
+        )
+        set_tests_properties("${_name_prefix}${target}" PROPERTIES DISABLED TRUE)
+        return()
     endif()
 
     set_target_properties(${target} PROPERTIES
