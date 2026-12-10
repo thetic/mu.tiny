@@ -73,7 +73,7 @@ When testing framework internals (behaviors that are supposed to fail), use `Tes
 - Test files: `X.test.cpp` / `X.test.c`
 - One class per header unless the class is very small
 - PascalCase file names are for files that implement a PascalCase class and are named after it (`Shell.hpp`, `Shell.cpp`). Files that define no class (macros, free functions, C interfaces, helpers) use snake_case (`test.hpp`, `features.hpp`, `jump_buffer.hpp`).
-- Test files are named after the header or class they test. A C interface is tested from C: `mock.test.c` tests `mock.h`, and `mock.test.c.cpp` registers those tests with the C++ runner (`TEST_C_WRAPPER`) and supplies the C++ they need. `mock.test.cpp` is reserved for tests of `mock.hpp`. To check a test that is supposed to fail from C, run it with `nested_test_run()` (`nested_test.h`). `test.h` still uses the older `_c` suffix (`test_c.test.c`, `test_c.test.cpp`).
+- Test files are named after the header or class they test. A C interface is tested from C: `mock.test.c` tests `mock.h`, and `mock.test.c.cpp` registers those tests with the C++ runner (`TEST_C_WRAPPER`) and supplies the C++ they need. `mock.test.cpp` is reserved for tests of `mock.hpp`, and likewise `test.test.cpp` for `test.hpp`. To check a test that is supposed to fail from C, run it with `nested_test_run()` (`nested_test.h`). The same holds for `test.h` (`test.test.c`, `test.test.c.cpp`).
 - A single `.cpp` may implement both the C++ and C headers for the same module; the repo instead implements the C interface of a module in a `.c.cpp` file (`test.c.cpp` implements `test.h`)
 
 ## Documentation
