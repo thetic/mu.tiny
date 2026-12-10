@@ -334,7 +334,7 @@ jobs:
         with:
           name: test-results
           path: |
-            build/defaults/**/mutiny_*.xml
+            build/defaults/**/mu.tiny.*.xml
             pr_number.txt
 
   tap_validate:

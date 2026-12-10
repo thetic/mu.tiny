@@ -67,6 +67,7 @@ JUnit XML is written to the current working directory.
 When running the executable directly, a single file is produced for the
 entire run.  The file is named ``<name>.xml``, where ``<name>`` comes from:
 
+- the ``-pjunit-file=<name>`` argument if given, or
 - the ``-pjunit=<name>`` argument if given, or
 - the default package name supplied to the :cpp:class:`JUnitOutputPlugin
   <mu::tiny::test::JUnitOutputPlugin>` constructor (the executable basename
@@ -75,15 +76,17 @@ entire run.  The file is named ``<name>.xml``, where ``<name>`` comes from:
 - ``mutiny`` if no default was provided.
 
 When using :cmake:variable:`MUTINY_JUNIT_REPORT` with :cmake:command:`mutiny_discover_tests`,
-CTest runs each test group as a separate process and gives each one a unique
-``-pjunit=<target>.<group>`` argument, producing files such as
-``my_tests.Widget.xml`` and ``my_tests.Engine.xml``.  This avoids collisions
-when CTest runs tests in parallel.  The ``NAME`` argument does not change these
-names.
+CTest runs each test group as a separate process and gives each one
+``-pjunit=<package>`` and ``-pjunit-file=<ctest name>`` arguments.  The package
+is the target name, or the ``NAME`` given to ``mutiny_discover_tests``.  The
+file is named after the CTest test, so each is unique and parallel runs do not
+collide.  With target ``my_tests`` the files are ``my_tests.Widget.xml`` and
+``my_tests.Engine.xml``; with ``NAME mu::tiny`` they are
+``mu.tiny.Widget.xml`` and ``mu.tiny.Engine.xml``.
 
 When :cmake:variable:`MUTINY_TESTS_DETAILED` is also enabled, non-ordered
-tests run individually and each receives ``-pjunit=<target>.<group>.<test>``,
-so every test case gets its own file (e.g. ``my_tests.Widget.CanBeSet.xml``).
+tests run individually and each receives a ``-pjunit-file`` ending in
+``.<test>``, so every test case gets its own file (e.g. ``my_tests.Widget.CanBeSet.xml``).
 Ordered groups are still run as a unit and share one file per group.
 
 XML Format

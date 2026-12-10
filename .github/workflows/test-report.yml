@@ -27,7 +27,7 @@ jobs:
         run: echo "number=$(cat pr_number.txt 2>/dev/null || echo '')" >> "$GITHUB_OUTPUT"
       - uses: mikepenz/action-junit-report@v6
         with:
-          report_paths: "**/mutiny_*.xml"
+          report_paths: "**/mu.tiny.*.xml"
           check_name: 'JUnit Tests'
           comment: true
           pr_id: ${{ steps.pr.outputs.number }}

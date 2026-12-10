@@ -394,7 +394,8 @@ TEST_GROUP(test::JUnitOutput)
   // Use "-pjunit" (no package) for "mutiny.xml"; "-pjunit=name" for "name.xml".
   void init(
       const char* junit_arg = "-pjunit",
-      const char* default_package_name = ""
+      const char* default_package_name = "",
+      const char* file_arg = nullptr
   )
   {
     delete test_case_runner;
@@ -404,6 +405,10 @@ TEST_GROUP(test::JUnitOutput)
     plugin = new mu::tiny::test::JUnitOutputPlugin(default_package_name);
     const char* argv[] = { junit_arg };
     plugin->parse_arguments(1, argv);
+    if (file_arg != nullptr) {
+      const char* file_argv[] = { file_arg };
+      plugin->parse_arguments(1, file_argv);
+    }
     output = plugin->create_output();
     result = new mu::tiny::test::Result(*output);
     test_case_runner = new JUnitTestOutputTestRunner(*result);
@@ -906,6 +911,33 @@ TEST(test::JUnitOutput, qualifiedPackageNameIsDottedInClassName)
   output_file = file_system.file("target.ns.Group.xml");
   STRCMP_EQUAL(
       "<testcase classname=\"target.ns.Group.ns.Group\" name=\"testname\" "
+      "assertions=\"0\" time=\"0.000\" file=\"file\" line=\"1\">\n",
+      output_file->line(4)
+  );
+}
+
+TEST(test::JUnitOutput, fileArgumentNamesTheFileAndLeavesTheClassNameAlone)
+{
+  init("-pjunit=pkg", "", "-pjunit-file=ns::Group.test");
+  test_case_runner->start().with_group("ns::Group").with_test("testname").end();
+
+  CHECK_EQUAL(1, file_system.amount_of_files());
+  output_file = file_system.file("ns.Group.test.xml");
+  STRCMP_EQUAL(
+      "<testcase classname=\"pkg.ns.Group\" name=\"testname\" "
+      "assertions=\"0\" time=\"0.000\" file=\"file\" line=\"1\">\n",
+      output_file->line(4)
+  );
+}
+
+TEST(test::JUnitOutput, fileArgumentAloneEnablesOutputWithoutAPackage)
+{
+  init("-pjunit-file=report");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("report.xml");
+  STRCMP_EQUAL(
+      "<testcase classname=\"groupname\" name=\"testname\" "
       "assertions=\"0\" time=\"0.000\" file=\"file\" line=\"1\">\n",
       output_file->line(4)
   );
