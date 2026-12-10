@@ -32,7 +32,7 @@ uint_least64_t mock_get_time_in_millis()
 
 } // namespace
 
-TEST_GROUP(TeamCityTestOutput)
+TEST_GROUP(TeamCityOutputPlugin)
 {
   TeamCityTestOutput* tcout;
   TeamCityOutputToBuffer* mock;
@@ -66,7 +66,7 @@ TEST_GROUP(TeamCityTestOutput)
   }
 };
 
-TEST(TeamCityTestOutput, PrintGroupStarted)
+TEST(TeamCityOutputPlugin, PrintGroupStarted)
 {
   result->current_group_started(tst);
   STRCMP_EQUAL(
@@ -74,7 +74,7 @@ TEST(TeamCityTestOutput, PrintGroupStarted)
   );
 }
 
-TEST(TeamCityTestOutput, PrintGroupStartedAndEnded)
+TEST(TeamCityOutputPlugin, PrintGroupStartedAndEnded)
 {
   const char* expected = "##teamcity[testSuiteStarted name='group']\n"
                          "##teamcity[testSuiteFinished name='group']\n";
@@ -83,13 +83,13 @@ TEST(TeamCityTestOutput, PrintGroupStartedAndEnded)
   STRCMP_EQUAL(expected, mock->get_output().c_str());
 }
 
-TEST(TeamCityTestOutput, PrintGroupEndedButNotStarted)
+TEST(TeamCityOutputPlugin, PrintGroupEndedButNotStarted)
 {
   result->current_group_ended(tst);
   STRCMP_EQUAL("", mock->get_output().c_str());
 }
 
-TEST(TeamCityTestOutput, PrintTestStarted)
+TEST(TeamCityOutputPlugin, PrintTestStarted)
 {
   tcout->print_current_test_started(*tst);
   STRCMP_EQUAL(
@@ -97,7 +97,7 @@ TEST(TeamCityTestOutput, PrintTestStarted)
   );
 }
 
-TEST(TeamCityTestOutput, PrintTestStartedAndEnded)
+TEST(TeamCityOutputPlugin, PrintTestStartedAndEnded)
 {
   result->current_test_started(tst);
   millis_time = 42;
@@ -109,13 +109,13 @@ TEST(TeamCityTestOutput, PrintTestStartedAndEnded)
   );
 }
 
-TEST(TeamCityTestOutput, PrintTestEndedButNotStarted)
+TEST(TeamCityOutputPlugin, PrintTestEndedButNotStarted)
 {
   result->current_test_ended(tst);
   STRCMP_EQUAL("", mock->get_output().c_str());
 }
 
-TEST(TeamCityTestOutput, PrintTestIgnored)
+TEST(TeamCityOutputPlugin, PrintTestIgnored)
 {
   const char* expected = "##teamcity[testStarted name='test']\n"
                          "##teamcity[testIgnored name='test']\n"
@@ -129,7 +129,7 @@ TEST(TeamCityTestOutput, PrintTestIgnored)
   delete itst;
 }
 
-TEST(TeamCityTestOutput, PrintWithFailureInSameFile)
+TEST(TeamCityOutputPlugin, PrintWithFailureInSameFile)
 {
   tcout->print_failure(*f2);
   const char* expected = "##teamcity[testFailed name='test' message='file:20' "
@@ -137,7 +137,7 @@ TEST(TeamCityTestOutput, PrintWithFailureInSameFile)
   STRCMP_EQUAL(expected, mock->get_output().c_str());
 }
 
-TEST(TeamCityTestOutput, PrintWithEscapedCharacters)
+TEST(TeamCityOutputPlugin, PrintWithEscapedCharacters)
 {
   tcout->print_failure(*f3);
   const char* expected = "##teamcity[testFailed name='test' message='file:30' "
@@ -146,7 +146,7 @@ TEST(TeamCityTestOutput, PrintWithEscapedCharacters)
   STRCMP_EQUAL(expected, mock->get_output().c_str());
 }
 
-TEST(TeamCityTestOutput, PrintFailureWithFailInDifferentFile)
+TEST(TeamCityOutputPlugin, PrintFailureWithFailInDifferentFile)
 {
   tcout->print_failure(*f);
   const char* expected = "##teamcity[testFailed name='test' message='TEST "
@@ -155,7 +155,7 @@ TEST(TeamCityTestOutput, PrintFailureWithFailInDifferentFile)
   STRCMP_EQUAL(expected, mock->get_output().c_str());
 }
 
-TEST(TeamCityTestOutput, TestGroupEscaped_Start)
+TEST(TeamCityOutputPlugin, TestGroupEscaped_Start)
 {
   tst->set_group_name("'[]\n\r");
   result->current_group_started(tst);
@@ -163,7 +163,7 @@ TEST(TeamCityTestOutput, TestGroupEscaped_Start)
   STRCMP_EQUAL(expected, mock->get_output().c_str());
 }
 
-TEST(TeamCityTestOutput, TestGroupEscaped_End)
+TEST(TeamCityOutputPlugin, TestGroupEscaped_End)
 {
   tst->set_group_name("'[]\n\r");
   result->current_group_started(tst);
@@ -173,7 +173,7 @@ TEST(TeamCityTestOutput, TestGroupEscaped_End)
   STRCMP_EQUAL(expected, mock->get_output().c_str());
 }
 
-TEST(TeamCityTestOutput, TestNameEscaped_Start)
+TEST(TeamCityOutputPlugin, TestNameEscaped_Start)
 {
   tst->set_test_name("'[]\n\r");
   result->current_test_started(tst);
@@ -181,7 +181,7 @@ TEST(TeamCityTestOutput, TestNameEscaped_Start)
   STRCMP_EQUAL(expected, mock->get_output().c_str());
 }
 
-TEST(TeamCityTestOutput, TestNameEscaped_End)
+TEST(TeamCityOutputPlugin, TestNameEscaped_End)
 {
   tst->set_test_name("'[]\n\r");
   result->current_test_started(tst);
@@ -192,7 +192,7 @@ TEST(TeamCityTestOutput, TestNameEscaped_End)
   STRCMP_EQUAL(expected, mock->get_output().c_str());
 }
 
-TEST(TeamCityTestOutput, TestNameEscaped_Ignore)
+TEST(TeamCityOutputPlugin, TestNameEscaped_Ignore)
 {
   mu::tiny::test::SkippedShell itst("group", "'[]\n\r", "file", 10);
   result->current_test_started(&itst);
@@ -201,7 +201,7 @@ TEST(TeamCityTestOutput, TestNameEscaped_Ignore)
   STRCMP_EQUAL(expected, mock->get_output().c_str());
 }
 
-TEST(TeamCityTestOutput, TestNameEscaped_Fail)
+TEST(TeamCityOutputPlugin, TestNameEscaped_Fail)
 {
   tst->set_test_name("'[]\n\r");
   mu::tiny::test::Failure fail(tst, "failfile", 20, "failure message");
