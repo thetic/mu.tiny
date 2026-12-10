@@ -73,7 +73,9 @@ Plugin flags begin with ``-p``. The plugin must be installed in
 .. option:: -pjunit-file=<name>
 
    Write the JUnit XML to ``<name>.xml`` instead of ``<package>.xml``.  The
-   package given to :option:`-pjunit` still prefixes the class names.
+   package given to :option:`-pjunit` still prefixes the class names, and
+   without one the default package is used.  Repeating the argument keeps the
+   last one, and an empty ``<name>`` is an error.
 
 .. option:: -ptap
 

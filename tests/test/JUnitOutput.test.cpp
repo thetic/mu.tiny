@@ -395,7 +395,7 @@ TEST_GROUP(test::JUnitOutput)
   void init(
       const char* junit_arg = "-pjunit",
       const char* default_package_name = "",
-      const char* file_arg = nullptr
+      const char* extra_arg = nullptr
   )
   {
     delete test_case_runner;
@@ -405,9 +405,9 @@ TEST_GROUP(test::JUnitOutput)
     plugin = new mu::tiny::test::JUnitOutputPlugin(default_package_name);
     const char* argv[] = { junit_arg };
     plugin->parse_arguments(1, argv);
-    if (file_arg != nullptr) {
-      const char* file_argv[] = { file_arg };
-      plugin->parse_arguments(1, file_argv);
+    if (extra_arg != nullptr) {
+      const char* extra_argv[] = { extra_arg };
+      plugin->parse_arguments(1, extra_argv);
     }
     output = plugin->create_output();
     result = new mu::tiny::test::Result(*output);
@@ -941,6 +941,88 @@ TEST(test::JUnitOutput, fileArgumentAloneEnablesOutputWithoutAPackage)
       "assertions=\"0\" time=\"0.000\" file=\"file\" line=\"1\">\n",
       output_file->line(4)
   );
+}
+
+namespace {
+const char* class_name_line(FileForJUnitTestOutputs* file)
+{
+  return file->line(4);
+}
+} // namespace
+
+TEST(test::JUnitOutput, fileArgumentAloneUsesTheDefaultPackage)
+{
+  init("-pjunit-file=report", "defpkg");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("report.xml");
+  STRCMP_CONTAINS(
+      "classname=\"defpkg.groupname\"", class_name_line(output_file)
+  );
+}
+
+TEST(test::JUnitOutput, packageAndFileArgumentsMayComeInEitherOrder)
+{
+  init("-pjunit-file=report", "", "-pjunit=pkg");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("report.xml");
+  STRCMP_CONTAINS("classname=\"pkg.groupname\"", class_name_line(output_file));
+}
+
+TEST(test::JUnitOutput, theLastFileArgumentWins)
+{
+  init("-pjunit-file=first", "", "-pjunit-file=second");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  CHECK_EQUAL(1, file_system.amount_of_files());
+  CHECK(file_system.file_exists("second.xml"));
+}
+
+TEST(test::JUnitOutput, theLastPackageArgumentWins)
+{
+  init("-pjunit=first", "defpkg", "-pjunit=second");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("second.xml");
+  STRCMP_CONTAINS(
+      "classname=\"second.groupname\"", class_name_line(output_file)
+  );
+}
+
+TEST(test::JUnitOutput, aBarePjunitAfterAPackageRestoresTheDefaultPackage)
+{
+  init("-pjunit=first", "defpkg", "-pjunit");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("defpkg.xml");
+  STRCMP_CONTAINS(
+      "classname=\"defpkg.groupname\"", class_name_line(output_file)
+  );
+}
+
+TEST(test::JUnitOutput, anEmptyPackageMeansNoPackageEvenWithADefault)
+{
+  init("-pjunit=", "defpkg", "-pjunit-file=report");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("report.xml");
+  STRCMP_CONTAINS("classname=\"groupname\"", class_name_line(output_file));
+}
+
+TEST(test::JUnitOutput, anEmptyFileArgumentIsRejected)
+{
+  mu::tiny::test::JUnitOutputPlugin empty_file_plugin;
+  const char* argv[] = { "-pjunit-file=" };
+  CHECK(!empty_file_plugin.parse_arguments(1, argv));
+  CHECK(empty_file_plugin.create_output() == nullptr);
+}
+
+TEST(test::JUnitOutput, aFileArgumentWithoutAnEqualsSignIsRejected)
+{
+  mu::tiny::test::JUnitOutputPlugin no_equals_plugin;
+  const char* argv[] = { "-pjunit-file" };
+  CHECK(!no_equals_plugin.parse_arguments(1, argv));
 }
 
 TEST(test::JUnitOutput, TestCaseBlockWithAPackageName)
