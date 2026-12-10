@@ -255,6 +255,15 @@ TEST(test::TapOutput, singlePassingTestEmitsOkLine)
   STRCMP_EQUAL("ok 1 - MyGroup.MyTest\n", tap_buffer->line(3));
 }
 
+TEST(test::TapOutput, qualifiedGroupNameIsWrittenAsIs)
+{
+  test_case_runner->start()
+      .with_group("ns::inner::MyGroup")
+      .with_test("MyTest")
+      .end();
+  STRCMP_EQUAL("ok 1 - ns::inner::MyGroup.MyTest\n", tap_buffer->line(3));
+}
+
 TEST(test::TapOutput, multiplePassingTestsNumberedSequentially)
 {
   test_case_runner->start()
