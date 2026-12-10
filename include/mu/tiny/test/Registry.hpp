@@ -70,28 +70,31 @@ public:
   virtual void reverse_tests();
 
   /**
-   * @brief Print all registered group names to @p result.
+   * @brief Print all registered group names to @p result, one per line.
    * @param result  Output sink.
    */
   virtual void list_test_group_names(Result& result);
 
   /**
-   * @brief Print all `group.case` names to @p result.
+   * @brief Print the names of the units that can be run on their own to
+   * @p result, one per line: `group.case`, or `group` for an ordered group.
    * @param result  Output sink.
    */
   virtual void list_test_group_and_case_names(Result& result);
 
   /**
-   * @brief Print all test source locations to @p result.
+   * @brief Print the units that can be run on their own, with their source
+   * locations, to @p result.
+   *
+   * One line per unit, `<unit> <line> <file>`; the file comes last because it
+   * may contain spaces. A unit is `group.name` for an ordinary test and `group`
+   * for an ordered group, whose tests must run together, located at the group's
+   * declaration (or at its first test if there is none). Run a unit with
+   * `-st <unit>`.
+   *
    * @param result  Output sink.
    */
   virtual void list_test_locations(Result& result);
-
-  /**
-   * @brief Print all ordered-test source locations to @p result.
-   * @param result  Output sink.
-   */
-  virtual void list_ordered_test_locations(Result& result);
 
   /**
    * @brief Print all test-group source locations to @p result.

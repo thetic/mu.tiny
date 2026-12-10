@@ -114,10 +114,6 @@ bool CommandLineArguments::parse_simple_flag(const String& argument)
     list_test_group_and_case_names_ = true;
     return true;
   }
-  if (argument == "-lo") {
-    list_ordered_test_locations_ = true;
-    return true;
-  }
   if (argument == "-lgl") {
     list_test_group_locations_ = true;
     return true;
@@ -235,16 +231,17 @@ String CommandLineArguments::help()
       "mutiny v" MUTINY_VERSION_STRING "\n\n"
       "Options that do not run tests but query:\n"
       "  -h                - this wonderful help screen. Joy!\n"
-      "  -lg               - print a list of group names, separated by "
-      "spaces\n"
-      "  -ln               - print a list of test names in the form of "
-      "group.name, separated by spaces\n"
-      "  -ll               - print a list of test names in the form of "
-      "group.name.test_file_path.line\n"
-      "  -lo               - print a list of ordered test names in the form "
-      "of group.name.test_file_path.line\n"
-      "  -lgl              - print a list of group locations in the form of "
-      "group.file_path.line\n"
+      "  -lg               - print the group names, one per line\n"
+      "  -ln               - print the units that run on their own, one per "
+      "line: group.name,\n"
+      "                      or group for an ordered group\n"
+      "  -ll               - print the units with their locations, one per "
+      "line, as\n"
+      "                      <unit> <line> <file_path>\n"
+      "  -lgl              - print the groups with their locations, one per "
+      "line, as\n"
+      "                      <group> <line> <file_path>\n"
+      "                      (a unit is run with -st <unit>)\n"
       "\n"
       "Options that change the output format:\n"
       "  -c                - colorize output, print green if OK, or red if "
@@ -270,7 +267,7 @@ String CommandLineArguments::help()
       "Options that control which tests are run:\n"
       "  -g <group>        - only run tests whose group contains <group>\n"
       "  -n <name>         - only run tests whose name contains <name>\n"
-      "  -t <group>.<name> - only run tests whose group and name contain "
+      "  -t <group>[.<name>] - only run tests whose group and name contain "
       "<group> and <name>\n"
       "  -sg <group>       - only run tests whose group exactly matches "
       "<group>\n"
@@ -288,6 +285,8 @@ String CommandLineArguments::help()
       "<name>\n"
       "  -xst <grp>.<name> - exclude tests whose group and name exactly "
       "match <grp> and <name>\n"
+      "                      (.<name> may be left out of -t, -st, -xt and -xst "
+      "to match any name)\n"
       "  \"[SKIPPED_]TEST(<group>, <name>)\"\n"
       "                    - only run tests whose group and name exactly "
       "match <group> and <name>\n"
@@ -343,11 +342,6 @@ bool CommandLineArguments::is_listing_test_group_and_case_names() const
 bool CommandLineArguments::is_listing_test_locations() const
 {
   return list_test_locations_;
-}
-
-bool CommandLineArguments::is_listing_ordered_test_locations() const
-{
-  return list_ordered_test_locations_;
 }
 
 bool CommandLineArguments::is_listing_test_group_locations() const
@@ -497,23 +491,34 @@ int CommandLineArguments::add_group_dot_name_filter(
   ParsedField field = get_parameter_field(argc, argv, parameter_name);
   StringCollection collection(field.value, '.');
 
-  if (collection.size() != 2) {
+  // "<group>.<name>", or just "<group>" (or "<group>.") for any name.
+  if (collection.size() != 1 && collection.size() != 2) {
     return -1;
   }
 
-  auto* group_filter =
-      new Filter(collection[0].substr(0, collection[0].size() - 1));
-  auto* name_filter = new Filter(collection[1]);
+  String group = collection[0];
+  if (collection.size() == 2 || string_ends_with(group, ".")) {
+    group = group.substr(0, group.size() - 1);
+  }
+  auto* group_filter = new Filter(group);
+  Filter* name_filter =
+      collection.size() == 2 ? new Filter(collection[1]) : nullptr;
   if (strict) {
     group_filter->strict_matching();
-    name_filter->strict_matching();
+    if (name_filter != nullptr) {
+      name_filter->strict_matching();
+    }
   }
   if (exclude) {
     group_filter->invert_matching();
-    name_filter->invert_matching();
+    if (name_filter != nullptr) {
+      name_filter->invert_matching();
+    }
   }
   group_filters_ = group_filter->add(group_filters_);
-  name_filters_ = name_filter->add(name_filters_);
+  if (name_filter != nullptr) {
+    name_filters_ = name_filter->add(name_filters_);
+  }
   return field.extra;
 }
 

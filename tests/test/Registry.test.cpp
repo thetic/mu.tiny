@@ -126,6 +126,7 @@ TEST_GROUP(test::Registry)
   MockTest* test3;
   MockTest* test4;
   MockOrderedTest* ordered_test;
+  MockOrderedTest* ordered_test2;
   mu::tiny::test::Result* result;
   MockTestResult* mock_result;
   void setup() override
@@ -138,6 +139,7 @@ TEST_GROUP(test::Registry)
     test3 = new MockTest("group2");
     test4 = new MockTest();
     ordered_test = new MockOrderedTest();
+    ordered_test2 = new MockOrderedTest();
     my_registry = new mu::tiny::test::Registry();
     my_registry->set_current_registry(my_registry);
   }
@@ -150,6 +152,7 @@ TEST_GROUP(test::Registry)
     delete test2;
     delete test3;
     delete test4;
+    delete ordered_test2;
     delete ordered_test;
     delete result;
     delete output;
@@ -342,7 +345,7 @@ TEST(test::Registry, listTestGroupNames_shouldListBackwardsGroup1AfterGroup11And
 
   my_registry->list_test_group_names(*result);
   mu::tiny::String s = output->get_output();
-  STRCMP_EQUAL("GROUP_2 GROUP_11 GROUP_1", s.c_str());
+  STRCMP_EQUAL("GROUP_2\nGROUP_11\nGROUP_1\n", s.c_str());
 }
 
 TEST(test::Registry, listTestGroupAndCaseNames_shouldListBackwardsGroupATestaAfterGroupAtestaa)
@@ -359,10 +362,10 @@ TEST(test::Registry, listTestGroupAndCaseNames_shouldListBackwardsGroupATestaAft
 
   my_registry->list_test_group_and_case_names(*result);
   mu::tiny::String s = output->get_output();
-  STRCMP_EQUAL("GROUP_A.test_aa GROUP_B.test_b GROUP_A.test_a", s.c_str());
+  STRCMP_EQUAL("GROUP_A.test_aa\nGROUP_B.test_b\nGROUP_A.test_a\n", s.c_str());
 }
 
-TEST(test::Registry, listTestLocations_shouldListBackwardsGroupATestaAfterGroupAtestaa)
+TEST(test::Registry, listTestLocations_shouldListBackwardsAsUnitLineFile)
 {
   test1->set_group_name("GROUP_A");
   test1->set_test_name("test_a");
@@ -383,30 +386,104 @@ TEST(test::Registry, listTestLocations_shouldListBackwardsGroupATestaAfterGroupA
   my_registry->list_test_locations(*result);
   mu::tiny::String s = output->get_output();
   STRCMP_EQUAL(
-      "GROUP_A.test_aa.cpptest_simple/my_tests/"
-      "testaa.cpp.300\nGROUP_B.test_b.cpptest_simple/my "
-      "tests/testb.cpp.200\nGROUP_A.test_a.cpptest_simple/my_tests/"
-      "testa.cpp.100\n",
+      "GROUP_A.test_aa 300 cpptest_simple/my_tests/testaa.cpp\n"
+      "GROUP_B.test_b 200 cpptest_simple/my tests/testb.cpp\n"
+      "GROUP_A.test_a 100 cpptest_simple/my_tests/testa.cpp\n",
       s.c_str()
   );
 }
 
-TEST(test::Registry, listOrderedTestLocations_onlyIncludesOrderedTests)
+TEST(test::Registry, listTestGroupNames_withNoTestsPrintsNothing)
 {
+  my_registry->list_test_group_names(*result);
+  STRCMP_EQUAL("", output->get_output().c_str());
+}
+
+TEST(test::Registry, listTestGroupAndCaseNames_doesNotHideANameThatEndsAnother)
+{
+  test1->set_group_name("Group");
+  test1->set_test_name("t");
+  my_registry->add_test(test1);
+  test2->set_group_name("AGroup");
+  test2->set_test_name("t");
+  my_registry->add_test(test2);
+
+  my_registry->list_test_group_and_case_names(*result);
+  STRCMP_EQUAL("AGroup.t\nGroup.t\n", output->get_output().c_str());
+}
+
+TEST(test::Registry, listTestLocations_listsEachTestAsGroupNameLineFile)
+{
+  test1->set_group_name("GROUP_A");
+  test1->set_test_name("test_a");
+  test1->set_file_name("my tests/testa.cpp");
+  test1->set_line_number(100);
+  my_registry->add_test(test1);
+  test2->set_group_name("GROUP_B");
+  test2->set_test_name("test_b");
+  test2->set_file_name("my_tests/testb.cpp");
+  test2->set_line_number(200);
+  my_registry->add_test(test2);
+
+  my_registry->list_test_locations(*result);
+  STRCMP_EQUAL(
+      "GROUP_B.test_b 200 my_tests/testb.cpp\n"
+      "GROUP_A.test_a 100 my tests/testa.cpp\n",
+      output->get_output().c_str()
+  );
+}
+
+TEST(test::Registry, listTestLocations_listsAnOrderedGroupOnceAtItsDeclaration)
+{
+  mu::tiny::test::GroupLocation* saved_head =
+      mu::tiny::test::GroupLocation::get_head();
+  mu::tiny::test::GroupLocation::set_head(nullptr);
+  mu::tiny::test::GroupLocation location("GROUP_A", "my_tests/group.cpp", 7);
+
+  ordered_test->set_group_name("GROUP_A");
+  ordered_test->set_test_name("test_a");
+  ordered_test->set_file_name("my_tests/testa.cpp");
+  ordered_test->set_line_number(100);
+  my_registry->add_test(ordered_test);
+  ordered_test2->set_group_name("GROUP_A");
+  ordered_test2->set_test_name("test_b");
+  ordered_test2->set_file_name("my_tests/testa.cpp");
+  ordered_test2->set_line_number(110);
+  my_registry->add_test(ordered_test2);
+  test1->set_group_name("GROUP_A");
+  test1->set_test_name("plain");
+  test1->set_file_name("my_tests/testa.cpp");
+  test1->set_line_number(50);
+  my_registry->add_test(test1);
+
+  my_registry->list_test_locations(*result);
+  STRCMP_EQUAL(
+      "GROUP_A.plain 50 my_tests/testa.cpp\n"
+      "GROUP_A 7 my_tests/group.cpp\n",
+      output->get_output().c_str()
+  );
+
+  mu::tiny::test::GroupLocation::set_head(saved_head);
+}
+
+TEST(test::Registry, listTestLocations_usesTheTestLocationForAnOrderedGroupWithoutOne)
+{
+  mu::tiny::test::GroupLocation* saved_head =
+      mu::tiny::test::GroupLocation::get_head();
+  mu::tiny::test::GroupLocation::set_head(nullptr);
+
   ordered_test->set_group_name("GROUP_A");
   ordered_test->set_test_name("test_a");
   ordered_test->set_file_name("my_tests/testa.cpp");
   ordered_test->set_line_number(100);
   my_registry->add_test(ordered_test);
 
-  test1->set_group_name("GROUP_B");
-  test1->set_test_name("test_b");
-  my_registry->add_test(test1);
-
-  my_registry->list_ordered_test_locations(*result);
+  my_registry->list_test_locations(*result);
   STRCMP_EQUAL(
-      "GROUP_A.test_a.my_tests/testa.cpp.100\n", output->get_output().c_str()
+      "GROUP_A 100 my_tests/testa.cpp\n", output->get_output().c_str()
   );
+
+  mu::tiny::test::GroupLocation::set_head(saved_head);
 }
 
 TEST(test::Registry, listTestGroupLocations_outputsGroupFileLine)
@@ -420,7 +497,7 @@ TEST(test::Registry, listTestGroupLocations_outputsGroupFileLine)
 
   my_registry->list_test_group_locations(*result);
   STRCMP_EQUAL(
-      "GROUP_A.tests/group a.cpp.12\nGROUP_B.tests/group_b.cpp.5\n",
+      "GROUP_A 12 tests/group a.cpp\nGROUP_B 5 tests/group_b.cpp\n",
       output->get_output().c_str()
   );
 
