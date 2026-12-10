@@ -11,7 +11,7 @@ file(READ "${generated_file}" content)
 
 set(patterns
     "add_test\\( Group1 .* -sg Group1\\)"
-    "set_tests_properties\\( Group1 PROPERTIES DEF_SOURCE_LINE file1\\.cpp:5\\)"
+    "set_tests_properties\\( Group1 PROPERTIES DEF_SOURCE_LINE file1\\.cpp:5 SKIP_RETURN_CODE 77\\)"
     "add_test\\( Group2 .* -sg Group2\\)"
 )
 foreach(p IN LISTS patterns)

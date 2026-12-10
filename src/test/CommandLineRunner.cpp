@@ -17,6 +17,12 @@ namespace tiny {
 namespace test {
 
 namespace {
+constexpr int exit_success = 0;
+constexpr int exit_tests_failed = 1;
+constexpr int exit_user_error = 2;
+} // namespace
+
+namespace {
 String basename_from_path(const char* path)
 {
   if ((path == nullptr) || (*path == 0)) {
@@ -67,7 +73,7 @@ CommandLineRunner::~CommandLineRunner()
 
 int CommandLineRunner::run_all_tests_main()
 {
-  int test_result = 1;
+  int test_result = exit_user_error;
 
   Plugin* const user_plugins = registry_->get_first_plugin();
 
@@ -185,9 +191,11 @@ int CommandLineRunner::run_all_tests()
       arguments_->has_skip_return_code()) {
     return arguments_->get_skip_return_code();
   }
-  return static_cast<int>(
-      failed_test_count != 0 ? failed_test_count : failed_execution_count
-  );
+  if (failed_test_count != 0) {
+    return exit_tests_failed;
+  }
+  // Nothing failed but nothing ran either, e.g. a filter that matches no test.
+  return failed_execution_count != 0 ? exit_user_error : exit_success;
 }
 
 Output* CommandLineRunner::create_console_output()

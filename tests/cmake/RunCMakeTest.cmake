@@ -29,16 +29,9 @@ run_cmake(ExtraArgsArg)
 run_cmake(NameArg)
 run_cmake(NameArgEmpty)
 run_cmake(NameArgOmitted)
-run_cmake(SkipReturnCodeArg)
-run_cmake(SkipReturnCodeOmitted)
-run_cmake(SkipReturnCodeZero)
-run_cmake(SkipReturnCodeTooBig)
-run_cmake(SkipReturnCodeNotANumber)
 
 # Cache-variable defaults and override interactions
 run_cmake(CacheDetailedVar          -DMUTINY_TESTS_DETAILED:BOOL=ON)
-run_cmake(CacheSkipReturnCodeVar    -DMUTINY_SKIP_RETURN_CODE=12)
-run_cmake(SkipReturnCodeArgOverridesCache -DMUTINY_SKIP_RETURN_CODE=12)
 run_cmake(DetailedArgOffOverridesCache -DMUTINY_TESTS_DETAILED:BOOL=ON)
 run_cmake(CacheJUnitVar             -DMUTINY_JUNIT_REPORT:BOOL=ON)
 run_cmake(CacheExtraArgs            -DMUTINY_EXTRA_ARGS=--custom-arg)
@@ -106,12 +99,11 @@ run_cmake_script(DiscoveryJUnitArgsName
     "-DCTEST_FILE=${RunCMake_BINARY_DIR}/DiscoveryJUnitArgsName-generated.cmake"
 )
 
-# SKIP_RETURN_CODE: the flag and the CTest property are added to each test
+# Skipped tests: -skip-code and the CTest SKIP_RETURN_CODE property are always added
 run_cmake_script(DiscoverySkipReturnCode
     ${discovery_common}
     "-DTESTS_DETAILED=OFF"
     "-DARGS=-v"
-    "-DSKIP_RETURN_CODE=77"
     "-DCTEST_FILE=${RunCMake_BINARY_DIR}/DiscoverySkipReturnCode-generated.cmake"
 )
 

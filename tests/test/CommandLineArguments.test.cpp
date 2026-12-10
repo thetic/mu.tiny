@@ -89,7 +89,7 @@ TEST(test::CommandLineArguments, theLastSkipCodeWins)
 
 TEST(test::CommandLineArguments, skipCodeLimits)
 {
-  const char* low[] = { "tests.exe", "-skip-code=1" };
+  const char* low[] = { "tests.exe", "-skip-code=3" };
   CHECK(new_argument_parser(2, low));
   delete args;
   const char* high[] = { "tests.exe", "-skip-code=255" };
@@ -101,6 +101,12 @@ TEST(test::CommandLineArguments, invalidSkipCodesAreRejected)
 {
   const char* empty[] = { "tests.exe", "-skip-code=" };
   CHECK(!new_argument_parser(2, empty));
+  delete args;
+  const char* one[] = { "tests.exe", "-skip-code=1" };
+  CHECK(!new_argument_parser(2, one));
+  delete args;
+  const char* two[] = { "tests.exe", "-skip-code=2" };
+  CHECK(!new_argument_parser(2, two));
   delete args;
   const char* zero[] = { "tests.exe", "-skip-code=0" };
   CHECK(!new_argument_parser(2, zero));

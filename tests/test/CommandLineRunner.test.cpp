@@ -84,6 +84,42 @@ public:
   mu::tiny::test::Test* create_test() override { return new RunSkippedTest; }
 };
 
+class FailingTest : public mu::tiny::test::Test
+{
+public:
+  void test_body() override { FAIL_TEST("fails on purpose"); }
+};
+
+class FailingShell : public mu::tiny::test::Shell
+{
+public:
+  FailingShell()
+    : Shell("FailingGroup", "FailingTest", "file", 1)
+  {
+  }
+  mu::tiny::test::Test* create_test() override { return new FailingTest; }
+};
+
+// Runs `failures` failing tests and returns the exit code.
+int run_failing_tests(unsigned int failures, int argc, const char* const* argv)
+{
+  mu::tiny::test::Registry failing_registry;
+  auto** shells = new FailingShell*[failures];
+  for (unsigned int i = 0; i < failures; ++i) {
+    shells[i] = new FailingShell;
+    failing_registry.add_test(shells[i]);
+  }
+  CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
+      argc, argv, &failing_registry
+  );
+  const int result = command_line_test_runner.run_all_tests_main();
+  for (unsigned int i = 0; i < failures; ++i) {
+    delete shells[i];
+  }
+  delete[] shells;
+  return result;
+}
+
 class TestExecutionVerifier : public mu::tiny::test::Test
 {
 public:
@@ -167,7 +203,7 @@ TEST(test::CommandLineRunner, NoPluginsAreInstalledAtTheEndOfARunWhenTheArgument
   CHECK_EQUAL(0, registry.count_plugins());
 }
 
-TEST(test::CommandLineRunner, ReturnsOneWhenTheArgumentsAreInvalid)
+TEST(test::CommandLineRunner, ReturnsTwoWhenTheArgumentsAreInvalid)
 {
   const char* argv[] = { "tests.exe", "-some-invalid=parameter" };
 
@@ -176,7 +212,7 @@ TEST(test::CommandLineRunner, ReturnsOneWhenTheArgumentsAreInvalid)
   );
   int returned = command_line_test_runner.run_all_tests_main();
 
-  CHECK_EQUAL(1, returned);
+  CHECK_EQUAL(2, returned);
 }
 
 TEST(test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
@@ -201,7 +237,7 @@ TEST(test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
   CHECK(!TestExecutionVerifier::was_run_);
 }
 
-TEST(test::CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
+TEST(test::CommandLineRunner, ReturnsTwoPrintsHelpOnHelpWithInvalidArg)
 {
   const char* argv[] = { "tests.exe", "-h", "-invalid" };
   TestExecutionVerifierShell verifier_test;
@@ -213,7 +249,7 @@ TEST(test::CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
   );
   int returned = command_line_test_runner.run_all_tests_main();
 
-  CHECK_EQUAL(1, returned);
+  CHECK_EQUAL(2, returned);
   STRCMP_CONTAINS(
       "Options that do not run tests but query:",
       command_line_test_runner.fake_console_output_which_is_really_a_buffer
@@ -235,7 +271,7 @@ TEST(test::CommandLineRunner, ReturnsZeroWhenNoErrors)
   CHECK_EQUAL(0, returned);
 }
 
-TEST(test::CommandLineRunner, ReturnsOneWhenNoTestsMatchProvidedFilter)
+TEST(test::CommandLineRunner, ReturnsTwoWhenNoTestsMatchProvidedFilter)
 {
   const char* argv[] = { "tests.exe", "-g", "NoSuchGroup" };
 
@@ -244,7 +280,7 @@ TEST(test::CommandLineRunner, ReturnsOneWhenNoTestsMatchProvidedFilter)
   );
   int returned = command_line_test_runner.run_all_tests_main();
 
-  CHECK_EQUAL(1, returned);
+  CHECK_EQUAL(2, returned);
 }
 
 TEST(test::CommandLineRunner, veryVerboseSetOnOutput)
@@ -541,7 +577,25 @@ TEST(test::CommandLineRunner, skippedTestsRunWithRsDoNotUseTheSkipCode)
 TEST(test::CommandLineRunner, aSkipCodeDoesNotHideARunThatMatchedNoTests)
 {
   const char* argv[] = { "tests.exe", "-skip-code=77", "-sg", "nothing" };
-  CHECK(run_only_a_skipped_test(4, argv) != 77);
+  CHECK_EQUAL(2, run_only_a_skipped_test(4, argv));
+}
+
+TEST(test::CommandLineRunner, failingTestsExitWithOne)
+{
+  const char* argv[] = { "tests.exe" };
+  CHECK_EQUAL(1, run_failing_tests(3, 1, argv));
+}
+
+TEST(test::CommandLineRunner, aSkipCodeDoesNotChangeTheExitCodeOfFailingTests)
+{
+  const char* argv[] = { "tests.exe", "-skip-code=77" };
+  CHECK_EQUAL(1, run_failing_tests(3, 2, argv));
+}
+
+TEST(test::CommandLineRunner, manyFailingTestsStillExitWithOne)
+{
+  const char* argv[] = { "tests.exe" };
+  CHECK_EQUAL(1, run_failing_tests(256, 1, argv));
 }
 
 TEST(test::CommandLineRunner, listOrderedTestLocations)

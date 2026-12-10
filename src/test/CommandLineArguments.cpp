@@ -264,7 +264,7 @@ String CommandLineArguments::help()
   help_str +=
       "\n"
       "Options that control the exit code:\n"
-      "  -skip-code=<n>    - exit with <n> (1-255) when no test ran and some "
+      "  -skip-code=<n>    - exit with <n> (3-255) when no test ran and some "
       "were skipped\n"
       "\n"
       "Options that control which tests are run:\n"
@@ -373,11 +373,14 @@ int CommandLineArguments::get_skip_return_code() const
 int CommandLineArguments::set_skip_return_code(const char* argument)
 {
   constexpr size_t prefix_length = sizeof("-skip-code=") - 1;
+  // 1 and 2 are the exit codes for failed tests and for a user error.
+  constexpr long min_skip_code = 3;
   constexpr long max_exit_code = 255;
   const char* value = argument + prefix_length;
   char* end = nullptr;
   const long code = ::strtol(value, &end, decimal_base);
-  if (*value == '\0' || *end != '\0' || code < 1 || code > max_exit_code) {
+  if (*value == '\0' || *end != '\0' || code < min_skip_code ||
+      code > max_exit_code) {
     return -1;
   }
   has_skip_return_code_ = true;

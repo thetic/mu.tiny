@@ -1,1 +1,0 @@
-SKIP_RETURN_CODE must be an integer from 1 to 255, not "0"\.

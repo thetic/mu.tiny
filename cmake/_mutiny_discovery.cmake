@@ -31,8 +31,12 @@ if(NOT EXISTS "${EXECUTABLE}")
     )
 endif()
 
+set(MUTINY_SKIP_CODE 77)
+
 macro(add_test_to_script TEST_NAME TEST_LOCATION SELECT_ARG)
-    set(_test_args ${ARGS})
+    # The executable exits with this code when it only skipped tests, and CTest
+    # reports that code as a skipped test.
+    set(_test_args "-skip-code=${MUTINY_SKIP_CODE}" ${ARGS})
     if(JUNIT_REPORT)
         # The package prefixes the class names: the NAME, or the target name.
         # The report file is named like the CTest test, so each is unique.
@@ -42,12 +46,10 @@ macro(add_test_to_script TEST_NAME TEST_LOCATION SELECT_ARG)
             "-pjunit-file=${NAME_PREFIX}${TEST_NAME}"
         )
     endif()
-    set(_test_properties DEF_SOURCE_LINE "${TEST_LOCATION}")
-    if(DEFINED SKIP_RETURN_CODE AND NOT SKIP_RETURN_CODE STREQUAL "")
-        # The executable exits with this code when it only skipped tests.
-        list(APPEND _test_args "-skip-code=${SKIP_RETURN_CODE}")
-        list(APPEND _test_properties SKIP_RETURN_CODE "${SKIP_RETURN_CODE}")
-    endif()
+    set(_test_properties
+        DEF_SOURCE_LINE "${TEST_LOCATION}"
+        SKIP_RETURN_CODE "${MUTINY_SKIP_CODE}"
+    )
     # NAME_PREFIX only changes the CTest name; the executable is still given the
     # group's own name.
     set(_ctest_name "${NAME_PREFIX}${TEST_NAME}")

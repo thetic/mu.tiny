@@ -1,8 +1,0 @@
-cmake_minimum_required(VERSION 3.10)
-project(test LANGUAGES CXX)
-list(APPEND CMAKE_MODULE_PATH "${MUTINY_MODULE_PATH}")
-include(mu.tiny)
-add_executable(MyTests "${CMAKE_CURRENT_LIST_DIR}/../empty.cpp")
-mutiny_discover_tests(MyTests)
-get_target_property(c MyTests MUTINY_DISCOVER_SKIP_RETURN_CODE)
-message(STATUS "SKIP_RETURN_CODE: [${c}]")

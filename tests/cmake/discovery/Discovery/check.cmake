@@ -11,11 +11,11 @@ file(READ "${generated_file}" content)
 
 set(patterns
     "add_test\\( MyTests\\.Group1 .* -sg Group1\\)"
-    "set_tests_properties\\( MyTests\\.Group1 PROPERTIES DEF_SOURCE_LINE file1\\.cpp:5\\)"
+    "set_tests_properties\\( MyTests\\.Group1 PROPERTIES DEF_SOURCE_LINE file1\\.cpp:5 SKIP_RETURN_CODE 77\\)"
     "add_test\\( MyTests\\.Group2 .* -sg Group2\\)"
-    "set_tests_properties\\( MyTests\\.Group2 PROPERTIES DEF_SOURCE_LINE file2\\.cpp:25\\)"
+    "set_tests_properties\\( MyTests\\.Group2 PROPERTIES DEF_SOURCE_LINE file2\\.cpp:25 SKIP_RETURN_CODE 77\\)"
     "add_test\\( MyTests\\.OrderedGroup .* -sg OrderedGroup\\)"
-    "set_tests_properties\\( MyTests\\.OrderedGroup PROPERTIES DEF_SOURCE_LINE file3\\.cpp:35\\)"
+    "set_tests_properties\\( MyTests\\.OrderedGroup PROPERTIES DEF_SOURCE_LINE file3\\.cpp:35 SKIP_RETURN_CODE 77\\)"
 )
 
 foreach(p IN LISTS patterns)
