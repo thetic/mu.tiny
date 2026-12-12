@@ -8,6 +8,18 @@
 
 namespace {
 
+// Same conditions as the library: MSVC deprecates gmtime in favor of gmtime_s.
+struct tm utc_of(time_t when)
+{
+  struct tm result;
+#if defined(__STDC_LIB_EXT1__) || defined(__STDC_SECURE_LIB__)
+  gmtime_s(&result, &when);
+#else
+  result = *gmtime(&when);
+#endif
+  return result;
+}
+
 struct tm make_tm(int year, int month, int day, int hour, int min, int sec)
 {
   struct tm t;
@@ -57,9 +69,9 @@ TEST(time, Iso8601PadsYearsBelowFourDigits)
 TEST(time, Iso8601OfTheEpoch)
 {
   time_t epoch = 0;
-  struct tm* utc = gmtime(&epoch);
+  const struct tm utc = utc_of(epoch);
   char buf[32];
-  mu::tiny::write_iso_8601_utc(buf, *utc);
+  mu::tiny::write_iso_8601_utc(buf, utc);
   STRCMP_EQUAL("1970-01-01T00:00:00Z", buf);
 }
 
@@ -86,8 +98,8 @@ TEST(time, DefaultTimeStringIsUtcAndCurrent)
 
   char expected_before[32];
   char expected_after[32];
-  mu::tiny::write_iso_8601_utc(expected_before, *gmtime(&before));
-  mu::tiny::write_iso_8601_utc(expected_after, *gmtime(&after));
+  mu::tiny::write_iso_8601_utc(expected_before, utc_of(before));
+  mu::tiny::write_iso_8601_utc(expected_after, utc_of(after));
 
   // The clock may tick between the calls; accept either side.
   CHECK(strcmp(t, expected_before) == 0 || strcmp(t, expected_after) == 0);

@@ -11,6 +11,12 @@
 namespace mu {
 namespace tiny {
 
+// struct tm counts years from 1900.
+constexpr int tm_year_base{ 1900 };
+
+// Enough for any unsigned value printed in decimal.
+constexpr size_t max_padded_digits{ 20 };
+
 /**
  * @brief Write @p value in decimal, zero padded to at least @p min_width.
  *
@@ -18,7 +24,7 @@ namespace tiny {
  */
 inline char* write_padded_decimal(char* out, unsigned value, int min_width)
 {
-  char digits[12];
+  char digits[max_padded_digits];
   char* const end = digits + sizeof(digits);
   const char* start = write_unsigned<decimal_base>(end, value, false);
   for (auto pad = static_cast<int>(end - start); pad < min_width; pad++) {
@@ -38,7 +44,9 @@ inline char* write_padded_decimal(char* out, unsigned value, int min_width)
  */
 inline void write_iso_8601_utc(char* out, const struct tm& t)
 {
-  out = write_padded_decimal(out, static_cast<unsigned>(t.tm_year + 1900), 4);
+  out = write_padded_decimal(
+      out, static_cast<unsigned>(t.tm_year + tm_year_base), 4
+  );
   *out++ = '-';
   out = write_padded_decimal(out, static_cast<unsigned>(t.tm_mon + 1), 2);
   *out++ = '-';
