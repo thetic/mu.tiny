@@ -14,7 +14,22 @@ Installer::Installer(
     const char* file_name,
     int_least32_t line_number
 ) noexcept
+  : Installer(shell, nullptr, group_name, test_name, file_name, line_number)
 {
+}
+
+Installer::Installer(
+    Shell& shell,
+    Test* (*factory)(),
+    const char* group_name,
+    RomString test_name,
+    const char* file_name,
+    int_least32_t line_number
+) noexcept
+{
+  if (factory != nullptr) {
+    shell.set_factory(factory);
+  }
   shell.set_group_name(group_name);
   shell.set_test_name(test_name);
   shell.set_file_name(file_name);

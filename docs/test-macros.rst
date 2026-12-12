@@ -97,7 +97,7 @@ Metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 :c:macro:`TEST_PROPERTY` attaches a key/value metadata pair to the currently running
-test. Emitted in :doc:`JUnit XML output <junit-output>` as ``<property>`` elements. Useful for
+test. Emitted in :doc:`JUnit XML output <plugins/junit-output>` as ``<property>`` elements. Useful for
 CI tagging (e.g. requirement IDs).
 
 .. code-block:: cpp

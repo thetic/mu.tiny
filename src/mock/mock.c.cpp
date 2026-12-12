@@ -37,7 +37,8 @@ private:
   bool crash_on_failure_;
 };
 
-class MockFailureReporterForInCOnlyCode : public mu::tiny::mock::FailureReporter
+class MockFailureReporterForInCOnlyCode final
+  : public mu::tiny::mock::FailureReporter
 {
 public:
   void fail_test(mu::tiny::mock::Failure failure) override
@@ -63,7 +64,8 @@ mu::tiny::mock::ExpectedCall* expected_call = nullptr;
 mu::tiny::mock::ActualCall* current_actual_call = nullptr;
 MockFailureReporterForInCOnlyCode failure_reporter_for_c;
 
-class MockCFunctionComparatorNode : public mu::tiny::mock::NamedValueComparator
+class MockCFunctionComparatorNode final
+  : public mu::tiny::mock::NamedValueComparator
 {
 public:
   MockCFunctionComparatorNode(
@@ -94,7 +96,7 @@ public:
 
 MockCFunctionComparatorNode* comparator_list = nullptr;
 
-class MockCFunctionCopierNode : public mu::tiny::mock::NamedValueCopier
+class MockCFunctionCopierNode final : public mu::tiny::mock::NamedValueCopier
 {
 public:
   MockCFunctionCopierNode(

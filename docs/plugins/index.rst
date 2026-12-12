@@ -94,7 +94,7 @@ Example: a plugin that logs the name of every test that runs.
        void pre_test_action(mu::tiny::test::Shell& test, mu::tiny::test::Result&) override
        {
            std::printf("[LOG] running %s::%s\n",
-                       test.get_group(), test.get_name());
+                       test.get_group(), test.get_name().c_str());
        }
    };
 
@@ -107,6 +107,11 @@ Use it in ``main()``:
 
 Built-in Plugins
 ----------------
+
+These plugins ship with the library.  The command-line runner installs only
+:cpp:class:`SetPointerPlugin <mu::tiny::test::SetPointerPlugin>`; install any
+other one in ``main()`` with :cpp:func:`CommandLineRunner::install_plugin
+<mu::tiny::test::CommandLineRunner::install_plugin>`, as described on its page.
 
 .. list-table::
    :header-rows: 1
@@ -122,7 +127,7 @@ Built-in Plugins
    * - :cpp:class:`SupportPlugin <mu::tiny::mock::SupportPlugin>`
      - :ref:`mu/tiny/mock/SupportPlugin.hpp <file_include_mu_tiny_mock_SupportPlugin.hpp>`
      - Auto-verify and clear mock expectations
-     - :doc:`mocking`
+     - :doc:`/mocking`
    * - :cpp:class:`JUnitOutputPlugin <mu::tiny::test::JUnitOutputPlugin>`
      - :ref:`mu/tiny/test/JUnitOutputPlugin.hpp <file_include_mu_tiny_test_JUnitOutputPlugin.hpp>`
      - Write JUnit XML output via :option:`-pjunit`
@@ -142,7 +147,7 @@ Examples
 Installing :cpp:class:`SupportPlugin <mu::tiny::mock::SupportPlugin>` with a custom
 comparator alongside other plugins:
 
-.. literalinclude:: ../examples/tests/main.cpp
+.. literalinclude:: ../../examples/tests/main.cpp
    :language: cpp
 
 .. toctree::

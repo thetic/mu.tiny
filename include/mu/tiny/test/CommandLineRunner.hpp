@@ -13,7 +13,6 @@
 #ifndef INCLUDED_MU_TINY_TEST_COMMANDLINERUNNER_HPP
 #define INCLUDED_MU_TINY_TEST_COMMANDLINERUNNER_HPP
 
-#include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
 namespace mu {
@@ -129,7 +128,6 @@ protected:
 private:
   CommandLineArguments* arguments_{ nullptr };
   Registry* registry_;
-  String program_name_;
 
   bool parse_arguments(Plugin* plugin);
   int run_all_tests();

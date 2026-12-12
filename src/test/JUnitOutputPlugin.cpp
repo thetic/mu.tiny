@@ -3,6 +3,7 @@
 #include "mu/tiny/test/JUnitOutput.hpp"
 
 #include "mu/tiny/StringView.hpp"
+#include "mu/tiny/help_text.hpp" // IWYU pragma: keep
 
 #include <stddef.h>
 
@@ -52,11 +53,15 @@ bool JUnitOutputPlugin::parse_arguments(int /*argc*/, const char* const* argv)
 
 String JUnitOutputPlugin::get_help() const
 {
+#if MUTINY_HELP_TEXT
   return "  -pjunit[=<name>]  - output JUnit XML as <name>.xml\n"
          "                      (defaults to the executable basename)\n"
          "  -pjunit-file=<name>\n"
          "                    - write the XML to <name>.xml; <name> from\n"
          "                      -pjunit still prefixes the class names\n";
+#else
+  return "";
+#endif
 }
 
 Output* JUnitOutputPlugin::create_output()

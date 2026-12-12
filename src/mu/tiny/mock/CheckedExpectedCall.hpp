@@ -15,7 +15,7 @@ namespace mock {
 class NamedValueList;
 class NamedValueListNode;
 
-class CheckedExpectedCall : public ExpectedCall
+class CheckedExpectedCall final : public ExpectedCall
 {
 
 public:
@@ -52,40 +52,40 @@ public:
 
   ExpectedCall& and_return_typed_value(NamedValue value) override;
 
-  virtual NamedValue return_value();
+  NamedValue return_value();
 
   ExpectedCall& on_object(void* object_ptr) override;
 
-  virtual NamedValue get_output_parameter(StringView name);
-  virtual String get_input_parameter_value_string(StringView name);
+  NamedValue get_output_parameter(StringView name);
+  String get_input_parameter_value_string(StringView name);
 
-  virtual bool has_input_parameter_with_name(StringView name);
-  virtual bool has_input_parameter(const NamedValue& parameter);
-  virtual bool has_output_parameter_with_name(StringView name);
-  virtual bool has_output_parameter(const NamedValue& parameter);
-  virtual bool relates_to(StringView function_name);
-  virtual bool relates_to_object(const void* object_ptr) const;
+  bool has_input_parameter_with_name(StringView name);
+  bool has_input_parameter(const NamedValue& parameter);
+  bool has_output_parameter_with_name(StringView name);
+  bool has_output_parameter(const NamedValue& parameter);
+  bool relates_to(StringView function_name);
+  bool relates_to_object(const void* object_ptr) const;
 
-  virtual bool is_fulfilled();
-  virtual bool can_match_actual_calls();
-  virtual bool is_matching_actual_call_and_finalized();
-  virtual bool is_matching_actual_call();
-  virtual bool are_parameters_matching_actual_call();
-  virtual bool is_out_of_order() const;
+  bool is_fulfilled() const;
+  bool can_match_actual_calls() const;
+  bool is_matching_actual_call_and_finalized();
+  bool is_matching_actual_call();
+  bool are_parameters_matching_actual_call();
+  bool is_out_of_order() const;
 
-  virtual void call_was_made(unsigned int call_order);
-  virtual void input_parameter_was_passed(StringView name);
-  virtual void output_parameter_was_passed(StringView name);
-  virtual void finalize_actual_call_match();
-  virtual void was_passed_to_object();
-  virtual void reset_actual_call_matching_state();
+  void call_was_made(unsigned int call_order);
+  void input_parameter_was_passed(StringView name);
+  void output_parameter_was_passed(StringView name);
+  void finalize_actual_call_match();
+  void was_passed_to_object();
+  void reset_actual_call_matching_state();
 
-  virtual String call_to_string();
-  virtual String missing_parameters_to_string();
+  String call_to_string();
+  String missing_parameters_to_string();
 
   static constexpr unsigned int no_expected_call_order = 0;
 
-  virtual unsigned int get_actual_calls_fulfilled() const;
+  unsigned int get_actual_calls_fulfilled() const;
 
 protected:
   void set_name(StringView name);
@@ -94,7 +94,7 @@ protected:
 private:
   String function_name_;
 
-  class MockExpectedFunctionParameter : public NamedValue
+  class MockExpectedFunctionParameter final : public NamedValue
   {
   public:
     MockExpectedFunctionParameter(StringView name);

@@ -70,7 +70,7 @@ TEST(test::ExpectFailShell, fourArgConstructor_setsGroupTestFileAndLine)
 {
   mu::tiny::test::ExpectFailShell shell("MyGroup", "MyTest", "myfile.cpp", 42);
   STRCMP_EQUAL("MyGroup", shell.get_group());
-  STRCMP_EQUAL("MyTest", shell.get_name());
+  STRCMP_EQUAL("MyTest", shell.get_name().c_str());
   STRCMP_EQUAL("myfile.cpp", shell.get_file());
   CHECK_EQUAL(42, shell.get_line_number());
 }

@@ -7,6 +7,7 @@
 #include "mu/tiny/StringCollection.hpp"
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/ascii.hpp"
+#include "mu/tiny/help_text.hpp" // IWYU pragma: keep
 #include "mu/tiny/time.hpp"
 #include "mu/tiny/version.h"
 
@@ -225,8 +226,9 @@ bool CommandLineArguments::parse(Plugin* plugin)
 
 String CommandLineArguments::help()
 {
-  String help_str =
-      "mutiny v" MUTINY_VERSION_STRING "\n\n"
+  String help_str = "mutiny v" MUTINY_VERSION_STRING "\n\n";
+#if MUTINY_HELP_TEXT
+  help_str +=
       "Options that do not run tests but query:\n"
       "  -h                - this wonderful help screen. Joy!\n"
       "  -lg               - print the group names, one per line\n"
@@ -247,6 +249,7 @@ String CommandLineArguments::help()
       "  -v                - verbose, print each test name as it runs\n"
       "  -vv               - very verbose, print internal information "
       "during test run\n";
+#endif
 
   Plugin* plugin = Registry::get_current_registry()->get_first_plugin();
   String plugin_help = plugin->get_all_help();
@@ -256,6 +259,7 @@ String CommandLineArguments::help()
     help_str += plugin_help;
   }
 
+#if MUTINY_HELP_TEXT
   help_str +=
       "\n"
       "Options that control which tests are run:\n"
@@ -299,6 +303,7 @@ String CommandLineArguments::help()
       "the test to be debugged if necessary)\n"
       "  -e                - do not rethrow unexpected exceptions on "
       "failure\n";
+#endif
 
   return help_str;
 }

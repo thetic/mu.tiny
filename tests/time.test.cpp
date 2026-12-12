@@ -1,5 +1,6 @@
 #include "mu/tiny/time.hpp"
 
+#include "mu/tiny/hosted.hpp" // IWYU pragma: keep
 #include "mu/tiny/iso8601.hpp"
 #include "mu/tiny/test.hpp"
 
@@ -8,6 +9,7 @@
 
 namespace {
 
+#if MUTINY_HOSTED
 // Same conditions as the library: MSVC deprecates gmtime in favor of gmtime_s.
 struct tm utc_of(time_t when)
 {
@@ -19,17 +21,19 @@ struct tm utc_of(time_t when)
 #endif
   return result;
 }
+#endif
 
 struct tm make_tm(int year, int month, int day, int hour, int min, int sec)
 {
   struct tm t;
   memset(&t, 0, sizeof(t));
-  t.tm_year = year - 1900;
-  t.tm_mon = month - 1;
-  t.tm_mday = day;
-  t.tm_hour = hour;
-  t.tm_min = min;
-  t.tm_sec = sec;
+  // The fields are narrower than int on some targets (int8_t in avr-libc).
+  t.tm_year = static_cast<decltype(t.tm_year)>(year - 1900);
+  t.tm_mon = static_cast<decltype(t.tm_mon)>(month - 1);
+  t.tm_mday = static_cast<decltype(t.tm_mday)>(day);
+  t.tm_hour = static_cast<decltype(t.tm_hour)>(hour);
+  t.tm_min = static_cast<decltype(t.tm_min)>(min);
+  t.tm_sec = static_cast<decltype(t.tm_sec)>(sec);
   return t;
 }
 
@@ -66,15 +70,16 @@ TEST(time, Iso8601PadsYearsBelowFourDigits)
   STRCMP_EQUAL("0999-07-14T12:30:45Z", buf);
 }
 
-TEST(time, Iso8601OfTheEpoch)
+// The date, not time_t 0: the epoch is implementation-defined (avr-libc
+// counts from 2000-01-01).
+TEST(time, Iso8601OfTheUnixEpochDate)
 {
-  time_t epoch = 0;
-  const struct tm utc = utc_of(epoch);
   char buf[32];
-  mu::tiny::write_iso_8601_utc(buf, utc);
+  mu::tiny::write_iso_8601_utc(buf, make_tm(1970, 1, 1, 0, 0, 0));
   STRCMP_EQUAL("1970-01-01T00:00:00Z", buf);
 }
 
+#if MUTINY_HOSTED
 TEST(time, DefaultTimeStringHasTheIso8601Shape)
 {
   const char* t = mu::tiny::get_time_string();
@@ -104,3 +109,4 @@ TEST(time, DefaultTimeStringIsUtcAndCurrent)
   // The clock may tick between the calls; accept either side.
   CHECK(strcmp(t, expected_before) == 0 || strcmp(t, expected_after) == 0);
 }
+#endif

@@ -1657,3 +1657,51 @@ TEST(test::Shell, UniquePtrConversationToBool)
   SKIP_TEST("Requires the standard library and C++14");
 #endif
 }
+
+namespace {
+int factory_calls = 0;
+
+mu::tiny::test::Test* create_counted_test()
+{
+  factory_calls++;
+  return new mu::tiny::test::Test();
+}
+} // namespace
+
+TEST(test::Shell, CreateTestReturnsAPlainTestWithoutAFactory)
+{
+  factory_calls = 0;
+  mu::tiny::test::Shell shell;
+
+  mu::tiny::test::Test* test = shell.create_test();
+
+  CHECK(test != nullptr);
+  CHECK_EQUAL(0, factory_calls);
+  mu::tiny::test::Shell::destroy_test(test);
+}
+
+TEST(test::Shell, CreateTestCallsTheFactory)
+{
+  factory_calls = 0;
+  mu::tiny::test::Shell shell;
+  shell.set_factory(&create_counted_test);
+
+  mu::tiny::test::Test* test = shell.create_test();
+
+  CHECK(test != nullptr);
+  CHECK_EQUAL(1, factory_calls);
+  mu::tiny::test::Shell::destroy_test(test);
+}
+
+TEST(test::Shell, SetFactoryReplacesThePreviousFactory)
+{
+  factory_calls = 0;
+  mu::tiny::test::Shell shell;
+  shell.set_factory(&create_counted_test);
+  shell.set_factory(nullptr);
+
+  mu::tiny::test::Test* test = shell.create_test();
+
+  CHECK_EQUAL(0, factory_calls);
+  mu::tiny::test::Shell::destroy_test(test);
+}

@@ -122,8 +122,6 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
 )                                                                              \
   template<unsigned long long, unsigned long long>                             \
   class MUTINY_CAT(Mutiny_, MUTINY_CAT(kind, _Test));                          \
-  template<unsigned long long, unsigned long long>                             \
-  class MUTINY_CAT(Mutiny_, MUTINY_CAT(kind, _Shell));                         \
   template<>                                                                   \
   class MUTINY_CAT(                                                            \
       Mutiny_, MUTINY_CAT(kind, _Test)                                         \
@@ -132,13 +130,7 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
   {                                                                            \
   public:                                                                      \
     void test_body() override;                                                 \
-  };                                                                           \
-  template<>                                                                   \
-  class MUTINY_CAT(                                                            \
-      Mutiny_, MUTINY_CAT(kind, _Shell)                                        \
-  )<MUTINY_HASH(testGroup), MUTINY_HASH(testName)> : public shell_base         \
-  {                                                                            \
-    mu::tiny::test::Test* create_test() override                               \
+    static mu::tiny::test::Test* create()                                      \
     {                                                                          \
       return new MUTINY_CAT(                                                   \
           Mutiny_, MUTINY_CAT(kind, _Test)                                     \
@@ -146,15 +138,14 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
     }                                                                          \
   };                                                                           \
   namespace {                                                                  \
-  MUTINY_CAT(                                                                  \
-      Mutiny_,                                                                 \
-      MUTINY_CAT(kind, _Shell)                                                 \
-  )<MUTINY_HASH(testGroup),                                                    \
-    MUTINY_HASH(testName)> MUTINY_UNIQUE(mutiny_shell_);                       \
+  const char MUTINY_UNIQUE(mutiny_name_)[] MUTINY_ROM_DATA = #testName;        \
+  shell_base MUTINY_UNIQUE(mutiny_shell_);                                     \
   installer MUTINY_UNIQUE(mutiny_installer_)(                                  \
       MUTINY_UNIQUE(mutiny_shell_),                                            \
+      &MUTINY_CAT(Mutiny_, MUTINY_CAT(kind, _Test)) < MUTINY_HASH(testGroup),  \
+      MUTINY_HASH(testName) > ::create,                                        \
       MutinyGroupName<MUTINY_HASH(testGroup)>::get(),                          \
-      #testName,                                                               \
+      mu::tiny::RomString::in_rom(MUTINY_UNIQUE(mutiny_name_)),                \
       __VA_ARGS__                                                              \
   );                                                                           \
   } /* namespace */                                                            \

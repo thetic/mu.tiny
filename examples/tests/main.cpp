@@ -5,6 +5,8 @@
 #include "mu/tiny/mock/SupportPlugin.hpp"
 
 #include "mu/tiny/test/CommandLineRunner.hpp"
+#include "mu/tiny/test/JUnitOutputPlugin.hpp"
+#include "mu/tiny/test/TapOutputPlugin.hpp"
 
 #include "mu/tiny/String.hpp"
 
@@ -36,6 +38,11 @@ int main(int argc, char** argv)
 
   TeamCityOutputPlugin tc_plugin;
   CommandLineRunner::install_plugin(tc_plugin);
+
+  mu::tiny::test::JUnitOutputPlugin junit_plugin;
+  CommandLineRunner::install_plugin(junit_plugin);
+  mu::tiny::test::TapOutputPlugin tap_plugin;
+  CommandLineRunner::install_plugin(tap_plugin);
 
   return mu::tiny::test::CommandLineRunner::run_all_tests(argc, argv);
 }

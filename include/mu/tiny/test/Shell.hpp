@@ -14,6 +14,7 @@
 #include "mu/tiny/test/ApproxEqualFailure.hpp"
 #include "mu/tiny/test/Terminator.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 #include "mu/tiny/features.hpp"
@@ -136,11 +137,11 @@ public:
   virtual ~Shell() = default;
 
   /** @brief Append @p test to this shell's linked list. @return @p test. */
-  virtual Shell* add_test(Shell* test);
+  Shell* add_test(Shell* test);
   /** @return The next Shell in the registered list, or nullptr. */
-  virtual Shell* get_next() const;
+  Shell* get_next() const;
   /** @return Total number of test shells reachable from this node. */
-  virtual size_t count_tests();
+  size_t count_tests();
 
   /**
    * @brief Decide whether this test should run given the active filters.
@@ -153,12 +154,12 @@ public:
       const Filter* group_filters,
       const Filter* name_filters
   ) const;
-  /** @return The test name string. */
-  const char* get_name() const;
+  /** @return A copy of the test name. */
+  String get_name() const;
   /** @return The group name string. */
   const char* get_group() const;
   /** @return A formatted "group::name" string for display. */
-  virtual String get_formatted_name() const;
+  String get_formatted_name() const;
   /** @return The source file path for this test. */
   const char* get_file() const;
   /** @return The source line number for this test. */
@@ -166,24 +167,24 @@ public:
   /** @return true if the test will actually run (not ignored). */
   virtual bool will_run() const;
   /** @return true if the test has recorded at least one failure. */
-  virtual bool has_failed() const;
+  bool has_failed() const;
   /** @return true if this is an ordered test. */
   virtual bool is_ordered() const;
   /** @brief Increment the assertion-check count in the active Result. */
   static void count_check();
 
   /** @brief Macro backend: assert @p condition is true. */
-  virtual void assert_true(
+  void assert_true(
       bool condition,
       const char* check_string,
-      const char* condition_string,
+      RomString condition_string,
       const char* text,
       const char* file_name,
       int_least32_t line_number,
       const Terminator& test_terminator = get_current_test_terminator()
   );
   /** @brief Macro backend: assert two C strings are equal (strcmp). */
-  virtual void assert_cstr_equal(
+  void assert_cstr_equal(
       const char* expected,
       const char* actual,
       const char* text,
@@ -193,7 +194,7 @@ public:
   );
   /** @brief Macro backend: assert first @p length bytes of two C strings match.
    */
-  virtual void assert_cstr_n_equal(
+  void assert_cstr_n_equal(
       const char* expected,
       const char* actual,
       size_t length,
@@ -204,7 +205,7 @@ public:
   );
   /** @brief Macro backend: assert @p actual contains the substring @p expected.
    */
-  virtual void assert_cstr_contains(
+  void assert_cstr_contains(
       const char* expected,
       const char* actual,
       const char* text,
@@ -217,7 +218,7 @@ public:
    * Both operands have been widened to @c long @c long (the same range as
    * @c intmax_t on all supported platforms) by the caller.
    */
-  virtual void assert_intmax_equal(
+  void assert_intmax_equal(
       intmax_t expected,
       intmax_t actual,
       const char* text,
@@ -231,7 +232,7 @@ public:
    * Both operands have been widened to @c unsigned @c long @c long (the same
    * range as @c uintmax_t on all supported platforms) by the caller.
    */
-  virtual void assert_uintmax_equal(
+  void assert_uintmax_equal(
       uintmax_t expected,
       uintmax_t actual,
       const char* text,
@@ -240,7 +241,7 @@ public:
       const Terminator& test_terminator = get_current_test_terminator()
   );
   /** @brief Macro backend: assert two pointers are equal. */
-  virtual void assert_pointers_equal(
+  void assert_pointers_equal(
       const void* expected,
       const void* actual,
       const char* text,
@@ -273,7 +274,7 @@ public:
   }
   /** @brief Macro backend: generic equality failure with pre-formatted strings.
    */
-  virtual void assert_equals(
+  void assert_equals(
       bool failed,
       const char* expected,
       const char* actual,
@@ -283,7 +284,7 @@ public:
       const Terminator& test_terminator = get_current_test_terminator()
   );
   /** @brief Macro backend: generic equality failure with String arguments. */
-  virtual void assert_equals(
+  void assert_equals(
       bool failed,
       String expected,
       String actual,
@@ -294,7 +295,7 @@ public:
   );
   /** @brief Macro backend: assert @p length bytes of two memory regions match.
    */
-  virtual void assert_binary_equal(
+  void assert_binary_equal(
       const void* expected,
       const void* actual,
       size_t length,
@@ -304,7 +305,7 @@ public:
       const Terminator& test_terminator = get_current_test_terminator()
   );
   /** @brief Macro backend: assert a relational comparison holds. */
-  virtual void assert_compare(
+  void assert_compare(
       bool comparison,
       const char* check_string,
       const char* comparison_string,
@@ -321,7 +322,7 @@ public:
    * @param line_number Source line (__LINE__).
    * @param test_terminator  Controls how the test is aborted after the failure.
    */
-  virtual void fail(
+  void fail(
       const char* text,
       const char* file_name,
       int_least32_t line_number,
@@ -332,7 +333,7 @@ public:
    *
    * @param test_terminator  Controls how control leaves the test body.
    */
-  virtual void exit_test(
+  static void exit_test(
       const Terminator& test_terminator = get_current_test_terminator()
   );
 
@@ -344,7 +345,7 @@ public:
    * @param line_number     Source line (__LINE__).
    * @param test_terminator Controls how control leaves the test body.
    */
-  virtual void skip_test(
+  static void skip_test(
       const char* text,
       const char* file_name,
       int_least32_t line_number,
@@ -352,7 +353,7 @@ public:
   );
 
   /** @brief Print a message only when verbose output is active. */
-  virtual void print_very_verbose(const char* text);
+  static void print_very_verbose(const char* text);
 
   /** @brief Update the source file stored in this shell (used by ordered
    * tests). */
@@ -363,6 +364,8 @@ public:
   void set_group_name(const char* group_name);
   /** @brief Update the test name stored in this shell. */
   void set_test_name(const char* test_name);
+  /** @brief Update the test name stored in this shell; may be in ROM. */
+  void set_test_name(RomString test_name);
 
   /** @brief Invoke the registered crash function (default: abort). */
   static void crash();
@@ -379,18 +382,26 @@ public:
   /** @brief Mark this test to run even though it is an ignored test. */
   virtual void set_run_skipped();
 
+  /**
+   * @brief Set the function that allocates this shell's Test object.
+   *
+   * The @ref TEST() macros install it, so no per-test Shell subclass is needed.
+   * Without one, create_test() returns a plain Test.
+   */
+  void set_factory(class Test* (*factory)());
+
   /** @brief Allocate the Test object for this shell's test group. */
   virtual class Test* create_test();
   /** @brief Destroy a Test object previously returned by create_test(). */
-  virtual void destroy_test(class Test* test);
+  static void destroy_test(class Test* test);
 
   /** @brief Run this test (create → setup → body → teardown → destroy). */
   virtual void run_one_test(Plugin* plugin, Result& result);
   /** @brief Run this test in the current process (no forking). */
-  virtual void run_one_test_in_current_process(Plugin* plugin, Result& result);
+  void run_one_test_in_current_process(Plugin* plugin, Result& result);
 
   /** @brief Record a test failure into the active Result. */
-  virtual void add_failure(const Failure& failure);
+  void add_failure(const Failure& failure);
   /**
    * @brief Attach a key/value property to this test.
    *
@@ -399,24 +410,26 @@ public:
    * @param name   Property name.
    * @param value  Property value.
    */
-  virtual void add_test_property(const char* name, const char* value);
+  static void add_test_property(const char* name, const char* value);
 
   /** @return The macro keyword used in formatted output (e.g. "TEST"). */
   virtual String get_macro_name() const;
 
-protected:
-  /** @brief Default constructor for use by subclasses.
+  /** @brief Default constructor; the identity is set later by an Installer.
    */
   Shell() noexcept;
+
+protected:
   /** @return The Result for the current run. */
   static Result* get_test_result();
 
 private:
   const char* group_;
-  const char* name_;
+  RomString name_;
   const char* file_;
   int_least32_t line_number_;
   Shell* next_;
+  class Test* (*factory_)();
   bool has_failed_;
 
   static const Terminator* current_test_terminator_;
@@ -615,8 +628,9 @@ void check_approx(
     condition, checkString, conditionString, text, file, line                  \
 )                                                                              \
   do {                                                                         \
+    MUTINY_ROM_TEXT(mutiny_condition_, conditionString);                       \
     mu::tiny::test::Shell::get_current()->assert_true(                         \
-        (condition), checkString, conditionString, text, file, line            \
+        (condition), checkString, mutiny_condition_, text, file, line          \
     );                                                                         \
   } while (0)
 
@@ -867,7 +881,7 @@ void check_approx(
  */
 #define PASS_TEST()                                                            \
   do {                                                                         \
-    mu::tiny::test::Shell::get_current()->exit_test();                         \
+    mu::tiny::test::Shell::exit_test();                                        \
   } while (0)
 
 /**
@@ -883,7 +897,7 @@ void check_approx(
 
 #define SKIP_TEST_LOCATION(text, file, line)                                   \
   do {                                                                         \
-    mu::tiny::test::Shell::get_current()->skip_test(text, file, line);         \
+    mu::tiny::test::Shell::skip_test(text, file, line);                        \
   } while (0)
 
 /**

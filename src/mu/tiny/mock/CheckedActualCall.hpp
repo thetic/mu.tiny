@@ -19,7 +19,7 @@ namespace mock {
 class CheckedExpectedCall;
 class FailureReporter;
 
-class CheckedActualCall : public ActualCall
+class CheckedActualCall final : public ActualCall
 {
 public:
   CheckedActualCall(
@@ -47,24 +47,24 @@ public:
 
   ActualCall& on_object(const void* object_ptr) override;
 
-  virtual bool is_fulfilled() const;
-  virtual bool has_failed() const;
+  bool is_fulfilled() const;
+  bool has_failed() const;
 
-  virtual void check_expectations();
+  void check_expectations();
 
-  virtual void set_mock_failure_reporter(FailureReporter* reporter);
+  void set_mock_failure_reporter(FailureReporter* reporter);
   void set_name_and_check(String name);
 
 protected:
   const String& get_name() const;
-  virtual test::Shell* get_test() const;
-  virtual void call_has_succeeded();
-  virtual void copy_output_parameters(CheckedExpectedCall* call);
-  virtual void complete_call_when_match_is_found();
+  test::Shell* get_test() const;
+  void call_has_succeeded();
+  void copy_output_parameters(CheckedExpectedCall* call);
+  void complete_call_when_match_is_found();
   void fail_with(Failure failure);
-  virtual void check_input_parameter(NamedValue actual_parameter);
-  virtual void check_output_parameter(NamedValue output_parameter);
-  virtual void discard_currently_matching_expectations();
+  void check_input_parameter(NamedValue actual_parameter);
+  void check_output_parameter(NamedValue output_parameter);
+  void discard_currently_matching_expectations();
 
   enum class MutinyActualCallState
   {
@@ -72,7 +72,7 @@ protected:
     failed,
     success
   };
-  virtual void set_state(MutinyActualCallState state);
+  void set_state(MutinyActualCallState state);
 
 private:
   String function_name_;
@@ -105,11 +105,7 @@ private:
 
   MockOutputParametersListNode* output_parameter_expectations_{ nullptr };
 
-  virtual void add_output_parameter(
-      StringView name,
-      StringView type,
-      void* ptr
-  );
+  void add_output_parameter(StringView name, StringView type, void* ptr);
   void clean_up_output_parameter_list();
 };
 

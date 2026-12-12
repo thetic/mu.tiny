@@ -32,7 +32,9 @@ be overridden per target through the matching keyword argument of
   (``<name>.xml``, with ``::`` written as ``.``) in the test's working
   directory.  The package is the target name, or ``NAME``.  One file is
   produced per CTest test, avoiding
-  collisions when tests run in parallel.  Default: ``OFF``.
+  collisions when tests run in parallel.  The executable must install
+  ``mu::tiny::test::JUnitOutputPlugin`` before running the tests, or it
+  rejects ``-pjunit`` as an unknown argument.  Default: ``OFF``.
 
 .. variable:: MUTINY_EXTRA_ARGS
 

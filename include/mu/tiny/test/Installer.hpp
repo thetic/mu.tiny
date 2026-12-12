@@ -7,6 +7,7 @@
 #ifndef INCLUDED_MU_TINY_TEST_INSTALLER_HPP
 #define INCLUDED_MU_TINY_TEST_INSTALLER_HPP
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/export.h"
 
 #include <stdint.h>
@@ -16,6 +17,7 @@ namespace tiny {
 namespace test {
 
 class Shell;
+class Test;
 
 /**
  * @brief Registers a @ref Shell with the current @ref Registry at construction
@@ -42,6 +44,24 @@ public:
       Shell& shell,
       const char* group_name,
       const char* test_name,
+      const char* file_name,
+      int_least32_t line_number
+  ) noexcept;
+  /**
+   * @brief Register @p shell and install the function that creates its Test.
+   *
+   * @param shell        The test shell to register.
+   * @param factory      Allocates the Test for @p shell; may be nullptr.
+   * @param group_name   Name of the test group.
+   * @param test_name    Name of the individual test case; may be in ROM.
+   * @param file_name    Source file where the test is defined.
+   * @param line_number  Line number of the test definition.
+   */
+  explicit Installer(
+      Shell& shell,
+      Test* (*factory)(),
+      const char* group_name,
+      RomString test_name,
       const char* file_name,
       int_least32_t line_number
   ) noexcept;

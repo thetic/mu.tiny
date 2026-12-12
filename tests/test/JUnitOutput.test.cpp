@@ -1446,3 +1446,11 @@ TEST(test::JUnitOutput, parseArguments_pjunitWithInvalidSuffix_returnsFalse)
   const char* argv[] = { "-pjunitX" };
   CHECK(!p.parse_arguments(1, argv));
 }
+
+TEST(test::JUnitOutput, parseArguments_otherArgReturnsFalse)
+{
+  mu::tiny::test::JUnitOutputPlugin p;
+  const char* argv[] = { "-ptap" };
+  CHECK(!p.parse_arguments(1, argv));
+  CHECK(p.create_output() == nullptr);
+}
