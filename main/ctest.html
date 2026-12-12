@@ -752,11 +752,20 @@ selected with its own name.  Test names must be unique within the project,
 so a name shared between targets can collide.</p>
 </dd>
 </dl>
+<p>Each test has the
+CTest <span class="target" id="index-0-prop_test:cmake:prop_test:SKIP_RETURN_CODE"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/prop_test/SKIP_RETURN_CODE.html#prop_test:SKIP_RETURN_CODE" title="(in CMake v4.5.1)"><code class="xref cmake cmake-prop_test docutils literal notranslate"><span class="pre">SKIP_RETURN_CODE</span></code></a>
+property set to <code class="docutils literal notranslate"><span class="pre">3</span></code>, the exit code of a run that only skipped tests, so
+CTest reports a test that ran nothing but skipped tests (see
+<a class="reference internal" href="api/define_test_8h_1a235cffa951470b7e037566c4f8f201f6.html#c.SKIPPED_TEST" title="SKIPPED_TEST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">SKIPPED_TEST</span></code></a>) as skipped instead of passed.  With <code class="docutils literal notranslate"><span class="pre">DETAILED</span></code>
+each test case is one CTest test; otherwise a group is skipped only if all of
+its tests are.</p>
 <p><strong>Cross-compilation:</strong> when
 <span class="target" id="index-0-variable:cmake:variable:CMAKE_CROSSCOMPILING"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/variable/CMAKE_CROSSCOMPILING.html#variable:CMAKE_CROSSCOMPILING" title="(in CMake v4.5.1)"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">CMAKE_CROSSCOMPILING</span></code></a> is
 set, the target must have a
 <span class="target" id="index-1-prop_tgt:cmake:prop_tgt:CROSSCOMPILING_EMULATOR"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/prop_tgt/CROSSCOMPILING_EMULATOR.html#prop_tgt:CROSSCOMPILING_EMULATOR" title="(in CMake v4.5.1)"><code class="xref cmake cmake-prop_tgt docutils literal notranslate"><span class="pre">CROSSCOMPILING_EMULATOR</span></code></a>
-defined; if absent, discovery is skipped with a warning.</p>
+defined; if absent, no tests can be discovered.  A warning is issued and a
+single disabled test named after <em>target</em> (and <code class="docutils literal notranslate"><span class="pre">NAME</span></code>) is registered, so
+CTest reports it as not run instead of finding no tests.</p>
 </dd></dl>
 
 </section>

@@ -636,16 +636,16 @@
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test17CommandLineRunnerD0Ev">
-<span id="_CPPv3N2mu4tiny4test17CommandLineRunnerD0Ev"></span><span id="_CPPv2N2mu4tiny4test17CommandLineRunnerD0Ev"></span><span id="mu::tiny::test::CommandLineRunner::~CommandLineRunner"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1CommandLineRunner_1a665b3082592f6713f10b10ea7de7f81a"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~CommandLineRunner</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test17CommandLineRunnerD0Ev" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/CommandLineRunner.hpp#L89"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span id="_CPPv3N2mu4tiny4test17CommandLineRunnerD0Ev"></span><span id="_CPPv2N2mu4tiny4test17CommandLineRunnerD0Ev"></span><span id="mu::tiny::test::CommandLineRunner::~CommandLineRunner"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1CommandLineRunner_1a665b3082592f6713f10b10ea7de7f81a"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~CommandLineRunner</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test17CommandLineRunnerD0Ev" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/CommandLineRunner.hpp#L93"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test17CommandLineRunner18run_all_tests_mainEv">
-<span id="_CPPv3N2mu4tiny4test17CommandLineRunner18run_all_tests_mainEv"></span><span id="_CPPv2N2mu4tiny4test17CommandLineRunner18run_all_tests_mainEv"></span><span id="mu::tiny::test::CommandLineRunner::run_all_tests_main"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1CommandLineRunner_1ab2df95ef56d7c5338be0246aa38472b1"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run_all_tests_main</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test17CommandLineRunner18run_all_tests_mainEv" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/CommandLineRunner.hpp#L97"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span id="_CPPv3N2mu4tiny4test17CommandLineRunner18run_all_tests_mainEv"></span><span id="_CPPv2N2mu4tiny4test17CommandLineRunner18run_all_tests_mainEv"></span><span id="mu::tiny::test::CommandLineRunner::run_all_tests_main"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1CommandLineRunner_1ab2df95ef56d7c5338be0246aa38472b1"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">run_all_tests_main</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test17CommandLineRunner18run_all_tests_mainEv" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/CommandLineRunner.hpp#L103"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Parse arguments and run the tests registered in this runner’s registry. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>0 if all tests passed, non-zero otherwise. </p>
+<dd class="field-odd"><p>0 if all tests passed, 1 for a user error (an invalid argument, or no test selected to run), 2 if any test failed, or 3 if no test ran and some were skipped. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -666,7 +666,7 @@
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>0 if all tests passed, non-zero otherwise. </p>
+<dd class="field-even"><p>0 if all tests passed, 1 for a user error (an invalid argument, or no test selected to run), 2 if any test failed, or 3 if no test ran and some were skipped. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -684,7 +684,7 @@
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>0 if all tests passed, non-zero otherwise. </p>
+<dd class="field-even"><p>0 if all tests passed, 1 for a user error (an invalid argument, or no test selected to run), 2 if any test failed, or 3 if no test ran and some were skipped. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -709,7 +709,7 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-protected-functions">Protected Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test17CommandLineRunner21create_console_outputEv">
-<span id="_CPPv3N2mu4tiny4test17CommandLineRunner21create_console_outputEv"></span><span id="_CPPv2N2mu4tiny4test17CommandLineRunner21create_console_outputEv"></span><span id="mu::tiny::test::CommandLineRunner::create_console_output"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1CommandLineRunner_1ab15a4ab1cbd4147e71f0709d1a416c66"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Output.html#_CPPv4N2mu4tiny4test6OutputE" title="mu::tiny::test::Output"><span class="n"><span class="pre">Output</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">create_console_output</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test17CommandLineRunner21create_console_outputEv" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/CommandLineRunner.hpp#L104"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span id="_CPPv3N2mu4tiny4test17CommandLineRunner21create_console_outputEv"></span><span id="_CPPv2N2mu4tiny4test17CommandLineRunner21create_console_outputEv"></span><span id="mu::tiny::test::CommandLineRunner::create_console_output"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1CommandLineRunner_1ab15a4ab1cbd4147e71f0709d1a416c66"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Output.html#_CPPv4N2mu4tiny4test6OutputE" title="mu::tiny::test::Output"><span class="n"><span class="pre">Output</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">create_console_output</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test17CommandLineRunner21create_console_outputEv" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/CommandLineRunner.hpp#L110"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Factory: create the console <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Output.html#classmu_1_1tiny_1_1test_1_1Output"><span class="std std-ref">Output</span></a> object. Override to replace it. </p>
 </dd></dl>
 

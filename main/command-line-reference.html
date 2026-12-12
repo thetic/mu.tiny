@@ -714,6 +714,23 @@ See <a class="reference internal" href="tap-output.html"><span class="doc">TAP O
 </dd></dl>
 
 </section>
+<section id="exit-codes">
+<h2>Exit Codes<a class="headerlink" href="#exit-codes" title="Link to this heading">¶</a></h2>
+<p>The test executable exits with:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span></code> if every test passed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span></code> for a user error: an invalid argument, or a run that selected no test,
+for example a filter that matches nothing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">2</span></code> if any test failed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">3</span></code> if the run executed no tests and skipped at least one (see
+<a class="reference internal" href="api/define_test_8h_1a235cffa951470b7e037566c4f8f201f6.html#c.SKIPPED_TEST" title="SKIPPED_TEST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">SKIPPED_TEST</span></code></a>).  Pass <code class="docutils literal notranslate"><span class="pre">3</span></code> as the
+<span class="target" id="index-0-prop_test:cmake:prop_test:SKIP_RETURN_CODE"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/prop_test/SKIP_RETURN_CODE.html#prop_test:SKIP_RETURN_CODE" title="(in CMake v4.5.1)"><code class="xref cmake cmake-prop_test docutils literal notranslate"><span class="pre">SKIP_RETURN_CODE</span></code></a> property
+so CTest reports the test as skipped; <code class="docutils literal notranslate"><span class="pre">mutiny_discover_tests</span></code> always does
+this.  A run that executes any test is unaffected, and so is a run that fails
+or that selected no tests.  A run with <code class="docutils literal notranslate"><span class="pre">-rs</span></code> runs the skipped tests, so it
+does not exit with <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p></li>
+</ul>
+</section>
 <section id="filter-flags">
 <h2>Filter Flags<a class="headerlink" href="#filter-flags" title="Link to this heading">¶</a></h2>
 <p>Multiple filter flags can be combined; all must match for a test to run.</p>
@@ -925,6 +942,7 @@ twice. Useful for detecting order-dependent failures.</p>
 <li><a class="reference internal" href="#query-flags-do-not-run-tests">Query Flags (do not run tests)</a></li>
 <li><a class="reference internal" href="#output-flags">Output Flags</a></li>
 <li><a class="reference internal" href="#plugin-flags">Plugin Flags</a></li>
+<li><a class="reference internal" href="#exit-codes">Exit Codes</a></li>
 <li><a class="reference internal" href="#filter-flags">Filter Flags</a><ul>
 <li><a class="reference internal" href="#include-filters-substring-match-by-default">Include filters (substring match by default)</a></li>
 <li><a class="reference internal" href="#include-filters-exact-match">Include filters (exact match)</a></li>
