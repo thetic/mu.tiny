@@ -48,12 +48,18 @@ constexpr size_t max_number_chars{ 24 };
 // copies it out.  Avoids the printf machinery (and its stack) for the
 // conversions the framework performs most.  The buffer holds the longest
 // result: a sign plus 20 decimal digits, or "0x" plus 16 hex digits.
-template<unsigned BASE>
-String format_unsigned(unsigned long long value, bool negative, bool prefix)
+String format_number(
+    unsigned long long value,
+    unsigned base,
+    bool negative,
+    bool prefix
+)
 {
   char buffer[max_number_chars];
   char* end = buffer + sizeof(buffer);
-  char* p = write_unsigned<BASE>(end, value, false);
+  char* p = (base == hex_base)
+                ? write_unsigned<hex_base>(end, value, false)
+                : write_unsigned<decimal_base>(end, value, false);
   if (prefix) {
     *--p = 'x';
     *--p = '0';
@@ -87,14 +93,11 @@ enum MutinyLength
 constexpr int radix_ten{ 10 };
 constexpr size_t format_reserve_slack{ 16 };
 
-// Maps an operand width to the matching length modifier (for z and t).
-MutinyLength length_for_size(size_t bytes)
-{
-  if (bytes == sizeof(long long)) {
-    return length_long_long;
-  }
-  return (bytes == sizeof(long)) ? length_long : length_normal;
-}
+// Length modifier matching the width of size_t (z) and ptrdiff_t (t).
+constexpr MutinyLength size_length =
+    (sizeof(size_t) > sizeof(long)) ? length_long_long : length_long;
+constexpr MutinyLength ptrdiff_length =
+    (sizeof(ptrdiff_t) > sizeof(long)) ? length_long_long : length_long;
 
 class FormatSpec
 {
@@ -395,10 +398,10 @@ const char* parse_length(const char* p, FormatSpec& spec)
       }
       return p;
     case 'z':
-      spec.length = length_for_size(sizeof(size_t));
+      spec.length = size_length;
       return p + 1;
     case 't':
-      spec.length = length_for_size(sizeof(ptrdiff_t));
+      spec.length = ptrdiff_length;
       return p + 1;
     case 'j':
       spec.length = length_long_long;
@@ -771,17 +774,17 @@ String string_from(long long value)
   if (negative) {
     magnitude = 0ULL - magnitude;
   }
-  return format_unsigned<decimal_base>(magnitude, negative, false);
+  return format_number(magnitude, decimal_base, negative, false);
 }
 
 String string_from(unsigned long long value)
 {
-  return format_unsigned<decimal_base>(value, false, false);
+  return format_number(value, decimal_base, false, false);
 }
 
 String hex_string_from(unsigned long long value)
 {
-  return format_unsigned<hex_base>(value, false, false);
+  return format_number(value, hex_base, false, false);
 }
 
 String hex_string_from(const void* value)
@@ -800,8 +803,9 @@ String hex_string_from(void (*value)())
 
 String string_from(const void* value)
 {
-  return format_unsigned<hex_base>(
+  return format_number(
       static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(value)),
+      hex_base,
       false,
       true
   );

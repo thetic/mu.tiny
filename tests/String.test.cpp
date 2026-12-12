@@ -5,6 +5,7 @@
 #include <limits.h>
 #include <math.h>
 #include <stdarg.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -1065,4 +1066,67 @@ TEST(String, StringFromDoubleIsIndependentOfPrecisionArgumentSign)
 {
   STRCMP_EQUAL("3.14159", mu::tiny::string_from(3.14159265).c_str());
   STRCMP_EQUAL("3.14", mu::tiny::string_from(3.14159265, 3).c_str());
+}
+
+TEST(String, FormatLengthModifiers)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("-1", string_from_format("%hd", 65535).c_str());
+  STRCMP_EQUAL("255", string_from_format("%hhu", 0x1ff).c_str());
+  STRCMP_EQUAL("-5", string_from_format("%ld", -5L).c_str());
+  STRCMP_EQUAL(
+      "-7", string_from_format("%td", static_cast<ptrdiff_t>(-7)).c_str()
+  );
+  STRCMP_EQUAL(
+      "-9", string_from_format("%jd", static_cast<intmax_t>(-9)).c_str()
+  );
+}
+
+TEST(String, FormatHexPrecisionAndNegativeStarWidth)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("00ff", string_from_format("%.4x", 255U).c_str());
+  STRCMP_EQUAL("42   |", string_from_format("%*d|", -5, 42).c_str());
+  STRCMP_EQUAL("", string_from_format("%.0d", 0).c_str());
+}
+
+TEST(String, FormatGeneralNanAndInfinity)
+{
+  volatile double infinity = HUGE_VAL;
+  const double not_a_number = infinity - infinity;
+
+  STRCMP_EQUAL("inf", mu::tiny::string_from_format("%g", infinity).c_str());
+  STRCMP_EQUAL("-inf", mu::tiny::string_from_format("%g", -infinity).c_str());
+  const mu::tiny::String text =
+      mu::tiny::string_from_format("%g", not_a_number);
+  CHECK(text == "nan" || text == "-nan");
+}
+
+#if !MUTINY_USE_STD_STRING
+TEST(String, ResizeGrowsWithNulsAndShrinks)
+{
+  mu::tiny::String s("abc");
+  s.resize(6);
+  CHECK_EQUAL(6U, s.size());
+  CHECK_EQUAL('c', s[2]);
+  CHECK_EQUAL('\0', s[3]);
+  CHECK_EQUAL('\0', s[5]);
+  s.resize(2);
+  STRCMP_EQUAL("ab", s.c_str());
+}
+#endif
+
+TEST(String, FindBeyondTheEndFails)
+{
+  mu::tiny::String s("abc");
+  CHECK_EQUAL(mu::tiny::String::npos, s.find("a", 4));
+  CHECK_EQUAL(mu::tiny::String::npos, s.find('z'));
+}
+
+TEST(String, NegativeAndPointerConversions)
+{
+  STRCMP_EQUAL("-42", mu::tiny::string_from(-42LL).c_str());
+  STRCMP_EQUAL(
+      "0x1f", mu::tiny::string_from(reinterpret_cast<const void*>(0x1f)).c_str()
+  );
 }
