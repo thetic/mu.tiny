@@ -1,8 +1,8 @@
 #include "mu/tiny/String.hpp"
 
 #include "mu/tiny/StringView.hpp"
+#include "mu/tiny/digits.hpp"
 #include "mu/tiny/features.hpp"
-#include "mu/tiny/math.hpp"
 
 #if MUTINY_USE_STD_CPP_LIB
 #include <string>
@@ -11,9 +11,8 @@
 #endif
 #endif
 
-#include <inttypes.h>
 #include <limits.h>
-#include <stdio.h>
+#include <stdint.h>
 #include <string.h>
 
 namespace mu {
@@ -404,14 +403,9 @@ namespace {
 template<unsigned BASE>
 String format_unsigned(unsigned long long value, bool negative, bool prefix)
 {
-  static const char digits[] = "0123456789abcdef";
   char buffer[24];
   char* end = buffer + sizeof(buffer);
-  char* p = end;
-  do {
-    *--p = digits[value % BASE];
-    value /= BASE;
-  } while (value != 0);
+  char* p = write_unsigned<BASE>(end, value, false);
   if (prefix) {
     *--p = 'x';
     *--p = '0';
@@ -512,17 +506,6 @@ String string_from(std::string const& str)
 #endif
 #endif
 
-String string_from(double value, int precision)
-{
-  if (is_nan(value) != 0) {
-    return "Nan - Not a number";
-  }
-  if (is_inf(value) != 0) {
-    return "Inf - Infinity";
-  }
-  return string_from_format("%.*g", precision, value);
-}
-
 String string_from(char value)
 {
   return String(1, value);
@@ -544,30 +527,6 @@ String string_from_format(const char* format, ...)
   va_start(arguments, format);
   String result_string = v_string_from_format(format, arguments);
   va_end(arguments);
-  return result_string;
-}
-
-String v_string_from_format(const char* format, va_list args)
-{
-  va_list args_copy;
-  va_copy(args_copy, args);
-  // Large enough for every numeric conversion the framework performs; longer
-  // output takes the second-pass path below.
-  constexpr size_t size_of_default_buffer = 32;
-  char default_buffer[size_of_default_buffer];
-  String result_string;
-
-  int written = vsnprintf(default_buffer, size_of_default_buffer, format, args);
-  if (written >= 0) {
-    auto size = static_cast<size_t>(written);
-    if (size < size_of_default_buffer) {
-      result_string = String(default_buffer, size);
-    } else {
-      result_string.resize(size);
-      vsnprintf(&result_string[0], size + 1, format, args_copy);
-    }
-  }
-  va_end(args_copy);
   return result_string;
 }
 

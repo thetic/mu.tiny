@@ -23,6 +23,17 @@ int wrapped_up_vsn_printf(char* buf, size_t n, const char* format, ...)
   return result;
 }
 
+// string_from_format() is checked against its format at compile time; this
+// wrapper lets tests pass formats and arguments the compiler would reject.
+mu::tiny::String format_unchecked(const char* format, ...)
+{
+  va_list arguments;
+  va_start(arguments, format);
+  mu::tiny::String result = mu::tiny::v_string_from_format(format, arguments);
+  va_end(arguments);
+  return result;
+}
+
 } // namespace
 
 TEST_GROUP(String)
@@ -959,4 +970,98 @@ TEST(String, BinaryWithSizeHeader)
       "Size = 2 | HexContents = 01 AB",
       mu::tiny::string_from_binary_with_size(data, 2).c_str()
   );
+}
+
+TEST(String, FormatIntegerFlagsWidthAndPrecision)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("   42|", string_from_format("%5d|", 42).c_str());
+  STRCMP_EQUAL("42   |", string_from_format("%-5d|", 42).c_str());
+  STRCMP_EQUAL("-0042", string_from_format("%05d", -42).c_str());
+  STRCMP_EQUAL("007", string_from_format("%.3d", 7).c_str());
+  STRCMP_EQUAL("   -7", string_from_format("%*d", 5, -7).c_str());
+  STRCMP_EQUAL("ff", string_from_format("%x", 255U).c_str());
+  STRCMP_EQUAL("FF", string_from_format("%X", 255U).c_str());
+  STRCMP_EQUAL("0A", string_from_format("%02X", 10U).c_str());
+  STRCMP_EQUAL("007", string_from_format("%03d", 7).c_str());
+  STRCMP_EQUAL("4294967295", string_from_format("%lu", 4294967295UL).c_str());
+  STRCMP_EQUAL(
+      "-9223372036854775807",
+      string_from_format("%lld", -9223372036854775807LL).c_str()
+  );
+  STRCMP_EQUAL(
+      "18446744073709551615",
+      string_from_format("%llu", 18446744073709551615ULL).c_str()
+  );
+  STRCMP_EQUAL(
+      "12", string_from_format("%zu", static_cast<size_t>(12)).c_str()
+  );
+  STRCMP_EQUAL("-1", string_from_format("%hhd", 255).c_str());
+  STRCMP_EQUAL("65535", string_from_format("%hu", 0x1ffff).c_str());
+}
+
+TEST(String, FormatTextConversions)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("ab   |", string_from_format("%-5s|", "ab").c_str());
+  STRCMP_EQUAL("   ab|", string_from_format("%5s|", "ab").c_str());
+  STRCMP_EQUAL("x", string_from_format("%.1s", "xyz").c_str());
+  STRCMP_EQUAL(
+      "(null)",
+      format_unchecked("%s", static_cast<const char*>(nullptr)).c_str()
+  );
+  STRCMP_EQUAL("aB", string_from_format("%c%c", 'a', 'B').c_str());
+  STRCMP_EQUAL("100%", string_from_format("100%%").c_str());
+  STRCMP_EQUAL(
+      "file.cpp:12: msg",
+      string_from_format("%s:%d: %s", "file.cpp", 12, "msg").c_str()
+  );
+}
+
+TEST(String, FormatKeepsUnsupportedSpecificationsVerbatim)
+{
+  STRCMP_EQUAL("a%yb", format_unchecked("a%yb").c_str());
+}
+
+TEST(String, FormatGeneralFloatingPoint)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("0", string_from_format("%g", 0.0).c_str());
+  STRCMP_EQUAL("-0", string_from_format("%g", -0.0).c_str());
+  STRCMP_EQUAL("1.5", string_from_format("%g", 1.5).c_str());
+  STRCMP_EQUAL("-2.25", string_from_format("%g", -2.25).c_str());
+  STRCMP_EQUAL("100000", string_from_format("%g", 100000.0).c_str());
+  STRCMP_EQUAL("1e+06", string_from_format("%g", 1000000.0).c_str());
+  STRCMP_EQUAL("1e+06", string_from_format("%g", 999999.5).c_str());
+  STRCMP_EQUAL("0.0001", string_from_format("%g", 0.0001).c_str());
+  STRCMP_EQUAL("1e-05", string_from_format("%g", 0.00001).c_str());
+  STRCMP_EQUAL("1.23457e+08", string_from_format("%g", 123456789.0).c_str());
+  STRCMP_EQUAL(
+      "1.79769e+308", string_from_format("%g", 1.7976931348623157e308).c_str()
+  );
+  STRCMP_EQUAL(
+      "4.94066e-324", string_from_format("%g", 4.9406564584124654e-324).c_str()
+  );
+  STRCMP_EQUAL("0.10000000000000001", string_from_format("%.17g", 0.1).c_str());
+  STRCMP_EQUAL(
+      "9.9999999999999992e+22", string_from_format("%.17g", 1e23).c_str()
+  );
+  STRCMP_EQUAL("   1.5|", string_from_format("%6g|", 1.5).c_str());
+  STRCMP_EQUAL("1.5   |", string_from_format("%-6g|", 1.5).c_str());
+  STRCMP_EQUAL("-001.5", string_from_format("%06g", -1.5).c_str());
+}
+
+TEST(String, FormatGeneralFloatingPointRoundsHalfToEvenOnExactTies)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("2", string_from_format("%.1g", 2.5).c_str());
+  STRCMP_EQUAL("4", string_from_format("%.1g", 3.5).c_str());
+  STRCMP_EQUAL("0.12", string_from_format("%.2g", 0.125).c_str());
+  STRCMP_EQUAL("0.5", string_from_format("%.0g", 0.5).c_str());
+}
+
+TEST(String, StringFromDoubleIsIndependentOfPrecisionArgumentSign)
+{
+  STRCMP_EQUAL("3.14159", mu::tiny::string_from(3.14159265).c_str());
+  STRCMP_EQUAL("3.14", mu::tiny::string_from(3.14159265, 3).c_str());
 }

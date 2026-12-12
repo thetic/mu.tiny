@@ -48,6 +48,7 @@ generate_export_header(mutiny
 target_sources(mutiny
     PRIVATE
         src/String.cpp
+        src/StringFormat.cpp
         src/StringCollection.cpp
         src/StringView.cpp
         src/math.cpp
@@ -204,6 +205,8 @@ target_sources(mutiny
         BASE_DIRS src
         FILES
             src/mu/tiny/StringCollection.hpp
+            src/mu/tiny/ascii.hpp
+            src/mu/tiny/digits.hpp
             src/mu/tiny/math.hpp
             src/mu/tiny/mock/ActualCallTrace.hpp
             src/mu/tiny/mock/CheckedActualCall.hpp

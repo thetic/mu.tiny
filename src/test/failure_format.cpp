@@ -1,6 +1,7 @@
 #include "mu/tiny/test/failure_format.hpp"
 
-#include <ctype.h>
+#include "mu/tiny/ascii.hpp"
+
 #include <stddef.h>
 
 namespace mu {
@@ -21,7 +22,7 @@ size_t get_printable_size(String const& str)
     char c = str.c_str()[i];
     if (is_control_with_short_escape_sequence(c)) {
       printable_str_size += 1;
-    } else if (::iscntrl(static_cast<unsigned char>(c)) != 0) {
+    } else if (ascii_is_control(static_cast<unsigned char>(c))) {
       printable_str_size += 3;
     }
   }
@@ -42,7 +43,7 @@ String printable(String const& str)
     char c = str.c_str()[i];
     if (is_control_with_short_escape_sequence(c)) {
       result += short_escape_codes[static_cast<unsigned char>(c - '\a')];
-    } else if (::iscntrl(static_cast<unsigned char>(c)) != 0) {
+    } else if (ascii_is_control(static_cast<unsigned char>(c))) {
       result += string_from_format("\\x%02X ", c);
     } else {
       result += c;

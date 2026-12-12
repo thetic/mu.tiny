@@ -2,7 +2,8 @@
 
 #include "mu/tiny/test/failure_format.hpp"
 
-#include <ctype.h>
+#include "mu/tiny/ascii.hpp"
+
 #include <stddef.h>
 
 namespace mu {
@@ -30,16 +31,16 @@ StringEqualNoCaseFailure::StringEqualNoCaseFailure(
   if ((expected != nullptr) && (actual != nullptr)) {
     size_t fail_start;
     for (fail_start = 0;
-         ::tolower(static_cast<unsigned char>(actual[fail_start])) ==
-         ::tolower(static_cast<unsigned char>(expected[fail_start]));
+         ascii_tolower(static_cast<unsigned char>(actual[fail_start])) ==
+         ascii_tolower(static_cast<unsigned char>(expected[fail_start]));
          fail_start++) {
     }
     size_t fail_start_printable;
     for (fail_start_printable = 0;
-         ::tolower(
+         ascii_tolower(
              static_cast<unsigned char>(printable_actual[fail_start_printable])
          ) ==
-         ::tolower(
+         ascii_tolower(
              static_cast<unsigned char>(
                  printable_expected[fail_start_printable]
              )
