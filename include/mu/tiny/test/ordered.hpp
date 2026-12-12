@@ -12,6 +12,7 @@
 #ifndef INCLUDED_MU_TINY_TEST_ORDERED_HPP
 #define INCLUDED_MU_TINY_TEST_ORDERED_HPP
 
+#include "mu/tiny/test/GroupName.hpp"        // IWYU pragma: export
 #include "mu/tiny/test/OrderedInstaller.hpp" // IWYU pragma: export
 #include "mu/tiny/test/OrderedShell.hpp"     // IWYU pragma: export
 #include "mu/tiny/test/Test.hpp"             // IWYU pragma: export
@@ -38,39 +39,16 @@
  * Use @ref TEST_ORDERED_C_WRAPPER for bridging C test functions.
  */
 #define TEST_ORDERED(testGroup, testName, testLevel)                           \
-  /* declarations for compilers */                                             \
-  class TEST_##testGroup##_##testName##_TestShell;                             \
-  extern TEST_##testGroup##_##testName##_TestShell                             \
-      TEST_##testGroup##_##testName##_Instance;                                \
-  class TEST_##testGroup##_##testName##_Test                                   \
-    : public TEST_GROUP_##MutinyGroup##testGroup                               \
-  {                                                                            \
-  public:                                                                      \
-    TEST_##testGroup##_##testName##_Test()                                     \
-      : TEST_GROUP_##MutinyGroup##testGroup()                                  \
-    {                                                                          \
-    }                                                                          \
-    void test_body() override;                                                 \
-  };                                                                           \
-  class TEST_##testGroup##_##testName##_TestShell                              \
-    : public mu::tiny::test::OrderedShell                                      \
-  {                                                                            \
-    virtual mu::tiny::test::Test* create_test() override                       \
-    {                                                                          \
-      return new TEST_##testGroup##_##testName##_Test;                         \
-    }                                                                          \
-  } TEST_##testGroup##_##testName##_Instance;                                  \
-  namespace {                                                                  \
-  mu::tiny::test::OrderedInstaller TEST_##testGroup##_##testName##_Installer(  \
-      TEST_##testGroup##_##testName##_Instance,                                \
-      #testGroup,                                                              \
-      #testName,                                                               \
+  MUTINY_TEST_IMPL(                                                            \
+      Ordered,                                                                 \
+      mu::tiny::test::OrderedShell,                                            \
+      mu::tiny::test::OrderedInstaller,                                        \
+      testGroup,                                                               \
+      testName,                                                                \
       __FILE__,                                                                \
       __LINE__,                                                                \
       testLevel                                                                \
-  );                                                                           \
-  } /* namespace */                                                            \
-  void TEST_##testGroup##_##testName##_Test::test_body()
+  )
 
 /**
  * @brief Bridge a C test function into a @ref TEST_ORDERED.

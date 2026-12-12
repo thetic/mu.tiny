@@ -85,7 +85,9 @@ Include filters (substring match by default)
 
 .. option:: -g <group>
 
-   Run tests whose group name *contains* ``<group>``.
+   Run tests whose group name *contains* ``<group>``.  A qualified group name
+   (``net::tcp::Socket``) is matched as written, so ``-g Socket`` selects the
+   ``Socket`` group of every namespace.
 
 .. option:: -n <name>
 

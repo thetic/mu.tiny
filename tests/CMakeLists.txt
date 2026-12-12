@@ -17,6 +17,8 @@ add_executable(mutiny_test
     src/Filter.test.cpp
     src/FunctionComparator.test.cpp
     src/FunctionCopier.test.cpp
+    src/GroupName.test.cpp
+    src/GroupNameAnonymous.test.cpp
     src/Installer.test.cpp
     src/IntMaxEqualFailure.test.cpp
     src/JUnitOutput.test.cpp
