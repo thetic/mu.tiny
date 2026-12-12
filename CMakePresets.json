@@ -127,8 +127,8 @@
         "MUTINY_USE_STD_CPP_LIB": false,
         "MUTINY_HELP_TEXT": false,
         "MUTINY_HOSTED": false,
-        "MUTINY_BUILD_TESTING": false,
-        "MUTINY_EXAMPLES": false
+        "MUTINY_EXAMPLES": false,
+        "CMAKE_CROSSCOMPILING_EMULATOR": "${sourceDir}/tests/avr/run_in_qemu.sh"
       }
     },
     {
@@ -267,6 +267,7 @@
     { "name": "ClangCL",       "inherits": "base", "configurePreset": "ClangCL",       "configuration": "Debug" },
     { "name": "MinGW",         "inherits": "base", "configurePreset": "MinGW" },
     { "name": "arm-embedded",  "inherits": "base", "configurePreset": "arm-embedded" },
+    { "name": "avr",           "inherits": "base", "configurePreset": "avr" },
     { "name": "coverage",      "inherits": "base", "configurePreset": "coverage" },
     { "name": "no-std-cpp",    "inherits": "base", "configurePreset": "no-std-cpp" },
     { "name": "no-rtti",       "inherits": "base", "configurePreset": "no-rtti" },
@@ -386,7 +387,8 @@
       "name": "avr",
       "steps": [
         { "type": "configure", "name": "avr" },
-        { "type": "build",     "name": "avr" }
+        { "type": "build",     "name": "avr" },
+        { "type": "test",      "name": "avr" }
       ]
     },
     {
