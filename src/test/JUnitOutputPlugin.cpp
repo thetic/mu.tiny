@@ -2,6 +2,8 @@
 
 #include "mu/tiny/test/JUnitOutput.hpp"
 
+#include "mu/tiny/StringView.hpp"
+
 #include <stddef.h>
 
 namespace mu {

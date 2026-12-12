@@ -50,6 +50,7 @@ target_sources(mutiny
         src/String.cpp
         src/StringCollection.cpp
         src/StringView.cpp
+        src/format_g.cpp
         src/math.cpp
         src/mock/ActualCallTrace.cpp
         src/mock/CallOrderFailure.cpp
@@ -204,6 +205,10 @@ target_sources(mutiny
         BASE_DIRS src
         FILES
             src/mu/tiny/StringCollection.hpp
+            src/mu/tiny/ascii.hpp
+            src/mu/tiny/digits.hpp
+            src/mu/tiny/format_g.hpp
+            src/mu/tiny/iso8601.hpp
             src/mu/tiny/math.hpp
             src/mu/tiny/mock/ActualCallTrace.hpp
             src/mu/tiny/mock/CheckedActualCall.hpp

@@ -8,6 +8,8 @@
 #include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
+#include "mu/tiny/StringView.hpp"
+
 namespace mu {
 namespace tiny {
 namespace test {

@@ -1,8 +1,11 @@
+#include "mu/tiny/StringView.hpp"
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
+#include <limits.h>
 #include <math.h>
 #include <stdarg.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 
@@ -18,6 +21,17 @@ int wrapped_up_vsn_printf(char* buf, size_t n, const char* format, ...)
   va_start(arguments, format);
 
   int result = vsnprintf(buf, n, format, arguments);
+  va_end(arguments);
+  return result;
+}
+
+// string_from_format() is checked against its format at compile time; this
+// wrapper lets tests pass formats and arguments the compiler would reject.
+mu::tiny::String format_unchecked(const char* format, ...)
+{
+  va_list arguments;
+  va_start(arguments, format);
+  mu::tiny::String result = mu::tiny::v_string_from_format(format, arguments);
   va_end(arguments);
   return result;
 }
@@ -772,4 +786,350 @@ TEST(String, HexStringFromPositiveSignedChar)
 {
   signed char value = 13;
   STRCMP_EQUAL("d", mu::tiny::hex_string_from(value).c_str());
+}
+
+TEST(String, AppendFromOwnBufferAfterGrowth)
+{
+  mu::tiny::String s("abc");
+  s.append(s.c_str(), 3);
+  s.append(s.c_str(), 6);
+  STRCMP_EQUAL("abcabcabcabc", s.c_str());
+  CHECK_EQUAL(12U, s.size());
+}
+
+TEST(String, AppendRangeIgnoresNulTermination)
+{
+  mu::tiny::String s("x");
+  s.append("abcdef", 3);
+  STRCMP_EQUAL("xabc", s.c_str());
+}
+
+TEST(String, AssignFromSelfSubstringKeepsContent)
+{
+  mu::tiny::String s("hello world");
+  s = s.substr(6);
+  STRCMP_EQUAL("world", s.c_str());
+}
+
+TEST(String, ClearKeepsStringUsable)
+{
+  mu::tiny::String s("hello");
+  s.clear();
+  CHECK(s.empty());
+  STRCMP_EQUAL("", s.c_str());
+  s += "again";
+  STRCMP_EQUAL("again", s.c_str());
+}
+
+TEST(String, MovedFromStringIsEmptyAndUsable)
+{
+  mu::tiny::String a("some text here");
+  mu::tiny::String b(static_cast<mu::tiny::String&&>(a));
+  // This test exists to pin down the moved-from state.
+  // NOLINTBEGIN(clang-analyzer-cplusplus.Move)
+  CHECK(a.empty());
+  STRCMP_EQUAL("", a.c_str());
+  a += "reuse";
+  STRCMP_EQUAL("reuse", a.c_str());
+  // NOLINTEND(clang-analyzer-cplusplus.Move)
+  STRCMP_EQUAL("some text here", b.c_str());
+}
+
+TEST(String, SubstrClampsAmountToEnd)
+{
+  mu::tiny::String s("abcdef");
+  STRCMP_EQUAL("def", s.substr(3, 100).c_str());
+  STRCMP_EQUAL("cd", s.substr(2, 2).c_str());
+}
+
+TEST(String, ReplaceWithLongerAndShorterText)
+{
+  mu::tiny::String s("a-b-c");
+  mu::tiny::string_replace(s, "-", "==");
+  STRCMP_EQUAL("a==b==c", s.c_str());
+  mu::tiny::string_replace(s, "==", "");
+  STRCMP_EQUAL("abc", s.c_str());
+  mu::tiny::string_replace(s, "zzz", "y");
+  STRCMP_EQUAL("abc", s.c_str());
+}
+
+TEST(String, StartsEndsContainsWithViews)
+{
+  using mu::tiny::StringView;
+  CHECK(mu::tiny::string_starts_with("hello", "hel"));
+  CHECK(!mu::tiny::string_starts_with("hello", "ello"));
+  CHECK(!mu::tiny::string_starts_with("he", "hel"));
+  CHECK(mu::tiny::string_ends_with("hello", "llo"));
+  CHECK(!mu::tiny::string_ends_with("hello", "hell"));
+  CHECK(mu::tiny::string_contains("hello", "ell"));
+  CHECK(!mu::tiny::string_contains("hello", "elo"));
+  CHECK(mu::tiny::string_contains("hello", ""));
+  CHECK(mu::tiny::string_starts_with("abc", StringView("abcdef", 3)));
+}
+
+TEST(String, FormatOutputLongerThanStackBuffer)
+{
+  mu::tiny::String s = mu::tiny::string_from_format(
+      "%s|%d", "0123456789012345678901234567890123456789", 7
+  );
+  STRCMP_EQUAL("0123456789012345678901234567890123456789|7", s.c_str());
+}
+
+#if !MUTINY_USE_STD_STRING
+TEST(String, IsTwoWordsAndEmptyOwnsNoStorage)
+{
+  CHECK(sizeof(mu::tiny::String) <= 2 * sizeof(void*));
+  mu::tiny::String s;
+  CHECK_EQUAL(0U, s.capacity());
+}
+
+TEST(String, CapacityGrowsToFitReserve)
+{
+  mu::tiny::String s;
+  s.reserve(40);
+  CHECK(s.capacity() >= 40U);
+}
+#endif
+
+TEST(String, DecimalExtremes)
+{
+  STRCMP_EQUAL("0", mu::tiny::string_from(0).c_str());
+  STRCMP_EQUAL("-2147483648", mu::tiny::string_from(INT_MIN).c_str());
+  STRCMP_EQUAL("2147483647", mu::tiny::string_from(INT_MAX).c_str());
+  STRCMP_EQUAL("4294967295", mu::tiny::string_from(UINT_MAX).c_str());
+  STRCMP_EQUAL(
+      "-9223372036854775808",
+      mu::tiny::string_from((-9223372036854775807LL - 1)).c_str()
+  );
+  STRCMP_EQUAL(
+      "18446744073709551615",
+      mu::tiny::string_from(18446744073709551615ULL).c_str()
+  );
+  STRCMP_EQUAL("-1", mu::tiny::string_from(-1L).c_str());
+  STRCMP_EQUAL(
+      "-128", mu::tiny::string_from(static_cast<signed char>(-128)).c_str()
+  );
+  STRCMP_EQUAL(
+      "255", mu::tiny::string_from(static_cast<unsigned char>(255)).c_str()
+  );
+}
+
+TEST(String, HexUsesTheWidthOfTheType)
+{
+  STRCMP_EQUAL("0", mu::tiny::hex_string_from(0U).c_str());
+  STRCMP_EQUAL("ffffffff", mu::tiny::hex_string_from(-1).c_str());
+  STRCMP_EQUAL("ffffffffffffffff", mu::tiny::hex_string_from(-1LL).c_str());
+  STRCMP_EQUAL(
+      "ff", mu::tiny::hex_string_from(static_cast<signed char>(-1)).c_str()
+  );
+  STRCMP_EQUAL(
+      "80", mu::tiny::hex_string_from(static_cast<signed char>(-128)).c_str()
+  );
+  STRCMP_EQUAL(
+      "7f", mu::tiny::hex_string_from(static_cast<signed char>(127)).c_str()
+  );
+  STRCMP_EQUAL("1f", mu::tiny::hex_string_from(0x1fUL).c_str());
+}
+
+TEST(String, BracketedHex)
+{
+  STRCMP_EQUAL(
+      "(0x1f)", mu::tiny::brackets_formatted_hex_string_from(0x1f).c_str()
+  );
+  STRCMP_EQUAL(
+      "(0xff)",
+      mu::tiny::brackets_formatted_hex_string_from(static_cast<signed char>(-1))
+          .c_str()
+  );
+}
+
+TEST(String, PointersGetAZeroXPrefixOnlyFromStringFrom)
+{
+  const void* p = reinterpret_cast<const void*>(static_cast<uintptr_t>(0x1234));
+  STRCMP_EQUAL("0x1234", mu::tiny::string_from(p).c_str());
+  STRCMP_EQUAL("1234", mu::tiny::hex_string_from(p).c_str());
+}
+
+TEST(String, OrdinalSuffixes)
+{
+  STRCMP_EQUAL("1st", mu::tiny::string_from_ordinal_number(1).c_str());
+  STRCMP_EQUAL("2nd", mu::tiny::string_from_ordinal_number(2).c_str());
+  STRCMP_EQUAL("3rd", mu::tiny::string_from_ordinal_number(3).c_str());
+  STRCMP_EQUAL("4th", mu::tiny::string_from_ordinal_number(4).c_str());
+  STRCMP_EQUAL("11th", mu::tiny::string_from_ordinal_number(11).c_str());
+  STRCMP_EQUAL("12th", mu::tiny::string_from_ordinal_number(12).c_str());
+  STRCMP_EQUAL("13th", mu::tiny::string_from_ordinal_number(13).c_str());
+  STRCMP_EQUAL("21st", mu::tiny::string_from_ordinal_number(21).c_str());
+}
+
+TEST(String, FloatMatchesDouble)
+{
+  STRCMP_EQUAL("1.5", mu::tiny::string_from(1.5F).c_str());
+  STRCMP_EQUAL("3.14", mu::tiny::string_from(3.14159F, 3).c_str());
+}
+
+TEST(String, BinaryWithSizeHeader)
+{
+  const unsigned char data[] = { 0x01, 0xAB };
+  STRCMP_EQUAL(
+      "Size = 2 | HexContents = 01 AB",
+      mu::tiny::string_from_binary_with_size(data, 2).c_str()
+  );
+}
+
+TEST(String, FormatIntegerFlagsWidthAndPrecision)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("   42|", string_from_format("%5d|", 42).c_str());
+  STRCMP_EQUAL("42   |", string_from_format("%-5d|", 42).c_str());
+  STRCMP_EQUAL("-0042", string_from_format("%05d", -42).c_str());
+  STRCMP_EQUAL("007", string_from_format("%.3d", 7).c_str());
+  STRCMP_EQUAL("   -7", string_from_format("%*d", 5, -7).c_str());
+  STRCMP_EQUAL("ff", string_from_format("%x", 255U).c_str());
+  STRCMP_EQUAL("FF", string_from_format("%X", 255U).c_str());
+  STRCMP_EQUAL("0A", string_from_format("%02X", 10U).c_str());
+  STRCMP_EQUAL("007", string_from_format("%03d", 7).c_str());
+  STRCMP_EQUAL("4294967295", string_from_format("%lu", 4294967295UL).c_str());
+  STRCMP_EQUAL(
+      "-9223372036854775807",
+      string_from_format("%lld", -9223372036854775807LL).c_str()
+  );
+  STRCMP_EQUAL(
+      "18446744073709551615",
+      string_from_format("%llu", 18446744073709551615ULL).c_str()
+  );
+  STRCMP_EQUAL(
+      "12", string_from_format("%zu", static_cast<size_t>(12)).c_str()
+  );
+  STRCMP_EQUAL("-1", string_from_format("%hhd", 255).c_str());
+  STRCMP_EQUAL("65535", string_from_format("%hu", 0x1ffff).c_str());
+}
+
+TEST(String, FormatTextConversions)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("ab   |", string_from_format("%-5s|", "ab").c_str());
+  STRCMP_EQUAL("   ab|", string_from_format("%5s|", "ab").c_str());
+  STRCMP_EQUAL("x", string_from_format("%.1s", "xyz").c_str());
+  STRCMP_EQUAL(
+      "(null)",
+      format_unchecked("%s", static_cast<const char*>(nullptr)).c_str()
+  );
+  STRCMP_EQUAL("aB", string_from_format("%c%c", 'a', 'B').c_str());
+  STRCMP_EQUAL("100%", string_from_format("100%%").c_str());
+  STRCMP_EQUAL(
+      "file.cpp:12: msg",
+      string_from_format("%s:%d: %s", "file.cpp", 12, "msg").c_str()
+  );
+}
+
+TEST(String, FormatKeepsUnsupportedSpecificationsVerbatim)
+{
+  STRCMP_EQUAL("a%yb", format_unchecked("a%yb").c_str());
+}
+
+TEST(String, FormatGeneralFloatingPoint)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("0", string_from_format("%g", 0.0).c_str());
+  STRCMP_EQUAL("-0", string_from_format("%g", -0.0).c_str());
+  STRCMP_EQUAL("1.5", string_from_format("%g", 1.5).c_str());
+  STRCMP_EQUAL("-2.25", string_from_format("%g", -2.25).c_str());
+  STRCMP_EQUAL("100000", string_from_format("%g", 100000.0).c_str());
+  STRCMP_EQUAL("1e+06", string_from_format("%g", 1000000.0).c_str());
+  STRCMP_EQUAL("1e+06", string_from_format("%g", 999999.5).c_str());
+  STRCMP_EQUAL("0.0001", string_from_format("%g", 0.0001).c_str());
+  STRCMP_EQUAL("1e-05", string_from_format("%g", 0.00001).c_str());
+  STRCMP_EQUAL("1.23457e+08", string_from_format("%g", 123456789.0).c_str());
+  STRCMP_EQUAL(
+      "1.79769e+308", string_from_format("%g", 1.7976931348623157e308).c_str()
+  );
+  STRCMP_EQUAL(
+      "4.94066e-324", string_from_format("%g", 4.9406564584124654e-324).c_str()
+  );
+  STRCMP_EQUAL("0.10000000000000001", string_from_format("%.17g", 0.1).c_str());
+  STRCMP_EQUAL(
+      "9.9999999999999992e+22", string_from_format("%.17g", 1e23).c_str()
+  );
+  STRCMP_EQUAL("   1.5|", string_from_format("%6g|", 1.5).c_str());
+  STRCMP_EQUAL("1.5   |", string_from_format("%-6g|", 1.5).c_str());
+  STRCMP_EQUAL("-001.5", string_from_format("%06g", -1.5).c_str());
+}
+
+TEST(String, FormatGeneralFloatingPointRoundsHalfToEvenOnExactTies)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("2", string_from_format("%.1g", 2.5).c_str());
+  STRCMP_EQUAL("4", string_from_format("%.1g", 3.5).c_str());
+  STRCMP_EQUAL("0.12", string_from_format("%.2g", 0.125).c_str());
+  STRCMP_EQUAL("0.5", string_from_format("%.0g", 0.5).c_str());
+}
+
+TEST(String, StringFromDoubleIsIndependentOfPrecisionArgumentSign)
+{
+  STRCMP_EQUAL("3.14159", mu::tiny::string_from(3.14159265).c_str());
+  STRCMP_EQUAL("3.14", mu::tiny::string_from(3.14159265, 3).c_str());
+}
+
+TEST(String, FormatLengthModifiers)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("-1", string_from_format("%hd", 65535).c_str());
+  STRCMP_EQUAL("255", string_from_format("%hhu", 0x1ff).c_str());
+  STRCMP_EQUAL("-5", string_from_format("%ld", -5L).c_str());
+  STRCMP_EQUAL(
+      "-7", string_from_format("%td", static_cast<ptrdiff_t>(-7)).c_str()
+  );
+  STRCMP_EQUAL(
+      "-9", string_from_format("%jd", static_cast<intmax_t>(-9)).c_str()
+  );
+}
+
+TEST(String, FormatHexPrecisionAndNegativeStarWidth)
+{
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("00ff", string_from_format("%.4x", 255U).c_str());
+  STRCMP_EQUAL("42   |", string_from_format("%*d|", -5, 42).c_str());
+  STRCMP_EQUAL("", string_from_format("%.0d", 0).c_str());
+}
+
+TEST(String, FormatGeneralNanAndInfinity)
+{
+  volatile double infinity = HUGE_VAL;
+  const double not_a_number = infinity - infinity;
+
+  STRCMP_EQUAL("inf", mu::tiny::string_from_format("%g", infinity).c_str());
+  STRCMP_EQUAL("-inf", mu::tiny::string_from_format("%g", -infinity).c_str());
+  const mu::tiny::String text =
+      mu::tiny::string_from_format("%g", not_a_number);
+  CHECK(text == "nan" || text == "-nan");
+}
+
+#if !MUTINY_USE_STD_STRING
+TEST(String, ResizeGrowsWithNulsAndShrinks)
+{
+  mu::tiny::String s("abc");
+  s.resize(6);
+  CHECK_EQUAL(6U, s.size());
+  CHECK_EQUAL('c', s[2]);
+  CHECK_EQUAL('\0', s[3]);
+  CHECK_EQUAL('\0', s[5]);
+  s.resize(2);
+  STRCMP_EQUAL("ab", s.c_str());
+}
+#endif
+
+TEST(String, FindBeyondTheEndFails)
+{
+  mu::tiny::String s("abc");
+  CHECK_EQUAL(mu::tiny::String::npos, s.find("a", 4));
+  CHECK_EQUAL(mu::tiny::String::npos, s.find('z'));
+}
+
+TEST(String, NegativeAndPointerConversions)
+{
+  STRCMP_EQUAL("-42", mu::tiny::string_from(-42LL).c_str());
+  STRCMP_EQUAL(
+      "0x1f", mu::tiny::string_from(reinterpret_cast<const void*>(0x1f)).c_str()
+  );
 }

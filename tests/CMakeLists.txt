@@ -55,11 +55,18 @@ add_executable(mutiny_test
     test/test.test.c.cpp
     test/UintMaxEqualFailure.test.cpp
     test/UnexpectedExceptionFailure.test.cpp
+    time.test.cpp
 )
 
 target_link_libraries(mutiny_test
     PRIVATE
         mu::tiny
+)
+
+# time.test.cpp exercises an implementation helper that is not installed.
+target_include_directories(mutiny_test
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/src
 )
 
 include(mu.tiny)

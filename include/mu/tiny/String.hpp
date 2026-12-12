@@ -107,6 +107,12 @@ public:
   String& operator+=(char ch);
   /** @brief Append the contents of a @ref StringView. */
   String& operator+=(StringView sv);
+  /**
+   * @brief Append @p len characters starting at @p s.
+   *
+   * @p s need not be NUL-terminated and may point into this string.
+   */
+  String& append(const char* s, size_t len);
 
   /** @brief Sentinel value returned by `find()` when no match is found. */
   static constexpr size_t npos = static_cast<size_t>(-1);
@@ -153,10 +159,7 @@ public:
   size_t length() const { return size(); }
 
   /** @return Number of characters that fit without reallocation. */
-  size_t capacity() const
-  {
-    return (buffer_size_ != 0U) ? buffer_size_ - 1 : 0;
-  }
+  size_t capacity() const;
 
   /** @return true if the string has zero characters. */
   bool empty() const;
@@ -176,27 +179,21 @@ public:
   friend bool operator<(const String& left, const String& right);
 
 private:
-  void deallocate_internal_buffer();
-  void set_internal_buffer_as_empty_string();
-  void copy_buffer_to_new_internal_buffer(const char* other_buffer);
-  void copy_buffer_to_new_internal_buffer(
-      const char* other_buffer,
-      size_t buffer_size
-  );
-  void copy_buffer_to_new_internal_buffer(const String& other_buffer);
+  void assign(const char* s, size_t len);
+  void grow(size_t new_capacity);
+  void release_buffer();
+  void adopt_buffer(char* new_block);
 
-  char* buffer_;
-  size_t buffer_size_;
+  // Start of the allocation; always non-null.  Empty strings that own no
+  // storage point at a shared static block, so default construction and
+  // clear() never allocate.  The block begins with a size_t capacity header,
+  // then the characters, which keeps sizeof(String) at two words.
+  char* chars() const { return block_ + sizeof(size_t); }
+
+  char* block_;
   size_t size_;
 };
 #endif
-
-/** @brief Return true if @p str contains @p substr. */
-MUTINY_EXPORT bool string_contains(const String& str, const String& substr);
-/** @brief Return true if @p str starts with @p prefix. */
-MUTINY_EXPORT bool string_starts_with(const String& str, const String& prefix);
-/** @brief Return true if @p str ends with @p suffix. */
-MUTINY_EXPORT bool string_ends_with(const String& str, const String& suffix);
 
 /** @brief Replace every @p from character in @p str with @p to. */
 MUTINY_EXPORT void string_replace(String& str, char from, char to);
@@ -236,69 +233,100 @@ MUTINY_EXPORT String string_from(const char* value);
 MUTINY_EXPORT String string_from_or_null(const char* value);
 
 /** @brief Return the decimal string representation of @p value. */
-MUTINY_EXPORT String string_from(int value);
-
-/** @brief Return the decimal string representation of @p value. */
-MUTINY_EXPORT String string_from(unsigned int value);
-
-/** @brief Return the decimal string representation of @p value. */
-MUTINY_EXPORT inline String string_from(signed char value)
-{
-  return string_from(static_cast<int>(value));
-}
-
-/** @brief Return the decimal string representation of @p value. */
-MUTINY_EXPORT inline String string_from(unsigned char value)
-{
-  return string_from(static_cast<unsigned int>(value));
-}
-
-/** @brief Return the decimal string representation of @p value. */
-MUTINY_EXPORT String string_from(long value);
-
-/** @brief Return the decimal string representation of @p value. */
-MUTINY_EXPORT String string_from(unsigned long value);
-
-/** @brief Return the decimal string representation of @p value. */
 MUTINY_EXPORT String string_from(long long value);
 
 /** @brief Return the decimal string representation of @p value. */
 MUTINY_EXPORT String string_from(unsigned long long value);
 
+// The narrower integer types share the two exported conversions above.
+/** @brief Return the decimal string representation of @p value. */
+inline String string_from(int value)
+{
+  return string_from(static_cast<long long>(value));
+}
+
+/** @brief Return the decimal string representation of @p value. */
+inline String string_from(unsigned int value)
+{
+  return string_from(static_cast<unsigned long long>(value));
+}
+
+/** @brief Return the decimal string representation of @p value. */
+inline String string_from(signed char value)
+{
+  return string_from(static_cast<long long>(value));
+}
+
+/** @brief Return the decimal string representation of @p value. */
+inline String string_from(unsigned char value)
+{
+  return string_from(static_cast<unsigned long long>(value));
+}
+
+/** @brief Return the decimal string representation of @p value. */
+inline String string_from(long value)
+{
+  return string_from(static_cast<long long>(value));
+}
+
+/** @brief Return the decimal string representation of @p value. */
+inline String string_from(unsigned long value)
+{
+  return string_from(static_cast<unsigned long long>(value));
+}
+
 constexpr int default_precision{ 6 };
 
-/**
- * @brief Return the decimal string representation of @p value with the given
- *        @p precision.
- */
-MUTINY_EXPORT String
-string_from(float value, int precision = default_precision);
-
-/** @brief Return @p value as a `0x`-prefixed hexadecimal string. */
-MUTINY_EXPORT String hex_string_from(unsigned int value);
-
-/** @brief Return @p value as a `0x`-prefixed hexadecimal string. */
-MUTINY_EXPORT String hex_string_from(int value);
-
-/** @brief Return @p value as a `0x`-prefixed hexadecimal string. */
-MUTINY_EXPORT String hex_string_from(signed char value);
-
-/** @brief Return @p value as a `0x`-prefixed hexadecimal string. */
-MUTINY_EXPORT String hex_string_from(long value);
-
-/** @brief Return @p value as a `0x`-prefixed hexadecimal string. */
-MUTINY_EXPORT String hex_string_from(unsigned long value);
-
-/** @brief Return @p value as a `0x`-prefixed hexadecimal string. */
-MUTINY_EXPORT String hex_string_from(long long value);
-
-/** @brief Return @p value as a `0x`-prefixed hexadecimal string. */
+/** @brief Return @p value as a hexadecimal string (no prefix). */
 MUTINY_EXPORT String hex_string_from(unsigned long long value);
 
-/** @brief Return the address of @p value as a `0x`-prefixed hex string. */
+// Signed values are formatted as the unsigned type of the same width.
+/** @brief Return @p value as a hexadecimal string (no prefix). */
+inline String hex_string_from(unsigned int value)
+{
+  return hex_string_from(static_cast<unsigned long long>(value));
+}
+
+/** @brief Return @p value as a hexadecimal string (no prefix). */
+inline String hex_string_from(int value)
+{
+  return hex_string_from(
+      static_cast<unsigned long long>(static_cast<unsigned int>(value))
+  );
+}
+
+/** @brief Return @p value as a hexadecimal string (no prefix). */
+inline String hex_string_from(signed char value)
+{
+  return hex_string_from(
+      static_cast<unsigned long long>(static_cast<unsigned char>(value))
+  );
+}
+
+/** @brief Return @p value as a hexadecimal string (no prefix). */
+inline String hex_string_from(long value)
+{
+  return hex_string_from(
+      static_cast<unsigned long long>(static_cast<unsigned long>(value))
+  );
+}
+
+/** @brief Return @p value as a hexadecimal string (no prefix). */
+inline String hex_string_from(unsigned long value)
+{
+  return hex_string_from(static_cast<unsigned long long>(value));
+}
+
+/** @brief Return @p value as a hexadecimal string (no prefix). */
+inline String hex_string_from(long long value)
+{
+  return hex_string_from(static_cast<unsigned long long>(value));
+}
+
+/** @brief Return the address of @p value as a hex string (no prefix). */
 MUTINY_EXPORT String hex_string_from(const void* value);
 
-/** @brief Return the address of @p value as a `0x`-prefixed hex string. */
+/** @brief Return the address of @p value as a hex string (no prefix). */
 MUTINY_EXPORT String hex_string_from(void (*value)());
 
 /**
@@ -307,6 +335,15 @@ MUTINY_EXPORT String hex_string_from(void (*value)());
  */
 MUTINY_EXPORT String
 string_from(double value, int precision = default_precision);
+
+/**
+ * @brief Return the decimal string representation of @p value with the given
+ *        @p precision.
+ */
+inline String string_from(float value, int precision = default_precision)
+{
+  return string_from(static_cast<double>(value), precision);
+}
 
 /** @brief Return a copy of @p other as a String. */
 MUTINY_EXPORT String string_from(const String& other);
@@ -404,33 +441,53 @@ string_from_binary_with_size_or_null(const unsigned char* value, size_t size);
 /** @brief Return the ordinal string for @p number (e.g. "1st", "2nd"). */
 MUTINY_EXPORT String string_from_ordinal_number(unsigned int number);
 
-/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
-MUTINY_EXPORT String brackets_formatted_hex_string_from(int value);
-
-/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
-MUTINY_EXPORT String brackets_formatted_hex_string_from(unsigned int value);
-
-/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
-MUTINY_EXPORT String brackets_formatted_hex_string_from(long value);
-
-/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
-MUTINY_EXPORT String brackets_formatted_hex_string_from(unsigned long value);
-
-/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
-MUTINY_EXPORT String brackets_formatted_hex_string_from(long long value);
-
-/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
-MUTINY_EXPORT String
-brackets_formatted_hex_string_from(unsigned long long value);
-
-/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
-MUTINY_EXPORT String brackets_formatted_hex_string_from(signed char value);
-
 /**
  * @brief Wrap an already-formatted hex string in brackets
  *        (e.g. "(0x0000001f)").
  */
 MUTINY_EXPORT String brackets_formatted_hex_string(const String& hex_string);
+
+/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
+inline String brackets_formatted_hex_string_from(int value)
+{
+  return brackets_formatted_hex_string(hex_string_from(value));
+}
+
+/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
+inline String brackets_formatted_hex_string_from(unsigned int value)
+{
+  return brackets_formatted_hex_string(hex_string_from(value));
+}
+
+/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
+inline String brackets_formatted_hex_string_from(long value)
+{
+  return brackets_formatted_hex_string(hex_string_from(value));
+}
+
+/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
+inline String brackets_formatted_hex_string_from(unsigned long value)
+{
+  return brackets_formatted_hex_string(hex_string_from(value));
+}
+
+/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
+inline String brackets_formatted_hex_string_from(long long value)
+{
+  return brackets_formatted_hex_string(hex_string_from(value));
+}
+
+/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
+inline String brackets_formatted_hex_string_from(unsigned long long value)
+{
+  return brackets_formatted_hex_string(hex_string_from(value));
+}
+
+/** @brief Return @p value as a bracketed hex string, e.g. "(0x0000001f)". */
+inline String brackets_formatted_hex_string_from(signed char value)
+{
+  return brackets_formatted_hex_string(hex_string_from(value));
+}
 } // namespace tiny
 } // namespace mu
 

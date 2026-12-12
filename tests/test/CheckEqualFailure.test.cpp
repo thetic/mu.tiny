@@ -2,6 +2,7 @@
 
 #include "failure_test.hpp"
 
+#include "mu/tiny/StringView.hpp"
 #include "mu/tiny/test.hpp"
 
 TEST_GROUP(test::CheckEqualFailure)

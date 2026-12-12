@@ -1,7 +1,9 @@
 #include "mu/tiny/String.hpp"
 
 #include "mu/tiny/StringView.hpp"
+#include "mu/tiny/digits.hpp"
 #include "mu/tiny/features.hpp"
+#include "mu/tiny/format_g.hpp"
 #include "mu/tiny/math.hpp"
 
 #if MUTINY_USE_STD_CPP_LIB
@@ -11,154 +13,587 @@
 #endif
 #endif
 
-#include <inttypes.h>
-#include <limits.h>
-#include <stdio.h>
+#include <stdarg.h>
+#include <stddef.h>
+#include <stdint.h>
 #include <string.h>
 
 namespace mu {
 namespace tiny {
 
 namespace {
-constexpr int decimal_base{ 10 };
 
 #if !MUTINY_USE_STD_STRING
-char* copy_to_new_buffer(const char* buffer_to_copy, size_t buffer_size)
-{
-  char* new_buffer = new char[buffer_size];
-  if (buffer_size > 0) {
-    memcpy(new_buffer, buffer_to_copy, buffer_size - 1);
-    new_buffer[buffer_size - 1] = '\0';
-  }
-  return new_buffer;
-}
+// Owned storage is a size_t array: word 0 holds the capacity (characters,
+// excluding the NUL) and the characters follow.  String keeps a pointer to the
+// start of the array.  Rounding the request up to a whole number of words makes
+// the slack usable capacity.  Empty strings share one static block instead of
+// allocating.
+constexpr size_t header_size{ sizeof(size_t) };
+char empty_block[header_size + 1] = {};
 
-char* get_empty_string()
+char* allocate_block(size_t min_capacity)
 {
-  char* buf = new char[1];
-  buf[0] = '\0';
-  return buf;
+  const size_t words = ((min_capacity + 1 + header_size - 1) / header_size) + 1;
+  auto* block = new size_t[words];
+  block[0] = ((words - 1) * header_size) - 1;
+  return reinterpret_cast<char*>(block);
 }
 #endif
+
+// A sign plus 20 decimal digits, or "0x" plus 16 hex digits, fits.
+constexpr size_t max_number_chars{ 24 };
+
+// Writes @p value in base 10 or 16 into the tail of a small stack buffer and
+// copies it out.  Avoids the printf machinery (and its stack) for the
+// conversions the framework performs most.  The buffer holds the longest
+// result: a sign plus 20 decimal digits, or "0x" plus 16 hex digits.
+String format_number(
+    unsigned long long value,
+    unsigned base,
+    bool negative,
+    bool prefix
+)
+{
+  char buffer[max_number_chars];
+  char* end = buffer + sizeof(buffer);
+  char* p = (base == hex_base)
+                ? write_unsigned<hex_base>(end, value, false)
+                : write_unsigned<decimal_base>(end, value, false);
+  if (prefix) {
+    *--p = 'x';
+    *--p = '0';
+  }
+  if (negative) {
+    *--p = '-';
+  }
+  return String(p, static_cast<size_t>(end - p));
+}
+
+// The printf subset understood by v_string_from_format().
+//
+//   %% %c %s %d %i %u %x %X %p %g
+//   flags      '-' (left-justify) and '0' (zero-pad numbers)
+//   width      a number or '*'
+//   precision  '.' number or '.*': minimum digits for integers, maximum
+//              characters for %s, significant digits for %g
+//   length     hh h l ll z j t
+//
+// An unsupported conversion is copied to the output as written and consumes
+// no argument.
+enum MutinyLength
+{
+  length_normal,
+  length_half_half,
+  length_half,
+  length_long,
+  length_long_long,
+};
+
+constexpr int radix_ten{ 10 };
+constexpr size_t format_reserve_slack{ 16 };
+
+// Length modifier matching the width of size_t (z) and ptrdiff_t (t).
+constexpr MutinyLength size_length =
+    (sizeof(size_t) > sizeof(long)) ? length_long_long : length_long;
+constexpr MutinyLength ptrdiff_length =
+    (sizeof(ptrdiff_t) > sizeof(long)) ? length_long_long : length_long;
+
+class FormatSpec
+{
+public:
+  bool left{ false };
+  bool zero{ false };
+  int width{ 0 };
+  int precision{ -1 };
+  MutinyLength length{ length_normal };
+  char conversion{ '\0' };
+};
+
+// One converted argument: sign/prefix, zeros from the precision, the body.
+class Field
+{
+public:
+  const char* prefix{ "" };
+  size_t prefix_length{ 0 };
+  size_t zeros{ 0 };
+  const char* body{ "" };
+  size_t body_length{ 0 };
+  bool zero_pad{ false };
+};
+
+bool is_digit(char c)
+{
+  return c >= '0' && c <= '9';
+}
+
+void append_repeated(String& out, char ch, size_t count)
+{
+  for (; count > 0; --count) {
+    out += ch;
+  }
+}
+
+void emit_field(String& out, const Field& field, const FormatSpec& spec)
+{
+  const size_t total = field.prefix_length + field.zeros + field.body_length;
+  const size_t width = (spec.width > 0) ? static_cast<size_t>(spec.width) : 0;
+  const size_t pad = (width > total) ? (width - total) : 0;
+  const bool pad_with_zeros = field.zero_pad && !spec.left;
+
+  if (!spec.left && !pad_with_zeros) {
+    append_repeated(out, ' ', pad);
+  }
+  out.append(field.prefix, field.prefix_length);
+  if (pad_with_zeros) {
+    append_repeated(out, '0', pad);
+  }
+  append_repeated(out, '0', field.zeros);
+  out.append(field.body, field.body_length);
+  if (spec.left) {
+    append_repeated(out, ' ', pad);
+  }
+}
+
+unsigned long long fetch_unsigned(va_list& args, MutinyLength length)
+{
+  switch (length) {
+    case length_half_half:
+      return static_cast<unsigned char>(va_arg(args, unsigned int));
+    case length_half:
+      return static_cast<unsigned short>(va_arg(args, unsigned int));
+    case length_long:
+      return va_arg(args, unsigned long);
+    case length_long_long:
+      return va_arg(args, unsigned long long);
+    case length_normal:
+    default:
+      return va_arg(args, unsigned int);
+  }
+}
+
+long long fetch_signed(va_list& args, MutinyLength length)
+{
+  switch (length) {
+    case length_half_half:
+      return static_cast<signed char>(va_arg(args, int));
+    case length_half:
+      return static_cast<short>(va_arg(args, int));
+    case length_long:
+      return va_arg(args, long);
+    case length_long_long:
+      return va_arg(args, long long);
+    case length_normal:
+    default:
+      return va_arg(args, int);
+  }
+}
+
+// Fills in the digits, precision zeros and zero-padding rule of an integer.
+template<unsigned BASE>
+Field integer_field(
+    char* buffer_end,
+    unsigned long long value,
+    bool upper,
+    const FormatSpec& spec
+)
+{
+  Field field;
+  char* start = buffer_end;
+  if (value != 0 || spec.precision != 0) {
+    start = write_unsigned<BASE>(buffer_end, value, upper);
+  }
+  field.body = start;
+  field.body_length = static_cast<size_t>(buffer_end - start);
+  if (spec.precision > 0 &&
+      static_cast<size_t>(spec.precision) > field.body_length) {
+    field.zeros = static_cast<size_t>(spec.precision) - field.body_length;
+  }
+  field.zero_pad = spec.zero && spec.precision < 0;
+  return field;
+}
+
+void format_signed(String& out, const FormatSpec& spec, va_list& args)
+{
+  const long long value = fetch_signed(args, spec.length);
+  const bool negative = value < 0;
+  auto magnitude = static_cast<unsigned long long>(value);
+  if (negative) {
+    magnitude = 0ULL - magnitude;
+  }
+  char buffer[max_number_chars];
+  Field field = integer_field<decimal_base>(
+      buffer + sizeof(buffer), magnitude, false, spec
+  );
+  if (negative) {
+    field.prefix = "-";
+    field.prefix_length = 1;
+  }
+  emit_field(out, field, spec);
+}
+
+template<unsigned BASE>
+void format_unsigned_integer(
+    String& out,
+    const FormatSpec& spec,
+    va_list& args,
+    bool upper
+)
+{
+  char buffer[max_number_chars];
+  const Field field = integer_field<BASE>(
+      buffer + sizeof(buffer), fetch_unsigned(args, spec.length), upper, spec
+  );
+  emit_field(out, field, spec);
+}
+
+void format_pointer(String& out, const FormatSpec& spec, va_list& args)
+{
+  const void* value = va_arg(args, void*);
+  char buffer[max_number_chars];
+  char* end = buffer + sizeof(buffer);
+  Field field;
+  field.prefix = "0x";
+  field.prefix_length = 2;
+  field.body = write_unsigned<hex_base>(
+      end,
+      static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(value)),
+      false
+  );
+  field.body_length = static_cast<size_t>(end - field.body);
+  field.zero_pad = spec.zero;
+  emit_field(out, field, spec);
+}
+
+void format_character(String& out, const FormatSpec& spec, va_list& args)
+{
+  const char ch = static_cast<char>(va_arg(args, int));
+  Field field;
+  field.body = &ch;
+  field.body_length = 1;
+  emit_field(out, field, spec);
+}
+
+void format_text(String& out, const FormatSpec& spec, va_list& args)
+{
+  const char* text = va_arg(args, const char*);
+  if (text == nullptr) {
+    text = "(null)";
+  }
+  size_t length = 0;
+  while (text[length] != '\0' &&
+         (spec.precision < 0 || length < static_cast<size_t>(spec.precision))) {
+    ++length;
+  }
+  Field field;
+  field.body = text;
+  field.body_length = length;
+  emit_field(out, field, spec);
+}
+
+void format_general(String& out, const FormatSpec& spec, va_list& args)
+{
+  const double value = va_arg(args, double);
+  char buffer[g_buffer_size];
+  const size_t length = format_g(buffer, value, spec.precision);
+  Field field;
+  field.body = buffer;
+  field.body_length = length;
+  if (buffer[0] == '-') {
+    field.prefix = "-";
+    field.prefix_length = 1;
+    field.body = buffer + 1;
+    field.body_length = length - 1;
+  }
+  field.zero_pad = spec.zero && is_digit(field.body[0]);
+  emit_field(out, field, spec);
+}
+
+// Returns false (consuming nothing) for an unsupported conversion.
+bool format_conversion(String& out, const FormatSpec& spec, va_list& args)
+{
+  switch (spec.conversion) {
+    case 'd':
+    case 'i':
+      format_signed(out, spec, args);
+      return true;
+    case 'u':
+      format_unsigned_integer<decimal_base>(out, spec, args, false);
+      return true;
+    case 'x':
+      format_unsigned_integer<hex_base>(out, spec, args, false);
+      return true;
+    case 'X':
+      format_unsigned_integer<hex_base>(out, spec, args, true);
+      return true;
+    case 'p':
+      format_pointer(out, spec, args);
+      return true;
+    case 'c':
+      format_character(out, spec, args);
+      return true;
+    case 's':
+      format_text(out, spec, args);
+      return true;
+    case 'g':
+      format_general(out, spec, args);
+      return true;
+    case '%': {
+      const FormatSpec plain;
+      Field field;
+      field.body = "%";
+      field.body_length = 1;
+      emit_field(out, field, plain);
+      return true;
+    }
+    default:
+      return false;
+  }
+}
+
+const char* parse_flags(const char* p, FormatSpec& spec)
+{
+  for (;; ++p) {
+    if (*p == '-') {
+      spec.left = true;
+    } else if (*p == '0') {
+      spec.zero = true;
+    } else {
+      return p;
+    }
+  }
+}
+
+// A number or '*' (taken from the arguments).
+const char* parse_count(const char* p, va_list& args, int& value)
+{
+  if (*p == '*') {
+    value = va_arg(args, int);
+    return p + 1;
+  }
+  value = 0;
+  for (; is_digit(*p); ++p) {
+    value = (value * radix_ten) + (*p - '0');
+  }
+  return p;
+}
+
+const char* parse_length(const char* p, FormatSpec& spec)
+{
+  switch (*p) {
+    case 'h':
+      ++p;
+      spec.length = length_half;
+      if (*p == 'h') {
+        ++p;
+        spec.length = length_half_half;
+      }
+      return p;
+    case 'l':
+      ++p;
+      spec.length = length_long;
+      if (*p == 'l') {
+        ++p;
+        spec.length = length_long_long;
+      }
+      return p;
+    case 'z':
+      spec.length = size_length;
+      return p + 1;
+    case 't':
+      spec.length = ptrdiff_length;
+      return p + 1;
+    case 'j':
+      spec.length = length_long_long;
+      return p + 1;
+    default:
+      return p;
+  }
+}
+
+// Parses everything after the '%' up to and including the length modifier;
+// leaves spec.conversion set to the conversion character.
+const char* parse_spec(const char* p, va_list& args, FormatSpec& spec)
+{
+  p = parse_flags(p, spec);
+  p = parse_count(p, args, spec.width);
+  if (spec.width < 0) {
+    spec.left = true;
+    spec.width = -spec.width;
+  }
+  if (*p == '.') {
+    p = parse_count(p + 1, args, spec.precision);
+  }
+  p = parse_length(p, spec);
+  spec.conversion = *p;
+  return p;
+}
+
+// Copies literal text up to the next '%'.
+const char* append_literal(String& out, const char* p)
+{
+  const char* run = p;
+  while (*p != '\0' && *p != '%') {
+    ++p;
+  }
+  out.append(run, static_cast<size_t>(p - run));
+  return p;
+}
+
 } // namespace
 
 #if !MUTINY_USE_STD_STRING
-void String::deallocate_internal_buffer()
+size_t String::capacity() const
 {
-  if (buffer_ != nullptr) {
-    delete[] buffer_;
-    buffer_ = nullptr;
-    buffer_size_ = 0;
-    size_ = 0;
+  return (block_ == empty_block) ? 0
+                                 : reinterpret_cast<const size_t*>(block_)[0];
+}
+
+void String::release_buffer()
+{
+  if (block_ != empty_block) {
+    delete[] reinterpret_cast<size_t*>(block_);
   }
 }
 
-void String::set_internal_buffer_as_empty_string()
+void String::adopt_buffer(char* new_block)
 {
-  deallocate_internal_buffer();
-
-  buffer_size_ = 1;
-  buffer_ = get_empty_string();
+  release_buffer();
+  block_ = new_block;
 }
 
-void String::copy_buffer_to_new_internal_buffer(
-    const char* other_buffer,
-    size_t buffer_size
-)
+void String::grow(size_t new_capacity)
 {
-  deallocate_internal_buffer();
-
-  buffer_size_ = buffer_size;
-  size_ = buffer_size_ - 1;
-  buffer_ = copy_to_new_buffer(other_buffer, buffer_size_);
+  char* nb = allocate_block(new_capacity);
+  memcpy(nb + header_size, chars(), size_ + 1);
+  adopt_buffer(nb);
 }
 
 void String::reserve(size_t new_capacity)
 {
-  size_t needed = new_capacity + 1;
-  if (needed <= buffer_size_) {
+  if (new_capacity > capacity()) {
+    grow(new_capacity);
+  }
+}
+
+void String::assign(const char* s, size_t len)
+{
+  if (s == nullptr || len == 0) {
+    clear();
     return;
   }
+  if (len > capacity()) {
+    char* nb = allocate_block(len);
+    memcpy(nb + header_size, s, len);
+    nb[header_size + len] = '\0';
+    adopt_buffer(nb);
+  } else {
+    memmove(chars(), s, len);
+    chars()[len] = '\0';
+  }
+  size_ = len;
+}
 
-  char* new_buffer = new char[needed];
-  memcpy(new_buffer, buffer_, buffer_size_);
-  new_buffer[needed - 1] = '\0';
-  delete[] buffer_;
-  buffer_ = new_buffer;
-  buffer_size_ = needed;
-  // size_ is unchanged: the string content was preserved
+String& String::append(const char* s, size_t len)
+{
+  if (s == nullptr || len == 0) {
+    return *this;
+  }
+  const size_t new_size = size_ + len;
+  if (new_size > capacity()) {
+    // Grow by a quarter of the current capacity (at least what is needed).
+    // Exact fit made accumulating buffers quadratic; doubling wastes too much
+    // of a small heap.
+    size_t wanted = capacity() + (capacity() / 4);
+    if (wanted < new_size) {
+      wanted = new_size;
+    }
+    char* nb = allocate_block(wanted);
+    memcpy(nb + header_size, chars(), size_);
+    memcpy(nb + header_size + size_, s, len); // s may point into the old block
+    nb[header_size + new_size] = '\0';
+    adopt_buffer(nb);
+  } else {
+    memmove(chars() + size_, s, len);
+    // The capacity header always lies within the block, but the analyzer
+    // cannot connect the two.
+    // NOLINTNEXTLINE(clang-analyzer-security.ArrayBound)
+    chars()[new_size] = '\0';
+  }
+  size_ = new_size;
+  return *this;
 }
 
 void String::clear()
 {
-  set_internal_buffer_as_empty_string();
-}
-
-void String::copy_buffer_to_new_internal_buffer(const String& other_buffer)
-{
-  copy_buffer_to_new_internal_buffer(
-      other_buffer.buffer_, other_buffer.size() + 1
-  );
-}
-
-void String::copy_buffer_to_new_internal_buffer(const char* other_buffer)
-{
-  copy_buffer_to_new_internal_buffer(other_buffer, strlen(other_buffer) + 1);
+  if (size_ != 0) {
+    chars()[0] = '\0';
+    size_ = 0;
+  }
 }
 
 String::String(const char* value)
-  : buffer_(nullptr)
-  , buffer_size_(0)
+  : block_(empty_block)
   , size_(0)
 {
-  if (value == nullptr) {
-    set_internal_buffer_as_empty_string();
-  } else {
-    copy_buffer_to_new_internal_buffer(value);
+  if (value != nullptr) {
+    assign(value, strlen(value));
   }
+}
+
+String::String(const char* value, size_t len)
+  : block_(empty_block)
+  , size_(0)
+{
+  assign(value, len);
+}
+
+String::String(StringView value)
+  : block_(empty_block)
+  , size_(0)
+{
+  assign(value.data(), value.size());
 }
 
 String::String(size_t count, char ch)
-  : buffer_(nullptr)
-  , buffer_size_(0)
+  : block_(empty_block)
   , size_(0)
 {
-  buffer_size_ = count + 1;
-  size_ = count;
-  buffer_ = new char[buffer_size_];
-  for (size_t i = 0; i < count; i++) {
-    buffer_[i] = ch;
+  if (count != 0) {
+    block_ = allocate_block(count);
+    memset(chars(), ch, count);
+    chars()[count] = '\0';
+    size_ = count;
   }
-  buffer_[count] = '\0';
 }
 
 String::String(const String& other)
-  : buffer_(nullptr)
-  , buffer_size_(0)
+  : block_(empty_block)
   , size_(0)
 {
-  copy_buffer_to_new_internal_buffer(other.c_str());
+  assign(other.chars(), other.size_);
 }
 
 String::String(String&& other) noexcept
-  : buffer_(other.buffer_)
-  , buffer_size_(other.buffer_size_)
+  : block_(other.block_)
   , size_(other.size_)
 {
-  other.buffer_ = nullptr;
-  other.buffer_size_ = 0;
+  other.block_ = empty_block;
   other.size_ = 0;
+}
+
+String::~String()
+{
+  release_buffer();
 }
 
 String& String::operator=(String&& other) noexcept
 {
   if (this != &other) {
-    deallocate_internal_buffer();
-    buffer_ = other.buffer_;
-    buffer_size_ = other.buffer_size_;
+    release_buffer();
+    block_ = other.block_;
     size_ = other.size_;
-    other.buffer_ = nullptr;
-    other.buffer_size_ = 0;
+    other.block_ = empty_block;
     other.size_ = 0;
   }
   return *this;
@@ -167,24 +602,24 @@ String& String::operator=(String&& other) noexcept
 String& String::operator=(const String& other)
 {
   if (this != &other) {
-    copy_buffer_to_new_internal_buffer(other);
+    assign(other.chars(), other.size_);
   }
   return *this;
 }
 
 const char* String::c_str() const
 {
-  return buffer_;
+  return chars();
 }
 
 const char* String::data() const
 {
-  return buffer_;
+  return chars();
 }
 
 char* String::data()
 {
-  return buffer_;
+  return chars();
 }
 
 size_t String::size() const
@@ -197,14 +632,10 @@ bool String::empty() const
   return size_ == 0;
 }
 
-String::~String()
-{
-  deallocate_internal_buffer();
-}
-
 bool operator==(const String& left, const String& right)
 {
-  return 0 == strcmp(left.c_str(), right.c_str());
+  return left.size_ == right.size_ &&
+         memcmp(left.chars(), right.chars(), left.size_) == 0;
 }
 
 bool operator!=(const String& left, const String& right)
@@ -214,98 +645,54 @@ bool operator!=(const String& left, const String& right)
 
 String String::operator+(const String& rhs) const
 {
-  String t(c_str());
-  t += rhs.c_str();
+  String t;
+  t.reserve(size_ + rhs.size_);
+  t.append(chars(), size_);
+  t.append(rhs.chars(), rhs.size_);
   return t;
 }
 
 String& String::operator+=(const String& rhs)
 {
-  return operator+=(rhs.c_str());
+  return append(rhs.chars(), rhs.size_);
 }
 
 String& String::operator+=(const char* rhs)
 {
-  size_t rhs_len = strlen(rhs);
-  size_t new_size = size_ + rhs_len;
-  size_t needed = new_size + 1;
-  if (needed <= buffer_size_) {
-    memmove(buffer_ + size_, rhs, rhs_len + 1);
-  } else {
-    size_t new_cap = buffer_size_ * 2;
-    if (new_cap < needed) {
-      new_cap = needed;
-    }
-    char* nb = new char[new_cap];
-    memcpy(nb, buffer_, size_);
-    memcpy(nb + size_, rhs, rhs_len + 1);
-    delete[] buffer_;
-    buffer_ = nb;
-    buffer_size_ = new_cap;
-  }
-  size_ = new_size;
-  return *this;
+  return (rhs == nullptr) ? *this : append(rhs, strlen(rhs));
 }
 
 String& String::operator+=(char ch)
 {
-  size_t needed = size_ + 2;
-  if (needed <= buffer_size_) {
-    buffer_[size_] = ch;
-    buffer_[size_ + 1] = '\0';
-    size_ += 1;
-    return *this;
-  }
-  char tmp[2] = { ch, '\0' };
-  return operator+=(tmp);
-}
-
-String::String(const char* value, size_t len)
-  : buffer_(nullptr)
-  , buffer_size_(0)
-  , size_(0)
-{
-  copy_buffer_to_new_internal_buffer(value, len + 1);
+  return append(&ch, 1);
 }
 
 String& String::operator+=(StringView sv)
 {
-  return operator+=(sv.c_str());
-}
-
-String::String(StringView value)
-  : String(value.data(), value.size())
-{
+  return append(sv.data(), sv.size());
 }
 
 void String::resize(size_t new_size)
 {
   reserve(new_size);
-  buffer_[new_size] = '\0';
+  if (new_size > size_) {
+    memset(chars() + size_, 0, new_size - size_);
+  }
+  chars()[new_size] = '\0';
   size_ = new_size;
 }
 
 String String::substr(size_t begin_pos, size_t amount) const
 {
-  if (begin_pos > size()) {
+  if (begin_pos > size_) {
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
     throw std::out_of_range("String::substr");
 #else
-    return "";
+    return String();
 #endif
   }
-  if (begin_pos == size()) {
-    return "";
-  }
-
-  String new_string = c_str() + begin_pos;
-
-  if (new_string.size_ > amount) {
-    new_string.buffer_[amount] = '\0';
-    new_string.size_ = amount;
-  }
-
-  return new_string;
+  const size_t available = size_ - begin_pos;
+  return String(chars() + begin_pos, (amount < available) ? amount : available);
 }
 
 String String::substr(size_t begin_pos) const
@@ -315,9 +702,8 @@ String String::substr(size_t begin_pos) const
 
 size_t String::find(char ch, size_t pos) const
 {
-  size_t len = size();
-  for (size_t i = pos; i < len; i++) {
-    if (c_str()[i] == ch) {
+  for (size_t i = pos; i < size_; i++) {
+    if (chars()[i] == ch) {
       return i;
     }
   }
@@ -326,55 +712,23 @@ size_t String::find(char ch, size_t pos) const
 
 size_t String::find(const char* s, size_t pos) const
 {
-  if (pos > size()) {
+  if (pos > size_) {
     return npos;
   }
-  const char* found = strstr(c_str() + pos, s);
+  const char* found = strstr(chars() + pos, s);
   if (found == nullptr) {
     return npos;
   }
-  return static_cast<size_t>(found - c_str());
+  return static_cast<size_t>(found - chars());
 }
 
 bool operator<(const String& left, const String& right)
 {
-  return strcmp(left.c_str(), right.c_str()) < 0;
+  const size_t common = (left.size_ < right.size_) ? left.size_ : right.size_;
+  const int result = memcmp(left.chars(), right.chars(), common);
+  return (result != 0) ? (result < 0) : (left.size_ < right.size_);
 }
 #endif
-
-bool string_contains(const String& str, const String& substr)
-{
-  return strstr(str.c_str(), substr.c_str()) != nullptr;
-}
-
-bool string_starts_with(const String& str, const String& prefix)
-{
-  if (prefix.empty()) {
-    return true;
-  }
-  if (str.empty()) {
-    return false;
-  }
-  return strstr(str.c_str(), prefix.c_str()) == str.c_str();
-}
-
-bool string_ends_with(const String& str, const String& suffix)
-{
-  size_t len = str.size();
-  size_t other_len = suffix.size();
-
-  if (other_len == 0) {
-    return true;
-  }
-  if (len == 0) {
-    return false;
-  }
-  if (len < other_len) {
-    return false;
-  }
-
-  return strcmp(str.c_str() + len - other_len, suffix.c_str()) == 0;
-}
 
 void string_replace(String& str, char from, char to)
 {
@@ -392,21 +746,74 @@ void string_replace(String& str, const char* from, const char* to)
   if (fromlen == 0) {
     return;
   }
+  size_t found = str.find(from, 0);
+  if (found == String::npos) {
+    return;
+  }
 
+  size_t tolen = strlen(to);
   String result;
+  if (tolen > fromlen) {
+    result.reserve(str.size() + (tolen - fromlen));
+  }
   size_t pos = 0;
-  size_t found = str.find(from, pos);
   while (found != String::npos) {
-    result += str.substr(pos, found - pos);
-    result += to;
+    result.append(str.data() + pos, found - pos);
+    result.append(to, tolen);
     pos = found + fromlen;
     found = str.find(from, pos);
   }
-  if (pos == 0) {
-    return;
+  result.append(str.data() + pos, str.size() - pos);
+  str = static_cast<String&&>(result);
+}
+
+String string_from(long long value)
+{
+  bool negative = value < 0;
+  auto magnitude = static_cast<unsigned long long>(value);
+  if (negative) {
+    magnitude = 0ULL - magnitude;
   }
-  result += str.substr(pos);
-  str = result;
+  return format_number(magnitude, decimal_base, negative, false);
+}
+
+String string_from(unsigned long long value)
+{
+  return format_number(value, decimal_base, false, false);
+}
+
+String hex_string_from(unsigned long long value)
+{
+  return format_number(value, hex_base, false, false);
+}
+
+String hex_string_from(const void* value)
+{
+  return hex_string_from(
+      static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(value))
+  );
+}
+
+String hex_string_from(void (*value)())
+{
+  return hex_string_from(
+      static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(value))
+  );
+}
+
+String string_from(const void* value)
+{
+  return format_number(
+      static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(value)),
+      hex_base,
+      false,
+      true
+  );
+}
+
+String string_from(void (*value)())
+{
+  return string_from(reinterpret_cast<const void*>(value));
 }
 
 String string_from(bool value)
@@ -424,84 +831,14 @@ String string_from_or_null(const char* value)
   return (value != nullptr) ? string_from(value) : string_from("(null)");
 }
 
-String string_from(int value)
-{
-  return string_from_format("%d", value);
-}
-
-String string_from(long value)
-{
-  return string_from_format("%ld", value);
-}
-
-String string_from(const void* value)
-{
-  return String("0x") + hex_string_from(value);
-}
-
-String string_from(void (*value)())
-{
-  return String("0x") + hex_string_from(value);
-}
-
-String hex_string_from(long value)
-{
-  return hex_string_from(static_cast<unsigned long>(value));
-}
-
-String hex_string_from(int value)
-{
-  return hex_string_from(static_cast<unsigned int>(value));
-}
-
-String hex_string_from(signed char value)
-{
-  String result = string_from_format("%x", value);
-  if (value < 0) {
-    size_t size = result.size();
-    result = result.substr(size - (CHAR_BIT / 4));
-  }
-  return result;
-}
-
-String hex_string_from(unsigned long value)
-{
-  return string_from_format("%lx", value);
-}
-
-String hex_string_from(unsigned int value)
-{
-  return string_from_format("%x", value);
-}
-
-String brackets_formatted_hex_string_from(int value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String brackets_formatted_hex_string_from(unsigned int value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String brackets_formatted_hex_string_from(long value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String brackets_formatted_hex_string_from(unsigned long value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String brackets_formatted_hex_string_from(signed char value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
 String brackets_formatted_hex_string(const String& hex_string)
 {
-  return String("(0x") + hex_string + ")";
+  String result;
+  result.reserve(hex_string.size() + 4);
+  result += "(0x";
+  result += hex_string;
+  result += ')';
+  return result;
 }
 
 String string_from(decltype(nullptr) value)
@@ -520,68 +857,6 @@ String string_from(std::string const& str)
 #endif
 #endif
 
-String string_from(long long value)
-{
-  return string_from_format("%lld", value);
-}
-
-String string_from(unsigned long long value)
-{
-  return string_from_format("%llu", value);
-}
-
-String hex_string_from(long long value)
-{
-  return hex_string_from(static_cast<unsigned long long>(value));
-}
-
-String hex_string_from(unsigned long long value)
-{
-  return string_from_format("%llx", value);
-}
-
-String hex_string_from(const void* value)
-{
-  return string_from_format("%" PRIxPTR, reinterpret_cast<uintptr_t>(value));
-}
-
-String hex_string_from(void (*value)())
-{
-  return string_from_format("%" PRIxPTR, reinterpret_cast<uintptr_t>(value));
-}
-
-String brackets_formatted_hex_string_from(long long value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String brackets_formatted_hex_string_from(unsigned long long value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String string_from(float value, int precision)
-{
-  if (is_nan(value) != 0) {
-    return "Nan - Not a number";
-  }
-  if (is_inf(value) != 0) {
-    return "Inf - Infinity";
-  }
-  return string_from_format("%.*g", precision, value);
-}
-
-String string_from(double value, int precision)
-{
-  if (is_nan(value) != 0) {
-    return "Nan - Not a number";
-  }
-  if (is_inf(value) != 0) {
-    return "Inf - Infinity";
-  }
-  return string_from_format("%.*g", precision, value);
-}
-
 String string_from(char value)
 {
   return String(1, value);
@@ -599,52 +874,54 @@ String string_from(StringView value)
 
 String string_from_format(const char* format, ...)
 {
-  String result_string;
   va_list arguments;
   va_start(arguments, format);
-
-  result_string = v_string_from_format(format, arguments);
+  String result_string = v_string_from_format(format, arguments);
   va_end(arguments);
   return result_string;
 }
 
-String string_from(unsigned int value)
-{
-  return string_from_format("%u", value);
-}
-
-String string_from(unsigned long value)
-{
-  return string_from_format("%lu", value);
-}
-
 String v_string_from_format(const char* format, va_list args)
 {
+  // va_list can be an array type, so work on a local copy the helpers can
+  // take by reference.
   va_list args_copy;
   va_copy(args_copy, args);
-  constexpr size_t size_ofdefault_buffer = 100;
-  char default_buffer[size_ofdefault_buffer];
-  String result_string;
 
-  auto size = static_cast<size_t>(
-      vsnprintf(default_buffer, size_ofdefault_buffer, format, args)
-  );
-  if (size < size_ofdefault_buffer) {
-    result_string = String(default_buffer);
-  } else {
-#if !MUTINY_USE_STD_STRING
-    result_string.resize(size);
-    vsnprintf(result_string.data(), size + 1, format, args_copy);
-#else
-    size_t new_buffer_size = size + 1;
-    char* new_buffer = new char[new_buffer_size];
-    vsnprintf(new_buffer, new_buffer_size, format, args_copy);
-    result_string = String(new_buffer);
-    delete[] new_buffer;
-#endif
+  String out;
+  // Most results are a little longer than the format; one allocation up front
+  // avoids several small regrows.
+  out.reserve(strlen(format) + format_reserve_slack);
+
+  const char* p = format;
+  while (*p != '\0') {
+    p = append_literal(out, p);
+    if (*p == '\0') {
+      break;
+    }
+    const char* spec_start = p;
+    FormatSpec spec;
+    p = parse_spec(p + 1, args_copy, spec);
+    if (format_conversion(out, spec, args_copy)) {
+      ++p;
+    } else {
+      out.append(spec_start, static_cast<size_t>(p - spec_start));
+    }
   }
   va_end(args_copy);
-  return result_string;
+  return out;
+}
+
+String string_from(double value, int precision)
+{
+  if (is_nan(value) != 0) {
+    return "Nan - Not a number";
+  }
+  if (is_inf(value) != 0) {
+    return "Inf - Infinity";
+  }
+  char buffer[g_buffer_size];
+  return String(buffer, format_g(buffer, value, precision));
 }
 
 String string_from_binary(const unsigned char* value, size_t size)
@@ -674,9 +951,9 @@ String string_from_binary_or_null(const unsigned char* value, size_t size)
 
 String string_from_binary_with_size(const unsigned char* value, size_t size)
 {
-  String result = string_from_format(
-      "Size = %u | HexContents = ", static_cast<unsigned>(size)
-  );
+  String result("Size = ");
+  result += string_from(static_cast<unsigned long long>(size));
+  result += " | HexContents = ";
   constexpr size_t max_display_size{ 128U };
   size_t displayed_size = ((size > max_display_size) ? max_display_size : size);
   result += string_from_binary_or_null(value, displayed_size);
@@ -712,7 +989,9 @@ String string_from_ordinal_number(unsigned int number)
     }
   }
 
-  return string_from_format("%u%s", number, suffix);
+  String result = string_from(number);
+  result += suffix;
+  return result;
 }
 
 } // namespace tiny

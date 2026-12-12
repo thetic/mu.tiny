@@ -1,5 +1,7 @@
 #include "mu/tiny/StringCollection.hpp"
 
+#include "mu/tiny/StringView.hpp"
+
 #include <string.h>
 
 namespace mu {

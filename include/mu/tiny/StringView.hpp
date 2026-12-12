@@ -14,7 +14,7 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
-#include <stddef.h>
+#include <string.h>
 
 namespace mu {
 namespace tiny {
@@ -29,23 +29,37 @@ namespace tiny {
 class MUTINY_EXPORT StringView
 {
 public:
+  /** @brief Construct an empty view. */
+  constexpr StringView()
+    : data_("")
+    , size_(0)
+  {
+  }
   /** @brief Construct from a NUL-terminated C string. */
-  StringView(const char* str);
+  StringView(const char* str)
+    : data_(str)
+    , size_((str != nullptr) ? strlen(str) : 0)
+  {
+  }
   /** @brief Construct from a pointer and an explicit length. */
-  StringView(const char* str, size_t len);
+  constexpr StringView(const char* str, size_t len)
+    : data_(str)
+    , size_(len)
+  {
+  }
   /** @brief Construct from a @ref String (caller must ensure lifetime). */
   StringView(const String& str);
 
   /** @brief Pointer to the character data. */
-  const char* data() const { return data_; }
+  constexpr const char* data() const { return data_; }
   /** @brief NUL-terminated pointer to the character data. */
-  const char* c_str() const { return data_; }
+  constexpr const char* c_str() const { return data_; }
   /** @brief Number of characters (not counting the NUL terminator). */
-  size_t size() const { return size_; }
+  constexpr size_t size() const { return size_; }
   /** @brief True if the view has zero characters. */
-  bool empty() const { return size_ == 0; }
+  constexpr bool empty() const { return size_ == 0; }
   /** @brief Access the character at @p pos (unchecked). */
-  const char& operator[](size_t pos) const { return data_[pos]; }
+  constexpr const char& operator[](size_t pos) const { return data_[pos]; }
 
 private:
   const char* data_;
@@ -56,6 +70,13 @@ private:
 MUTINY_EXPORT bool operator==(StringView left, StringView right);
 /** @brief True if the views refer to different character sequences. */
 MUTINY_EXPORT bool operator!=(StringView left, StringView right);
+
+/** @brief Return true if @p str contains @p substr. */
+MUTINY_EXPORT bool string_contains(StringView str, StringView substr);
+/** @brief Return true if @p str starts with @p prefix. */
+MUTINY_EXPORT bool string_starts_with(StringView str, StringView prefix);
+/** @brief Return true if @p str ends with @p suffix. */
+MUTINY_EXPORT bool string_ends_with(StringView str, StringView suffix);
 
 } // namespace tiny
 } // namespace mu

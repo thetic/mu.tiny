@@ -133,3 +133,42 @@ TEST(StringView, StringConstructFromPointerAndLength)
   STRCMP_EQUAL("hello", str.c_str());
   CHECK_EQUAL(5U, str.size());
 }
+
+TEST(StringView, NullPointerIsEmpty)
+{
+  const char* none = nullptr;
+  mu::tiny::StringView sv(none);
+
+  CHECK(sv.empty());
+}
+
+TEST(StringView, EqualityIgnoresTerminatorsAndUsesLength)
+{
+  CHECK(mu::tiny::StringView("abcdef", 3) == mu::tiny::StringView("abcxyz", 3));
+  CHECK(mu::tiny::StringView("abc") != mu::tiny::StringView("abcd"));
+}
+
+namespace {
+constexpr mu::tiny::StringView constant_view("abcdef", 3);
+static_assert(
+    constant_view.size() == 3,
+    "size is usable in constant expressions"
+);
+static_assert(
+    !constant_view.empty(),
+    "empty is usable in constant expressions"
+);
+static_assert(
+    constant_view[1] == 'b',
+    "operator[] is usable in constant expressions"
+);
+static_assert(mu::tiny::StringView().empty(), "default view is empty");
+} // namespace
+
+TEST(StringView, DefaultConstructedIsEmptyAndTerminated)
+{
+  mu::tiny::StringView sv;
+
+  CHECK(sv.empty());
+  STRCMP_EQUAL("", sv.c_str());
+}

@@ -7,6 +7,8 @@
 #include "mu/tiny/test/Shell.hpp"
 #include "mu/tiny/test/ShellPointerArray.hpp"
 
+#include "mu/tiny/StringView.hpp"
+
 #include <inttypes.h>
 
 namespace mu {
