@@ -707,7 +707,9 @@ See <a class="reference internal" href="tap-output.html"><span class="doc">TAP O
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-g">
 <span class="sig-name descname"><span class="pre">-g</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;group&gt;</span></span><a class="headerlink" href="#cmdoption-g" title="Link to this definition">¶</a></dt>
-<dd><p>Run tests whose group name <em>contains</em> <code class="docutils literal notranslate"><span class="pre">&lt;group&gt;</span></code>.</p>
+<dd><p>Run tests whose group name <em>contains</em> <code class="docutils literal notranslate"><span class="pre">&lt;group&gt;</span></code>.  A qualified group name
+(<code class="docutils literal notranslate"><span class="pre">net::tcp::Socket</span></code>) is matched as written, so <code class="docutils literal notranslate"><span class="pre">-g</span> <span class="pre">Socket</span></code> selects the
+<code class="docutils literal notranslate"><span class="pre">Socket</span></code> group of every namespace.</p>
 </dd></dl>
 
 <dl class="std option">

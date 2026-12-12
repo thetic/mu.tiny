@@ -35,6 +35,8 @@ Includes
 --------
 
 
+- ``mu/tiny/test/GroupName.hpp`` (:ref:`file_include_mu_tiny_test_GroupName.hpp`)
+
 - ``mu/tiny/test/OrderedInstaller.hpp`` (:ref:`file_include_mu_tiny_test_OrderedInstaller.hpp`)
 
 - ``mu/tiny/test/OrderedShell.hpp`` (:ref:`file_include_mu_tiny_test_OrderedShell.hpp`)

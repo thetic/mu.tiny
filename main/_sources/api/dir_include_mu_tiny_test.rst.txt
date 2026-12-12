@@ -33,6 +33,7 @@ Files
 - :ref:`file_include_mu_tiny_test_FeatureUnsupportedFailure.hpp`
 - :ref:`file_include_mu_tiny_test_Filter.hpp`
 - :ref:`file_include_mu_tiny_test_GroupLocation.hpp`
+- :ref:`file_include_mu_tiny_test_GroupName.hpp`
 - :ref:`file_include_mu_tiny_test_Installer.hpp`
 - :ref:`file_include_mu_tiny_test_IntMaxEqualFailure.hpp`
 - :ref:`file_include_mu_tiny_test_JUnitOutputPlugin.hpp`

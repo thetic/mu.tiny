@@ -180,6 +180,11 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_test_GroupName.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_test_Installer.hpp.rst
 
 .. toctree::

@@ -39,6 +39,8 @@ Includes
 
 - ``mu/tiny/test/GroupLocation.hpp`` (:ref:`file_include_mu_tiny_test_GroupLocation.hpp`)
 
+- ``mu/tiny/test/GroupName.hpp`` (:ref:`file_include_mu_tiny_test_GroupName.hpp`)
+
 - ``mu/tiny/test/Installer.hpp`` (:ref:`file_include_mu_tiny_test_Installer.hpp`)
 
 - ``mu/tiny/test/Plugin.hpp`` (:ref:`file_include_mu_tiny_test_Plugin.hpp`)
