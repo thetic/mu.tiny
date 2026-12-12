@@ -783,6 +783,9 @@ is how a unit from <a class="reference internal" href="#cmdoption-ll"><code clas
 </section>
 <section id="exclude-filters-substring-match">
 <h3>Exclude filters (substring match)<a class="headerlink" href="#exclude-filters-substring-match" title="Link to this heading">¶</a></h3>
+<p>Each exclude filter removes the tests it matches, so several can be combined
+(<code class="docutils literal notranslate"><span class="pre">-xg</span> <span class="pre">A</span> <span class="pre">-xg</span> <span class="pre">B</span></code> skips both groups), and an exclude filter wins over an include
+filter.</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-xg">
 <span class="sig-name descname"><span class="pre">-xg</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;group&gt;</span></span><a class="headerlink" href="#cmdoption-xg" title="Link to this definition">¶</a></dt>

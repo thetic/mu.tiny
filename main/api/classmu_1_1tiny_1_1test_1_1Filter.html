@@ -697,6 +697,55 @@
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test6Filter22set_paired_name_filterEPK6Filter">
+<span id="_CPPv3N2mu4tiny4test6Filter22set_paired_name_filterEPK6Filter"></span><span id="_CPPv2N2mu4tiny4test6Filter22set_paired_name_filterEPK6Filter"></span><span id="mu::tiny::test::Filter::set_paired_name_filter__FilterCP"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Filter_1acae5b79c6149b9e3868db1fbb517852c"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_paired_name_filter</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N2mu4tiny4test6FilterE" title="mu::tiny::test::Filter"><span class="n"><span class="pre">Filter</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">name_filter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test6Filter22set_paired_name_filterEPK6Filter" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Tie a test-name filter to this group filter. </p>
+<p>Used for <code class="docutils literal notranslate"><span class="pre">-xt</span> <span class="pre">&lt;group&gt;.&lt;name&gt;</span></code>: an inverted group filter with a paired name filter excludes only the tests whose group <em>and</em> name both match, not every test in the group plus every test with that name. The pair is not owned and is not part of any name filter chain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name_filter</strong> – <a class="reference internal" href="#classmu_1_1tiny_1_1test_1_1Filter"><span class="std std-ref">Filter</span></a> on the test name, or nullptr for any name. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test6Filter22get_paired_name_filterEv">
+<span id="_CPPv3NK2mu4tiny4test6Filter22get_paired_name_filterEv"></span><span id="_CPPv2NK2mu4tiny4test6Filter22get_paired_name_filterEv"></span><span id="mu::tiny::test::Filter::get_paired_name_filterC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Filter_1aaa7f99cb39ac05f791bbc544d080b1da"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N2mu4tiny4test6FilterE" title="mu::tiny::test::Filter"><span class="n"><span class="pre">Filter</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_paired_name_filter</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test6Filter22get_paired_name_filterEv" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name filter paired with this group filter, or nullptr. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test6Filter11is_invertedEv">
+<span id="_CPPv3NK2mu4tiny4test6Filter11is_invertedEv"></span><span id="_CPPv2NK2mu4tiny4test6Filter11is_invertedEv"></span><span id="mu::tiny::test::Filter::is_invertedC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Filter_1a67dcca5e5f95758be6c7170c5a4daad3"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_inverted</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test6Filter11is_invertedEv" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true if this filter excludes the tests it matches. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test6Filter8excludesERK6StringRK6String">
+<span id="_CPPv3NK2mu4tiny4test6Filter8excludesERK6StringRK6String"></span><span id="_CPPv2NK2mu4tiny4test6Filter8excludesERK6StringRK6String"></span><span id="mu::tiny::test::Filter::excludes__StringCR.StringCRC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Filter_1a470e242ea99ecfa85eaa24121f3ca92a"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">excludes</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="classmu_1_1tiny_1_1String.html#_CPPv4N2mu4tiny6StringE" title="mu::tiny::String"><span class="n"><span class="pre">String</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">target</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="classmu_1_1tiny_1_1String.html#_CPPv4N2mu4tiny6StringE" title="mu::tiny::String"><span class="n"><span class="pre">String</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test6Filter8excludesERK6StringRK6String" title="Link to this definition">¶</a><br /></dt>
+<dd><p><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Test.html#classmu_1_1tiny_1_1test_1_1Test"><span class="std std-ref">Test</span></a> whether this inverted filter excludes the given test. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> – Group or name that the filter applies to. </p></li>
+<li><p><strong>name</strong> – <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Test.html#classmu_1_1tiny_1_1test_1_1Test"><span class="std std-ref">Test</span></a> name, checked against the paired name filter. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>true if the pattern matches <code class="docutils literal notranslate"><span class="pre">target</span></code> and the pair, if any, matches <code class="docutils literal notranslate"><span class="pre">name</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test6FiltereqERK6Filter">
 <span id="_CPPv3NK2mu4tiny4test6FiltereqERK6Filter"></span><span id="_CPPv2NK2mu4tiny4test6FiltereqERK6Filter"></span><span id="mu::tiny::test::Filter::eq-operator__FilterCRC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Filter_1a60ae806f2b764d0c0b5e51edd77b1b86"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N2mu4tiny4test6FilterE" title="mu::tiny::test::Filter"><span class="n"><span class="pre">Filter</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">filter</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test6FiltereqERK6Filter" title="Link to this definition">¶</a><br /></dt>
 <dd><dl class="field-list simple">
@@ -801,6 +850,10 @@
 <li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test6Filter5matchERK6String"><code class="docutils literal notranslate"><span class="pre">match()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N2mu4tiny4test6Filter15strict_matchingEv"><code class="docutils literal notranslate"><span class="pre">strict_matching()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N2mu4tiny4test6Filter15invert_matchingEv"><code class="docutils literal notranslate"><span class="pre">invert_matching()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N2mu4tiny4test6Filter22set_paired_name_filterEPK6Filter"><code class="docutils literal notranslate"><span class="pre">set_paired_name_filter()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test6Filter22get_paired_name_filterEv"><code class="docutils literal notranslate"><span class="pre">get_paired_name_filter()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test6Filter11is_invertedEv"><code class="docutils literal notranslate"><span class="pre">is_inverted()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test6Filter8excludesERK6StringRK6String"><code class="docutils literal notranslate"><span class="pre">excludes()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test6FiltereqERK6Filter"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test6FilterneERK6Filter"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test6Filter9as_stringEv"><code class="docutils literal notranslate"><span class="pre">as_string()</span></code></a></li>

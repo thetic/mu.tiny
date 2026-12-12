@@ -151,6 +151,10 @@ Include filters (exact match)
 Exclude filters (substring match)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Each exclude filter removes the tests it matches, so several can be combined
+(``-xg A -xg B`` skips both groups), and an exclude filter wins over an include
+filter.
+
 .. option:: -xg <group>
 
    Exclude tests whose group contains ``<group>``.
