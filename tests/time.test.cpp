@@ -25,12 +25,13 @@ struct tm make_tm(int year, int month, int day, int hour, int min, int sec)
 {
   struct tm t;
   memset(&t, 0, sizeof(t));
-  t.tm_year = year - 1900;
-  t.tm_mon = month - 1;
-  t.tm_mday = day;
-  t.tm_hour = hour;
-  t.tm_min = min;
-  t.tm_sec = sec;
+  // The fields are narrower than int on some targets (int8_t in avr-libc).
+  t.tm_year = static_cast<decltype(t.tm_year)>(year - 1900);
+  t.tm_mon = static_cast<decltype(t.tm_mon)>(month - 1);
+  t.tm_mday = static_cast<decltype(t.tm_mday)>(day);
+  t.tm_hour = static_cast<decltype(t.tm_hour)>(hour);
+  t.tm_min = static_cast<decltype(t.tm_min)>(min);
+  t.tm_sec = static_cast<decltype(t.tm_sec)>(sec);
   return t;
 }
 
