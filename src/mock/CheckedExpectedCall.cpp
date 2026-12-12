@@ -137,12 +137,12 @@ ExpectedCall& CheckedExpectedCall::ignore_other_parameters()
   return *this;
 }
 
-bool CheckedExpectedCall::is_fulfilled()
+bool CheckedExpectedCall::is_fulfilled() const
 {
   return (actual_calls_ == expected_calls_);
 }
 
-bool CheckedExpectedCall::can_match_actual_calls()
+bool CheckedExpectedCall::can_match_actual_calls() const
 {
   return (actual_calls_ < expected_calls_);
 }

@@ -36,7 +36,7 @@ namespace {
  * segmentation fault and instead will give an error message and also the
  * file/line of the check that was executed outside the tests.
  */
-class OutsideTestRunnerUTest : public Shell
+class OutsideTestRunnerUTest final : public Shell
 {
 public:
   static OutsideTestRunnerUTest& instance();

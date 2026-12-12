@@ -12,7 +12,7 @@ namespace mu {
 namespace tiny {
 namespace mock {
 
-class IgnoredExpectedCall : public ExpectedCall
+class IgnoredExpectedCall final : public ExpectedCall
 {
 public:
   ExpectedCall& with_name(StringView /*name*/) override { return *this; }

@@ -13,7 +13,7 @@ namespace tiny {
 namespace mock {
 
 namespace {
-class MockSupportPluginReporter : public FailureReporter
+class MockSupportPluginReporter final : public FailureReporter
 {
   test::Shell& test_;
   test::Result& result_;

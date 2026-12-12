@@ -11,7 +11,7 @@ namespace test {
 
 class ExecFunctionShell;
 
-class ExecFunctionTest : public Test
+class ExecFunctionTest final : public Test
 {
 public:
   ExecFunctionTest(ExecFunctionShell* shell);
@@ -23,7 +23,7 @@ private:
   ExecFunctionShell* shell_;
 };
 
-class ExecFunctionWithoutParameters : public ExecFunction
+class ExecFunctionWithoutParameters final : public ExecFunction
 {
 public:
   void (*test_function)();
@@ -36,7 +36,7 @@ public:
 
 //////////////////// ExecFunctionShell
 
-class ExecFunctionShell : public Shell
+class ExecFunctionShell final : public Shell
 {
 public:
   void (*setup)();
