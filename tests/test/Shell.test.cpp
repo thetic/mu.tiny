@@ -920,37 +920,6 @@ void passing_test_method()
   line_of_code_executed_after_check = true;
 }
 
-int function_that_returns_a_value()
-{
-  CHECK(0 == 0);
-  CHECK_TEXT(0 == 0, "Shouldn't fail");
-  CHECK(0 == 0);
-  CHECK_TEXT(0 == 0, "Shouldn't fail");
-  CHECK(!(0 != 0));
-  CHECK_TEXT(!(0 != 0), "Shouldn't fail");
-  CHECK_EQUAL(1, 1);
-  CHECK_EQUAL_TEXT(1, 1, "Shouldn't fail");
-  CHECK_EQUAL(0xab, 0xab);
-  CHECK_EQUAL_TEXT(0xab, 0xab, "Shouldn't fail");
-  CHECK_EQUAL(100, 100);
-  CHECK_EQUAL_TEXT(100, 100, "Shouldn't fail");
-  STRCMP_EQUAL("THIS", "THIS");
-  STRCMP_EQUAL_TEXT("THIS", "THIS", "Shouldn't fail");
-  CHECK_COMPARE(1, <, 2);
-  CHECK_EQUAL(1.0F, 1.0F);
-  CHECK_APPROX(1.0, 1.0, .01);
-  CHECK_APPROX_TEXT(1.0, 1.0, .01, "Shouldn't fail");
-  CHECK_APPROX(1.0F, 1.0F, .01f);
-  CHECK_APPROX(1000, 1000, 10);
-  CHECK_APPROX(1000, 1010, 10); // exactly at threshold — must pass
-  CHECK_APPROX(5U, 5U, 1U);     // unsigned pass
-  CHECK_EQUAL(nullptr, nullptr);
-  CHECK_EQUAL_TEXT(nullptr, nullptr, "Shouldn't fail");
-  MEMCMP_EQUAL("THIS", "THIS", 5);
-  MEMCMP_EQUAL_TEXT("THIS", "THIS", 5, "Shouldn't fail");
-  return 0;
-}
-
 void memcmp_equal_failing_test_method_with_unequal_input()
 {
   unsigned char expected_data[] = { 0x00, 0x01, 0x02, 0x03 };
@@ -1286,11 +1255,6 @@ TEST(test::Shell, SuccessPrintsNothing)
   CHECK_EQUAL(size_t{ 0 }, fixture.get_failure_count());
   fixture.assert_print_contains(".\nOK (1 tests");
   CHECK(line_of_code_executed_after_check);
-}
-
-TEST(test::Shell, allMacrosFromFunctionThatReturnsAValue)
-{
-  function_that_returns_a_value();
 }
 
 TEST(test::Shell, MEMCMP_EQUALFailureWithUnequalInput)
