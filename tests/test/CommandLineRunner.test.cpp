@@ -4,6 +4,7 @@
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
+#include "mu/tiny/help_text.hpp" // IWYU pragma: keep
 #include "mu/tiny/test.hpp"
 
 #include <stdint.h>
@@ -228,12 +229,14 @@ TEST(test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
   int returned = command_line_test_runner.run_all_tests_main();
 
   CHECK_EQUAL(0, returned);
+#if MUTINY_HELP_TEXT
   STRCMP_CONTAINS(
       "Options that do not run tests but query:",
       command_line_test_runner.fake_console_output_which_is_really_a_buffer
           ->get_output()
           .c_str()
   );
+#endif
   CHECK(!TestExecutionVerifier::was_run_);
 }
 
@@ -250,12 +253,14 @@ TEST(test::CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
   int returned = command_line_test_runner.run_all_tests_main();
 
   CHECK_EQUAL(1, returned);
+#if MUTINY_HELP_TEXT
   STRCMP_CONTAINS(
       "Options that do not run tests but query:",
       command_line_test_runner.fake_console_output_which_is_really_a_buffer
           ->get_output()
           .c_str()
   );
+#endif
   CHECK(!TestExecutionVerifier::was_run_);
 }
 

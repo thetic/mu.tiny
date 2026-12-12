@@ -12,6 +12,7 @@ include(CTest)
 
 include(CMakeDependentOption)
 option(MUTINY_USE_STD_CPP_LIB "Use the standard C++ library" ON)
+option(MUTINY_HELP_TEXT "Include the -h option descriptions" ON)
 cmake_dependent_option(MUTINY_USE_STD_STRING "Use std::string"
     ON "MUTINY_USE_STD_CPP_LIB" OFF)
 cmake_dependent_option(MUTINY_BUILD_TESTING "Build tests for mutiny"
@@ -208,6 +209,7 @@ target_sources(mutiny
             src/mu/tiny/ascii.hpp
             src/mu/tiny/digits.hpp
             src/mu/tiny/format_g.hpp
+            src/mu/tiny/help_text.hpp
             src/mu/tiny/iso8601.hpp
             src/mu/tiny/math.hpp
             src/mu/tiny/mock/ActualCallTrace.hpp
@@ -238,6 +240,7 @@ target_compile_definitions(mutiny
         MUTINY_USE_STD_CPP_LIB=$<BOOL:${MUTINY_USE_STD_CPP_LIB}>
         MUTINY_USE_STD_STRING=$<BOOL:${MUTINY_USE_STD_STRING}>
     PRIVATE
+        MUTINY_HELP_TEXT=$<BOOL:${MUTINY_HELP_TEXT}>
         $<$<BOOL:${MUTINY_HAVE_GETTIMEOFDAY}>:MUTINY_HAVE_GETTIMEOFDAY>
 )
 
