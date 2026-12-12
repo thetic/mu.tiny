@@ -749,17 +749,17 @@ each other (<code class="docutils literal notranslate"><span class="pre">FirstEv
 
 <span class="p">}</span><span class="w"> </span><span class="c1">// namespace</span>
 
-<span class="n">TEST_GROUP</span><span class="p">(</span><span class="n">OrderedDemo</span><span class="p">)</span>
+<span class="n">TEST_GROUP</span><span class="p">(</span><span class="n">OrderedTest</span><span class="p">)</span>
 <span class="p">{};</span>
 
 <span class="c1">// Regular test — unordered tests run before the ordered block.</span>
-<span class="n">TEST</span><span class="p">(</span><span class="n">OrderedDemo</span><span class="p">,</span><span class="w"> </span><span class="n">StartsUninitialized</span><span class="p">)</span>
+<span class="n">TEST</span><span class="p">(</span><span class="n">OrderedTest</span><span class="p">,</span><span class="w"> </span><span class="n">StartsUninitialized</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="n">CHECK</span><span class="p">(</span><span class="o">!</span><span class="n">g_log</span><span class="p">.</span><span class="n">initialized</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="c1">// Level 10: initialize.</span>
-<span class="n">TEST_ORDERED</span><span class="p">(</span><span class="n">OrderedDemo</span><span class="p">,</span><span class="w"> </span><span class="n">Init</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+<span class="n">TEST_ORDERED</span><span class="p">(</span><span class="n">OrderedTest</span><span class="p">,</span><span class="w"> </span><span class="n">Init</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="n">g_log</span><span class="p">.</span><span class="n">init</span><span class="p">();</span>
 <span class="w">  </span><span class="n">CHECK</span><span class="p">(</span><span class="n">g_log</span><span class="p">.</span><span class="n">initialized</span><span class="p">);</span>
@@ -768,20 +768,20 @@ each other (<code class="docutils literal notranslate"><span class="pre">FirstEv
 
 <span class="c1">// Level 20: record two events. Tests at the same level run in</span>
 <span class="c1">// registration order (FirstEvent before SecondEvent).</span>
-<span class="n">TEST_ORDERED</span><span class="p">(</span><span class="n">OrderedDemo</span><span class="p">,</span><span class="w"> </span><span class="n">FirstEvent</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span>
+<span class="n">TEST_ORDERED</span><span class="p">(</span><span class="n">OrderedTest</span><span class="p">,</span><span class="w"> </span><span class="n">FirstEvent</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="n">g_log</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="s">&quot;startup&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="n">CHECK_EQUAL</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">g_log</span><span class="p">.</span><span class="n">count</span><span class="p">);</span>
 <span class="p">}</span>
 
-<span class="n">TEST_ORDERED</span><span class="p">(</span><span class="n">OrderedDemo</span><span class="p">,</span><span class="w"> </span><span class="n">SecondEvent</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span>
+<span class="n">TEST_ORDERED</span><span class="p">(</span><span class="n">OrderedTest</span><span class="p">,</span><span class="w"> </span><span class="n">SecondEvent</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="n">g_log</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="s">&quot;ready&quot;</span><span class="p">);</span>
 <span class="w">  </span><span class="n">CHECK_EQUAL</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">g_log</span><span class="p">.</span><span class="n">count</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="c1">// Level 30: verify accumulated state from both level-20 tests.</span>
-<span class="n">TEST_ORDERED</span><span class="p">(</span><span class="n">OrderedDemo</span><span class="p">,</span><span class="w"> </span><span class="n">VerifyLog</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">)</span>
+<span class="n">TEST_ORDERED</span><span class="p">(</span><span class="n">OrderedTest</span><span class="p">,</span><span class="w"> </span><span class="n">VerifyLog</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="n">CHECK_EQUAL</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">g_log</span><span class="p">.</span><span class="n">count</span><span class="p">);</span>
 <span class="w">  </span><span class="n">STRCMP_EQUAL</span><span class="p">(</span><span class="s">&quot;startup&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">g_log</span><span class="p">.</span><span class="n">entries</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
@@ -789,7 +789,7 @@ each other (<code class="docutils literal notranslate"><span class="pre">FirstEv
 <span class="p">}</span>
 
 <span class="c1">// Level 40: shutdown.</span>
-<span class="n">TEST_ORDERED</span><span class="p">(</span><span class="n">OrderedDemo</span><span class="p">,</span><span class="w"> </span><span class="n">Shutdown</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">)</span>
+<span class="n">TEST_ORDERED</span><span class="p">(</span><span class="n">OrderedTest</span><span class="p">,</span><span class="w"> </span><span class="n">Shutdown</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="n">g_log</span><span class="p">.</span><span class="n">flush</span><span class="p">();</span>
 <span class="w">  </span><span class="n">CHECK_EQUAL</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">g_log</span><span class="p">.</span><span class="n">count</span><span class="p">);</span>
@@ -797,7 +797,7 @@ each other (<code class="docutils literal notranslate"><span class="pre">FirstEv
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The leading <code class="docutils literal notranslate"><span class="pre">TEST(OrderedDemo,</span> <span class="pre">StartsUninitialized)</span></code> is a regular test: it
+<p>The leading <code class="docutils literal notranslate"><span class="pre">TEST(OrderedTest,</span> <span class="pre">StartsUninitialized)</span></code> is a regular test: it
 runs before the ordered block. Ordered tests run as a block after all unordered
 tests by default.</p>
 </section>
@@ -806,11 +806,11 @@ tests by default.</p>
 <p>Pass <a class="reference internal" href="command-line-reference.html#cmdoption-lo"><code class="xref std std-option docutils literal notranslate"><span class="pre">-lo</span></code></a> to print each ordered test’s location as
 <code class="docutils literal notranslate"><span class="pre">group.name.file.line</span></code>:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>./my_tests<span class="w"> </span>-lo
-<span class="go">OrderedDemo.Init.examples/tests/OrderedTest.test.cpp.53</span>
-<span class="go">OrderedDemo.FirstEvent.examples/tests/OrderedTest.test.cpp.62</span>
-<span class="go">OrderedDemo.SecondEvent.examples/tests/OrderedTest.test.cpp.68</span>
-<span class="go">OrderedDemo.VerifyLog.examples/tests/OrderedTest.test.cpp.75</span>
-<span class="go">OrderedDemo.Shutdown.examples/tests/OrderedTest.test.cpp.83</span>
+<span class="go">OrderedTest.Init.examples/tests/OrderedTest.test.cpp.53</span>
+<span class="go">OrderedTest.FirstEvent.examples/tests/OrderedTest.test.cpp.62</span>
+<span class="go">OrderedTest.SecondEvent.examples/tests/OrderedTest.test.cpp.68</span>
+<span class="go">OrderedTest.VerifyLog.examples/tests/OrderedTest.test.cpp.75</span>
+<span class="go">OrderedTest.Shutdown.examples/tests/OrderedTest.test.cpp.83</span>
 </pre></div>
 </div>
 </section>
@@ -884,7 +884,7 @@ unqualified, because the C function names are built from the group name.</p>
 <td><p><a class="reference internal" href="api/define_test_8hpp_1a109b3c7ca51a87da0abc0a229663d7fd.html#c.TEST_GROUP" title="TEST_GROUP"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_GROUP</span></code></a>, <a class="reference internal" href="api/define_test_8h_1a387737a52be7d4ade8c76832ec677100.html#c.TEST" title="TEST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST</span></code></a>, <a class="reference internal" href="api/classmu_1_1tiny_1_1test_1_1Test.html#_CPPv4N2mu4tiny4test4Test5setupEv" title="mu::tiny::test::Test::setup"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">setup()</span></code></a>, <a class="reference internal" href="api/classmu_1_1tiny_1_1test_1_1Test.html#_CPPv4N2mu4tiny4test4Test8teardownEv" title="mu::tiny::test::Test::teardown"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">teardown()</span></code></a>, and <a class="reference internal" href="api/define_SetPointerPlugin_8hpp_1ab46a6c558e87a029cffe107b358a2691.html#c.MUTINY_PTR_SET" title="MUTINY_PTR_SET"><code class="xref c c-macro docutils literal notranslate"><span class="pre">MUTINY_PTR_SET</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="extlink-source reference external" href="https://github.com/thetic/mu.tiny/tree/main/examples/tests/hello.test.c">hello.test.c</a> +
-<a class="extlink-source reference external" href="https://github.com/thetic/mu.tiny/tree/main/examples/tests/hello.test.cpp">hello.test.cpp</a></p></td>
+<a class="extlink-source reference external" href="https://github.com/thetic/mu.tiny/tree/main/examples/tests/hello.test.c.cpp">hello.test.c.cpp</a></p></td>
 <td><p>C-wrapper two-file pattern with <a class="reference internal" href="api/define_test_8h_1ab1dbd2ab676f33284ffc35f85d157862.html#c.TEST_GROUP_SETUP" title="TEST_GROUP_SETUP"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_GROUP_SETUP</span></code></a>, <a class="reference internal" href="api/define_test_8h_1a387737a52be7d4ade8c76832ec677100.html#c.TEST" title="TEST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST</span></code></a>, and <a class="reference internal" href="api/define_test_8hpp_1a6c0c65b643024b9ee58fdc07f8fbe979.html#c.TEST_C_WRAPPER" title="TEST_C_WRAPPER"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_C_WRAPPER</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="extlink-source reference external" href="https://github.com/thetic/mu.tiny/tree/main/examples/tests/OrderedTest.test.cpp">OrderedTest.test.cpp</a></p></td>

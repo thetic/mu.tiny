@@ -107,6 +107,6 @@ Examples
    * - :source:`CheatSheet.test.cpp <examples/tests/CheatSheet.test.cpp>`
      - :c:macro:`MUTINY_PTR_SET` swapping a function pointer in :cpp:func:`setup() <mu::tiny::test::Test::setup>`
    * - :source:`hello.test.c <examples/tests/hello.test.c>` +
-       :source:`hello.test.cpp <examples/tests/hello.test.cpp>`
+       :source:`hello.test.c.cpp <examples/tests/hello.test.c.cpp>`
      - Function pointer stub pattern in C (manual save/restore instead of
        the macro, showing the underlying technique)
