@@ -379,6 +379,14 @@ public:
   /** @brief Mark this test to run even though it is an ignored test. */
   virtual void set_run_skipped();
 
+  /**
+   * @brief Set the function that allocates this shell's Test object.
+   *
+   * The @ref TEST() macros install it, so no per-test Shell subclass is needed.
+   * Without one, create_test() returns a plain Test.
+   */
+  void set_factory(class Test* (*factory)());
+
   /** @brief Allocate the Test object for this shell's test group. */
   virtual class Test* create_test();
   /** @brief Destroy a Test object previously returned by create_test(). */
@@ -404,10 +412,11 @@ public:
   /** @return The macro keyword used in formatted output (e.g. "TEST"). */
   virtual String get_macro_name() const;
 
-protected:
-  /** @brief Default constructor for use by subclasses.
+  /** @brief Default constructor; the identity is set later by an Installer.
    */
   Shell() noexcept;
+
+protected:
   /** @return The Result for the current run. */
   static Result* get_test_result();
 
@@ -417,6 +426,7 @@ private:
   const char* file_;
   int_least32_t line_number_;
   Shell* next_;
+  class Test* (*factory_)();
   bool has_failed_;
 
   static const Terminator* current_test_terminator_;

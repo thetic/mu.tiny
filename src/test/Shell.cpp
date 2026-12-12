@@ -162,6 +162,7 @@ Shell::Shell() noexcept
   , file_("UndefinedFile")
   , line_number_(0)
   , next_(nullptr)
+  , factory_(nullptr)
   , has_failed_(false)
 {
 }
@@ -177,6 +178,7 @@ Shell::Shell(
   , file_(file_name)
   , line_number_(line_number)
   , next_(nullptr)
+  , factory_(nullptr)
   , has_failed_(false)
 {
 }
@@ -204,8 +206,16 @@ void Shell::run_one_test(Plugin* plugin, Result& result)
   set_jump(helper_do_run_one_test_in_current_process, &run_info);
 }
 
+void Shell::set_factory(Test* (*factory)())
+{
+  factory_ = factory;
+}
+
 Test* Shell::create_test()
 {
+  if (factory_ != nullptr) {
+    return factory_();
+  }
   return new Test();
 }
 

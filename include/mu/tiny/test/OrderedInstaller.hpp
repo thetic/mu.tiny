@@ -15,6 +15,7 @@ namespace tiny {
 namespace test {
 
 class OrderedShell;
+class Test;
 
 /**
  * @brief Registers an OrderedShell into the sorted ordered-test list.
@@ -37,6 +38,26 @@ public:
    */
   explicit OrderedInstaller(
       OrderedShell& test,
+      const char* group_name,
+      const char* test_name,
+      const char* file_name,
+      int_least32_t line_number,
+      int level
+  ) noexcept;
+  /**
+   * @brief Register @p test and install the function that creates its Test.
+   *
+   * @param test         The ordered shell to register.
+   * @param factory      Allocates the Test for @p test; may be nullptr.
+   * @param group_name   Name of the test group.
+   * @param test_name    Name of the individual test case.
+   * @param file_name    Source file where the test is defined.
+   * @param line_number  Line number of the test definition.
+   * @param level        Execution level; lower values run first.
+   */
+  explicit OrderedInstaller(
+      OrderedShell& test,
+      Test* (*factory)(),
       const char* group_name,
       const char* test_name,
       const char* file_name,

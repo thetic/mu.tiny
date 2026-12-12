@@ -43,7 +43,31 @@ OrderedInstaller::OrderedInstaller(
     int_least32_t line_number,
     int level
 ) noexcept
+  : OrderedInstaller(
+        test,
+        nullptr,
+        group_name,
+        test_name,
+        file_name,
+        line_number,
+        level
+    )
 {
+}
+
+OrderedInstaller::OrderedInstaller(
+    OrderedShell& test,
+    Test* (*factory)(),
+    const char* group_name,
+    const char* test_name,
+    const char* file_name,
+    int_least32_t line_number,
+    int level
+) noexcept
+{
+  if (factory != nullptr) {
+    test.set_factory(factory);
+  }
   test.set_test_name(test_name);
   test.set_group_name(group_name);
   test.set_file_name(file_name);
