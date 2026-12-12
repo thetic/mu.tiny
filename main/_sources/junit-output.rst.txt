@@ -78,7 +78,8 @@ When using :cmake:variable:`MUTINY_JUNIT_REPORT` with :cmake:command:`mutiny_dis
 CTest runs each test group as a separate process and gives each one a unique
 ``-pjunit=<target>.<group>`` argument, producing files such as
 ``my_tests.Widget.xml`` and ``my_tests.Engine.xml``.  This avoids collisions
-when CTest runs tests in parallel.
+when CTest runs tests in parallel.  The ``NAME`` argument does not change these
+names.
 
 When :cmake:variable:`MUTINY_TESTS_DETAILED` is also enabled, non-ordered
 tests run individually and each receives ``-pjunit=<target>.<group>.<test>``,

@@ -668,7 +668,8 @@ when going through <a class="reference internal" href="api/classmu_1_1tiny_1_1te
 CTest runs each test group as a separate process and gives each one a unique
 <code class="docutils literal notranslate"><span class="pre">-pjunit=&lt;target&gt;.&lt;group&gt;</span></code> argument, producing files such as
 <code class="docutils literal notranslate"><span class="pre">my_tests.Widget.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">my_tests.Engine.xml</span></code>.  This avoids collisions
-when CTest runs tests in parallel.</p>
+when CTest runs tests in parallel.  The <code class="docutils literal notranslate"><span class="pre">NAME</span></code> argument does not change these
+names.</p>
 <p>When <span class="target" id="index-0-variable:MUTINY_TESTS_DETAILED"></span><a class="reference internal" href="ctest.html#variable:MUTINY_TESTS_DETAILED" title="MUTINY_TESTS_DETAILED"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">MUTINY_TESTS_DETAILED</span></code></a> is also enabled, non-ordered
 tests run individually and each receives <code class="docutils literal notranslate"><span class="pre">-pjunit=&lt;target&gt;.&lt;group&gt;.&lt;test&gt;</span></code>,
 so every test case gets its own file (e.g. <code class="docutils literal notranslate"><span class="pre">my_tests.Widget.CanBeSet.xml</span></code>).

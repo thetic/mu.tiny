@@ -722,7 +722,8 @@ discovered test invocation.  Default: <a class="reference internal" href="comman
 <dd><p>Automatically register CTest tests by querying the compiled test executable:</p>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nf">mutiny_discover_tests(</span><span class="nb">target</span>
 <span class="w">                      </span><span class="p">[</span><span class="no">DETAILED</span><span class="w"> </span><span class="nv">&lt;bool&gt;</span><span class="p">]</span>
-<span class="w">                      </span><span class="p">[</span><span class="no">EXTRA_ARGS</span><span class="w"> </span><span class="nv">&lt;arg&gt;...</span><span class="p">]</span><span class="nf">)</span>
+<span class="w">                      </span><span class="p">[</span><span class="no">EXTRA_ARGS</span><span class="w"> </span><span class="nv">&lt;arg&gt;...</span><span class="p">]</span>
+<span class="w">                      </span><span class="p">[</span><span class="no">NAME</span><span class="w"> </span><span class="nv">&lt;name&gt;</span><span class="p">]</span><span class="nf">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">mutiny_discover_tests()</span></code> adds a post-build command on <em>target</em> that runs
@@ -738,6 +739,15 @@ executable.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">DETAILED</span> <span class="pre">&lt;bool&gt;</span></code></dt><dd><p>Override <span class="target" id="index-0-variable:MUTINY_TESTS_DETAILED"></span><a class="reference internal" href="#variable:MUTINY_TESTS_DETAILED" title="MUTINY_TESTS_DETAILED"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">MUTINY_TESTS_DETAILED</span></code></a> for this target.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">EXTRA_ARGS</span> <span class="pre">&lt;arg&gt;...</span></code></dt><dd><p>Override <span class="target" id="index-0-variable:MUTINY_EXTRA_ARGS"></span><a class="reference internal" href="#variable:MUTINY_EXTRA_ARGS" title="MUTINY_EXTRA_ARGS"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">MUTINY_EXTRA_ARGS</span></code></a> for this target.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">NAME</span> <span class="pre">&lt;name&gt;</span></code></dt><dd><p>Replaces the target name that starts each CTest test name.  By default a
+test is named <code class="docutils literal notranslate"><span class="pre">&lt;target&gt;.&lt;group&gt;[.&lt;test&gt;]</span></code>; with <code class="docutils literal notranslate"><span class="pre">NAME</span></code> it is named
+<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;::&lt;group&gt;[.&lt;test&gt;]</span></code>.  Use it to name tests after a namespace
+instead of the executable, e.g. <code class="docutils literal notranslate"><span class="pre">NAME</span> <span class="pre">mu::tiny</span></code> names the group
+<code class="docutils literal notranslate"><span class="pre">mock::Support</span></code> as <code class="docutils literal notranslate"><span class="pre">mu::tiny::mock::Support</span></code>.  An empty <em>name</em> leaves
+the bare group name.  It affects only the CTest name: the group is still
+selected with its own name.  Test names must be unique within the project,
+so a name shared between targets can collide.</p>
 </dd>
 </dl>
 <p><strong>Cross-compilation:</strong> when
