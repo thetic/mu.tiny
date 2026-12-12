@@ -186,11 +186,36 @@ TEST(test::CommandLineArguments, setGroupFilterWithNoValueUsesEmptyFilter)
   CHECK_EQUAL(mu::tiny::test::Filter(""), *args->get_group_filters());
 }
 
-TEST(test::CommandLineArguments, setCompleteGroupDotNameFilterInvalidArgument)
+TEST(test::CommandLineArguments, setCompleteGroupDotNameFilterWithoutNameMatchesAnyName)
 {
-  int argc = 3;
   const char* argv[] = { "tests.exe", "-t", "groupname" };
-  CHECK(!new_argument_parser(argc, argv));
+  CHECK(new_argument_parser(3, argv));
+  mu::tiny::test::Filter group_filter("groupname");
+  CHECK_EQUAL(group_filter, *args->get_group_filters());
+  CHECK(args->get_name_filters() == nullptr);
+}
+
+TEST(test::CommandLineArguments, aTrailingDotAfterTheGroupMatchesAnyName)
+{
+  const char* argv[] = { "tests.exe", "-st", "groupname." };
+  CHECK(new_argument_parser(3, argv));
+  mu::tiny::test::Filter group_filter("groupname");
+  group_filter.strict_matching();
+  CHECK_EQUAL(group_filter, *args->get_group_filters());
+  CHECK(args->get_name_filters() == nullptr);
+}
+
+TEST(test::CommandLineArguments, moreThanOneDotInAGroupDotNameFilterIsInvalid)
+{
+  const char* argv[] = { "tests.exe", "-st", "group.name.more" };
+  CHECK(!new_argument_parser(3, argv));
+}
+
+TEST(test::CommandLineArguments, listTestLocations)
+{
+  const char* argv[] = { "tests.exe", "-ll" };
+  CHECK(new_argument_parser(2, argv));
+  CHECK(args->is_listing_test_locations());
 }
 
 TEST(test::CommandLineArguments, setCompleteGroupDotNameFilter)
@@ -202,11 +227,14 @@ TEST(test::CommandLineArguments, setCompleteGroupDotNameFilter)
   CHECK_EQUAL(mu::tiny::test::Filter("name"), *args->get_name_filters());
 }
 
-TEST(test::CommandLineArguments, setCompleteStrictGroupDotNameFilterInvalidArgument)
+TEST(test::CommandLineArguments, setCompleteStrictGroupDotNameFilterWithoutNameMatchesAnyName)
 {
-  int argc = 3;
   const char* argv[] = { "tests.exe", "-st", "groupname" };
-  CHECK(!new_argument_parser(argc, argv));
+  CHECK(new_argument_parser(3, argv));
+  mu::tiny::test::Filter group_filter("groupname");
+  group_filter.strict_matching();
+  CHECK_EQUAL(group_filter, *args->get_group_filters());
+  CHECK(args->get_name_filters() == nullptr);
 }
 
 TEST(test::CommandLineArguments, setCompleteStrictGroupDotNameFilter)
@@ -222,11 +250,14 @@ TEST(test::CommandLineArguments, setCompleteStrictGroupDotNameFilter)
   CHECK_EQUAL(name_filter, *args->get_name_filters());
 }
 
-TEST(test::CommandLineArguments, setCompleteExcludeGroupDotNameFilterInvalidArgument)
+TEST(test::CommandLineArguments, setCompleteExcludeGroupDotNameFilterWithoutNameMatchesAnyName)
 {
-  int argc = 3;
   const char* argv[] = { "tests.exe", "-xt", "groupname" };
-  CHECK(!new_argument_parser(argc, argv));
+  CHECK(new_argument_parser(3, argv));
+  mu::tiny::test::Filter group_filter("groupname");
+  group_filter.invert_matching();
+  CHECK_EQUAL(group_filter, *args->get_group_filters());
+  CHECK(args->get_name_filters() == nullptr);
 }
 
 TEST(test::CommandLineArguments, setCompleteExcludeGroupDotNameFilter)
@@ -242,11 +273,15 @@ TEST(test::CommandLineArguments, setCompleteExcludeGroupDotNameFilter)
   CHECK_EQUAL(name_filter, *args->get_name_filters());
 }
 
-TEST(test::CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilterInvalidArgument)
+TEST(test::CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilterWithoutNameMatchesAnyName)
 {
-  int argc = 3;
   const char* argv[] = { "tests.exe", "-xst", "groupname" };
-  CHECK(!new_argument_parser(argc, argv));
+  CHECK(new_argument_parser(3, argv));
+  mu::tiny::test::Filter group_filter("groupname");
+  group_filter.strict_matching();
+  group_filter.invert_matching();
+  CHECK_EQUAL(group_filter, *args->get_group_filters());
+  CHECK(args->get_name_filters() == nullptr);
 }
 
 TEST(test::CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilter)

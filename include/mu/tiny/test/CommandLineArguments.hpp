@@ -62,12 +62,10 @@ public:
   bool is_color() const;
   /** @return true if `-lg` (list group names) was passed. */
   bool is_listing_test_group_names() const;
-  /** @return true if `-ln` (list group.case names) was passed. */
+  /** @return true if `-ln` (list units) was passed. */
   bool is_listing_test_group_and_case_names() const;
-  /** @return true if `-ll` (list test locations) was passed. */
+  /** @return true if `-ll` (list units with locations) was passed. */
   bool is_listing_test_locations() const;
-  /** @return true if `-lo` (list ordered test locations) was passed. */
-  bool is_listing_ordered_test_locations() const;
   /** @return true if `-lgl` (list group locations) was passed. */
   bool is_listing_test_group_locations() const;
   /** @return true if `-rs` (run skipped tests) was passed. */
@@ -102,7 +100,6 @@ private:
   bool list_test_group_names_{ false };
   bool list_test_group_and_case_names_{ false };
   bool list_test_locations_{ false };
-  bool list_ordered_test_locations_{ false };
   bool list_test_group_locations_{ false };
   bool run_skipped_{ false };
   bool reversing_{ false };

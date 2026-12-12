@@ -20,6 +20,7 @@ and low-resource targets.
    :maxdepth: 1
    :caption: CMake Integration
 
+   ctest
    cmake
 
 .. toctree::

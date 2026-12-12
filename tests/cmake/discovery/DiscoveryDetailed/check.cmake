@@ -1,6 +1,6 @@
 # Verify the generated CTest file for detailed-mode discovery (TESTS_DETAILED=ON).
-# Non-ordered tests are registered individually with -st; ordered groups stay
-# as a single -sg group entry.
+# Each unit is registered with -st: a test as group.name, an ordered group as
+# just its group name.
 
 set(generated_file "${RunCMake_BINARY_DIR}/DiscoveryDetailed-generated.cmake")
 if(NOT EXISTS "${generated_file}")
@@ -17,7 +17,7 @@ set(patterns
     "set_tests_properties\\( MyTests\\.Group1\\.Test2 PROPERTIES DEF_SOURCE_LINE file1\\.cpp:20\\)"
     "add_test\\( MyTests\\.Group2\\.Test3 .* -st Group2\\.Test3\\)"
     "set_tests_properties\\( MyTests\\.Group2\\.Test3 PROPERTIES DEF_SOURCE_LINE file2\\.cpp:30\\)"
-    "add_test\\( MyTests\\.OrderedGroup .* -sg OrderedGroup\\)"
+    "add_test\\( MyTests\\.OrderedGroup .* -st OrderedGroup\\)"
     "set_tests_properties\\( MyTests\\.OrderedGroup PROPERTIES DEF_SOURCE_LINE file3\\.cpp:35\\)"
 )
 
