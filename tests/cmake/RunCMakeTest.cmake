@@ -26,6 +26,9 @@ run_cmake(MultiConfig -DCMAKE_CONFIGURATION_TYPES=Debug)
 # Per-call function arguments
 run_cmake(DetailedArgOn)
 run_cmake(ExtraArgsArg)
+run_cmake(NameArg)
+run_cmake(NameArgEmpty)
+run_cmake(NameArgOmitted)
 
 # Cache-variable defaults and override interactions
 run_cmake(CacheDetailedVar          -DMUTINY_TESTS_DETAILED:BOOL=ON)
@@ -85,4 +88,22 @@ run_cmake_script(DiscoveryExtraArgs
     "-DTESTS_DETAILED=OFF"
     "-DARGS=--custom-arg"
     "-DCTEST_FILE=${RunCMake_BINARY_DIR}/DiscoveryExtraArgs-generated.cmake"
+)
+
+# NAME_PREFIX is prepended to the CTest name but not to the selected group
+run_cmake_script(DiscoveryPrefix
+    ${discovery_common}
+    "-DTESTS_DETAILED=OFF"
+    "-DARGS=-v"
+    "-DNAME_PREFIX=ns::"
+    "-DCTEST_FILE=${RunCMake_BINARY_DIR}/DiscoveryPrefix-generated.cmake"
+)
+
+# An empty NAME_PREFIX leaves the bare group name
+run_cmake_script(DiscoveryPrefixEmpty
+    ${discovery_common}
+    "-DTESTS_DETAILED=OFF"
+    "-DARGS=-v"
+    "-DNAME_PREFIX="
+    "-DCTEST_FILE=${RunCMake_BINARY_DIR}/DiscoveryPrefixEmpty-generated.cmake"
 )

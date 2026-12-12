@@ -63,7 +63,7 @@ target_link_libraries(mutiny_test
 )
 
 include(mu.tiny)
-mutiny_discover_tests(mutiny_test)
+mutiny_discover_tests(mutiny_test NAME mu::tiny)
 
 get_cmake_property(_mutiny_is_multi_config GENERATOR_IS_MULTI_CONFIG)
 set(_mutiny_try_compile_arg "")
@@ -73,7 +73,7 @@ if(CMAKE_TRY_COMPILE_TARGET_TYPE)
     )
 endif()
 add_test(
-    NAME mutiny_discover_tests
+    NAME mu::tiny::cmake
     COMMAND ${CMAKE_COMMAND}
         -D "RunCMake_GENERATOR=${CMAKE_GENERATOR}"
         -D "RunCMake_GENERATOR_PLATFORM=${CMAKE_GENERATOR_PLATFORM}"
