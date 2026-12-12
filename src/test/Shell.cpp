@@ -373,15 +373,8 @@ bool Shell::should_run(
     const Filter* name_filters
 ) const
 {
-  if (!match(group_, group_filters)) {
-    return false;
-  }
-  const char* ram_name = name_.ram_text();
-  if (ram_name != nullptr) {
-    return match(ram_name, name_filters);
-  }
-  const String name = name_.to_string();
-  return match(name.c_str(), name_filters);
+  return match(group_, group_filters) &&
+         match(name_.to_string().c_str(), name_filters);
 }
 
 void Shell::add_failure(const Failure& failure)
