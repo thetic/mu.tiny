@@ -1,16 +1,42 @@
 #include "mu/tiny/test/jump_buffer.hpp"
 
 #include <setjmp.h>
-#include <stddef.h>
 
 namespace mu {
 namespace tiny {
 namespace test {
 
 namespace {
-constexpr size_t max_jmp_buf_depth{ 10 };
-jmp_buf mutiny_jmp_buf[max_jmp_buf_depth];
-int mutiny_jmp_buf_depth = 0;
+
+// Each set_jump() keeps its jump buffer in its own stack frame and chains it to
+// the one before, so the static footprint is one pointer however deeply the
+// test phases nest.
+struct MutinyJumpFrame
+{
+  jmp_buf buffer;
+  MutinyJumpFrame* previous;
+};
+
+MutinyJumpFrame* innermost_frame = nullptr;
+
+// Puts back the enclosing frame however set_jump() is left: normally, through
+// longjmp(), or by an exception unwinding through it.
+class FrameGuard
+{
+public:
+  explicit FrameGuard(MutinyJumpFrame& frame) noexcept
+    : previous_(innermost_frame)
+  {
+    frame.previous = previous_;
+  }
+  ~FrameGuard() { innermost_frame = previous_; }
+  FrameGuard(const FrameGuard&) = delete;
+  FrameGuard& operator=(const FrameGuard&) = delete;
+
+private:
+  MutinyJumpFrame* previous_;
+};
+
 } // namespace
 
 bool set_jump(void (*function)(void*), void* data)
@@ -19,17 +45,18 @@ bool set_jump(void (*function)(void*), void* data)
   // (avr-gcc) warn that longjmp might clobber the arguments.
   void (*volatile const callback)(void*) = function;
   void* volatile const argument = data;
+  MutinyJumpFrame frame;
+  const FrameGuard guard(frame);
 #ifdef _MSC_VER
 #pragma warning(push)
 #pragma warning(disable : 4611)
 #endif
-  if (0 == setjmp(mutiny_jmp_buf[mutiny_jmp_buf_depth])) {
+  if (0 == setjmp(frame.buffer)) {
 #ifdef _MSC_VER
 #pragma warning(pop)
 #endif
-    mutiny_jmp_buf_depth++;
+    innermost_frame = &frame;
     callback(argument);
-    mutiny_jmp_buf_depth--;
     return true;
   }
   return false;
@@ -37,13 +64,9 @@ bool set_jump(void (*function)(void*), void* data)
 
 void long_jump(void)
 {
-  mutiny_jmp_buf_depth--;
-  longjmp(mutiny_jmp_buf[mutiny_jmp_buf_depth], 1);
-}
-
-void restore_jump_buffer(void)
-{
-  mutiny_jmp_buf_depth--;
+  MutinyJumpFrame* frame = innermost_frame;
+  innermost_frame = frame->previous;
+  longjmp(frame->buffer, 1);
 }
 
 } // namespace test

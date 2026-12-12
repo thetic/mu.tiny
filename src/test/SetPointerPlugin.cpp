@@ -9,38 +9,54 @@ namespace tiny {
 namespace test {
 
 namespace {
-struct MutinyPair
+
+// One node per saved pointer, newest first, so nothing is reserved while no
+// test uses MUTINY_PTR_SET.
+struct MutinySavedPointer
 {
   void** orig;
   void* orig_value;
+  MutinySavedPointer* next;
 };
 
-size_t pointer_table_index;
-MutinyPair setlist[SetPointerPlugin::max_set];
+MutinySavedPointer* saved_pointers = nullptr;
+size_t saved_count = 0;
+
+void forget_saved_pointers()
+{
+  while (saved_pointers != nullptr) {
+    MutinySavedPointer* next = saved_pointers->next;
+    delete saved_pointers;
+    saved_pointers = next;
+  }
+  saved_count = 0;
+}
+
 } // namespace
 
 SetPointerPlugin::SetPointerPlugin()
   : Plugin("SetPointerPlugin")
 {
-  pointer_table_index = 0;
+  forget_saved_pointers();
 }
 
 void SetPointerPlugin::store(void** function)
 {
-  if (pointer_table_index >= SetPointerPlugin::max_set) {
+  if (saved_count >= SetPointerPlugin::max_set) {
     FAIL_TEST("Maximum number of function pointers installed!");
   }
-  setlist[pointer_table_index].orig_value = *function;
-  setlist[pointer_table_index].orig = function;
-  pointer_table_index++;
+  saved_pointers =
+      new MutinySavedPointer{ function, *function, saved_pointers };
+  saved_count++;
 }
 
 void SetPointerPlugin::post_test_action(Shell& /*test*/, Result& /*result*/)
 {
-  for (size_t i{ pointer_table_index }; i > 0; i--) {
-    *setlist[i - 1].orig = setlist[i - 1].orig_value;
+  for (const MutinySavedPointer* saved = saved_pointers; saved != nullptr;
+       saved = saved->next) {
+    *saved->orig = saved->orig_value;
   }
-  pointer_table_index = 0;
+  forget_saved_pointers();
 }
 
 } // namespace test
