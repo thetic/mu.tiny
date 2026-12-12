@@ -1,5 +1,7 @@
 #include "mu/tiny/test/CommandLineRunner.hpp"
+#include "mu/tiny/test/JUnitOutputPlugin.hpp"
 #include "mu/tiny/test/Output.hpp" // IWYU pragma: keep
+#include "mu/tiny/test/TapOutputPlugin.hpp"
 
 #include "mu/tiny/hosted.hpp" // IWYU pragma: keep
 
@@ -28,5 +30,9 @@ int main(int argc, char** argv)
   mu::tiny::test::Output::stdout_ = stdout;
   mu::tiny::test::Output::fputs_ = put_string;
 #endif
+  mu::tiny::test::JUnitOutputPlugin junit_plugin;
+  mu::tiny::test::TapOutputPlugin tap_plugin;
+  CommandLineRunner::install_plugin(junit_plugin);
+  CommandLineRunner::install_plugin(tap_plugin);
   return CommandLineRunner::run_all_tests(argc, argv);
 }

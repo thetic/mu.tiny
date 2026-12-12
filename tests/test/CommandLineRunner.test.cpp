@@ -1,5 +1,6 @@
 #include "mu/tiny/test/CommandLineRunner.hpp"
 
+#include "mu/tiny/test/JUnitOutputPlugin.hpp"
 #include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
@@ -176,7 +177,7 @@ TEST_GROUP(test::CommandLineRunner)
   }
 };
 
-TEST(test::CommandLineRunner, ThreeBuiltinPluginsAreInstalledDuringTheRunningTheTests)
+TEST(test::CommandLineRunner, OnlyTheSetPointerPluginIsBuiltIn)
 {
   const char* argv[] = { "tests.exe", "-psomething" };
 
@@ -188,7 +189,7 @@ TEST(test::CommandLineRunner, ThreeBuiltinPluginsAreInstalledDuringTheRunningThe
   command_line_test_runner.run_all_tests_main();
 
   CHECK_EQUAL(1, registry.count_plugins());
-  CHECK_EQUAL(3, plugin_counting_plugin->amount_of_plugins);
+  CHECK_EQUAL(1, plugin_counting_plugin->amount_of_plugins);
   registry.reset_plugins();
 }
 
@@ -546,12 +547,15 @@ TEST(test::CommandLineRunner, realJunitOutputShouldBeCreatedAndWorkProperly)
 
   FakeOutput fake_output; /* MUTINY_PTR_SET() is not reentrant */
 
+  mu::tiny::test::JUnitOutputPlugin junit_plugin("tests.exe");
+  registry.install_plugin(&junit_plugin);
   mu::tiny::test::CommandLineRunner command_line_test_runner(
       3, argv, &registry
   );
   command_line_test_runner.run_all_tests_main();
 
   fake_output.restore_originals();
+  registry.reset_plugins();
 
   STRCMP_CONTAINS(
       "<testcase classname=\"tests.exe.group1\" name=\"test1\"",
@@ -569,12 +573,15 @@ TEST(test::CommandLineRunner, junitPackageNameEmptyWhenArgvZeroIsEmpty)
 
   FakeOutput fake_output; /* MUTINY_PTR_SET() is not reentrant */
 
+  mu::tiny::test::JUnitOutputPlugin junit_plugin;
+  registry.install_plugin(&junit_plugin);
   mu::tiny::test::CommandLineRunner command_line_test_runner(
       2, argv, &registry
   );
   command_line_test_runner.run_all_tests_main();
 
   fake_output.restore_originals();
+  registry.reset_plugins();
 
   STRCMP_CONTAINS(
       "<testcase classname=\"group1\" name=\"test1\"", fake_output.file.c_str()
