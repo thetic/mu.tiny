@@ -9,7 +9,7 @@ namespace test {
 
 class TapOutputImpl;
 
-class TapOutput : public Output
+class TapOutput final : public Output
 {
 public:
   TapOutput();

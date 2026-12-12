@@ -7,11 +7,11 @@ namespace mu {
 namespace tiny {
 namespace test {
 
-class CompositeOutput : public Output
+class CompositeOutput final : public Output
 {
 public:
-  virtual void set_output_one(Output* output);
-  virtual void set_output_two(Output* output);
+  void set_output_one(Output* output);
+  void set_output_two(Output* output);
 
   CompositeOutput() = default;
   ~CompositeOutput() override;

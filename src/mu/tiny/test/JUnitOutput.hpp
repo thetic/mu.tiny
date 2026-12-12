@@ -13,7 +13,7 @@ class JUnitTestOutputImpl;
 class JUnitTestCaseResultNode;
 class JUnitTestGroupResult;
 
-class JUnitOutput : public Output
+class JUnitOutput final : public Output
 {
 public:
   JUnitOutput();

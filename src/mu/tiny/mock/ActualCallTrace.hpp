@@ -10,7 +10,7 @@ namespace mu {
 namespace tiny {
 namespace mock {
 
-class ActualCallTrace : public ActualCall
+class ActualCallTrace final : public ActualCall
 {
 public:
   ActualCallTrace() = default;

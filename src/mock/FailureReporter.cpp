@@ -9,7 +9,7 @@ namespace mu {
 namespace tiny {
 namespace mock {
 
-class FailureReporterTerminator : public test::Terminator
+class FailureReporterTerminator final : public test::Terminator
 {
 public:
   FailureReporterTerminator(bool crash_on_failure)

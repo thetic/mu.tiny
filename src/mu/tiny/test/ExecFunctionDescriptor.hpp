@@ -12,7 +12,7 @@ namespace test {
 class ExecFunctionDescriptor;
 class Shell;
 
-class ExecFunctionTest : public Test
+class ExecFunctionTest final : public Test
 {
 public:
   static Test* create(const Descriptor& descriptor);
@@ -28,7 +28,7 @@ private:
   Shell* shell_;
 };
 
-class ExecFunctionWithoutParameters : public ExecFunction
+class ExecFunctionWithoutParameters final : public ExecFunction
 {
 public:
   void (*test_function)();
@@ -42,7 +42,7 @@ public:
 //////////////////// ExecFunctionDescriptor
 
 // A test whose parts are supplied at run time, for testing the framework.
-class ExecFunctionDescriptor : public Descriptor
+class ExecFunctionDescriptor final : public Descriptor
 {
 public:
   void (*setup)();
