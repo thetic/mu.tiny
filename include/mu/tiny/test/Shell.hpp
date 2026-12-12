@@ -177,7 +177,7 @@ public:
   void assert_true(
       bool condition,
       const char* check_string,
-      const char* condition_string,
+      RomString condition_string,
       const char* text,
       const char* file_name,
       int_least32_t line_number,
@@ -628,8 +628,9 @@ void check_approx(
     condition, checkString, conditionString, text, file, line                  \
 )                                                                              \
   do {                                                                         \
+    MUTINY_ROM_TEXT(mutiny_condition_, conditionString);                       \
     mu::tiny::test::Shell::get_current()->assert_true(                         \
-        (condition), checkString, conditionString, text, file, line            \
+        (condition), checkString, mutiny_condition_, text, file, line          \
     );                                                                         \
   } while (0)
 

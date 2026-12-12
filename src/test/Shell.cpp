@@ -414,7 +414,7 @@ void Shell::skip_test(
 void Shell::assert_true(
     bool condition,
     const char* check_string,
-    const char* condition_string,
+    RomString condition_string,
     const char* text,
     const char* file_name,
     int_least32_t line_number,
@@ -424,7 +424,12 @@ void Shell::assert_true(
   get_test_result()->count_check();
   if (!condition) {
     add_failure(CheckFailure(
-        this, file_name, line_number, check_string, condition_string, text
+        this,
+        file_name,
+        line_number,
+        check_string,
+        condition_string.to_string(),
+        text
     ));
     test_terminator.exit_current_test();
   }
