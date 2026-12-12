@@ -30,7 +30,7 @@ public:
   virtual ~Test() = default;
 
   /** @brief Execute this test, calling setup(), test_body(), and teardown(). */
-  virtual void run();
+  void run();
 
   /** @brief Called before @ref test_body(); override in a @ref TEST_GROUP to
    * set up fixtures. */
