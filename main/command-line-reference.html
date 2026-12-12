@@ -754,7 +754,9 @@ does not exit with <code class="docutils literal notranslate"><span class="pre">
 <dt class="sig sig-object std" id="cmdoption-t">
 <span class="sig-name descname"><span class="pre">-t</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;group&gt;.&lt;name&gt;</span></span><a class="headerlink" href="#cmdoption-t" title="Link to this definition">¶</a></dt>
 <dd><p>Run tests whose group contains <code class="docutils literal notranslate"><span class="pre">&lt;group&gt;</span></code> <strong>and</strong> name contains <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code>.
-<code class="docutils literal notranslate"><span class="pre">.&lt;name&gt;</span></code> may be left out to match any name, as in <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">&lt;group&gt;</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">.&lt;name&gt;</span></code> may be left out to match any name, as in <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">&lt;group&gt;</span></code>.
+Several <code class="docutils literal notranslate"><span class="pre">-t</span></code> filters add up: <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">A.x</span> <span class="pre">-t</span> <span class="pre">B.y</span></code> runs <code class="docutils literal notranslate"><span class="pre">A.x</span></code> and <code class="docutils literal notranslate"><span class="pre">B.y</span></code>,
+not <code class="docutils literal notranslate"><span class="pre">A.y</span></code> or <code class="docutils literal notranslate"><span class="pre">B.x</span></code>.</p>
 </dd></dl>
 
 </section>
