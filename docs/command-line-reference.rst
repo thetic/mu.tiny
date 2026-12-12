@@ -76,8 +76,8 @@ Plugin flags begin with ``-p``. The plugin must be installed in
 
 Each plugin documents its own flags:
 
-- :doc:`junit-output`: :option:`-pjunit` and :option:`-pjunit-file`
-- :doc:`tap-output`: :option:`-ptap`
+- :doc:`plugins/junit-output`: :option:`-pjunit` and :option:`-pjunit-file`
+- :doc:`plugins/tap-output`: :option:`-ptap`
 
 Run ``./my_tests -h`` to list the flags of the plugins installed in a given
 executable.
