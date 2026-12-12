@@ -49,13 +49,13 @@ void Test::run()
       set_jump(helper_do_test_body, this);
       Shell::print_very_verbose("\n----------  after body: ");
     }
+    // NOLINTNEXTLINE(bugprone-empty-catch)
   } catch (FailedException&) {
-    restore_jump_buffer();
+    // The test already recorded its failure.
   }
 #if MUTINY_USE_STD_CPP_LIB
   catch (const std::exception& e) {
     current->add_failure(UnexpectedExceptionFailure(current, e));
-    restore_jump_buffer();
     if (current->is_rethrowing_exceptions()) {
       throw;
     }
@@ -63,7 +63,6 @@ void Test::run()
 #endif
   catch (...) {
     current->add_failure(UnexpectedExceptionFailure(current));
-    restore_jump_buffer();
     if (current->is_rethrowing_exceptions()) {
       throw;
     }
@@ -73,13 +72,13 @@ void Test::run()
     Shell::print_very_verbose("\n--------  before teardown: ");
     set_jump(helper_do_test_teardown, this);
     Shell::print_very_verbose("\n--------  after teardown: ");
+    // NOLINTNEXTLINE(bugprone-empty-catch)
   } catch (FailedException&) {
-    restore_jump_buffer();
+    // The test already recorded its failure.
   }
 #if MUTINY_USE_STD_CPP_LIB
   catch (const std::exception& e) {
     current->add_failure(UnexpectedExceptionFailure(current, e));
-    restore_jump_buffer();
     if (current->is_rethrowing_exceptions()) {
       throw;
     }
@@ -87,7 +86,6 @@ void Test::run()
 #endif
   catch (...) {
     current->add_failure(UnexpectedExceptionFailure(current));
-    restore_jump_buffer();
     if (current->is_rethrowing_exceptions()) {
       throw;
     }

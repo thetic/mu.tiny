@@ -12,8 +12,6 @@ bool set_jump(void (*function)(void*), void* data);
 
 [[noreturn]] void long_jump(void);
 
-void restore_jump_buffer(void);
-
 } // namespace test
 } // namespace tiny
 } // namespace mu

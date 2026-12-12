@@ -40,6 +40,7 @@ add_executable(mutiny_test
     test/GroupNameAnonymous.test.cpp
     test/Installer.test.cpp
     test/IntMaxEqualFailure.test.cpp
+    test/jump_buffer.test.cpp
     test/JUnitOutput.test.cpp
     test/ordered.test.c
     test/ordered.test.cpp
