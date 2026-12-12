@@ -6,6 +6,7 @@
 #ifndef INCLUDED_MU_TINY_TEST_NODE_HPP
 #define INCLUDED_MU_TINY_TEST_NODE_HPP
 
+#include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
 #include <stddef.h>
@@ -38,8 +39,8 @@ public:
   const Descriptor& get_descriptor() const;
   /** @return The group the test belongs to. */
   const char* get_group() const;
-  /** @return The name of the test. */
-  const char* get_name() const;
+  /** @return A copy of the name of the test. */
+  String get_name() const;
   /** @return The source file that defines the test. */
   const char* get_file() const;
   /** @return The line of the definition. */

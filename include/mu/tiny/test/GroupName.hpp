@@ -140,9 +140,10 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
     void test_body() override;                                                 \
   };                                                                           \
   namespace {                                                                  \
+  const char MUTINY_UNIQUE(mutiny_name_)[] MUTINY_ROM_DATA = #testName;        \
   const mu::tiny::test::Descriptor MUTINY_UNIQUE(mutiny_descriptor_) = {       \
     MutinyGroupName<MUTINY_HASH(testGroup)>::get(),                            \
-    #testName,                                                                 \
+    mu::tiny::RomString::in_rom(MUTINY_UNIQUE(mutiny_name_)),                  \
     __VA_ARGS__,                                                               \
     &MUTINY_CAT(Mutiny_, MUTINY_CAT(kind, _Test)) < MUTINY_HASH(testGroup),    \
     MUTINY_HASH(testName) > ::create,                                          \

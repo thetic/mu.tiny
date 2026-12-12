@@ -125,6 +125,7 @@ target_sources(mutiny
             include
             "${CMAKE_CURRENT_BINARY_DIR}/include"
         FILES
+            include/mu/tiny/RomString.hpp
             include/mu/tiny/String.hpp
             include/mu/tiny/StringView.hpp
             include/mu/tiny/features.hpp

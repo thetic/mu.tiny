@@ -294,9 +294,9 @@ String Shell::get_macro_name() const
   return "TEST";
 }
 
-const char* Shell::get_name() const
+String Shell::get_name() const
 {
-  return descriptor_->name;
+  return descriptor_->name.to_string();
 }
 
 const char* Shell::get_group() const

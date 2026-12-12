@@ -8,15 +8,15 @@ void TeamCityTestOutput::print_current_test_started(
     const mu::tiny::test::Shell& test
 )
 {
+  curr_test_ = test.get_name();
   print("##teamcity[testStarted name='");
-  print_escaped(test.get_name());
+  print_escaped(curr_test_.c_str());
   print("']\n");
   if (!test.will_run()) {
     print("##teamcity[testIgnored name='");
-    print_escaped(test.get_name());
+    print_escaped(curr_test_.c_str());
     print("']\n");
   }
-  curr_test_ = test.get_name();
 }
 
 void TeamCityTestOutput::print_current_test_ended(

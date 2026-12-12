@@ -19,9 +19,9 @@ const char* Node::get_group() const
   return descriptor_->group;
 }
 
-const char* Node::get_name() const
+String Node::get_name() const
 {
-  return descriptor_->name;
+  return descriptor_->name.to_string();
 }
 
 const char* Node::get_file() const

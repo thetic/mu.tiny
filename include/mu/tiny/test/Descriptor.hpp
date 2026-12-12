@@ -13,6 +13,8 @@
 #ifndef INCLUDED_MU_TINY_TEST_DESCRIPTOR_HPP
 #define INCLUDED_MU_TINY_TEST_DESCRIPTOR_HPP
 
+#include "mu/tiny/RomString.hpp"
+
 #include <stdint.h>
 
 namespace mu {
@@ -49,8 +51,8 @@ struct Descriptor
 
   /** @brief Name of the group the test belongs to. */
   const char* group;
-  /** @brief Name of the test within its group. */
-  const char* name;
+  /** @brief Name of the test within its group; may be in ROM. */
+  RomString name;
   /** @brief Source file that defines the test. */
   const char* file;
   /** @brief Line of the definition within @ref file. */

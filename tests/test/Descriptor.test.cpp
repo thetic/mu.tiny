@@ -29,7 +29,7 @@ TEST(test::Descriptor, AnAggregateHoldsWhatWasInitialisedInIt)
   };
 
   STRCMP_EQUAL("Group", descriptor.group);
-  STRCMP_EQUAL("name", descriptor.name);
+  STRCMP_EQUAL("name", descriptor.name.to_string().c_str());
   STRCMP_EQUAL("file.cpp", descriptor.file);
   CHECK_EQUAL(7, descriptor.line);
   CHECK(descriptor.create == make_test);

@@ -143,8 +143,8 @@ public:
   Shell(const Shell&) = delete;
   Shell& operator=(const Shell&) = delete;
 
-  /** @return The test name string. */
-  const char* get_name() const;
+  /** @return A copy of the test name. */
+  String get_name() const;
   /** @return The group name string. */
   const char* get_group() const;
   /** @return A formatted "group::name" string for display. */
