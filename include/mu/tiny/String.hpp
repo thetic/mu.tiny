@@ -107,6 +107,12 @@ public:
   String& operator+=(char ch);
   /** @brief Append the contents of a @ref StringView. */
   String& operator+=(StringView sv);
+  /**
+   * @brief Append @p len characters starting at @p s.
+   *
+   * @p s need not be NUL-terminated and may point into this string.
+   */
+  String& append(const char* s, size_t len);
 
   /** @brief Sentinel value returned by `find()` when no match is found. */
   static constexpr size_t npos = static_cast<size_t>(-1);
@@ -153,10 +159,7 @@ public:
   size_t length() const { return size(); }
 
   /** @return Number of characters that fit without reallocation. */
-  size_t capacity() const
-  {
-    return (buffer_size_ != 0U) ? buffer_size_ - 1 : 0;
-  }
+  size_t capacity() const;
 
   /** @return true if the string has zero characters. */
   bool empty() const;
@@ -176,27 +179,24 @@ public:
   friend bool operator<(const String& left, const String& right);
 
 private:
-  void deallocate_internal_buffer();
-  void set_internal_buffer_as_empty_string();
-  void copy_buffer_to_new_internal_buffer(const char* other_buffer);
-  void copy_buffer_to_new_internal_buffer(
-      const char* other_buffer,
-      size_t buffer_size
-  );
-  void copy_buffer_to_new_internal_buffer(const String& other_buffer);
+  void assign(const char* s, size_t len);
+  void grow(size_t new_capacity);
 
+  // Always non-null.  Empty strings that own no storage point at a shared
+  // static NUL, so default construction and clear() never allocate.  Owned
+  // storage carries its capacity in a size_t header just before the first
+  // character, which keeps sizeof(String) at two words.
   char* buffer_;
-  size_t buffer_size_;
   size_t size_;
 };
 #endif
 
 /** @brief Return true if @p str contains @p substr. */
-MUTINY_EXPORT bool string_contains(const String& str, const String& substr);
+MUTINY_EXPORT bool string_contains(StringView str, StringView substr);
 /** @brief Return true if @p str starts with @p prefix. */
-MUTINY_EXPORT bool string_starts_with(const String& str, const String& prefix);
+MUTINY_EXPORT bool string_starts_with(StringView str, StringView prefix);
 /** @brief Return true if @p str ends with @p suffix. */
-MUTINY_EXPORT bool string_ends_with(const String& str, const String& suffix);
+MUTINY_EXPORT bool string_ends_with(StringView str, StringView suffix);
 
 /** @brief Replace every @p from character in @p str with @p to. */
 MUTINY_EXPORT void string_replace(String& str, char from, char to);
@@ -436,5 +436,9 @@ MUTINY_EXPORT String brackets_formatted_hex_string(const String& hex_string);
 
 #undef MUTINY_HAS_ATTRIBUTE
 #undef MUTINY_CHECK_FORMAT_TYPE
+
+// string_contains() and friends take StringView by value, so callers that
+// pass a String or C string need the complete type.
+#include "mu/tiny/StringView.hpp" // IWYU pragma: export
 
 #endif

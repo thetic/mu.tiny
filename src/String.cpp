@@ -23,142 +23,166 @@ namespace {
 constexpr int decimal_base{ 10 };
 
 #if !MUTINY_USE_STD_STRING
-char* copy_to_new_buffer(const char* buffer_to_copy, size_t buffer_size)
+char empty_buffer = '\0';
+
+// Owned storage is a size_t array: word 0 holds the capacity (characters,
+// excluding the NUL), the characters follow.  Rounding the request up to a
+// whole number of words makes the slack usable capacity.
+char* allocate_buffer(size_t min_capacity, size_t& capacity)
 {
-  char* new_buffer = new char[buffer_size];
-  if (buffer_size > 0) {
-    memcpy(new_buffer, buffer_to_copy, buffer_size - 1);
-    new_buffer[buffer_size - 1] = '\0';
-  }
-  return new_buffer;
+  size_t words = ((min_capacity + 1 + sizeof(size_t) - 1) / sizeof(size_t)) + 1;
+  size_t* block = new size_t[words];
+  capacity = ((words - 1) * sizeof(size_t)) - 1;
+  block[0] = capacity;
+  return reinterpret_cast<char*>(block + 1);
 }
 
-char* get_empty_string()
+void release_buffer(char* buffer)
 {
-  char* buf = new char[1];
-  buf[0] = '\0';
-  return buf;
+  if (buffer != &empty_buffer) {
+    delete[] (reinterpret_cast<size_t*>(buffer) - 1);
+  }
 }
 #endif
 } // namespace
 
 #if !MUTINY_USE_STD_STRING
-void String::deallocate_internal_buffer()
+size_t String::capacity() const
 {
-  if (buffer_ != nullptr) {
-    delete[] buffer_;
-    buffer_ = nullptr;
-    buffer_size_ = 0;
-    size_ = 0;
-  }
+  return (buffer_ == &empty_buffer)
+             ? 0
+             : reinterpret_cast<const size_t*>(buffer_)[-1];
 }
 
-void String::set_internal_buffer_as_empty_string()
+void String::grow(size_t new_capacity)
 {
-  deallocate_internal_buffer();
-
-  buffer_size_ = 1;
-  buffer_ = get_empty_string();
-}
-
-void String::copy_buffer_to_new_internal_buffer(
-    const char* other_buffer,
-    size_t buffer_size
-)
-{
-  deallocate_internal_buffer();
-
-  buffer_size_ = buffer_size;
-  size_ = buffer_size_ - 1;
-  buffer_ = copy_to_new_buffer(other_buffer, buffer_size_);
+  size_t actual = 0;
+  char* nb = allocate_buffer(new_capacity, actual);
+  memcpy(nb, buffer_, size_ + 1);
+  release_buffer(buffer_);
+  buffer_ = nb;
 }
 
 void String::reserve(size_t new_capacity)
 {
-  size_t needed = new_capacity + 1;
-  if (needed <= buffer_size_) {
+  if (new_capacity > capacity()) {
+    grow(new_capacity);
+  }
+}
+
+void String::assign(const char* s, size_t len)
+{
+  if (s == nullptr || len == 0) {
+    clear();
     return;
   }
+  if (len > capacity()) {
+    size_t actual = 0;
+    char* nb = allocate_buffer(len, actual);
+    memcpy(nb, s, len);
+    release_buffer(buffer_);
+    buffer_ = nb;
+  } else {
+    memmove(buffer_, s, len);
+  }
+  buffer_[len] = '\0';
+  size_ = len;
+}
 
-  char* new_buffer = new char[needed];
-  memcpy(new_buffer, buffer_, buffer_size_);
-  new_buffer[needed - 1] = '\0';
-  delete[] buffer_;
-  buffer_ = new_buffer;
-  buffer_size_ = needed;
-  // size_ is unchanged: the string content was preserved
+String& String::append(const char* s, size_t len)
+{
+  if (s == nullptr || len == 0) {
+    return *this;
+  }
+  size_t new_size = size_ + len;
+  if (new_size > capacity()) {
+    // Exact fit (plus word rounding): messages are built once and dropped, so
+    // peak heap use matters more than the cost of an occasional regrow.
+    size_t actual = 0;
+    char* nb = allocate_buffer(new_size, actual);
+    memcpy(nb, buffer_, size_);
+    memcpy(nb + size_, s, len); // s may point into the old buffer
+    release_buffer(buffer_);
+    buffer_ = nb;
+  } else {
+    memmove(buffer_ + size_, s, len);
+  }
+  buffer_[new_size] = '\0';
+  size_ = new_size;
+  return *this;
 }
 
 void String::clear()
 {
-  set_internal_buffer_as_empty_string();
-}
-
-void String::copy_buffer_to_new_internal_buffer(const String& other_buffer)
-{
-  copy_buffer_to_new_internal_buffer(
-      other_buffer.buffer_, other_buffer.size() + 1
-  );
-}
-
-void String::copy_buffer_to_new_internal_buffer(const char* other_buffer)
-{
-  copy_buffer_to_new_internal_buffer(other_buffer, strlen(other_buffer) + 1);
+  if (size_ != 0) {
+    buffer_[0] = '\0';
+    size_ = 0;
+  }
 }
 
 String::String(const char* value)
-  : buffer_(nullptr)
-  , buffer_size_(0)
+  : buffer_(&empty_buffer)
   , size_(0)
 {
-  if (value == nullptr) {
-    set_internal_buffer_as_empty_string();
-  } else {
-    copy_buffer_to_new_internal_buffer(value);
+  if (value != nullptr) {
+    assign(value, strlen(value));
   }
+}
+
+String::String(const char* value, size_t len)
+  : buffer_(&empty_buffer)
+  , size_(0)
+{
+  assign(value, len);
+}
+
+String::String(StringView value)
+  : buffer_(&empty_buffer)
+  , size_(0)
+{
+  assign(value.data(), value.size());
 }
 
 String::String(size_t count, char ch)
-  : buffer_(nullptr)
-  , buffer_size_(0)
+  : buffer_(&empty_buffer)
   , size_(0)
 {
-  buffer_size_ = count + 1;
-  size_ = count;
-  buffer_ = new char[buffer_size_];
-  for (size_t i = 0; i < count; i++) {
-    buffer_[i] = ch;
+  if (count != 0) {
+    size_t actual = 0;
+    buffer_ = allocate_buffer(count, actual);
+    memset(buffer_, ch, count);
+    buffer_[count] = '\0';
+    size_ = count;
   }
-  buffer_[count] = '\0';
 }
 
 String::String(const String& other)
-  : buffer_(nullptr)
-  , buffer_size_(0)
+  : buffer_(&empty_buffer)
   , size_(0)
 {
-  copy_buffer_to_new_internal_buffer(other.c_str());
+  assign(other.buffer_, other.size_);
 }
 
 String::String(String&& other) noexcept
   : buffer_(other.buffer_)
-  , buffer_size_(other.buffer_size_)
   , size_(other.size_)
 {
-  other.buffer_ = nullptr;
-  other.buffer_size_ = 0;
+  other.buffer_ = &empty_buffer;
   other.size_ = 0;
+}
+
+String::~String()
+{
+  release_buffer(buffer_);
 }
 
 String& String::operator=(String&& other) noexcept
 {
   if (this != &other) {
-    deallocate_internal_buffer();
+    release_buffer(buffer_);
     buffer_ = other.buffer_;
-    buffer_size_ = other.buffer_size_;
     size_ = other.size_;
-    other.buffer_ = nullptr;
-    other.buffer_size_ = 0;
+    other.buffer_ = &empty_buffer;
     other.size_ = 0;
   }
   return *this;
@@ -167,7 +191,7 @@ String& String::operator=(String&& other) noexcept
 String& String::operator=(const String& other)
 {
   if (this != &other) {
-    copy_buffer_to_new_internal_buffer(other);
+    assign(other.buffer_, other.size_);
   }
   return *this;
 }
@@ -197,14 +221,10 @@ bool String::empty() const
   return size_ == 0;
 }
 
-String::~String()
-{
-  deallocate_internal_buffer();
-}
-
 bool operator==(const String& left, const String& right)
 {
-  return 0 == strcmp(left.c_str(), right.c_str());
+  return left.size_ == right.size_ &&
+         memcmp(left.buffer_, right.buffer_, left.size_) == 0;
 }
 
 bool operator!=(const String& left, const String& right)
@@ -214,98 +234,54 @@ bool operator!=(const String& left, const String& right)
 
 String String::operator+(const String& rhs) const
 {
-  String t(c_str());
-  t += rhs.c_str();
+  String t;
+  t.reserve(size_ + rhs.size_);
+  t.append(buffer_, size_);
+  t.append(rhs.buffer_, rhs.size_);
   return t;
 }
 
 String& String::operator+=(const String& rhs)
 {
-  return operator+=(rhs.c_str());
+  return append(rhs.buffer_, rhs.size_);
 }
 
 String& String::operator+=(const char* rhs)
 {
-  size_t rhs_len = strlen(rhs);
-  size_t new_size = size_ + rhs_len;
-  size_t needed = new_size + 1;
-  if (needed <= buffer_size_) {
-    memmove(buffer_ + size_, rhs, rhs_len + 1);
-  } else {
-    size_t new_cap = buffer_size_ * 2;
-    if (new_cap < needed) {
-      new_cap = needed;
-    }
-    char* nb = new char[new_cap];
-    memcpy(nb, buffer_, size_);
-    memcpy(nb + size_, rhs, rhs_len + 1);
-    delete[] buffer_;
-    buffer_ = nb;
-    buffer_size_ = new_cap;
-  }
-  size_ = new_size;
-  return *this;
+  return (rhs == nullptr) ? *this : append(rhs, strlen(rhs));
 }
 
 String& String::operator+=(char ch)
 {
-  size_t needed = size_ + 2;
-  if (needed <= buffer_size_) {
-    buffer_[size_] = ch;
-    buffer_[size_ + 1] = '\0';
-    size_ += 1;
-    return *this;
-  }
-  char tmp[2] = { ch, '\0' };
-  return operator+=(tmp);
-}
-
-String::String(const char* value, size_t len)
-  : buffer_(nullptr)
-  , buffer_size_(0)
-  , size_(0)
-{
-  copy_buffer_to_new_internal_buffer(value, len + 1);
+  return append(&ch, 1);
 }
 
 String& String::operator+=(StringView sv)
 {
-  return operator+=(sv.c_str());
-}
-
-String::String(StringView value)
-  : String(value.data(), value.size())
-{
+  return append(sv.data(), sv.size());
 }
 
 void String::resize(size_t new_size)
 {
   reserve(new_size);
+  if (new_size > size_) {
+    memset(buffer_ + size_, 0, new_size - size_);
+  }
   buffer_[new_size] = '\0';
   size_ = new_size;
 }
 
 String String::substr(size_t begin_pos, size_t amount) const
 {
-  if (begin_pos > size()) {
+  if (begin_pos > size_) {
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
     throw std::out_of_range("String::substr");
 #else
-    return "";
+    return String();
 #endif
   }
-  if (begin_pos == size()) {
-    return "";
-  }
-
-  String new_string = c_str() + begin_pos;
-
-  if (new_string.size_ > amount) {
-    new_string.buffer_[amount] = '\0';
-    new_string.size_ = amount;
-  }
-
-  return new_string;
+  size_t available = size_ - begin_pos;
+  return String(buffer_ + begin_pos, (amount < available) ? amount : available);
 }
 
 String String::substr(size_t begin_pos) const
@@ -315,9 +291,8 @@ String String::substr(size_t begin_pos) const
 
 size_t String::find(char ch, size_t pos) const
 {
-  size_t len = size();
-  for (size_t i = pos; i < len; i++) {
-    if (c_str()[i] == ch) {
+  for (size_t i = pos; i < size_; i++) {
+    if (buffer_[i] == ch) {
       return i;
     }
   }
@@ -326,54 +301,57 @@ size_t String::find(char ch, size_t pos) const
 
 size_t String::find(const char* s, size_t pos) const
 {
-  if (pos > size()) {
+  if (pos > size_) {
     return npos;
   }
-  const char* found = strstr(c_str() + pos, s);
+  const char* found = strstr(buffer_ + pos, s);
   if (found == nullptr) {
     return npos;
   }
-  return static_cast<size_t>(found - c_str());
+  return static_cast<size_t>(found - buffer_);
 }
 
 bool operator<(const String& left, const String& right)
 {
-  return strcmp(left.c_str(), right.c_str()) < 0;
+  size_t common = (left.size_ < right.size_) ? left.size_ : right.size_;
+  int result = memcmp(left.buffer_, right.buffer_, common);
+  return (result != 0) ? (result < 0) : (left.size_ < right.size_);
 }
 #endif
 
-bool string_contains(const String& str, const String& substr)
+bool string_contains(StringView str, StringView substr)
 {
-  return strstr(str.c_str(), substr.c_str()) != nullptr;
-}
-
-bool string_starts_with(const String& str, const String& prefix)
-{
-  if (prefix.empty()) {
+  size_t n = substr.size();
+  if (n == 0) {
     return true;
   }
-  if (str.empty()) {
+  if (str.size() < n) {
     return false;
   }
-  return strstr(str.c_str(), prefix.c_str()) == str.c_str();
+  const size_t last = str.size() - n;
+  for (size_t i = 0; i <= last; i++) {
+    if (str.data()[i] == substr.data()[0] &&
+        memcmp(str.data() + i, substr.data(), n) == 0) {
+      return true;
+    }
+  }
+  return false;
 }
 
-bool string_ends_with(const String& str, const String& suffix)
+bool string_starts_with(StringView str, StringView prefix)
 {
-  size_t len = str.size();
-  size_t other_len = suffix.size();
+  return str.size() >= prefix.size() &&
+         memcmp(str.data(), prefix.data(), prefix.size()) == 0;
+}
 
-  if (other_len == 0) {
-    return true;
-  }
-  if (len == 0) {
-    return false;
-  }
-  if (len < other_len) {
-    return false;
-  }
-
-  return strcmp(str.c_str() + len - other_len, suffix.c_str()) == 0;
+bool string_ends_with(StringView str, StringView suffix)
+{
+  return str.size() >= suffix.size() &&
+         memcmp(
+             str.data() + str.size() - suffix.size(),
+             suffix.data(),
+             suffix.size()
+         ) == 0;
 }
 
 void string_replace(String& str, char from, char to)
@@ -392,21 +370,25 @@ void string_replace(String& str, const char* from, const char* to)
   if (fromlen == 0) {
     return;
   }
+  size_t found = str.find(from, 0);
+  if (found == String::npos) {
+    return;
+  }
 
+  size_t tolen = strlen(to);
   String result;
+  if (tolen > fromlen) {
+    result.reserve(str.size() + (tolen - fromlen));
+  }
   size_t pos = 0;
-  size_t found = str.find(from, pos);
   while (found != String::npos) {
-    result += str.substr(pos, found - pos);
-    result += to;
+    result.append(str.data() + pos, found - pos);
+    result.append(to, tolen);
     pos = found + fromlen;
     found = str.find(from, pos);
   }
-  if (pos == 0) {
-    return;
-  }
-  result += str.substr(pos);
-  str = result;
+  result.append(str.data() + pos, str.size() - pos);
+  str = static_cast<String&&>(result);
 }
 
 String string_from(bool value)
@@ -436,12 +418,12 @@ String string_from(long value)
 
 String string_from(const void* value)
 {
-  return String("0x") + hex_string_from(value);
+  return string_from_format("0x%" PRIxPTR, reinterpret_cast<uintptr_t>(value));
 }
 
 String string_from(void (*value)())
 {
-  return String("0x") + hex_string_from(value);
+  return string_from_format("0x%" PRIxPTR, reinterpret_cast<uintptr_t>(value));
 }
 
 String hex_string_from(long value)
@@ -501,7 +483,12 @@ String brackets_formatted_hex_string_from(signed char value)
 
 String brackets_formatted_hex_string(const String& hex_string)
 {
-  return String("(0x") + hex_string + ")";
+  String result;
+  result.reserve(hex_string.size() + 4);
+  result += "(0x";
+  result += hex_string;
+  result += ')';
+  return result;
 }
 
 String string_from(decltype(nullptr) value)
@@ -599,11 +586,9 @@ String string_from(StringView value)
 
 String string_from_format(const char* format, ...)
 {
-  String result_string;
   va_list arguments;
   va_start(arguments, format);
-
-  result_string = v_string_from_format(format, arguments);
+  String result_string = v_string_from_format(format, arguments);
   va_end(arguments);
   return result_string;
 }
@@ -622,26 +607,21 @@ String v_string_from_format(const char* format, va_list args)
 {
   va_list args_copy;
   va_copy(args_copy, args);
-  constexpr size_t size_ofdefault_buffer = 100;
-  char default_buffer[size_ofdefault_buffer];
+  // Large enough for every numeric conversion the framework performs; longer
+  // output takes the second-pass path below.
+  constexpr size_t size_of_default_buffer = 32;
+  char default_buffer[size_of_default_buffer];
   String result_string;
 
-  auto size = static_cast<size_t>(
-      vsnprintf(default_buffer, size_ofdefault_buffer, format, args)
-  );
-  if (size < size_ofdefault_buffer) {
-    result_string = String(default_buffer);
-  } else {
-#if !MUTINY_USE_STD_STRING
-    result_string.resize(size);
-    vsnprintf(result_string.data(), size + 1, format, args_copy);
-#else
-    size_t new_buffer_size = size + 1;
-    char* new_buffer = new char[new_buffer_size];
-    vsnprintf(new_buffer, new_buffer_size, format, args_copy);
-    result_string = String(new_buffer);
-    delete[] new_buffer;
-#endif
+  int written = vsnprintf(default_buffer, size_of_default_buffer, format, args);
+  if (written >= 0) {
+    auto size = static_cast<size_t>(written);
+    if (size < size_of_default_buffer) {
+      result_string = String(default_buffer, size);
+    } else {
+      result_string.resize(size);
+      vsnprintf(&result_string[0], size + 1, format, args_copy);
+    }
   }
   va_end(args_copy);
   return result_string;

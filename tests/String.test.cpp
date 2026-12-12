@@ -773,3 +773,103 @@ TEST(String, HexStringFromPositiveSignedChar)
   signed char value = 13;
   STRCMP_EQUAL("d", mu::tiny::hex_string_from(value).c_str());
 }
+
+TEST(String, AppendFromOwnBufferAfterGrowth)
+{
+  mu::tiny::String s("abc");
+  s.append(s.c_str(), 3);
+  s.append(s.c_str(), 6);
+  STRCMP_EQUAL("abcabcabcabc", s.c_str());
+  CHECK_EQUAL(12U, s.size());
+}
+
+TEST(String, AppendRangeIgnoresNulTermination)
+{
+  mu::tiny::String s("x");
+  s.append("abcdef", 3);
+  STRCMP_EQUAL("xabc", s.c_str());
+}
+
+TEST(String, AssignFromSelfSubstringKeepsContent)
+{
+  mu::tiny::String s("hello world");
+  s = s.substr(6);
+  STRCMP_EQUAL("world", s.c_str());
+}
+
+TEST(String, ClearKeepsStringUsable)
+{
+  mu::tiny::String s("hello");
+  s.clear();
+  CHECK(s.empty());
+  STRCMP_EQUAL("", s.c_str());
+  s += "again";
+  STRCMP_EQUAL("again", s.c_str());
+}
+
+TEST(String, MovedFromStringIsEmptyAndUsable)
+{
+  mu::tiny::String a("some text here");
+  mu::tiny::String b(static_cast<mu::tiny::String&&>(a));
+  CHECK(a.empty());
+  STRCMP_EQUAL("", a.c_str());
+  a += "reuse";
+  STRCMP_EQUAL("reuse", a.c_str());
+  STRCMP_EQUAL("some text here", b.c_str());
+}
+
+TEST(String, SubstrClampsAmountToEnd)
+{
+  mu::tiny::String s("abcdef");
+  STRCMP_EQUAL("def", s.substr(3, 100).c_str());
+  STRCMP_EQUAL("cd", s.substr(2, 2).c_str());
+}
+
+TEST(String, ReplaceWithLongerAndShorterText)
+{
+  mu::tiny::String s("a-b-c");
+  mu::tiny::string_replace(s, "-", "==");
+  STRCMP_EQUAL("a==b==c", s.c_str());
+  mu::tiny::string_replace(s, "==", "");
+  STRCMP_EQUAL("abc", s.c_str());
+  mu::tiny::string_replace(s, "zzz", "y");
+  STRCMP_EQUAL("abc", s.c_str());
+}
+
+TEST(String, StartsEndsContainsWithViews)
+{
+  using mu::tiny::StringView;
+  CHECK(mu::tiny::string_starts_with("hello", "hel"));
+  CHECK(!mu::tiny::string_starts_with("hello", "ello"));
+  CHECK(!mu::tiny::string_starts_with("he", "hel"));
+  CHECK(mu::tiny::string_ends_with("hello", "llo"));
+  CHECK(!mu::tiny::string_ends_with("hello", "hell"));
+  CHECK(mu::tiny::string_contains("hello", "ell"));
+  CHECK(!mu::tiny::string_contains("hello", "elo"));
+  CHECK(mu::tiny::string_contains("hello", ""));
+  CHECK(mu::tiny::string_starts_with("abc", StringView("abcdef", 3)));
+}
+
+TEST(String, FormatOutputLongerThanStackBuffer)
+{
+  mu::tiny::String s = mu::tiny::string_from_format(
+      "%s|%d", "0123456789012345678901234567890123456789", 7
+  );
+  STRCMP_EQUAL("0123456789012345678901234567890123456789|7", s.c_str());
+}
+
+#if !MUTINY_USE_STD_STRING
+TEST(String, IsTwoWordsAndEmptyOwnsNoStorage)
+{
+  CHECK(sizeof(mu::tiny::String) <= 2 * sizeof(void*));
+  mu::tiny::String s;
+  CHECK_EQUAL(0U, s.capacity());
+}
+
+TEST(String, CapacityGrowsToFitReserve)
+{
+  mu::tiny::String s;
+  s.reserve(40);
+  CHECK(s.capacity() >= 40U);
+}
+#endif

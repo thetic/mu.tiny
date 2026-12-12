@@ -15,6 +15,7 @@
 #include "mu/tiny/export.h"
 
 #include <stddef.h>
+#include <string.h>
 
 namespace mu {
 namespace tiny {
@@ -30,9 +31,17 @@ class MUTINY_EXPORT StringView
 {
 public:
   /** @brief Construct from a NUL-terminated C string. */
-  StringView(const char* str);
+  StringView(const char* str)
+    : data_(str)
+    , size_((str != nullptr) ? strlen(str) : 0)
+  {
+  }
   /** @brief Construct from a pointer and an explicit length. */
-  StringView(const char* str, size_t len);
+  constexpr StringView(const char* str, size_t len)
+    : data_(str)
+    , size_(len)
+  {
+  }
   /** @brief Construct from a @ref String (caller must ensure lifetime). */
   StringView(const String& str);
 

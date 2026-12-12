@@ -133,3 +133,17 @@ TEST(StringView, StringConstructFromPointerAndLength)
   STRCMP_EQUAL("hello", str.c_str());
   CHECK_EQUAL(5U, str.size());
 }
+
+TEST(StringView, NullPointerIsEmpty)
+{
+  const char* none = nullptr;
+  mu::tiny::StringView sv(none);
+
+  CHECK(sv.empty());
+}
+
+TEST(StringView, EqualityIgnoresTerminatorsAndUsesLength)
+{
+  CHECK(mu::tiny::StringView("abcdef", 3) == mu::tiny::StringView("abcxyz", 3));
+  CHECK(mu::tiny::StringView("abc") != mu::tiny::StringView("abcd"));
+}
