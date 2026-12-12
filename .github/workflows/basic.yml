@@ -187,6 +187,10 @@ jobs:
           - name: GCC ARM embedded
             os: ubuntu-latest
             preset: arm-embedded
+          - name: GCC AVR
+            os: ubuntu-latest
+            preset: avr
+            apt_packages: gcc-avr avr-libc
           - name: Mac install
             os: macos-latest
             preset: defaults
