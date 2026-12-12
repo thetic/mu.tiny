@@ -33,6 +33,12 @@ target_compile_definitions(mutiny_test_avr
         MUTINY_HOSTED=$<BOOL:${MUTINY_HOSTED}>
 )
 
+# __FILE__ is absolute and every test file keeps a copy of it in RAM.
+target_compile_options(mutiny_test_avr
+    PRIVATE
+        -fmacro-prefix-map=${PROJECT_SOURCE_DIR}/=
+)
+
 target_link_options(mutiny_test_avr
     PRIVATE
         -Wl,--gc-sections
