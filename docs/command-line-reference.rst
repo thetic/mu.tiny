@@ -130,6 +130,8 @@ Include filters (substring match by default)
 
    Run tests whose group contains ``<group>`` **and** name contains ``<name>``.
    ``.<name>`` may be left out to match any name, as in ``-t <group>``.
+   Several ``-t`` filters add up: ``-t A.x -t B.y`` runs ``A.x`` and ``B.y``,
+   not ``A.y`` or ``B.x``.
 
 Include filters (exact match)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

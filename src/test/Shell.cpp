@@ -110,24 +110,32 @@ void (*please_crash_me_right_now)() = abort;
 Result* test_result = nullptr;
 Shell* current_test = nullptr;
 
-// A test is selected when it matches any including filter, or when the chain
-// has none, and is dropped when any excluding filter matches it.
+// A test is dropped when any excluding filter matches it. Otherwise it is
+// selected when it matches any plain including filter and any including
+// group.name pair, where a kind with no filters selects everything.
 bool match(const char* target, const char* name, const Filter* filters)
 {
-  bool has_including_filter = false;
-  bool matches_including_filter = false;
+  bool has_plain_filter = false;
+  bool matches_plain_filter = false;
+  bool has_pair = false;
+  bool matches_pair = false;
   for (; filters != nullptr; filters = filters->get_next()) {
     if (filters->is_inverted()) {
       if (filters->excludes(target, name)) {
         return false;
       }
+    } else if (filters->get_paired_name_filter() != nullptr) {
+      has_pair = true;
+      matches_pair =
+          matches_pair || (filters->match(target) &&
+                           filters->get_paired_name_filter()->match(name));
     } else {
-      has_including_filter = true;
-      matches_including_filter =
-          matches_including_filter || filters->match(target);
+      has_plain_filter = true;
+      matches_plain_filter = matches_plain_filter || filters->match(target);
     }
   }
-  return !has_including_filter || matches_including_filter;
+  return (!has_plain_filter || matches_plain_filter) &&
+         (!has_pair || matches_pair);
 }
 
 void set_test_result(Result* result)
