@@ -30,6 +30,12 @@ namespace tiny {
 class MUTINY_EXPORT StringView
 {
 public:
+  /** @brief Construct an empty view. */
+  constexpr StringView()
+    : data_("")
+    , size_(0)
+  {
+  }
   /** @brief Construct from a NUL-terminated C string. */
   StringView(const char* str)
     : data_(str)
@@ -46,15 +52,15 @@ public:
   StringView(const String& str);
 
   /** @brief Pointer to the character data. */
-  const char* data() const { return data_; }
+  constexpr const char* data() const { return data_; }
   /** @brief NUL-terminated pointer to the character data. */
-  const char* c_str() const { return data_; }
+  constexpr const char* c_str() const { return data_; }
   /** @brief Number of characters (not counting the NUL terminator). */
-  size_t size() const { return size_; }
+  constexpr size_t size() const { return size_; }
   /** @brief True if the view has zero characters. */
-  bool empty() const { return size_ == 0; }
+  constexpr bool empty() const { return size_ == 0; }
   /** @brief Access the character at @p pos (unchecked). */
-  const char& operator[](size_t pos) const { return data_[pos]; }
+  constexpr const char& operator[](size_t pos) const { return data_[pos]; }
 
 private:
   const char* data_;
