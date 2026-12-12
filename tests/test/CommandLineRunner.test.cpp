@@ -7,6 +7,7 @@
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
+#include "mu/tiny/help_text.hpp" // IWYU pragma: keep
 #include "mu/tiny/test.hpp"
 
 namespace {
@@ -234,7 +235,7 @@ TEST(test::CommandLineRunner, ReturnsOneWhenTheArgumentsAreInvalid)
   CHECK_EQUAL(1, returned);
 }
 
-TEST(test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
+TEST(test::CommandLineRunner, ReturnsZeroOnHelp)
 {
   const char* argv[] = { "tests.exe", "-h" };
   TestExecutionVerifierShell verifier_test;
@@ -247,16 +248,28 @@ TEST(test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
   int returned = command_line_test_runner.run_all_tests_main();
 
   CHECK_EQUAL(0, returned);
+  CHECK(!TestExecutionVerifier::was_run_);
+}
+
+TEST(test::CommandLineRunner, PrintsTheOptionDescriptionsOnHelp)
+{
+  SKIP_TEST_IF(!MUTINY_HELP_TEXT, "The help text is not built");
+  const char* argv[] = { "tests.exe", "-h" };
+
+  CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
+      2, argv, &registry
+  );
+  command_line_test_runner.run_all_tests_main();
+
   STRCMP_CONTAINS(
       "Options that do not run tests but query:",
       command_line_test_runner.fake_console_output_which_is_really_a_buffer
           ->get_output()
           .c_str()
   );
-  CHECK(!TestExecutionVerifier::was_run_);
 }
 
-TEST(test::CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
+TEST(test::CommandLineRunner, ReturnsOneOnHelpWithInvalidArg)
 {
   const char* argv[] = { "tests.exe", "-h", "-invalid" };
   TestExecutionVerifierShell verifier_test;
@@ -269,13 +282,25 @@ TEST(test::CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
   int returned = command_line_test_runner.run_all_tests_main();
 
   CHECK_EQUAL(1, returned);
+  CHECK(!TestExecutionVerifier::was_run_);
+}
+
+TEST(test::CommandLineRunner, PrintsTheOptionDescriptionsOnHelpWithInvalidArg)
+{
+  SKIP_TEST_IF(!MUTINY_HELP_TEXT, "The help text is not built");
+  const char* argv[] = { "tests.exe", "-h", "-invalid" };
+
+  CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
+      3, argv, &registry
+  );
+  command_line_test_runner.run_all_tests_main();
+
   STRCMP_CONTAINS(
       "Options that do not run tests but query:",
       command_line_test_runner.fake_console_output_which_is_really_a_buffer
           ->get_output()
           .c_str()
   );
-  CHECK(!TestExecutionVerifier::was_run_);
 }
 
 TEST(test::CommandLineRunner, ReturnsZeroWhenNoErrors)
