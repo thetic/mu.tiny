@@ -1,6 +1,8 @@
 #ifndef INCLUDED_MU_TINY_FORMAT_G_HPP
 #define INCLUDED_MU_TINY_FORMAT_G_HPP
 
+#include "mu/tiny/export.h"
+
 #include <stdint.h>
 #include <string.h>
 
@@ -24,10 +26,10 @@ constexpr size_t g_buffer_size{ 96 };
  * @param bits       The binary32 or binary64 representation of the value.
  * @return Number of characters written.
  */
-size_t format_g_bits(char* buffer, uint32_t bits, int precision);
+MUTINY_EXPORT size_t format_g_bits(char* buffer, uint32_t bits, int precision);
 
 /** @copydoc format_g_bits(char*,uint32_t,int) */
-size_t format_g_bits(char* buffer, uint64_t bits, int precision);
+MUTINY_EXPORT size_t format_g_bits(char* buffer, uint64_t bits, int precision);
 
 namespace detail {
 
