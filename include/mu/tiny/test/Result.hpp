@@ -68,46 +68,46 @@ public:
   virtual void current_test_ended(Shell* test);
 
   /** @brief Increment the registered-test counter. */
-  virtual void count_test();
+  void count_test();
   /** @brief Increment the ran-test counter. */
-  virtual void count_run();
+  void count_run();
   /** @brief Increment the assertion counter. */
-  virtual void count_check();
+  void count_check();
   /** @brief Increment the filtered-out counter. */
-  virtual void count_filtered_out();
+  void count_filtered_out();
   /** @brief Increment the ignored-test counter. */
-  virtual void count_skipped();
+  void count_skipped();
 
   /**
    * @brief Mark the current test as skipped with an optional message.
    * @param message  Human-readable reason (may be empty).
    */
-  virtual void skip_test(const char* message);
+  void skip_test(const char* message);
 
   /**
    * @brief Record a test failure and increment the failure counter.
    * @param failure  The failure to record.
    */
-  virtual void add_failure(const Failure& failure);
+  void add_failure(const Failure& failure);
 
   /**
    * @brief Record a test property key/value pair.
    * @param name   Property name.
    * @param value  Property value.
    */
-  virtual void add_test_property(const char* name, const char* value);
+  void add_test_property(const char* name, const char* value);
 
   /**
    * @brief Print @p text to the output sink.
    * @param text  Null-terminated string to print.
    */
-  virtual void print(const char* text);
+  void print(const char* text);
 
   /**
    * @brief Print a very-verbose detail line.
    * @param text  Null-terminated string to print.
    */
-  virtual void print_very_verbose(const char* text);
+  void print_very_verbose(const char* text);
 
   /** @return Total number of registered tests. */
   unsigned int get_test_count() const { return test_count_; }

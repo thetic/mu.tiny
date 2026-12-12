@@ -45,42 +45,42 @@ public:
    * @brief Append @p test to the registered test list.
    * @param test  Shell to register.
    */
-  virtual void add_test(Shell* test);
+  void add_test(Shell* test);
 
   /** @brief Remove the most recently added test (used by
    * @ref Installer::un_do()). */
-  virtual void un_do_last_add_test();
+  void un_do_last_add_test();
 
   /** @return Number of registered tests. */
-  virtual size_t count_tests();
+  size_t count_tests();
 
   /**
    * @brief Run all tests that pass the current filters.
    * @param result  Accumulator for results and output.
    */
-  virtual void run_all_tests(Result& result);
+  void run_all_tests(Result& result);
 
   /**
    * @brief Shuffle the test execution order using a seeded algorithm.
    * @param seed  Random seed.
    */
-  virtual void shuffle_tests(size_t seed);
+  void shuffle_tests(size_t seed);
 
   /** @brief Reverse the test execution order. */
-  virtual void reverse_tests();
+  void reverse_tests();
 
   /**
    * @brief Print all registered group names to @p result, one per line.
    * @param result  Output sink.
    */
-  virtual void list_test_group_names(Result& result);
+  void list_test_group_names(Result& result);
 
   /**
    * @brief Print the names of the units that can be run on their own to
    * @p result, one per line: `group.case`, or `group` for an ordered group.
    * @param result  Output sink.
    */
-  virtual void list_test_group_and_case_names(Result& result);
+  void list_test_group_and_case_names(Result& result);
 
   /**
    * @brief Print the units that can be run on their own, with their source
@@ -94,7 +94,7 @@ public:
    *
    * @param result  Output sink.
    */
-  virtual void list_test_locations(Result& result);
+  void list_test_locations(Result& result);
 
   /**
    * @brief Print all test-group source locations to @p result.
@@ -106,28 +106,28 @@ public:
    *
    * @param result  Output sink.
    */
-  virtual void list_test_group_locations(Result& result);
+  static void list_test_group_locations(Result& result);
 
   /**
    * @brief Set the name filters applied when running tests.
    * @param filters  Linked list of name filters; may be nullptr.
    */
-  virtual void set_name_filters(const Filter* filters);
+  void set_name_filters(const Filter* filters);
 
   /**
    * @brief Set the group filters applied when running tests.
    * @param filters  Linked list of group filters; may be nullptr.
    */
-  virtual void set_group_filters(const Filter* filters);
+  void set_group_filters(const Filter* filters);
 
   /**
    * @brief Append @p plugin to the plugin chain.
    * @param plugin  Plugin to install.
    */
-  virtual void install_plugin(Plugin* plugin);
+  void install_plugin(Plugin* plugin);
 
   /** @brief Remove all plugins from the chain. */
-  virtual void reset_plugins();
+  void reset_plugins();
 
   /**
    * @brief Restore the plugin chain to a previously saved head.
@@ -137,37 +137,37 @@ public:
    *
    * @param head  Plugin to make the new head of the chain.
    */
-  virtual void restore_plugins(Plugin* head);
+  void restore_plugins(Plugin* head);
 
   /** @return The first plugin in the chain, or nullptr. */
-  virtual Plugin* get_first_plugin();
+  Plugin* get_first_plugin();
 
   /** @return Number of installed plugins. */
-  virtual int count_plugins();
+  int count_plugins();
 
   /** @return The first registered test, or nullptr. */
-  virtual Shell* get_first_test();
+  Shell* get_first_test();
 
   /**
    * @brief Return the test after @p test in registration order.
    * @param test  Current test.
    * @return The next test, or nullptr.
    */
-  virtual Shell* get_test_with_next(Shell* test);
+  Shell* get_test_with_next(Shell* test);
 
   /**
    * @brief Find the first test whose name matches @p name.
    * @param name  Test name to search for.
    * @return The matching Shell, or nullptr.
    */
-  virtual Shell* find_test_with_name(const String& name);
+  Shell* find_test_with_name(const String& name);
 
   /**
    * @brief Find the first test in the group named @p name.
    * @param name  Group name to search for.
    * @return The matching Shell, or nullptr.
    */
-  virtual Shell* find_test_with_group(const String& name);
+  Shell* find_test_with_group(const String& name);
 
   /**
    * @return The process-wide current registry (used by the @ref TEST() macro
@@ -179,7 +179,7 @@ public:
    * @brief Replace the process-wide current registry.
    * @param registry  New current registry.
    */
-  virtual void set_current_registry(Registry* registry);
+  static void set_current_registry(Registry* registry);
 
   /** @return The current repetition number (1-based during a multi-run). */
   int get_current_repetition() const { return current_repetition_; }

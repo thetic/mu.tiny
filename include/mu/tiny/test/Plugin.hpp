@@ -99,7 +99,7 @@ public:
    *
    * @return Combined Output for the entire plugin chain.
    */
-  virtual Output* create_all_outputs();
+  Output* create_all_outputs();
 
   /** @brief Invoke pre_test_action() on this plugin and all following plugins.
    */
@@ -114,17 +114,17 @@ public:
    * @param argv   Pointer to the current argument.
    * @return true if any plugin consumed the argument.
    */
-  virtual bool parse_all_arguments(int argc, const char* const* argv);
+  bool parse_all_arguments(int argc, const char* const* argv);
   /**
    * @brief Overload accepting a non-const argv.
    * @param argc   Remaining argument count (@p argv[0] through end).
    * @param argv   Pointer to the current argument.
    * @return true if any plugin consumed the argument.
    */
-  virtual bool parse_all_arguments(int argc, char** argv);
+  bool parse_all_arguments(int argc, char** argv);
 
   /** @return Concatenated help strings from all plugins in the chain. */
-  virtual String get_all_help() const;
+  String get_all_help() const;
 
   /**
    * @brief Append @p plugin to the end of the plugin chain.
@@ -132,18 +132,18 @@ public:
    * @param plugin  Plugin to add; must not already be in a chain.
    * @return @p plugin.
    */
-  virtual Plugin* add_plugin(Plugin* plugin);
+  Plugin* add_plugin(Plugin* plugin);
 
   /** @return The next plugin in the chain, or nullptr. */
-  virtual Plugin* get_next();
+  Plugin* get_next();
 
   /** @brief Disable this plugin (pre_test_action/post_test_action become
    * no-ops). */
-  virtual void disable();
+  void disable();
   /** @brief Re-enable this plugin. */
-  virtual void enable();
+  void enable();
   /** @return true if this plugin is currently enabled. */
-  virtual bool is_enabled();
+  bool is_enabled() const;
 
   /** @return This plugin's name. */
   const String& get_name();
