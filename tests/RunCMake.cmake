@@ -49,6 +49,10 @@ function(_run_cmake_check test result stdout stderr)
     endif()
 
     if(failed)
+        # An unexpected error is only on stderr, so always show it.
+        if(NOT failed MATCHES "Actual stderr" AND NOT "${stderr}" STREQUAL "")
+            string(APPEND failed "  Actual stderr:\n    ${stderr}\n")
+        endif()
         message(SEND_ERROR "${test}: FAILED\n${failed}")
     else()
         message(STATUS "${test}: passed")

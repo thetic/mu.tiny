@@ -166,6 +166,8 @@ C Wrapper Macros
 These bridge C test files into the C++ test runner. See
 :doc:`testing-in-c` for full details. The group names passed to them must be
 unqualified, because the C function names are built from the group name.
+A qualified name does not compile: the ``::`` splits the pasted identifier, and
+the compiler reports something like ``'group_a' has not been declared``.
 
 .. list-table::
    :header-rows: 1

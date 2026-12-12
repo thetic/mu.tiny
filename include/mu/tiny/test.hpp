@@ -156,6 +156,9 @@
  * TEST_GROUP_C_SETUP_WRAPPER and @ref TEST_GROUP_C_TEARDOWN_WRAPPER.
  *
  * @param group_name  Name of the group (also forms the C wrapper symbol names).
+ *                    It must be unqualified: `a::b` does not compile, because
+ *                    the C symbol names are built by pasting it into an
+ *                    identifier.
  */
 #define TEST_GROUP_C_WRAPPER(group_name)                                       \
   extern "C" void group_##group_name##_setup_wrapper_c(void);                  \
@@ -170,7 +173,7 @@
  * @c group_\#\#group_name\#\#_setup_wrapper_c, which is defined in the .c file.
  *
  * @param group_name  Group name, must match the @ref TEST_GROUP_C_WRAPPER
- * declaration.
+ * declaration. It must be unqualified.
  */
 #define TEST_GROUP_C_SETUP_WRAPPER(group_name)                                 \
   void setup() override                                                        \
@@ -183,7 +186,7 @@
  * @ref TEST_GROUP_C_WRAPPER.
  *
  * @param group_name  Group name, must match the @ref TEST_GROUP_C_WRAPPER
- * declaration.
+ * declaration. It must be unqualified.
  */
 #define TEST_GROUP_C_TEARDOWN_WRAPPER(group_name)                              \
   void teardown() override                                                     \
@@ -198,7 +201,8 @@
  * @c test_\#\#group_name\#\#_\#\#test_name\#\#_wrapper_c. The corresponding
  * C-side definition uses @ref TEST() from @ref mu/tiny/test.h in the .c file.
  *
- * @param group_name  Test group.
+ * @param group_name  Test group. It must be unqualified, because the C
+ *                    function name is built from it.
  * @param test_name   Test name.
  */
 #define TEST_C_WRAPPER(group_name, test_name)                                  \
@@ -211,7 +215,7 @@
 /**
  * @brief Bridge a C @ref SKIPPED_TEST into an @ref SKIPPED_TEST.
  *
- * @param group_name  Test group.
+ * @param group_name  Test group. It must be unqualified.
  * @param test_name   Test name.
  */
 #define SKIPPED_TEST_C_WRAPPER(group_name, test_name)                          \
@@ -224,7 +228,7 @@
 /**
  * @brief Bridge a C @ref XFAIL_TEST into an @ref XFAIL_TEST.
  *
- * @param group_name  Test group.
+ * @param group_name  Test group. It must be unqualified.
  * @param test_name   Test name.
  */
 #define XFAIL_TEST_C_WRAPPER(group_name, test_name)                            \
