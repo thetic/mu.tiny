@@ -33,6 +33,24 @@
  * where @ref MUTINY_ROM_STRINGS is 0.
  */
 
+/**
+ * @def MUTINY_ROM_TEXT
+ * @brief A @ref mu::tiny::RomString for the string literal @p text, kept in
+ * program memory where @ref MUTINY_ROM_STRINGS is 1.
+ *
+ * Use it as a statement, `MUTINY_ROM_TEXT(name, "text");`, and refer to the
+ * result as `name` afterwards, which is a RomString. It is a local variable,
+ * so it can be written where the text is needed.
+ */
+#if MUTINY_ROM_STRINGS
+#define MUTINY_ROM_TEXT(name, text)                                            \
+  static const char name##_rom_[] MUTINY_ROM_DATA = text;                      \
+  const mu::tiny::RomString name = mu::tiny::RomString::in_rom(name##_rom_)
+#else
+#define MUTINY_ROM_TEXT(name, text)                                            \
+  const mu::tiny::RomString name = mu::tiny::RomString(text)
+#endif
+
 namespace mu {
 namespace tiny {
 
