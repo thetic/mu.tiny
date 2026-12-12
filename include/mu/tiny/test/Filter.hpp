@@ -65,6 +65,33 @@ public:
   /** @brief Invert this filter so matching names are excluded. */
   void invert_matching();
 
+  /**
+   * @brief Tie a test-name filter to this group filter.
+   *
+   * Used for `-xt <group>.<name>`: an inverted group filter with a paired
+   * name filter excludes only the tests whose group *and* name both match,
+   * not every test in the group plus every test with that name. The pair
+   * is not owned and is not part of any name filter chain.
+   *
+   * @param name_filter  Filter on the test name, or nullptr for any name.
+   */
+  void set_paired_name_filter(const Filter* name_filter);
+
+  /** @return The name filter paired with this group filter, or nullptr. */
+  const Filter* get_paired_name_filter() const;
+
+  /** @return true if this filter excludes the tests it matches. */
+  bool is_inverted() const;
+
+  /**
+   * @brief Test whether this inverted filter excludes the given test.
+   * @param target  Group or name that the filter applies to.
+   * @param name    Test name, checked against the paired name filter.
+   * @return true if the pattern matches @p target and the pair, if any,
+   *         matches @p name.
+   */
+  bool excludes(const String& target, const String& name) const;
+
   /** @return true if both filters have the same pattern and mode. */
   bool operator==(const Filter& filter) const;
   /** @return true if the filters differ. */
@@ -77,6 +104,7 @@ private:
   String filter_;
   bool strict_matching_;
   bool invert_matching_;
+  const Filter* paired_name_filter_;
   Filter* next_;
 };
 

@@ -75,6 +75,7 @@ CommandLineArguments::~CommandLineArguments()
   while (group_filters_ != nullptr) {
     Filter* current = group_filters_;
     group_filters_ = group_filters_->get_next();
+    delete current->get_paired_name_filter();
     delete current;
   }
   while (name_filters_ != nullptr) {
@@ -480,10 +481,14 @@ int CommandLineArguments::add_group_dot_name_filter(
       name_filter->invert_matching();
     }
   }
-  group_filters_ = group_filter->add(group_filters_);
-  if (name_filter != nullptr) {
+  if (exclude) {
+    // Keep the pair together: excluding "group.name" must not exclude the
+    // whole group and every test of that name.
+    group_filter->set_paired_name_filter(name_filter);
+  } else if (name_filter != nullptr) {
     name_filters_ = name_filter->add(name_filters_);
   }
+  group_filters_ = group_filter->add(group_filters_);
   return field.extra;
 }
 

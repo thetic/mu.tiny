@@ -146,3 +146,45 @@ TEST(test::Filter, constructors)
   CHECK(filter2.match("ab"));
   CHECK(filter3.match("ab"));
 }
+
+TEST(test::Filter, excludesOnlyWhenInvertedAndPatternMatches)
+{
+  mu::tiny::test::Filter plain("group");
+  CHECK(!plain.excludes("group", "name"));
+
+  mu::tiny::test::Filter inverted("group");
+  inverted.invert_matching();
+  CHECK(inverted.is_inverted());
+  CHECK(inverted.excludes("group", "name"));
+  CHECK(!inverted.excludes("other", "name"));
+}
+
+TEST(test::Filter, pairedNameFilterNarrowsTheExclusion)
+{
+  mu::tiny::test::Filter name("name");
+  name.invert_matching();
+  mu::tiny::test::Filter group("group");
+  group.invert_matching();
+  group.set_paired_name_filter(&name);
+  CHECK(group.get_paired_name_filter() == &name);
+  CHECK(group.excludes("group", "name"));
+  CHECK(!group.excludes("group", "other"));
+  CHECK(!group.excludes("other", "name"));
+}
+
+TEST(test::Filter, filtersWithDifferentPairsAreNotEqual)
+{
+  mu::tiny::test::Filter name("name");
+  mu::tiny::test::Filter other_name("other");
+  mu::tiny::test::Filter with_pair("group");
+  mu::tiny::test::Filter with_other_pair("group");
+  mu::tiny::test::Filter without_pair("group");
+  mu::tiny::test::Filter same_pair("group");
+  with_pair.set_paired_name_filter(&name);
+  with_other_pair.set_paired_name_filter(&other_name);
+  same_pair.set_paired_name_filter(&name);
+  CHECK(with_pair == same_pair);
+  CHECK(with_pair != with_other_pair);
+  CHECK(with_pair != without_pair);
+  CHECK(without_pair != with_pair);
+}

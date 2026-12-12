@@ -7,6 +7,7 @@ namespace test {
 Filter::Filter()
   : strict_matching_(false)
   , invert_matching_(false)
+  , paired_name_filter_(nullptr)
   , next_(nullptr)
 {
 }
@@ -14,6 +15,7 @@ Filter::Filter()
 Filter::Filter(const String& filter)
   : strict_matching_(false)
   , invert_matching_(false)
+  , paired_name_filter_(nullptr)
   , next_(nullptr)
 {
   filter_ = filter;
@@ -22,6 +24,7 @@ Filter::Filter(const String& filter)
 Filter::Filter(const char* filter)
   : strict_matching_(false)
   , invert_matching_(false)
+  , paired_name_filter_(nullptr)
   , next_(nullptr)
 {
   filter_ = filter;
@@ -48,6 +51,29 @@ void Filter::invert_matching()
   invert_matching_ = true;
 }
 
+void Filter::set_paired_name_filter(const Filter* name_filter)
+{
+  paired_name_filter_ = name_filter;
+}
+
+const Filter* Filter::get_paired_name_filter() const
+{
+  return paired_name_filter_;
+}
+
+bool Filter::is_inverted() const
+{
+  return invert_matching_;
+}
+
+bool Filter::excludes(const String& target, const String& name) const
+{
+  // match() is inverted for an excluding filter, so a miss means the pattern
+  // was found.
+  return invert_matching_ && !match(target) &&
+         (paired_name_filter_ == nullptr || !paired_name_filter_->match(name));
+}
+
 bool Filter::match(const String& name) const
 {
   bool matches = false;
@@ -63,10 +89,15 @@ bool Filter::match(const String& name) const
 
 bool Filter::operator==(const Filter& filter) const
 {
+  const Filter* pair = paired_name_filter_;
+  const Filter* other_pair = filter.paired_name_filter_;
+  const bool same_pair =
+      (pair == nullptr && other_pair == nullptr) ||
+      (pair != nullptr && other_pair != nullptr && *pair == *other_pair);
   return (
       filter_ == filter.filter_ &&
       strict_matching_ == filter.strict_matching_ &&
-      invert_matching_ == filter.invert_matching_
+      invert_matching_ == filter.invert_matching_ && same_pair
   );
 }
 
