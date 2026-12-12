@@ -35,7 +35,7 @@ Includes
 
 - ``mu/tiny/export.h``
 
-- ``stddef.h``
+- ``string.h``
 
 
 
@@ -83,4 +83,10 @@ Functions
 - :ref:`exhale_function_namespacemu_1_1tiny_1aa8605225c30f6cf65e1fe420ddb0a67c`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1a74d23aa770d97ddba56dea279e64ed7b`
+
+- :ref:`exhale_function_namespacemu_1_1tiny_1ab2d3422dda9a1ee268927fe2f7a62013`
+
+- :ref:`exhale_function_namespacemu_1_1tiny_1a14aab0acb3ed4008aa15fdabd06b25da`
+
+- :ref:`exhale_function_namespacemu_1_1tiny_1a6643def984d8d188f14d6dc37b6f5477`
 

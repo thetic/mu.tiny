@@ -1,0 +1,14 @@
+.. _exhale_function_namespacemu_1_1tiny_1ab2d3422dda9a1ee268927fe2f7a62013:
+
+Function mu::tiny::string_contains
+==================================
+
+- Defined in :ref:`file_include_mu_tiny_StringView.hpp`
+
+
+Function Documentation
+----------------------
+
+
+.. doxygenfunction:: mu::tiny::string_contains(StringView, StringView)
+   :project: mu::tiny

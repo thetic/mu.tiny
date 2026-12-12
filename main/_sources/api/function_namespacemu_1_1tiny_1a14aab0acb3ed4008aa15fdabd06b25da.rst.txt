@@ -1,0 +1,14 @@
+.. _exhale_function_namespacemu_1_1tiny_1a14aab0acb3ed4008aa15fdabd06b25da:
+
+Function mu::tiny::string_ends_with
+===================================
+
+- Defined in :ref:`file_include_mu_tiny_StringView.hpp`
+
+
+Function Documentation
+----------------------
+
+
+.. doxygenfunction:: mu::tiny::string_ends_with(StringView, StringView)
+   :project: mu::tiny

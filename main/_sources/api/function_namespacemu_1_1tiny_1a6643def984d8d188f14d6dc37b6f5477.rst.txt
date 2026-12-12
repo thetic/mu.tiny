@@ -1,0 +1,14 @@
+.. _exhale_function_namespacemu_1_1tiny_1a6643def984d8d188f14d6dc37b6f5477:
+
+Function mu::tiny::string_starts_with
+=====================================
+
+- Defined in :ref:`file_include_mu_tiny_StringView.hpp`
+
+
+Function Documentation
+----------------------
+
+
+.. doxygenfunction:: mu::tiny::string_starts_with(StringView, StringView)
+   :project: mu::tiny
