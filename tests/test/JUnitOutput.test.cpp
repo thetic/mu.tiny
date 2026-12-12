@@ -162,7 +162,7 @@ public:
     : result_(result)
   {
     millis_time = 0;
-    the_time = "1978-10-03T00:00:00";
+    the_time = "1978-10-03T00:00:00Z";
     MUTINY_PTR_SET(mu::tiny::get_time_in_millis, mock_get_time_in_millis);
     MUTINY_PTR_SET(mu::tiny::get_time_string, mock_get_time_string);
   }
@@ -470,13 +470,13 @@ TEST(test::JUnitOutput, withOneTestGroupAndOneTestOutputsTestSuiteStartAndEndBlo
   output_file = file_system.file("mutiny.xml");
   STRCMP_EQUAL(
       "<testsuites tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\" "
-      "time=\"0.000\" timestamp=\"1978-10-03T00:00:00\">\n",
+      "time=\"0.000\" timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(2)
   );
   STRCMP_EQUAL(
       "<testsuite errors=\"0\" failures=\"0\" skipped=\"0\" assertions=\"0\" "
       "name=\"groupname\" tests=\"1\" time=\"0.000\" "
-      "timestamp=\"1978-10-03T00:00:00\">\n",
+      "timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(3)
   );
   STRCMP_EQUAL("</testsuite>\n", output_file->line_from_the_back(2));
@@ -520,7 +520,7 @@ TEST(test::JUnitOutput, withOneTestGroupAndTwoTestCasesCreateCorrectTestgroupBlo
   STRCMP_EQUAL(
       "<testsuite errors=\"0\" failures=\"0\" skipped=\"0\" assertions=\"0\" "
       "name=\"twoTestsGroup\" tests=\"2\" time=\"0.000\" "
-      "timestamp=\"1978-10-03T00:00:00\">\n",
+      "timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(3)
   );
   STRCMP_EQUAL(
@@ -540,7 +540,7 @@ TEST(test::JUnitOutput, withOneTestGroupAndTwoTestCasesCreateCorrectTestgroupBlo
 TEST(test::JUnitOutput, withOneTestGroupAndTimeHasElapsedAndTimestampChanged)
 {
   test_case_runner->start()
-      .at_time("2013-07-04T22:28:00")
+      .at_time("2013-07-04T22:28:00Z")
       .with_group("timeGroup")
       .with_test("Dummy")
       .that_takes(10)
@@ -551,7 +551,7 @@ TEST(test::JUnitOutput, withOneTestGroupAndTimeHasElapsedAndTimestampChanged)
   STRCMP_EQUAL(
       "<testsuite errors=\"0\" failures=\"0\" skipped=\"0\" assertions=\"0\" "
       "name=\"timeGroup\" tests=\"1\" time=\"0.010\" "
-      "timestamp=\"2013-07-04T22:28:00\">\n",
+      "timestamp=\"2013-07-04T22:28:00Z\">\n",
       output_file->line(3)
   );
 }
@@ -572,7 +572,7 @@ TEST(test::JUnitOutput, withOneTestGroupAndMultipleTestCasesWithElapsedTime)
   STRCMP_EQUAL(
       "<testsuite errors=\"0\" failures=\"0\" skipped=\"0\" assertions=\"0\" "
       "name=\"twoTestsGroup\" tests=\"2\" time=\"0.060\" "
-      "timestamp=\"1978-10-03T00:00:00\">\n",
+      "timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(3)
   );
   STRCMP_EQUAL(
@@ -601,7 +601,7 @@ TEST(test::JUnitOutput, withOneTestGroupAndOneFailingTest)
   STRCMP_EQUAL(
       "<testsuite errors=\"0\" failures=\"1\" skipped=\"0\" assertions=\"0\" "
       "name=\"testGroupWithFailingTest\" tests=\"1\" time=\"0.000\" "
-      "timestamp=\"1978-10-03T00:00:00\">\n",
+      "timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(3)
   );
   STRCMP_EQUAL(
@@ -633,7 +633,7 @@ TEST(test::JUnitOutput, withTwoTestGroupAndOneFailingTest)
   STRCMP_EQUAL(
       "<testsuite errors=\"0\" failures=\"1\" skipped=\"0\" assertions=\"0\" "
       "name=\"testGroupWithFailingTest\" tests=\"2\" time=\"0.000\" "
-      "timestamp=\"1978-10-03T00:00:00\">\n",
+      "timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(3)
   );
   STRCMP_EQUAL(
@@ -823,7 +823,7 @@ TEST(test::JUnitOutput, testsuitesSummaryAggregatesAcrossGroups)
   output_file = file_system.file("mutiny.xml");
   STRCMP_EQUAL(
       "<testsuites tests=\"4\" failures=\"1\" errors=\"0\" skipped=\"1\" "
-      "time=\"0.000\" timestamp=\"1978-10-03T00:00:00\">\n",
+      "time=\"0.000\" timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(2)
   );
 }
@@ -849,7 +849,7 @@ TEST(test::JUnitOutput, interleavedGroupsAreMergedIntoOneTestSuiteBlock)
   STRCMP_EQUAL(
       "<testsuite errors=\"0\" failures=\"0\" skipped=\"0\" assertions=\"0\" "
       "name=\"groupA\" tests=\"2\" time=\"0.000\" "
-      "timestamp=\"1978-10-03T00:00:00\">\n",
+      "timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(3)
   );
   STRCMP_EQUAL(
@@ -867,7 +867,7 @@ TEST(test::JUnitOutput, interleavedGroupsAreMergedIntoOneTestSuiteBlock)
   STRCMP_EQUAL(
       "<testsuite errors=\"0\" failures=\"0\" skipped=\"0\" assertions=\"0\" "
       "name=\"groupB\" tests=\"1\" time=\"0.000\" "
-      "timestamp=\"1978-10-03T00:00:00\">\n",
+      "timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(9)
   );
 }
@@ -1227,7 +1227,7 @@ TEST(test::JUnitOutput, unexpectedExceptionCountsAsErrorNotFailure)
   STRCMP_EQUAL(
       "<testsuite errors=\"1\" failures=\"0\" skipped=\"0\" assertions=\"0\" "
       "name=\"errorGroup\" tests=\"1\" time=\"0.000\" "
-      "timestamp=\"1978-10-03T00:00:00\">\n",
+      "timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(3)
   );
 #else
@@ -1274,7 +1274,7 @@ TEST(test::JUnitOutput, errorCountResetBetweenGroups)
   STRCMP_EQUAL(
       "<testsuite errors=\"0\" failures=\"0\" skipped=\"0\" assertions=\"0\" "
       "name=\"cleanGroup\" tests=\"1\" time=\"0.000\" "
-      "timestamp=\"1978-10-03T00:00:00\">\n",
+      "timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(10)
   );
 #else
@@ -1297,7 +1297,7 @@ TEST(test::JUnitOutput, mixedErrorAndFailureCountedSeparately)
   STRCMP_EQUAL(
       "<testsuite errors=\"1\" failures=\"1\" skipped=\"0\" assertions=\"0\" "
       "name=\"mixedGroup\" tests=\"2\" time=\"0.000\" "
-      "timestamp=\"1978-10-03T00:00:00\">\n",
+      "timestamp=\"1978-10-03T00:00:00Z\">\n",
       output_file->line(3)
   );
 #else

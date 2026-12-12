@@ -1,5 +1,7 @@
 #include "mu/tiny/time.hpp"
 
+#include "mu/tiny/iso8601.hpp"
+
 #include <stdint.h>
 #include <time.h>
 
@@ -40,41 +42,6 @@ uint_least64_t get_time_in_millis_impl()
 #endif
 }
 
-char* write_digits(char* out, unsigned value, int min_width)
-{
-  char reversed[12];
-  int count = 0;
-  do {
-    reversed[count++] = static_cast<char>('0' + (value % 10));
-    value /= 10;
-  } while (value != 0);
-  for (int pad = count; pad < min_width; pad++) {
-    *out++ = '0';
-  }
-  while (count > 0) {
-    *out++ = reversed[--count];
-  }
-  return out;
-}
-
-// Writes "YYYY-MM-DDTHH:MM:SSZ" (UTC) and a NUL terminator.
-void write_iso_8601(char* out, const struct tm& t)
-{
-  out = write_digits(out, static_cast<unsigned>(t.tm_year + 1900), 1);
-  *out++ = '-';
-  out = write_digits(out, static_cast<unsigned>(t.tm_mon + 1), 2);
-  *out++ = '-';
-  out = write_digits(out, static_cast<unsigned>(t.tm_mday), 2);
-  *out++ = 'T';
-  out = write_digits(out, static_cast<unsigned>(t.tm_hour), 2);
-  *out++ = ':';
-  out = write_digits(out, static_cast<unsigned>(t.tm_min), 2);
-  *out++ = ':';
-  out = write_digits(out, static_cast<unsigned>(t.tm_sec), 2);
-  *out++ = 'Z';
-  *out = '\0';
-}
-
 const char* get_time_string_impl()
 {
   time_t the_time = time(nullptr);
@@ -89,8 +56,7 @@ const char* get_time_string_impl()
   // tzset(), which links scanf, strtoul and the locale machinery.
   struct tm* tmp = gmtime(&the_time);
 #endif
-  // strftime consults the C locale; every field here is plain ASCII digits.
-  write_iso_8601(date_time, *tmp);
+  write_iso_8601_utc(date_time, *tmp);
   return date_time;
 }
 

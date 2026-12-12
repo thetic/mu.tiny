@@ -63,6 +63,12 @@ target_link_libraries(mutiny_test
         mu::tiny
 )
 
+# time.test.cpp exercises an implementation helper that is not installed.
+target_include_directories(mutiny_test
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/src
+)
+
 include(mu.tiny)
 mutiny_discover_tests(mutiny_test NAME mu::tiny)
 
