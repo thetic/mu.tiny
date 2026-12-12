@@ -96,10 +96,15 @@ String& String::append(const char* s, size_t len)
   }
   size_t new_size = size_ + len;
   if (new_size > capacity()) {
-    // Exact fit (plus word rounding): messages are built once and dropped, so
-    // peak heap use matters more than the cost of an occasional regrow.
+    // Grow by a quarter of the current capacity (at least what is needed).
+    // Exact fit made accumulating buffers quadratic; doubling wastes too much
+    // of a small heap.
+    size_t wanted = capacity() + (capacity() / 4);
+    if (wanted < new_size) {
+      wanted = new_size;
+    }
     size_t actual = 0;
-    char* nb = allocate_buffer(new_size, actual);
+    char* nb = allocate_buffer(wanted, actual);
     memcpy(nb, buffer_, size_);
     memcpy(nb + size_, s, len); // s may point into the old buffer
     release_buffer(buffer_);
