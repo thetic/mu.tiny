@@ -230,6 +230,7 @@ int significant_digits(double v, unsigned count, unsigned char* digits)
 
 // Longest output: sign, 64 digits, point, "0." padding and exponent.
 constexpr size_t g_buffer_size = 96;
+constexpr size_t format_reserve_slack = 16;
 
 char* put_digit(char* out, unsigned char digit)
 {
@@ -445,6 +446,9 @@ String v_string_from_format(const char* format, va_list arguments)
   va_list args;
   va_copy(args, arguments);
   String out;
+  // Most results are a little longer than the format; one allocation up
+  // front avoids several small regrows.
+  out.reserve(strlen(format) + format_reserve_slack);
   const char* p = format;
   while (*p != '\0') {
     const char* run = p;
