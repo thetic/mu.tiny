@@ -30,7 +30,7 @@ be overridden per target through the matching keyword argument of
   :option:`-pjunit=\<package\>` and :option:`-pjunit-file=\<name\>` arguments,
   so the executable emits a JUnit-format XML report named after the CTest test
   (``<name>.xml``, with ``::`` written as ``.``) in the test's working
-  directory.  The package is the target name.  One file is
+  directory.  The package is the target name, or ``NAME``.  One file is
   produced per CTest test, avoiding
   collisions when tests run in parallel.  Default: ``OFF``.
 

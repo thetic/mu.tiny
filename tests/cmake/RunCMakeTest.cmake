@@ -90,6 +90,15 @@ run_cmake_script(DiscoveryJUnitArgs
     "-DCTEST_FILE=${RunCMake_BINARY_DIR}/DiscoveryJUnitArgs-generated.cmake"
 )
 
+# JUNIT_REPORT with NAME: the package is the NAME without its separator
+run_cmake_script(DiscoveryJUnitArgsName
+    ${discovery_common}
+    "-DTESTS_DETAILED=OFF"
+    "-DJUNIT_REPORT=ON"
+    "-DNAME_PREFIX=ns::"
+    "-DCTEST_FILE=${RunCMake_BINARY_DIR}/DiscoveryJUnitArgsName-generated.cmake"
+)
+
 # EXTRA_ARGS: replaces the default -v entirely
 run_cmake_script(DiscoveryExtraArgs
     ${discovery_common}
