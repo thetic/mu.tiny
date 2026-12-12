@@ -39,7 +39,12 @@ public:
   explicit JUnitOutputPlugin(const String& default_package_name = "");
 
   /**
-   * @brief Handle the `-pjunit[=<name>]` command-line argument.
+   * @brief Handle the `-pjunit[=<name>]` and `-pjunit-file=<name>` arguments.
+   *
+   * `-pjunit-file=<name>` names the report file `<name>.xml` without changing
+   * the package name used in class names. The package is the `-pjunit=<name>`
+   * given last, or the default package name if there is none or a bare
+   * `-pjunit` came last. An empty `-pjunit-file=` is rejected.
    *
    * @param argc   Remaining argument count (@p argv[0] through end).
    * @param argv   Pointer to the current argument.
@@ -63,6 +68,8 @@ private:
   bool active_{ false };
   String default_package_name_;
   String package_name_;
+  bool package_set_{ false };
+  String file_name_;
 };
 
 } // namespace test

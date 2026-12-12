@@ -17,6 +17,17 @@ JUnitOutputPlugin::JUnitOutputPlugin(const String& default_package_name)
 bool JUnitOutputPlugin::parse_arguments(int /*argc*/, const char* const* argv)
 {
   String arg = argv[0];
+  constexpr char file_flag[] = "-pjunit-file=";
+  constexpr size_t file_flag_len = sizeof(file_flag) - 1;
+  if (string_starts_with(arg, file_flag)) {
+    if (arg.size() == file_flag_len) {
+      return false;
+    }
+    file_name_ = arg.substr(file_flag_len);
+    active_ = true;
+    return true;
+  }
+
   constexpr char flag[] = "-pjunit";
   constexpr size_t flag_len = sizeof(flag) / sizeof(flag[0]);
 
@@ -28,8 +39,10 @@ bool JUnitOutputPlugin::parse_arguments(int /*argc*/, const char* const* argv)
       return false;
     }
     package_name_ = arg.substr(flag_len);
+    package_set_ = true;
   } else {
-    package_name_ = default_package_name_;
+    package_name_ = "";
+    package_set_ = false;
   }
   active_ = true;
   return true;
@@ -38,7 +51,10 @@ bool JUnitOutputPlugin::parse_arguments(int /*argc*/, const char* const* argv)
 String JUnitOutputPlugin::get_help() const
 {
   return "  -pjunit[=<name>]  - output JUnit XML as <name>.xml\n"
-         "                      (defaults to the executable basename)\n";
+         "                      (defaults to the executable basename)\n"
+         "  -pjunit-file=<name>\n"
+         "                    - write the XML to <name>.xml; <name> from\n"
+         "                      -pjunit still prefixes the class names\n";
 }
 
 Output* JUnitOutputPlugin::create_output()
@@ -47,8 +63,12 @@ Output* JUnitOutputPlugin::create_output()
     return nullptr;
   }
   auto* output = new JUnitOutput;
-  if (!package_name_.empty()) {
-    output->set_package_name(package_name_);
+  const String& package = package_set_ ? package_name_ : default_package_name_;
+  if (!package.empty()) {
+    output->set_package_name(package);
+  }
+  if (!file_name_.empty()) {
+    output->set_file_name(file_name_);
   }
   return output;
 }

@@ -75,6 +75,7 @@ public:
   JUnitTestGroupResult* current{ nullptr };
   unsigned int last_global_check_count{ 0 };
   String package;
+  String file_name;
   String start_timestamp;
 };
 
@@ -229,6 +230,9 @@ void JUnitOutput::print_current_test_started(const Shell& test)
 
 String JUnitOutput::create_file_name()
 {
+  if (!impl_->file_name.empty()) {
+    return encode_file_name(impl_->file_name) + ".xml";
+  }
   if (!impl_->package.empty()) {
     return encode_file_name(impl_->package) + ".xml";
   }
@@ -240,7 +244,9 @@ String JUnitOutput::encode_file_name(const String& file_name)
   // special character list based on: https://en.wikipedia.org/wiki/Filename
   static const char* const forbidden_characters = "/\\?%*:|\"<>";
 
+  // A qualified name "a::b" is dotted, as in the class name.
   String result = file_name;
+  string_replace(result, "::", ".");
   for (const char* sym = forbidden_characters; *sym != 0; ++sym) {
     string_replace(result, *sym, '_');
   }
@@ -251,6 +257,13 @@ void JUnitOutput::set_package_name(const String& package)
 {
   if (impl_ != nullptr) {
     impl_->package = package;
+  }
+}
+
+void JUnitOutput::set_file_name(const String& file_name)
+{
+  if (impl_ != nullptr) {
+    impl_->file_name = file_name;
   }
 }
 
@@ -300,13 +313,20 @@ void JUnitOutput::write_test_cases(
 {
   JUnitTestCaseResultNode* cur = group->head;
 
+  // The class name is dotted, so a qualified group name "a::b::c" becomes
+  // "a.b.c".
+  String class_name = impl_->package;
+  if (!class_name.empty()) {
+    class_name += '.';
+  }
+  class_name += group->group;
+  string_replace(class_name, "::", ".");
+
   while (cur != nullptr) {
     String buf = string_from_format(
-        "<testcase classname=\"%s%s%s\" name=\"%s\" assertions=\"%d\" "
+        "<testcase classname=\"%s\" name=\"%s\" assertions=\"%d\" "
         "time=\"%d.%03d\" file=\"%s\" line=\"%" PRIdLEAST32 "\">\n",
-        impl_->package.c_str(),
-        impl_->package.empty() ? "" : ".",
-        group->group.c_str(),
+        class_name.c_str(),
         cur->name.c_str(),
         static_cast<int>(cur->check_count),
         static_cast<int>(cur->exec_time / ms_per_s),

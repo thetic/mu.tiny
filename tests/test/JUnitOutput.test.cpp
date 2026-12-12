@@ -394,7 +394,8 @@ TEST_GROUP(test::JUnitOutput)
   // Use "-pjunit" (no package) for "mutiny.xml"; "-pjunit=name" for "name.xml".
   void init(
       const char* junit_arg = "-pjunit",
-      const char* default_package_name = ""
+      const char* default_package_name = "",
+      const char* extra_arg = nullptr
   )
   {
     delete test_case_runner;
@@ -404,6 +405,10 @@ TEST_GROUP(test::JUnitOutput)
     plugin = new mu::tiny::test::JUnitOutputPlugin(default_package_name);
     const char* argv[] = { junit_arg };
     plugin->parse_arguments(1, argv);
+    if (extra_arg != nullptr) {
+      const char* extra_argv[] = { extra_arg };
+      plugin->parse_arguments(1, extra_argv);
+    }
     output = plugin->create_output();
     result = new mu::tiny::test::Result(*output);
     test_case_runner = new JUnitTestOutputTestRunner(*result);
@@ -872,6 +877,152 @@ TEST(test::JUnitOutput, packageNameWithReservedCharsEncodedInFileName)
   init("-pjunit=group/weird/name");
   test_case_runner->start().with_group("groupname").with_test("testname").end();
   CHECK(file_system.file_exists("group_weird_name.xml"));
+}
+
+TEST(test::JUnitOutput, qualifiedPackageNameIsDottedInFileName)
+{
+  init("-pjunit=target.ns::Group");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+  CHECK(file_system.file_exists("target.ns.Group.xml"));
+}
+
+TEST(test::JUnitOutput, qualifiedGroupNameIsDottedInClassName)
+{
+  init("-pjunit=packagename");
+  test_case_runner->start()
+      .with_group("ns::inner::groupname")
+      .with_test("testname")
+      .end();
+
+  output_file = file_system.file("packagename.xml");
+  STRCMP_EQUAL(
+      "<testcase classname=\"packagename.ns.inner.groupname\" "
+      "name=\"testname\" assertions=\"0\" time=\"0.000\" file=\"file\" "
+      "line=\"1\">\n",
+      output_file->line(4)
+  );
+}
+
+TEST(test::JUnitOutput, qualifiedPackageNameIsDottedInClassName)
+{
+  init("-pjunit=target.ns::Group");
+  test_case_runner->start().with_group("ns::Group").with_test("testname").end();
+
+  output_file = file_system.file("target.ns.Group.xml");
+  STRCMP_EQUAL(
+      "<testcase classname=\"target.ns.Group.ns.Group\" name=\"testname\" "
+      "assertions=\"0\" time=\"0.000\" file=\"file\" line=\"1\">\n",
+      output_file->line(4)
+  );
+}
+
+TEST(test::JUnitOutput, fileArgumentNamesTheFileAndLeavesTheClassNameAlone)
+{
+  init("-pjunit=pkg", "", "-pjunit-file=ns::Group.test");
+  test_case_runner->start().with_group("ns::Group").with_test("testname").end();
+
+  CHECK_EQUAL(1, file_system.amount_of_files());
+  output_file = file_system.file("ns.Group.test.xml");
+  STRCMP_EQUAL(
+      "<testcase classname=\"pkg.ns.Group\" name=\"testname\" "
+      "assertions=\"0\" time=\"0.000\" file=\"file\" line=\"1\">\n",
+      output_file->line(4)
+  );
+}
+
+TEST(test::JUnitOutput, fileArgumentAloneEnablesOutputWithoutAPackage)
+{
+  init("-pjunit-file=report");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("report.xml");
+  STRCMP_EQUAL(
+      "<testcase classname=\"groupname\" name=\"testname\" "
+      "assertions=\"0\" time=\"0.000\" file=\"file\" line=\"1\">\n",
+      output_file->line(4)
+  );
+}
+
+namespace {
+const char* class_name_line(FileForJUnitTestOutputs* file)
+{
+  return file->line(4);
+}
+} // namespace
+
+TEST(test::JUnitOutput, fileArgumentAloneUsesTheDefaultPackage)
+{
+  init("-pjunit-file=report", "defpkg");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("report.xml");
+  STRCMP_CONTAINS(
+      "classname=\"defpkg.groupname\"", class_name_line(output_file)
+  );
+}
+
+TEST(test::JUnitOutput, packageAndFileArgumentsMayComeInEitherOrder)
+{
+  init("-pjunit-file=report", "", "-pjunit=pkg");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("report.xml");
+  STRCMP_CONTAINS("classname=\"pkg.groupname\"", class_name_line(output_file));
+}
+
+TEST(test::JUnitOutput, theLastFileArgumentWins)
+{
+  init("-pjunit-file=first", "", "-pjunit-file=second");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  CHECK_EQUAL(1, file_system.amount_of_files());
+  CHECK(file_system.file_exists("second.xml"));
+}
+
+TEST(test::JUnitOutput, theLastPackageArgumentWins)
+{
+  init("-pjunit=first", "defpkg", "-pjunit=second");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("second.xml");
+  STRCMP_CONTAINS(
+      "classname=\"second.groupname\"", class_name_line(output_file)
+  );
+}
+
+TEST(test::JUnitOutput, aBarePjunitAfterAPackageRestoresTheDefaultPackage)
+{
+  init("-pjunit=first", "defpkg", "-pjunit");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("defpkg.xml");
+  STRCMP_CONTAINS(
+      "classname=\"defpkg.groupname\"", class_name_line(output_file)
+  );
+}
+
+TEST(test::JUnitOutput, anEmptyPackageMeansNoPackageEvenWithADefault)
+{
+  init("-pjunit=", "defpkg", "-pjunit-file=report");
+  test_case_runner->start().with_group("groupname").with_test("testname").end();
+
+  output_file = file_system.file("report.xml");
+  STRCMP_CONTAINS("classname=\"groupname\"", class_name_line(output_file));
+}
+
+TEST(test::JUnitOutput, anEmptyFileArgumentIsRejected)
+{
+  mu::tiny::test::JUnitOutputPlugin empty_file_plugin;
+  const char* argv[] = { "-pjunit-file=" };
+  CHECK(!empty_file_plugin.parse_arguments(1, argv));
+  CHECK(empty_file_plugin.create_output() == nullptr);
+}
+
+TEST(test::JUnitOutput, aFileArgumentWithoutAnEqualsSignIsRejected)
+{
+  mu::tiny::test::JUnitOutputPlugin no_equals_plugin;
+  const char* argv[] = { "-pjunit-file" };
+  CHECK(!no_equals_plugin.parse_arguments(1, argv));
 }
 
 TEST(test::JUnitOutput, TestCaseBlockWithAPackageName)

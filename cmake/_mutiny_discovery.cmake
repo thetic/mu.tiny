@@ -34,7 +34,13 @@ endif()
 macro(add_test_to_script TEST_NAME TEST_LOCATION SELECT_ARG)
     set(_test_args ${ARGS})
     if(JUNIT_REPORT)
-        list(APPEND _test_args "-pjunit=${TARGET_NAME}.${TEST_NAME}")
+        # The package prefixes the class names: the NAME, or the target name.
+        # The report file is named like the CTest test, so each is unique.
+        string(REGEX REPLACE "(::|\\.)$" "" _junit_package "${NAME_PREFIX}")
+        list(APPEND _test_args
+            "-pjunit=${_junit_package}"
+            "-pjunit-file=${NAME_PREFIX}${TEST_NAME}"
+        )
     endif()
     # NAME_PREFIX only changes the CTest name; the executable is still given the
     # group's own name.
