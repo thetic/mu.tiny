@@ -106,7 +106,7 @@ either becomes ``.``:
 
 This writes ``my_project.mock.Support.xml`` with
 ``classname="my_project.mock.Support"`` for the group ``mock::Support``.  See
-:doc:`junit-output`.
+:doc:`plugins/junit-output`.
 
 Exit codes
 ----------
