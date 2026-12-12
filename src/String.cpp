@@ -396,6 +396,81 @@ void string_replace(String& str, const char* from, const char* to)
   str = static_cast<String&&>(result);
 }
 
+namespace {
+// Writes @p value in base 10 or 16 into the tail of a small stack buffer and
+// copies it out.  Avoids the printf machinery (and its stack) for the
+// conversions the framework performs most.  The buffer holds the longest
+// result: a sign plus 20 decimal digits, or "0x" plus 16 hex digits.
+template<unsigned BASE>
+String format_unsigned(unsigned long long value, bool negative, bool prefix)
+{
+  static const char digits[] = "0123456789abcdef";
+  char buffer[24];
+  char* end = buffer + sizeof(buffer);
+  char* p = end;
+  do {
+    *--p = digits[value % BASE];
+    value /= BASE;
+  } while (value != 0);
+  if (prefix) {
+    *--p = 'x';
+    *--p = '0';
+  }
+  if (negative) {
+    *--p = '-';
+  }
+  return String(p, static_cast<size_t>(end - p));
+}
+} // namespace
+
+String string_from(long long value)
+{
+  bool negative = value < 0;
+  unsigned long long magnitude = static_cast<unsigned long long>(value);
+  if (negative) {
+    magnitude = 0ULL - magnitude;
+  }
+  return format_unsigned<10>(magnitude, negative, false);
+}
+
+String string_from(unsigned long long value)
+{
+  return format_unsigned<10>(value, false, false);
+}
+
+String hex_string_from(unsigned long long value)
+{
+  return format_unsigned<16>(value, false, false);
+}
+
+String hex_string_from(const void* value)
+{
+  return hex_string_from(
+      static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(value))
+  );
+}
+
+String hex_string_from(void (*value)())
+{
+  return hex_string_from(
+      static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(value))
+  );
+}
+
+String string_from(const void* value)
+{
+  return format_unsigned<16>(
+      static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(value)),
+      false,
+      true
+  );
+}
+
+String string_from(void (*value)())
+{
+  return string_from(reinterpret_cast<const void*>(value));
+}
+
 String string_from(bool value)
 {
   return String(value ? "true" : "false");
@@ -409,81 +484,6 @@ String string_from(const char* value)
 String string_from_or_null(const char* value)
 {
   return (value != nullptr) ? string_from(value) : string_from("(null)");
-}
-
-String string_from(int value)
-{
-  return string_from_format("%d", value);
-}
-
-String string_from(long value)
-{
-  return string_from_format("%ld", value);
-}
-
-String string_from(const void* value)
-{
-  return string_from_format("0x%" PRIxPTR, reinterpret_cast<uintptr_t>(value));
-}
-
-String string_from(void (*value)())
-{
-  return string_from_format("0x%" PRIxPTR, reinterpret_cast<uintptr_t>(value));
-}
-
-String hex_string_from(long value)
-{
-  return hex_string_from(static_cast<unsigned long>(value));
-}
-
-String hex_string_from(int value)
-{
-  return hex_string_from(static_cast<unsigned int>(value));
-}
-
-String hex_string_from(signed char value)
-{
-  String result = string_from_format("%x", value);
-  if (value < 0) {
-    size_t size = result.size();
-    result = result.substr(size - (CHAR_BIT / 4));
-  }
-  return result;
-}
-
-String hex_string_from(unsigned long value)
-{
-  return string_from_format("%lx", value);
-}
-
-String hex_string_from(unsigned int value)
-{
-  return string_from_format("%x", value);
-}
-
-String brackets_formatted_hex_string_from(int value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String brackets_formatted_hex_string_from(unsigned int value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String brackets_formatted_hex_string_from(long value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String brackets_formatted_hex_string_from(unsigned long value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String brackets_formatted_hex_string_from(signed char value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
 }
 
 String brackets_formatted_hex_string(const String& hex_string)
@@ -511,57 +511,6 @@ String string_from(std::string const& str)
 }
 #endif
 #endif
-
-String string_from(long long value)
-{
-  return string_from_format("%lld", value);
-}
-
-String string_from(unsigned long long value)
-{
-  return string_from_format("%llu", value);
-}
-
-String hex_string_from(long long value)
-{
-  return hex_string_from(static_cast<unsigned long long>(value));
-}
-
-String hex_string_from(unsigned long long value)
-{
-  return string_from_format("%llx", value);
-}
-
-String hex_string_from(const void* value)
-{
-  return string_from_format("%" PRIxPTR, reinterpret_cast<uintptr_t>(value));
-}
-
-String hex_string_from(void (*value)())
-{
-  return string_from_format("%" PRIxPTR, reinterpret_cast<uintptr_t>(value));
-}
-
-String brackets_formatted_hex_string_from(long long value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String brackets_formatted_hex_string_from(unsigned long long value)
-{
-  return brackets_formatted_hex_string(hex_string_from(value));
-}
-
-String string_from(float value, int precision)
-{
-  if (is_nan(value) != 0) {
-    return "Nan - Not a number";
-  }
-  if (is_inf(value) != 0) {
-    return "Inf - Infinity";
-  }
-  return string_from_format("%.*g", precision, value);
-}
 
 String string_from(double value, int precision)
 {
@@ -596,16 +545,6 @@ String string_from_format(const char* format, ...)
   String result_string = v_string_from_format(format, arguments);
   va_end(arguments);
   return result_string;
-}
-
-String string_from(unsigned int value)
-{
-  return string_from_format("%u", value);
-}
-
-String string_from(unsigned long value)
-{
-  return string_from_format("%lu", value);
 }
 
 String v_string_from_format(const char* format, va_list args)
@@ -659,9 +598,9 @@ String string_from_binary_or_null(const unsigned char* value, size_t size)
 
 String string_from_binary_with_size(const unsigned char* value, size_t size)
 {
-  String result = string_from_format(
-      "Size = %u | HexContents = ", static_cast<unsigned>(size)
-  );
+  String result("Size = ");
+  result += string_from(static_cast<unsigned long long>(size));
+  result += " | HexContents = ";
   constexpr size_t max_display_size{ 128U };
   size_t displayed_size = ((size > max_display_size) ? max_display_size : size);
   result += string_from_binary_or_null(value, displayed_size);
@@ -697,7 +636,9 @@ String string_from_ordinal_number(unsigned int number)
     }
   }
 
-  return string_from_format("%u%s", number, suffix);
+  String result = string_from(number);
+  result += suffix;
+  return result;
 }
 
 } // namespace tiny

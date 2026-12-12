@@ -1,6 +1,7 @@
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
+#include <limits.h>
 #include <math.h>
 #include <stdarg.h>
 #include <stdint.h>
@@ -873,3 +874,89 @@ TEST(String, CapacityGrowsToFitReserve)
   CHECK(s.capacity() >= 40U);
 }
 #endif
+
+TEST(String, DecimalExtremes)
+{
+  STRCMP_EQUAL("0", mu::tiny::string_from(0).c_str());
+  STRCMP_EQUAL("-2147483648", mu::tiny::string_from(INT_MIN).c_str());
+  STRCMP_EQUAL("2147483647", mu::tiny::string_from(INT_MAX).c_str());
+  STRCMP_EQUAL("4294967295", mu::tiny::string_from(UINT_MAX).c_str());
+  STRCMP_EQUAL(
+      "-9223372036854775808",
+      mu::tiny::string_from((-9223372036854775807LL - 1)).c_str()
+  );
+  STRCMP_EQUAL(
+      "18446744073709551615",
+      mu::tiny::string_from(18446744073709551615ULL).c_str()
+  );
+  STRCMP_EQUAL("-1", mu::tiny::string_from(-1L).c_str());
+  STRCMP_EQUAL(
+      "-128", mu::tiny::string_from(static_cast<signed char>(-128)).c_str()
+  );
+  STRCMP_EQUAL(
+      "255", mu::tiny::string_from(static_cast<unsigned char>(255)).c_str()
+  );
+}
+
+TEST(String, HexUsesTheWidthOfTheType)
+{
+  STRCMP_EQUAL("0", mu::tiny::hex_string_from(0U).c_str());
+  STRCMP_EQUAL("ffffffff", mu::tiny::hex_string_from(-1).c_str());
+  STRCMP_EQUAL("ffffffffffffffff", mu::tiny::hex_string_from(-1LL).c_str());
+  STRCMP_EQUAL(
+      "ff", mu::tiny::hex_string_from(static_cast<signed char>(-1)).c_str()
+  );
+  STRCMP_EQUAL(
+      "80", mu::tiny::hex_string_from(static_cast<signed char>(-128)).c_str()
+  );
+  STRCMP_EQUAL(
+      "7f", mu::tiny::hex_string_from(static_cast<signed char>(127)).c_str()
+  );
+  STRCMP_EQUAL("1f", mu::tiny::hex_string_from(0x1fUL).c_str());
+}
+
+TEST(String, BracketedHex)
+{
+  STRCMP_EQUAL(
+      "(0x1f)", mu::tiny::brackets_formatted_hex_string_from(0x1f).c_str()
+  );
+  STRCMP_EQUAL(
+      "(0xff)",
+      mu::tiny::brackets_formatted_hex_string_from(static_cast<signed char>(-1))
+          .c_str()
+  );
+}
+
+TEST(String, PointersGetAZeroXPrefixOnlyFromStringFrom)
+{
+  const void* p = reinterpret_cast<const void*>(static_cast<uintptr_t>(0x1234));
+  STRCMP_EQUAL("0x1234", mu::tiny::string_from(p).c_str());
+  STRCMP_EQUAL("1234", mu::tiny::hex_string_from(p).c_str());
+}
+
+TEST(String, OrdinalSuffixes)
+{
+  STRCMP_EQUAL("1st", mu::tiny::string_from_ordinal_number(1).c_str());
+  STRCMP_EQUAL("2nd", mu::tiny::string_from_ordinal_number(2).c_str());
+  STRCMP_EQUAL("3rd", mu::tiny::string_from_ordinal_number(3).c_str());
+  STRCMP_EQUAL("4th", mu::tiny::string_from_ordinal_number(4).c_str());
+  STRCMP_EQUAL("11th", mu::tiny::string_from_ordinal_number(11).c_str());
+  STRCMP_EQUAL("12th", mu::tiny::string_from_ordinal_number(12).c_str());
+  STRCMP_EQUAL("13th", mu::tiny::string_from_ordinal_number(13).c_str());
+  STRCMP_EQUAL("21st", mu::tiny::string_from_ordinal_number(21).c_str());
+}
+
+TEST(String, FloatMatchesDouble)
+{
+  STRCMP_EQUAL("1.5", mu::tiny::string_from(1.5f).c_str());
+  STRCMP_EQUAL("3.14", mu::tiny::string_from(3.14159f, 3).c_str());
+}
+
+TEST(String, BinaryWithSizeHeader)
+{
+  const unsigned char data[] = { 0x01, 0xAB };
+  STRCMP_EQUAL(
+      "Size = 2 | HexContents = 01 AB",
+      mu::tiny::string_from_binary_with_size(data, 2).c_str()
+  );
+}
