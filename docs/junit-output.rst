@@ -11,7 +11,8 @@ Activating JUnit Output
 Via command-line flag
 ~~~~~~~~~~~~~~~~~~~~~
 
-Pass :option:`-pjunit` when running your test executable:
+Once the plugin is installed (see below), pass :option:`-pjunit` when running
+your test executable:
 
 .. code-block:: bash
 
@@ -58,6 +59,25 @@ package prefix in classnames.
 With the plugin installed, ``-pjunit`` on the command line enables the
 XML output. Without the flag, no XML is written and the console output
 is unchanged.
+
+Command-Line Flags
+------------------
+
+.. option:: -pjunit
+
+   Write a JUnit XML report.  ``-pjunit=<package>`` sets the package that
+   prefixes the class names (and names the file, unless :option:`-pjunit-file`
+   is also given).  A bare ``-pjunit`` uses the default package passed to the
+   plugin's constructor.  Requires
+   :cpp:class:`JUnitOutputPlugin <mu::tiny::test::JUnitOutputPlugin>` to be
+   installed.
+
+.. option:: -pjunit-file=<name>
+
+   Write the JUnit XML to ``<name>.xml`` instead of ``<package>.xml``.  The
+   package given to :option:`-pjunit` still prefixes the class names, and
+   without one the default package is used.  Repeating the argument keeps the
+   last one, and an empty ``<name>`` is an error.
 
 Output File Location
 --------------------

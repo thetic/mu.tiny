@@ -72,24 +72,15 @@ Plugin flags begin with ``-p``. The plugin must be installed in
 
    Invoke the named plugin flag.  Each plugin registered in ``main()``
    receives every ``-p``-prefixed argument and may act on flags it
-   recognises.
+   recognises.  An argument that no installed plugin recognises is an error.
 
-.. option:: -pjunit
+Each plugin documents its own flags:
 
-   Write JUnit XML output files (requires :cpp:class:`JUnitOutputPlugin <mu::tiny::test::JUnitOutputPlugin>`).
-   See :doc:`junit-output`.
+- :doc:`junit-output`: :option:`-pjunit` and :option:`-pjunit-file`
+- :doc:`tap-output`: :option:`-ptap`
 
-.. option:: -pjunit-file=<name>
-
-   Write the JUnit XML to ``<name>.xml`` instead of ``<package>.xml``.  The
-   package given to :option:`-pjunit` still prefixes the class names, and
-   without one the default package is used.  Repeating the argument keeps the
-   last one, and an empty ``<name>`` is an error.
-
-.. option:: -ptap
-
-   Write TAP version 13 output to stdout (requires :cpp:class:`TapOutputPlugin <mu::tiny::test::TapOutputPlugin>`).
-   See :doc:`tap-output`.
+Run ``./my_tests -h`` to list the flags of the plugins installed in a given
+executable.
 
 Exit Codes
 ----------
