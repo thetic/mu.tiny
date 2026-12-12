@@ -15,6 +15,10 @@ int mutiny_jmp_buf_depth = 0;
 
 bool set_jump(void (*function)(void*), void* data)
 {
+  // Locals that live across setjmp must be volatile, or some compilers
+  // (avr-gcc) warn that longjmp might clobber the arguments.
+  void (*volatile const callback)(void*) = function;
+  void* volatile const argument = data;
 #ifdef _MSC_VER
 #pragma warning(push)
 #pragma warning(disable : 4611)
@@ -24,7 +28,7 @@ bool set_jump(void (*function)(void*), void* data)
 #pragma warning(pop)
 #endif
     mutiny_jmp_buf_depth++;
-    function(data);
+    callback(argument);
     mutiny_jmp_buf_depth--;
     return true;
   }
