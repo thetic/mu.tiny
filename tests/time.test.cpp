@@ -67,12 +67,12 @@ TEST(time, Iso8601PadsYearsBelowFourDigits)
   STRCMP_EQUAL("0999-07-14T12:30:45Z", buf);
 }
 
-TEST(time, Iso8601OfTheEpoch)
+// The date, not time_t 0: the epoch is implementation-defined (avr-libc
+// counts from 2000-01-01).
+TEST(time, Iso8601OfTheUnixEpochDate)
 {
-  time_t epoch = 0;
-  const struct tm utc = utc_of(epoch);
   char buf[32];
-  mu::tiny::write_iso_8601_utc(buf, utc);
+  mu::tiny::write_iso_8601_utc(buf, make_tm(1970, 1, 1, 0, 0, 0));
   STRCMP_EQUAL("1970-01-01T00:00:00Z", buf);
 }
 
