@@ -384,6 +384,74 @@ TEST(test::Registry, exclusionWinsOverInclusion)
   CHECK(!test2->has_run);
 }
 
+namespace {
+// An including "group.name" filter, as -t builds it.
+void make_pair(mu::tiny::test::Filter& group, mu::tiny::test::Filter& name)
+{
+  group.set_paired_name_filter(&name);
+}
+} // namespace
+
+TEST(test::Registry, includingTwoGroupNamePairsDoesNotCrossThem)
+{
+  test1->set_group_name("a");
+  test1->set_test_name("b");
+  test2->set_group_name("a");
+  test2->set_test_name("d");
+  MockTest crossed("c");
+  crossed.set_test_name("b");
+  mu::tiny::test::Filter name_b("b");
+  mu::tiny::test::Filter group_a("a");
+  make_pair(group_a, name_b);
+  mu::tiny::test::Filter name_d("d");
+  mu::tiny::test::Filter group_c("c");
+  make_pair(group_c, name_d);
+  my_registry->set_group_filters(group_a.add(&group_c));
+  my_registry->add_test(&crossed);
+  add_and_run_all_tests();
+  CHECK(test1->has_run);
+  CHECK(!test2->has_run);
+  CHECK(!crossed.has_run);
+}
+
+TEST(test::Registry, includingPairsAndWholeGroupsMixesThem)
+{
+  test1->set_group_name("a");
+  test1->set_test_name("b");
+  test2->set_group_name("c");
+  test2->set_test_name("anything");
+  MockTest other("e");
+  mu::tiny::test::Filter name_b("b");
+  mu::tiny::test::Filter group_a("a");
+  make_pair(group_a, name_b);
+  mu::tiny::test::Filter any_name;
+  mu::tiny::test::Filter group_c("c");
+  make_pair(group_c, any_name);
+  my_registry->set_group_filters(group_a.add(&group_c));
+  my_registry->add_test(&other);
+  add_and_run_all_tests();
+  CHECK(test1->has_run);
+  CHECK(test2->has_run);
+  CHECK(!other.has_run);
+}
+
+TEST(test::Registry, includingAPairNarrowsAPlainNameFilter)
+{
+  test1->set_group_name("a");
+  test1->set_test_name("b");
+  test2->set_group_name("a");
+  test2->set_test_name("c");
+  mu::tiny::test::Filter any_name;
+  mu::tiny::test::Filter group_a("a");
+  make_pair(group_a, any_name);
+  mu::tiny::test::Filter name_c("c");
+  my_registry->set_group_filters(&group_a);
+  my_registry->set_name_filters(&name_c);
+  add_and_run_all_tests();
+  CHECK(!test1->has_run);
+  CHECK(test2->has_run);
+}
+
 TEST(test::Registry, CurrentRepetitionIsCorrectNone)
 {
   CHECK(0 == my_registry->get_current_repetition());

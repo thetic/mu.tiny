@@ -478,13 +478,14 @@ int CommandLineArguments::add_group_dot_name_filter(
       name_filter->invert_matching();
     }
   }
-  if (exclude) {
-    // Keep the pair together: excluding "group.name" must not exclude the
-    // whole group and every test of that name.
-    group_filter->set_paired_name_filter(name_filter);
-  } else if (name_filter != nullptr) {
-    name_filters_ = name_filter->add(name_filters_);
+  // Keep the pair together so that "group.name" selects or excludes only the
+  // tests where both match, however many such filters there are. Excluding a
+  // bare group needs no name filter, but including one pairs it with a filter
+  // that matches any name so that it still counts as a pair.
+  if (name_filter == nullptr && !exclude) {
+    name_filter = new Filter();
   }
+  group_filter->set_paired_name_filter(name_filter);
   group_filters_ = group_filter->add(group_filters_);
   return field.extra;
 }
@@ -585,8 +586,8 @@ int CommandLineArguments::add_test_to_run_based_on_verbose_output(
       new Filter(sub_string_from_till(field.value, field.value[0], ','));
   namefilter->strict_matching();
   groupfilter->strict_matching();
+  groupfilter->set_paired_name_filter(namefilter);
   group_filters_ = groupfilter->add(group_filters_);
-  name_filters_ = namefilter->add(name_filters_);
   return field.extra;
 }
 
