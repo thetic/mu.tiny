@@ -190,7 +190,7 @@ jobs:
           - name: GCC AVR
             os: ubuntu-latest
             preset: avr
-            apt_packages: gcc-avr avr-libc
+            apt_packages: gcc-avr avr-libc qemu-system-misc
           - name: Mac install
             os: macos-latest
             preset: defaults

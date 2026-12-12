@@ -1,3 +1,8 @@
+if(CMAKE_SYSTEM_PROCESSOR STREQUAL "avr")
+    add_subdirectory(avr)
+    return()
+endif()
+
 add_executable(mutiny_test
     main.cpp
     String.test.cpp
