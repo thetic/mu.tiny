@@ -19,8 +19,8 @@ namespace test {
  * @brief @ref Plugin that produces a JUnit-style XML report alongside console
  * output.
  *
- * Install this plugin before calling
- * @ref CommandLineRunner::run_all_tests_main() to enable the
+ * Install this plugin (see @ref CommandLineRunner::install_plugin()) before
+ * calling @ref CommandLineRunner::run_all_tests() to enable the
  * `-pjunit[=<name>]` command-line argument. When activated,
  * @ref create_output() returns a JUnitOutput that writes XML alongside
  * console output.
