@@ -136,11 +136,11 @@ public:
   virtual ~Shell() = default;
 
   /** @brief Append @p test to this shell's linked list. @return @p test. */
-  virtual Shell* add_test(Shell* test);
+  Shell* add_test(Shell* test);
   /** @return The next Shell in the registered list, or nullptr. */
-  virtual Shell* get_next() const;
+  Shell* get_next() const;
   /** @return Total number of test shells reachable from this node. */
-  virtual size_t count_tests();
+  size_t count_tests();
 
   /**
    * @brief Decide whether this test should run given the active filters.
@@ -158,7 +158,7 @@ public:
   /** @return The group name string. */
   const char* get_group() const;
   /** @return A formatted "group::name" string for display. */
-  virtual String get_formatted_name() const;
+  String get_formatted_name() const;
   /** @return The source file path for this test. */
   const char* get_file() const;
   /** @return The source line number for this test. */
@@ -166,14 +166,14 @@ public:
   /** @return true if the test will actually run (not ignored). */
   virtual bool will_run() const;
   /** @return true if the test has recorded at least one failure. */
-  virtual bool has_failed() const;
+  bool has_failed() const;
   /** @return true if this is an ordered test. */
   virtual bool is_ordered() const;
   /** @brief Increment the assertion-check count in the active Result. */
   static void count_check();
 
   /** @brief Macro backend: assert @p condition is true. */
-  virtual void assert_true(
+  void assert_true(
       bool condition,
       const char* check_string,
       const char* condition_string,
@@ -183,7 +183,7 @@ public:
       const Terminator& test_terminator = get_current_test_terminator()
   );
   /** @brief Macro backend: assert two C strings are equal (strcmp). */
-  virtual void assert_cstr_equal(
+  void assert_cstr_equal(
       const char* expected,
       const char* actual,
       const char* text,
@@ -193,7 +193,7 @@ public:
   );
   /** @brief Macro backend: assert first @p length bytes of two C strings match.
    */
-  virtual void assert_cstr_n_equal(
+  void assert_cstr_n_equal(
       const char* expected,
       const char* actual,
       size_t length,
@@ -204,7 +204,7 @@ public:
   );
   /** @brief Macro backend: assert @p actual contains the substring @p expected.
    */
-  virtual void assert_cstr_contains(
+  void assert_cstr_contains(
       const char* expected,
       const char* actual,
       const char* text,
@@ -217,7 +217,7 @@ public:
    * Both operands have been widened to @c long @c long (the same range as
    * @c intmax_t on all supported platforms) by the caller.
    */
-  virtual void assert_intmax_equal(
+  void assert_intmax_equal(
       intmax_t expected,
       intmax_t actual,
       const char* text,
@@ -231,7 +231,7 @@ public:
    * Both operands have been widened to @c unsigned @c long @c long (the same
    * range as @c uintmax_t on all supported platforms) by the caller.
    */
-  virtual void assert_uintmax_equal(
+  void assert_uintmax_equal(
       uintmax_t expected,
       uintmax_t actual,
       const char* text,
@@ -240,7 +240,7 @@ public:
       const Terminator& test_terminator = get_current_test_terminator()
   );
   /** @brief Macro backend: assert two pointers are equal. */
-  virtual void assert_pointers_equal(
+  void assert_pointers_equal(
       const void* expected,
       const void* actual,
       const char* text,
@@ -273,7 +273,7 @@ public:
   }
   /** @brief Macro backend: generic equality failure with pre-formatted strings.
    */
-  virtual void assert_equals(
+  void assert_equals(
       bool failed,
       const char* expected,
       const char* actual,
@@ -283,7 +283,7 @@ public:
       const Terminator& test_terminator = get_current_test_terminator()
   );
   /** @brief Macro backend: generic equality failure with String arguments. */
-  virtual void assert_equals(
+  void assert_equals(
       bool failed,
       String expected,
       String actual,
@@ -294,7 +294,7 @@ public:
   );
   /** @brief Macro backend: assert @p length bytes of two memory regions match.
    */
-  virtual void assert_binary_equal(
+  void assert_binary_equal(
       const void* expected,
       const void* actual,
       size_t length,
@@ -304,7 +304,7 @@ public:
       const Terminator& test_terminator = get_current_test_terminator()
   );
   /** @brief Macro backend: assert a relational comparison holds. */
-  virtual void assert_compare(
+  void assert_compare(
       bool comparison,
       const char* check_string,
       const char* comparison_string,
@@ -321,7 +321,7 @@ public:
    * @param line_number Source line (__LINE__).
    * @param test_terminator  Controls how the test is aborted after the failure.
    */
-  virtual void fail(
+  void fail(
       const char* text,
       const char* file_name,
       int_least32_t line_number,
@@ -332,7 +332,7 @@ public:
    *
    * @param test_terminator  Controls how control leaves the test body.
    */
-  virtual void exit_test(
+  void exit_test(
       const Terminator& test_terminator = get_current_test_terminator()
   );
 
@@ -344,7 +344,7 @@ public:
    * @param line_number     Source line (__LINE__).
    * @param test_terminator Controls how control leaves the test body.
    */
-  virtual void skip_test(
+  void skip_test(
       const char* text,
       const char* file_name,
       int_least32_t line_number,
@@ -352,7 +352,7 @@ public:
   );
 
   /** @brief Print a message only when verbose output is active. */
-  virtual void print_very_verbose(const char* text);
+  void print_very_verbose(const char* text);
 
   /** @brief Update the source file stored in this shell (used by ordered
    * tests). */
@@ -382,15 +382,15 @@ public:
   /** @brief Allocate the Test object for this shell's test group. */
   virtual class Test* create_test();
   /** @brief Destroy a Test object previously returned by create_test(). */
-  virtual void destroy_test(class Test* test);
+  void destroy_test(class Test* test);
 
   /** @brief Run this test (create → setup → body → teardown → destroy). */
   virtual void run_one_test(Plugin* plugin, Result& result);
   /** @brief Run this test in the current process (no forking). */
-  virtual void run_one_test_in_current_process(Plugin* plugin, Result& result);
+  void run_one_test_in_current_process(Plugin* plugin, Result& result);
 
   /** @brief Record a test failure into the active Result. */
-  virtual void add_failure(const Failure& failure);
+  void add_failure(const Failure& failure);
   /**
    * @brief Attach a key/value property to this test.
    *
@@ -399,7 +399,7 @@ public:
    * @param name   Property name.
    * @param value  Property value.
    */
-  virtual void add_test_property(const char* name, const char* value);
+  void add_test_property(const char* name, const char* value);
 
   /** @return The macro keyword used in formatted output (e.g. "TEST"). */
   virtual String get_macro_name() const;
