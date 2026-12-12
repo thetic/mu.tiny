@@ -84,6 +84,42 @@ public:
   mu::tiny::test::Test* create_test() override { return new RunSkippedTest; }
 };
 
+class FailingTest : public mu::tiny::test::Test
+{
+public:
+  void test_body() override { FAIL_TEST("fails on purpose"); }
+};
+
+class FailingShell : public mu::tiny::test::Shell
+{
+public:
+  FailingShell()
+    : Shell("FailingGroup", "FailingTest", "file", 1)
+  {
+  }
+  mu::tiny::test::Test* create_test() override { return new FailingTest; }
+};
+
+// Runs `failures` failing tests and returns the exit code.
+int run_failing_tests(unsigned int failures, int argc, const char* const* argv)
+{
+  mu::tiny::test::Registry failing_registry;
+  auto** shells = new FailingShell*[failures];
+  for (unsigned int i = 0; i < failures; ++i) {
+    shells[i] = new FailingShell;
+    failing_registry.add_test(shells[i]);
+  }
+  CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
+      argc, argv, &failing_registry
+  );
+  const int result = command_line_test_runner.run_all_tests_main();
+  for (unsigned int i = 0; i < failures; ++i) {
+    delete shells[i];
+  }
+  delete[] shells;
+  return result;
+}
+
 class TestExecutionVerifier : public mu::tiny::test::Test
 {
 public:
@@ -557,6 +593,51 @@ TEST(test::CommandLineRunner, SkippedTestWillBeSkippedIfNoOptionSpecified)
 
   CHECK(!RunSkippedTest::checker_);
   RunSkippedTest::checker_ = false;
+}
+
+namespace {
+int run_only_a_skipped_test(int argc, const char* const* argv)
+{
+  mu::tiny::test::Registry skipped_registry;
+  RunSkippedShell run_skipped_test("group", "test", "file", 1);
+  skipped_registry.add_test(&run_skipped_test);
+  CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
+      argc, argv, &skipped_registry
+  );
+  const int result = command_line_test_runner.run_all_tests_main();
+  RunSkippedTest::checker_ = false;
+  return result;
+}
+} // namespace
+
+TEST(test::CommandLineRunner, aRunOfOnlySkippedTestsExitsWithThree)
+{
+  const char* argv[] = { "tests.exe" };
+  CHECK_EQUAL(3, run_only_a_skipped_test(1, argv));
+}
+
+TEST(test::CommandLineRunner, skippedTestsRunWithRsDoNotExitWithThree)
+{
+  const char* argv[] = { "tests.exe", "-rs" };
+  CHECK_EQUAL(0, run_only_a_skipped_test(2, argv));
+}
+
+TEST(test::CommandLineRunner, aRunThatMatchedNoTestsDoesNotExitWithThree)
+{
+  const char* argv[] = { "tests.exe", "-sg", "nothing" };
+  CHECK_EQUAL(1, run_only_a_skipped_test(3, argv));
+}
+
+TEST(test::CommandLineRunner, failingTestsExitWithTwo)
+{
+  const char* argv[] = { "tests.exe" };
+  CHECK_EQUAL(2, run_failing_tests(3, 1, argv));
+}
+
+TEST(test::CommandLineRunner, manyFailingTestsStillExitWithTwo)
+{
+  const char* argv[] = { "tests.exe" };
+  CHECK_EQUAL(2, run_failing_tests(256, 1, argv));
 }
 
 TEST(test::CommandLineRunner, SkippedTestWillGetRunIfOptionSpecified)

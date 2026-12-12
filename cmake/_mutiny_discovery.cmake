@@ -31,6 +31,10 @@ if(NOT EXISTS "${EXECUTABLE}")
     )
 endif()
 
+# The executable exits with this code when it only skipped tests, and CTest
+# reports that code as a skipped test.
+set(MUTINY_SKIP_CODE 3)
+
 macro(add_test_to_script TEST_NAME TEST_LOCATION SELECT_ARG)
     set(_test_args ${ARGS})
     if(JUNIT_REPORT)
@@ -60,6 +64,8 @@ macro(add_test_to_script TEST_NAME TEST_LOCATION SELECT_ARG)
         PROPERTIES
         DEF_SOURCE_LINE
         "${TEST_LOCATION}"
+        SKIP_RETURN_CODE
+        "${MUTINY_SKIP_CODE}"
     )
 endmacro()
 

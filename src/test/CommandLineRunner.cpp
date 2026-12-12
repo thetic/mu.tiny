@@ -17,6 +17,14 @@ namespace tiny {
 namespace test {
 
 namespace {
+enum MutinyExitCode : int
+{
+  exit_success = 0,
+  exit_user_error = 1,
+  exit_tests_failed = 2,
+  exit_only_skipped = 3,
+};
+
 String basename_from_path(const char* path)
 {
   if ((path == nullptr) || (*path == 0)) {
@@ -67,7 +75,7 @@ CommandLineRunner::~CommandLineRunner()
 
 int CommandLineRunner::run_all_tests_main()
 {
-  int test_result = 1;
+  int test_result = exit_user_error;
 
   Plugin* const user_plugins = registry_->get_first_plugin();
 
@@ -81,7 +89,7 @@ int CommandLineRunner::run_all_tests_main()
   if (parse_arguments(registry_->get_first_plugin())) {
     if (arguments_->need_help()) {
       output_->print(arguments_->help().c_str());
-      test_result = 0;
+      test_result = exit_success;
     } else {
       test_result = run_all_tests();
     }
@@ -121,30 +129,32 @@ int CommandLineRunner::run_all_tests()
   unsigned int loop_count = 0;
   unsigned int failed_test_count = 0;
   unsigned int failed_execution_count = 0;
+  unsigned int ran_test_count = 0;
+  unsigned int skipped_test_count = 0;
   auto repeat_count = arguments_->get_repeat_count();
 
   if (arguments_->is_listing_test_group_names()) {
     Result tr(*output_);
     registry_->list_test_group_names(tr);
-    return 0;
+    return exit_success;
   }
 
   if (arguments_->is_listing_test_group_and_case_names()) {
     Result tr(*output_);
     registry_->list_test_group_and_case_names(tr);
-    return 0;
+    return exit_success;
   }
 
   if (arguments_->is_listing_test_locations()) {
     Result tr(*output_);
     registry_->list_test_locations(tr);
-    return 0;
+    return exit_success;
   }
 
   if (arguments_->is_listing_test_group_locations()) {
     Result tr(*output_);
     registry_->list_test_group_locations(tr);
-    return 0;
+    return exit_success;
   }
 
   if (arguments_->is_reversing()) {
@@ -166,13 +176,21 @@ int CommandLineRunner::run_all_tests()
     Result tr(*output_);
     registry_->run_all_tests(tr);
     failed_test_count += tr.get_failure_count();
+    ran_test_count += tr.get_run_count();
+    skipped_test_count += tr.get_skipped_count();
     if (tr.is_failure()) {
       failed_execution_count++;
     }
   }
-  return static_cast<int>(
-      failed_test_count != 0 ? failed_test_count : failed_execution_count
-  );
+  if (failed_test_count == 0 && failed_execution_count == 0 &&
+      ran_test_count == 0 && skipped_test_count != 0) {
+    return exit_only_skipped;
+  }
+  if (failed_test_count != 0) {
+    return exit_tests_failed;
+  }
+  // Nothing failed but nothing ran either, e.g. a filter that matches no test.
+  return failed_execution_count != 0 ? exit_user_error : exit_success;
 }
 
 Output* CommandLineRunner::create_console_output()
