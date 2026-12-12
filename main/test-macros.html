@@ -279,6 +279,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">CMake Integration</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="ctest.html">Registering Tests with CTest</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cmake.html">CMake Integration</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
@@ -803,14 +804,11 @@ tests by default.</p>
 </section>
 <section id="listing-ordered-tests">
 <h3>Listing Ordered Tests<a class="headerlink" href="#listing-ordered-tests" title="Link to this heading">¶</a></h3>
-<p>Pass <a class="reference internal" href="command-line-reference.html#cmdoption-lo"><code class="xref std std-option docutils literal notranslate"><span class="pre">-lo</span></code></a> to print each ordered test’s location as
-<code class="docutils literal notranslate"><span class="pre">group.name.file.line</span></code>:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>./my_tests<span class="w"> </span>-lo
-<span class="go">OrderedTest.Init.examples/tests/OrderedTest.test.cpp.53</span>
-<span class="go">OrderedTest.FirstEvent.examples/tests/OrderedTest.test.cpp.62</span>
-<span class="go">OrderedTest.SecondEvent.examples/tests/OrderedTest.test.cpp.68</span>
-<span class="go">OrderedTest.VerifyLog.examples/tests/OrderedTest.test.cpp.75</span>
-<span class="go">OrderedTest.Shutdown.examples/tests/OrderedTest.test.cpp.83</span>
+<p>An ordered group is listed as one unit, named after the group, by <a class="reference internal" href="command-line-reference.html#cmdoption-ln"><code class="xref std std-option docutils literal notranslate"><span class="pre">-ln</span></code></a>
+and <a class="reference internal" href="command-line-reference.html#cmdoption-ll"><code class="xref std std-option docutils literal notranslate"><span class="pre">-ll</span></code></a>.  Select it with <a class="reference internal" href="command-line-reference.html#cmdoption-sg"><code class="xref std std-option docutils literal notranslate"><span class="pre">-sg</span></code></a> or <a class="reference internal" href="command-line-reference.html#cmdoption-st"><code class="xref std std-option docutils literal notranslate"><span class="pre">-st</span></code></a>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>./my_tests<span class="w"> </span>-ll
+<span class="go">OrderedTest 43 examples/tests/OrderedTest.test.cpp</span>
+<span class="gp">$ </span>./my_tests<span class="w"> </span>-sg<span class="w"> </span>OrderedTest
 </pre></div>
 </div>
 </section>
@@ -988,7 +986,7 @@ unqualified, because the C function names are built from the group name.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=39bb1c6d"></script>
+</div><script src="_static/documentation_options.js?v=82662543"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

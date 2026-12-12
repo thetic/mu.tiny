@@ -134,17 +134,14 @@ tests by default.
 Listing Ordered Tests
 ~~~~~~~~~~~~~~~~~~~~~
 
-Pass :option:`-lo` to print each ordered test's location as
-``group.name.file.line``:
+An ordered group is listed as one unit, named after the group, by :option:`-ln`
+and :option:`-ll`.  Select it with :option:`-sg` or :option:`-st`:
 
 .. code-block:: console
 
-   $ ./my_tests -lo
-   OrderedTest.Init.examples/tests/OrderedTest.test.cpp.53
-   OrderedTest.FirstEvent.examples/tests/OrderedTest.test.cpp.62
-   OrderedTest.SecondEvent.examples/tests/OrderedTest.test.cpp.68
-   OrderedTest.VerifyLog.examples/tests/OrderedTest.test.cpp.75
-   OrderedTest.Shutdown.examples/tests/OrderedTest.test.cpp.83
+   $ ./my_tests -ll
+   OrderedTest 43 examples/tests/OrderedTest.test.cpp
+   $ ./my_tests -sg OrderedTest
 
 When to Use Ordered Tests
 ~~~~~~~~~~~~~~~~~~~~~~~~~

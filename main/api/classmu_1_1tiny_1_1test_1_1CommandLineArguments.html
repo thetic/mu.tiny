@@ -279,6 +279,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">CMake Integration</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../ctest.html">Registering Tests with CTest</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../cmake.html">CMake Integration</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
@@ -715,7 +716,7 @@
 <span id="_CPPv3NK2mu4tiny4test20CommandLineArguments36is_listing_test_group_and_case_namesEv"></span><span id="_CPPv2NK2mu4tiny4test20CommandLineArguments36is_listing_test_group_and_case_namesEv"></span><span id="mu::tiny::test::CommandLineArguments::is_listing_test_group_and_case_namesC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1CommandLineArguments_1afaf6ce9c8cb3c86a8bab602cf0b71183"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_listing_test_group_and_case_names</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test20CommandLineArguments36is_listing_test_group_and_case_namesEv" title="Link to this definition">¶</a><br /></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>true if <code class="docutils literal notranslate"><span class="pre">-ln</span></code> (list group.case names) was passed. </p>
+<dd class="field-odd"><p>true if <code class="docutils literal notranslate"><span class="pre">-ln</span></code> (list units) was passed. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -725,17 +726,7 @@
 <span id="_CPPv3NK2mu4tiny4test20CommandLineArguments25is_listing_test_locationsEv"></span><span id="_CPPv2NK2mu4tiny4test20CommandLineArguments25is_listing_test_locationsEv"></span><span id="mu::tiny::test::CommandLineArguments::is_listing_test_locationsC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1CommandLineArguments_1a8917f23dc451f2ecd3b6f1335ea08dc9"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_listing_test_locations</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test20CommandLineArguments25is_listing_test_locationsEv" title="Link to this definition">¶</a><br /></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>true if <code class="docutils literal notranslate"><span class="pre">-ll</span></code> (list test locations) was passed. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test20CommandLineArguments33is_listing_ordered_test_locationsEv">
-<span id="_CPPv3NK2mu4tiny4test20CommandLineArguments33is_listing_ordered_test_locationsEv"></span><span id="_CPPv2NK2mu4tiny4test20CommandLineArguments33is_listing_ordered_test_locationsEv"></span><span id="mu::tiny::test::CommandLineArguments::is_listing_ordered_test_locationsC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1CommandLineArguments_1ac93c55e0a17f122c9917855ddaf68abc"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_listing_ordered_test_locations</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test20CommandLineArguments33is_listing_ordered_test_locationsEv" title="Link to this definition">¶</a><br /></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>true if <code class="docutils literal notranslate"><span class="pre">-lo</span></code> (list ordered test locations) was passed. </p>
+<dd class="field-odd"><p>true if <code class="docutils literal notranslate"><span class="pre">-ll</span></code> (list units with locations) was passed. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -845,7 +836,7 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test20CommandLineArguments4helpEv">
-<span id="_CPPv3N2mu4tiny4test20CommandLineArguments4helpEv"></span><span id="_CPPv2N2mu4tiny4test20CommandLineArguments4helpEv"></span><span id="mu::tiny::test::CommandLineArguments::help"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1CommandLineArguments_1ac478dd8acef4717bd4b76e2aa57fad86"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="classmu_1_1tiny_1_1String.html#_CPPv4N2mu4tiny6StringE" title="mu::tiny::String"><span class="n"><span class="pre">String</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">help</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test20CommandLineArguments4helpEv" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/CommandLineArguments.hpp#L92"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span id="_CPPv3N2mu4tiny4test20CommandLineArguments4helpEv"></span><span id="_CPPv2N2mu4tiny4test20CommandLineArguments4helpEv"></span><span id="mu::tiny::test::CommandLineArguments::help"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1CommandLineArguments_1ac478dd8acef4717bd4b76e2aa57fad86"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="classmu_1_1tiny_1_1String.html#_CPPv4N2mu4tiny6StringE" title="mu::tiny::String"><span class="n"><span class="pre">String</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">help</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test20CommandLineArguments4helpEv" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/CommandLineArguments.hpp#L90"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>A formatted help string describing all supported arguments. </p>
@@ -932,7 +923,6 @@
 <li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test20CommandLineArguments27is_listing_test_group_namesEv"><code class="docutils literal notranslate"><span class="pre">is_listing_test_group_names()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test20CommandLineArguments36is_listing_test_group_and_case_namesEv"><code class="docutils literal notranslate"><span class="pre">is_listing_test_group_and_case_names()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test20CommandLineArguments25is_listing_test_locationsEv"><code class="docutils literal notranslate"><span class="pre">is_listing_test_locations()</span></code></a></li>
-<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test20CommandLineArguments33is_listing_ordered_test_locationsEv"><code class="docutils literal notranslate"><span class="pre">is_listing_ordered_test_locations()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test20CommandLineArguments31is_listing_test_group_locationsEv"><code class="docutils literal notranslate"><span class="pre">is_listing_test_group_locations()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test20CommandLineArguments14is_run_skippedEv"><code class="docutils literal notranslate"><span class="pre">is_run_skipped()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test20CommandLineArguments16get_repeat_countEv"><code class="docutils literal notranslate"><span class="pre">get_repeat_count()</span></code></a></li>
@@ -959,7 +949,7 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=39bb1c6d"></script>
+</div><script src="../_static/documentation_options.js?v=82662543"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

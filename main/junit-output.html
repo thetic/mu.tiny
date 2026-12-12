@@ -279,6 +279,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">CMake Integration</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="ctest.html">Registering Tests with CTest</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cmake.html">CMake Integration</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
@@ -663,12 +664,12 @@ entire run.  The file is named <code class="docutils literal notranslate"><span 
 when going through <a class="reference internal" href="api/classmu_1_1tiny_1_1test_1_1CommandLineRunner.html#_CPPv4N2mu4tiny4test17CommandLineRunner13run_all_testsEiPPCKc" title="mu::tiny::test::CommandLineRunner::run_all_tests"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">CommandLineRunner::run_all_tests</span></code></a>), or</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mutiny</span></code> if no default was provided.</p></li>
 </ul>
-<p>When using <span class="target" id="index-0-variable:MUTINY_JUNIT_REPORT"></span><a class="reference internal" href="cmake.html#variable:MUTINY_JUNIT_REPORT" title="MUTINY_JUNIT_REPORT"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">MUTINY_JUNIT_REPORT</span></code></a> with <span class="target" id="index-0-command:mutiny_discover_tests"></span><a class="reference internal" href="cmake.html#command:mutiny_discover_tests" title="mutiny_discover_tests"><code class="xref cmake cmake-command docutils literal notranslate"><span class="pre">mutiny_discover_tests()</span></code></a>,
+<p>When using <span class="target" id="index-0-variable:MUTINY_JUNIT_REPORT"></span><a class="reference internal" href="ctest.html#variable:MUTINY_JUNIT_REPORT" title="MUTINY_JUNIT_REPORT"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">MUTINY_JUNIT_REPORT</span></code></a> with <span class="target" id="index-0-command:mutiny_discover_tests"></span><a class="reference internal" href="ctest.html#command:mutiny_discover_tests" title="mutiny_discover_tests"><code class="xref cmake cmake-command docutils literal notranslate"><span class="pre">mutiny_discover_tests()</span></code></a>,
 CTest runs each test group as a separate process and gives each one a unique
 <code class="docutils literal notranslate"><span class="pre">-pjunit=&lt;target&gt;.&lt;group&gt;</span></code> argument, producing files such as
 <code class="docutils literal notranslate"><span class="pre">my_tests.Widget.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">my_tests.Engine.xml</span></code>.  This avoids collisions
 when CTest runs tests in parallel.</p>
-<p>When <span class="target" id="index-0-variable:MUTINY_TESTS_DETAILED"></span><a class="reference internal" href="cmake.html#variable:MUTINY_TESTS_DETAILED" title="MUTINY_TESTS_DETAILED"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">MUTINY_TESTS_DETAILED</span></code></a> is also enabled, non-ordered
+<p>When <span class="target" id="index-0-variable:MUTINY_TESTS_DETAILED"></span><a class="reference internal" href="ctest.html#variable:MUTINY_TESTS_DETAILED" title="MUTINY_TESTS_DETAILED"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">MUTINY_TESTS_DETAILED</span></code></a> is also enabled, non-ordered
 tests run individually and each receives <code class="docutils literal notranslate"><span class="pre">-pjunit=&lt;target&gt;.&lt;group&gt;.&lt;test&gt;</span></code>,
 so every test case gets its own file (e.g. <code class="docutils literal notranslate"><span class="pre">my_tests.Widget.CanBeSet.xml</span></code>).
 Ordered groups are still run as a unit and share one file per group.</p>
@@ -829,7 +830,7 @@ the pattern <code class="docutils literal notranslate"><span class="pre">build/*
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=39bb1c6d"></script>
+</div><script src="_static/documentation_options.js?v=82662543"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

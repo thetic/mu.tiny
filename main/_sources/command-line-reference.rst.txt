@@ -17,26 +17,35 @@ Query Flags (do not run tests)
 
    Print help screen and exit.
 
+Each flag prints one entry per line, so the output can be parsed by line, for
+example by CMake's :cmake:command:`discover_tests <cmake:command:discover_tests>`
+(see :doc:`ctest`).
+
 .. option:: -lg
 
-   Print all group names, space-separated.
+   Print all group names, one per line.
 
 .. option:: -ln
 
-   Print all test names as ``group.name``, space-separated.
+   Print the names of the units that can be run on their own, one per line:
+   ``group.name`` for an ordinary test, and ``group`` for an ordered group (see
+   :c:macro:`TEST_ORDERED`), whose tests have to run together.
 
 .. option:: -ll
 
-   Print test locations as ``group.name.file.line``.
-
-.. option:: -lo
-
-   Print ordered test locations as ``group.name.file.line``.
+   Print the same units with their locations, as ``<unit> <line> <file>``, one
+   per line.  The line and file are those of the test, or, for an ordered group,
+   of its :c:macro:`TEST_GROUP`.  Run a unit with :option:`-st`.
 
 .. option:: -lgl
 
-   Print group source locations as ``group.file.line``.  Each entry points to
-   the :c:macro:`TEST_GROUP` declaration rather than an individual test.
+   Print every group with its location, as ``<group> <line> <file>``, one per
+   line.  Each entry points to the :c:macro:`TEST_GROUP` declaration rather than
+   an individual test.  Run a group with :option:`-sg`.
+
+These formats are stable.  A group or test name never contains a space or a
+``.``, and the file comes last because it may contain both, so
+``^([^ ]+) ([0-9]+) (.*)$`` parses every line of :option:`-ll` and :option:`-lgl`.
 
 Output Flags
 ------------
@@ -96,6 +105,7 @@ Include filters (substring match by default)
 .. option:: -t <group>.<name>
 
    Run tests whose group contains ``<group>`` **and** name contains ``<name>``.
+   ``.<name>`` may be left out to match any name, as in ``-t <group>``.
 
 Include filters (exact match)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -111,6 +121,8 @@ Include filters (exact match)
 .. option:: -st <group>.<name>
 
    Run tests where both group and name exactly equal the given values.
+   ``.<name>`` may be left out to match any name, as in ``-st <group>``; this
+   is how a unit from :option:`-ll` is selected.
 
 Exclude filters (substring match)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

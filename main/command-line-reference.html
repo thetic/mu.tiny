@@ -279,6 +279,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">CMake Integration</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="ctest.html">Registering Tests with CTest</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cmake.html">CMake Integration</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
@@ -619,37 +620,42 @@ plugin-provided flags).</p>
 <dd><p>Print help screen and exit.</p>
 </dd></dl>
 
+<p>Each flag prints one entry per line, so the output can be parsed by line, for
+example by CMake’s <span class="target" id="index-0-command:cmake:command:discover_tests"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/command/discover_tests.html#command:discover_tests" title="(in CMake v4.5.1)"><code class="xref cmake cmake-command docutils literal notranslate"><span class="pre">discover_tests</span></code></a>
+(see <a class="reference internal" href="ctest.html"><span class="doc">Registering Tests with CTest</span></a>).</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-lg">
 <span class="sig-name descname"><span class="pre">-lg</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-lg" title="Link to this definition">¶</a></dt>
-<dd><p>Print all group names, space-separated.</p>
+<dd><p>Print all group names, one per line.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-ln">
 <span class="sig-name descname"><span class="pre">-ln</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-ln" title="Link to this definition">¶</a></dt>
-<dd><p>Print all test names as <code class="docutils literal notranslate"><span class="pre">group.name</span></code>, space-separated.</p>
+<dd><p>Print the names of the units that can be run on their own, one per line:
+<code class="docutils literal notranslate"><span class="pre">group.name</span></code> for an ordinary test, and <code class="docutils literal notranslate"><span class="pre">group</span></code> for an ordered group (see
+<a class="reference internal" href="api/define_ordered_8hpp_1aa15fbdcf13c65a0b0f686f4d1911b67c.html#c.TEST_ORDERED" title="TEST_ORDERED"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_ORDERED</span></code></a>), whose tests have to run together.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-ll">
 <span class="sig-name descname"><span class="pre">-ll</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-ll" title="Link to this definition">¶</a></dt>
-<dd><p>Print test locations as <code class="docutils literal notranslate"><span class="pre">group.name.file.line</span></code>.</p>
-</dd></dl>
-
-<dl class="std option">
-<dt class="sig sig-object std" id="cmdoption-lo">
-<span class="sig-name descname"><span class="pre">-lo</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-lo" title="Link to this definition">¶</a></dt>
-<dd><p>Print ordered test locations as <code class="docutils literal notranslate"><span class="pre">group.name.file.line</span></code>.</p>
+<dd><p>Print the same units with their locations, as <code class="docutils literal notranslate"><span class="pre">&lt;unit&gt;</span> <span class="pre">&lt;line&gt;</span> <span class="pre">&lt;file&gt;</span></code>, one
+per line.  The line and file are those of the test, or, for an ordered group,
+of its <a class="reference internal" href="api/define_test_8hpp_1a109b3c7ca51a87da0abc0a229663d7fd.html#c.TEST_GROUP" title="TEST_GROUP"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_GROUP</span></code></a>.  Run a unit with <a class="reference internal" href="#cmdoption-st"><code class="xref std std-option docutils literal notranslate"><span class="pre">-st</span></code></a>.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-lgl">
 <span class="sig-name descname"><span class="pre">-lgl</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-lgl" title="Link to this definition">¶</a></dt>
-<dd><p>Print group source locations as <code class="docutils literal notranslate"><span class="pre">group.file.line</span></code>.  Each entry points to
-the <a class="reference internal" href="api/define_test_8hpp_1a109b3c7ca51a87da0abc0a229663d7fd.html#c.TEST_GROUP" title="TEST_GROUP"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_GROUP</span></code></a> declaration rather than an individual test.</p>
+<dd><p>Print every group with its location, as <code class="docutils literal notranslate"><span class="pre">&lt;group&gt;</span> <span class="pre">&lt;line&gt;</span> <span class="pre">&lt;file&gt;</span></code>, one per
+line.  Each entry points to the <a class="reference internal" href="api/define_test_8hpp_1a109b3c7ca51a87da0abc0a229663d7fd.html#c.TEST_GROUP" title="TEST_GROUP"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_GROUP</span></code></a> declaration rather than
+an individual test.  Run a group with <a class="reference internal" href="#cmdoption-sg"><code class="xref std std-option docutils literal notranslate"><span class="pre">-sg</span></code></a>.</p>
 </dd></dl>
 
+<p>These formats are stable.  A group or test name never contains a space or a
+<code class="docutils literal notranslate"><span class="pre">.</span></code>, and the file comes last because it may contain both, so
+<code class="docutils literal notranslate"><span class="pre">^([^</span> <span class="pre">]+)</span> <span class="pre">([0-9]+)</span> <span class="pre">(.*)$</span></code> parses every line of <a class="reference internal" href="#cmdoption-ll"><code class="xref std std-option docutils literal notranslate"><span class="pre">-ll</span></code></a> and <a class="reference internal" href="#cmdoption-lgl"><code class="xref std std-option docutils literal notranslate"><span class="pre">-lgl</span></code></a>.</p>
 </section>
 <section id="output-flags">
 <h2>Output Flags<a class="headerlink" href="#output-flags" title="Link to this heading">¶</a></h2>
@@ -721,7 +727,8 @@ See <a class="reference internal" href="tap-output.html"><span class="doc">TAP O
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-t">
 <span class="sig-name descname"><span class="pre">-t</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;group&gt;.&lt;name&gt;</span></span><a class="headerlink" href="#cmdoption-t" title="Link to this definition">¶</a></dt>
-<dd><p>Run tests whose group contains <code class="docutils literal notranslate"><span class="pre">&lt;group&gt;</span></code> <strong>and</strong> name contains <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code>.</p>
+<dd><p>Run tests whose group contains <code class="docutils literal notranslate"><span class="pre">&lt;group&gt;</span></code> <strong>and</strong> name contains <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">.&lt;name&gt;</span></code> may be left out to match any name, as in <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">&lt;group&gt;</span></code>.</p>
 </dd></dl>
 
 </section>
@@ -742,7 +749,9 @@ See <a class="reference internal" href="tap-output.html"><span class="doc">TAP O
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-st">
 <span class="sig-name descname"><span class="pre">-st</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;group&gt;.&lt;name&gt;</span></span><a class="headerlink" href="#cmdoption-st" title="Link to this definition">¶</a></dt>
-<dd><p>Run tests where both group and name exactly equal the given values.</p>
+<dd><p>Run tests where both group and name exactly equal the given values.
+<code class="docutils literal notranslate"><span class="pre">.&lt;name&gt;</span></code> may be left out to match any name, as in <code class="docutils literal notranslate"><span class="pre">-st</span> <span class="pre">&lt;group&gt;</span></code>; this
+is how a unit from <a class="reference internal" href="#cmdoption-ll"><code class="xref std std-option docutils literal notranslate"><span class="pre">-ll</span></code></a> is selected.</p>
 </dd></dl>
 
 </section>
@@ -927,7 +936,7 @@ twice. Useful for detecting order-dependent failures.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=39bb1c6d"></script>
+</div><script src="_static/documentation_options.js?v=82662543"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

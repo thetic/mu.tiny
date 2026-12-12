@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="API Reference" href="api/library_root.html"><link rel="prev" title="TAP Output" href="tap-output.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="API Reference" href="api/library_root.html"><link rel="prev" title="Registering Tests with CTest" href="ctest.html">
         <link rel="prefetch" href="_static/logo.png" as="image">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -279,6 +279,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">CMake Integration</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ctest.html">Registering Tests with CTest</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">CMake Integration</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
@@ -658,83 +659,6 @@ without any extra setup.</p>
 </dd></dl>
 
 </section>
-<section id="ctest-integration-module">
-<h2>CTest Integration Module<a class="headerlink" href="#ctest-integration-module" title="Link to this heading">¶</a></h2>
-<p>Provides CTest integration for the mutiny unit-testing framework.</p>
-<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nf">include(</span><span class="nb">mu.tiny</span><span class="nf">)</span>
-</pre></div>
-</div>
-<p>After including this module the <span class="target" id="index-0-command:mutiny_discover_tests"></span><a class="reference internal" href="#command:mutiny_discover_tests" title="mutiny_discover_tests"><code class="xref cmake cmake-command docutils literal notranslate"><span class="pre">mutiny_discover_tests()</span></code></a> command is
-available.  It attaches a post-build step to a test executable that enumerates
-its tests and registers each one as an individual CTest test, giving
-fine-grained pass/fail reporting without requiring a CMake re-run when tests
-are added or removed.</p>
-<section id="cache-variables">
-<h3>Cache Variables<a class="headerlink" href="#cache-variables" title="Link to this heading">¶</a></h3>
-<p>The following cache variables control default behaviour globally.  Each may
-be overridden per target through the matching keyword argument of
-<span class="target" id="index-1-command:mutiny_discover_tests"></span><a class="reference internal" href="#command:mutiny_discover_tests" title="mutiny_discover_tests"><code class="xref cmake cmake-command docutils literal notranslate"><span class="pre">mutiny_discover_tests()</span></code></a>.</p>
-<dl class="cmake variable">
-<dt class="sig sig-object cmake" id="variable:MUTINY_TESTS_DETAILED">
-<span class="sig-name descname"><span class="pre">MUTINY_TESTS_DETAILED</span></span><a class="headerlink" href="#variable:MUTINY_TESTS_DETAILED" title="Link to this definition">¶</a></dt>
-<dd><p>Boolean option.  When <code class="docutils literal notranslate"><span class="pre">ON</span></code>, each discovered test case is run as its own
-CTest invocation instead of sharing a single test-executable run.
-Default: <code class="docutils literal notranslate"><span class="pre">OFF</span></code>.</p>
-</dd></dl>
-
-<dl class="cmake variable">
-<dt class="sig sig-object cmake" id="variable:MUTINY_JUNIT_REPORT">
-<span class="sig-name descname"><span class="pre">MUTINY_JUNIT_REPORT</span></span><a class="headerlink" href="#variable:MUTINY_JUNIT_REPORT" title="Link to this definition">¶</a></dt>
-<dd><p>Boolean option.  When <code class="docutils literal notranslate"><span class="pre">ON</span></code>, each discovered test invocation receives a
-unique <a class="reference internal" href="command-line-reference.html#cmdoption-pjunit"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit=&lt;target&gt;.&lt;group&gt;</span></code></a> argument so the executable
-emits a JUnit-format XML report named <code class="docutils literal notranslate"><span class="pre">&lt;target&gt;.&lt;group&gt;.xml</span></code> in the
-test’s working directory.  One file is produced per CTest test, avoiding
-collisions when tests run in parallel.  Default: <code class="docutils literal notranslate"><span class="pre">OFF</span></code>.</p>
-</dd></dl>
-
-<dl class="cmake variable">
-<dt class="sig sig-object cmake" id="variable:MUTINY_EXTRA_ARGS">
-<span class="sig-name descname"><span class="pre">MUTINY_EXTRA_ARGS</span></span><a class="headerlink" href="#variable:MUTINY_EXTRA_ARGS" title="Link to this definition">¶</a></dt>
-<dd><p>Semicolon-separated list of extra command-line arguments forwarded to each
-discovered test invocation.  Default: <a class="reference internal" href="command-line-reference.html#cmdoption-v"><code class="xref std std-option docutils literal notranslate"><span class="pre">-v</span></code></a>.</p>
-</dd></dl>
-
-</section>
-<section id="commands">
-<h3>Commands<a class="headerlink" href="#commands" title="Link to this heading">¶</a></h3>
-<dl class="cmake command">
-<dt class="sig sig-object cmake" id="command:mutiny_discover_tests">
-<span class="sig-name descname"><span class="pre">mutiny_discover_tests</span></span><a class="headerlink" href="#command:mutiny_discover_tests" title="Link to this definition">¶</a></dt>
-<dd><p>Automatically register CTest tests by querying the compiled test executable:</p>
-<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nf">mutiny_discover_tests(</span><span class="nb">target</span>
-<span class="w">                      </span><span class="p">[</span><span class="no">DETAILED</span><span class="w"> </span><span class="nv">&lt;bool&gt;</span><span class="p">]</span>
-<span class="w">                      </span><span class="p">[</span><span class="no">EXTRA_ARGS</span><span class="w"> </span><span class="nv">&lt;arg&gt;...</span><span class="p">]</span><span class="nf">)</span>
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">mutiny_discover_tests()</span></code> adds a post-build command on <em>target</em> that runs
-the executable to list its test groups and names, then writes a generated
-<code class="docutils literal notranslate"><span class="pre">.cmake</span></code> file.  CTest includes that file at test time to register each
-case individually.  The function is a no-op when
-<span class="target" id="index-0-variable:cmake:variable:BUILD_TESTING"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/variable/BUILD_TESTING.html#variable:BUILD_TESTING" title="(in CMake v4.5.1)"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">BUILD_TESTING</span></code></a> is <code class="docutils literal notranslate"><span class="pre">OFF</span></code>.</p>
-<dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">target</span></code></dt><dd><p>Name of an executable target built by the current project.  A
-<code class="docutils literal notranslate"><span class="pre">FATAL_ERROR</span></code> is raised if the target does not exist or is not an
-executable.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">DETAILED</span> <span class="pre">&lt;bool&gt;</span></code></dt><dd><p>Override <span class="target" id="index-0-variable:MUTINY_TESTS_DETAILED"></span><a class="reference internal" href="#variable:MUTINY_TESTS_DETAILED" title="MUTINY_TESTS_DETAILED"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">MUTINY_TESTS_DETAILED</span></code></a> for this target.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">EXTRA_ARGS</span> <span class="pre">&lt;arg&gt;...</span></code></dt><dd><p>Override <span class="target" id="index-0-variable:MUTINY_EXTRA_ARGS"></span><a class="reference internal" href="#variable:MUTINY_EXTRA_ARGS" title="MUTINY_EXTRA_ARGS"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">MUTINY_EXTRA_ARGS</span></code></a> for this target.</p>
-</dd>
-</dl>
-<p><strong>Cross-compilation:</strong> when
-<span class="target" id="index-0-variable:cmake:variable:CMAKE_CROSSCOMPILING"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/variable/CMAKE_CROSSCOMPILING.html#variable:CMAKE_CROSSCOMPILING" title="(in CMake v4.5.1)"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">CMAKE_CROSSCOMPILING</span></code></a> is
-set, the target must have a
-<span class="target" id="index-0-prop_tgt:cmake:prop_tgt:CROSSCOMPILING_EMULATOR"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/prop_tgt/CROSSCOMPILING_EMULATOR.html#prop_tgt:CROSSCOMPILING_EMULATOR" title="(in CMake v4.5.1)"><code class="xref cmake cmake-prop_tgt docutils literal notranslate"><span class="pre">CROSSCOMPILING_EMULATOR</span></code></a>
-defined; if absent, discovery is skipped with a warning.</p>
-</dd></dl>
-
-</section>
-</section>
 </section>
 
         </article>
@@ -751,14 +675,14 @@ defined; if absent, discovery is skipped with a warning.</p>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="tap-output.html">
+          <a class="prev-page" href="ctest.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">TAP Output</div>
+                <div class="title">Registering Tests with CTest</div>
                 
               </div>
             </a>
@@ -798,11 +722,6 @@ defined; if absent, discovery is skipped with a warning.</p>
 <li><a class="reference internal" href="#">CMake Integration</a><ul>
 <li><a class="reference internal" href="#build-options">Build Options</a></li>
 <li><a class="reference internal" href="#package-variables">Package Variables</a></li>
-<li><a class="reference internal" href="#ctest-integration-module">CTest Integration Module</a><ul>
-<li><a class="reference internal" href="#cache-variables">Cache Variables</a></li>
-<li><a class="reference internal" href="#commands">Commands</a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -814,7 +733,7 @@ defined; if absent, discovery is skipped with a warning.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=39bb1c6d"></script>
+</div><script src="_static/documentation_options.js?v=82662543"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

@@ -48,8 +48,3 @@ and are available to consuming projects immediately after that call.
    appends this directory to :cmake:variable:`CMAKE_MODULE_PATH
    <cmake:variable:CMAKE_MODULE_PATH>` so that ``include(mutiny)`` works
    without any extra setup.
-
-CTest Integration Module
-------------------------
-
-.. cmake-module:: ../cmake/mu.tiny.cmake
