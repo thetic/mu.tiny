@@ -14,7 +14,6 @@
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
-#include <stddef.h>
 #include <string.h>
 
 namespace mu {
@@ -71,6 +70,13 @@ private:
 MUTINY_EXPORT bool operator==(StringView left, StringView right);
 /** @brief True if the views refer to different character sequences. */
 MUTINY_EXPORT bool operator!=(StringView left, StringView right);
+
+/** @brief Return true if @p str contains @p substr. */
+MUTINY_EXPORT bool string_contains(StringView str, StringView substr);
+/** @brief Return true if @p str starts with @p prefix. */
+MUTINY_EXPORT bool string_starts_with(StringView str, StringView prefix);
+/** @brief Return true if @p str ends with @p suffix. */
+MUTINY_EXPORT bool string_ends_with(StringView str, StringView suffix);
 
 } // namespace tiny
 } // namespace mu

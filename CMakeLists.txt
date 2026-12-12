@@ -48,9 +48,9 @@ generate_export_header(mutiny
 target_sources(mutiny
     PRIVATE
         src/String.cpp
-        src/StringFormat.cpp
         src/StringCollection.cpp
         src/StringView.cpp
+        src/format_g.cpp
         src/math.cpp
         src/mock/ActualCallTrace.cpp
         src/mock/CallOrderFailure.cpp
@@ -207,6 +207,7 @@ target_sources(mutiny
             src/mu/tiny/StringCollection.hpp
             src/mu/tiny/ascii.hpp
             src/mu/tiny/digits.hpp
+            src/mu/tiny/format_g.hpp
             src/mu/tiny/iso8601.hpp
             src/mu/tiny/math.hpp
             src/mu/tiny/mock/ActualCallTrace.hpp

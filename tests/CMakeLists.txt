@@ -1,7 +1,6 @@
 add_executable(mutiny_test
     main.cpp
     String.test.cpp
-    time.test.cpp
     StringView.test.cpp
     mock/ActualCall.test.cpp
     mock/ExpectedCall.test.cpp
@@ -56,6 +55,7 @@ add_executable(mutiny_test
     test/test.test.c.cpp
     test/UintMaxEqualFailure.test.cpp
     test/UnexpectedExceptionFailure.test.cpp
+    time.test.cpp
 )
 
 target_link_libraries(mutiny_test

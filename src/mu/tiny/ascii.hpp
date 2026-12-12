@@ -5,6 +5,8 @@
 // the framework does not link any locale machinery.  Behaviour matches libc in
 // the "C" locale.
 
+#include "mu/tiny/digits.hpp"
+
 #include <limits.h>
 
 namespace mu {
@@ -17,7 +19,9 @@ inline int ascii_tolower(int c)
 
 inline bool ascii_is_control(unsigned char c)
 {
-  return c < 0x20 || c == 0x7f;
+  constexpr unsigned char first_printable{ 0x20 };
+  constexpr unsigned char delete_character{ 0x7F };
+  return c < first_printable || c == delete_character;
 }
 
 /**
@@ -39,11 +43,11 @@ inline unsigned long ascii_parse_unsigned(const char* s)
   unsigned long value = 0;
   bool overflow = false;
   for (; *s >= '0' && *s <= '9'; ++s) {
-    unsigned digit = static_cast<unsigned>(*s - '0');
-    if (value > (ULONG_MAX - digit) / 10) {
+    const auto digit = static_cast<unsigned>(*s - '0');
+    if (value > (ULONG_MAX - digit) / decimal_base) {
       overflow = true;
     } else {
-      value = (value * 10) + digit;
+      value = (value * decimal_base) + digit;
     }
   }
   if (overflow) {

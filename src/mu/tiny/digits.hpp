@@ -1,10 +1,11 @@
 #ifndef INCLUDED_MU_TINY_DIGITS_HPP
 #define INCLUDED_MU_TINY_DIGITS_HPP
 
-#include <stddef.h>
-
 namespace mu {
 namespace tiny {
+
+constexpr unsigned decimal_base{ 10U };
+constexpr unsigned hex_base{ 16U };
 
 /**
  * @brief Write @p value in base BASE (10 or 16) backwards, ending at @p end.

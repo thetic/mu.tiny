@@ -15,6 +15,8 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
+#include "mu/tiny/StringView.hpp"
+
 #define MOCK_SUPPORT_SCOPE_PREFIX "!!!$$$MockingSupportScope$$$!!!"
 
 namespace mu {

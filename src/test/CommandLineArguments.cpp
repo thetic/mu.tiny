@@ -5,11 +5,12 @@
 #include "mu/tiny/test/Registry.hpp"
 
 #include "mu/tiny/StringCollection.hpp"
+#include "mu/tiny/StringView.hpp"
 #include "mu/tiny/ascii.hpp"
 #include "mu/tiny/time.hpp"
 #include "mu/tiny/version.h"
 
-#include <stdlib.h>
+#include <stddef.h>
 
 namespace mu {
 namespace tiny {

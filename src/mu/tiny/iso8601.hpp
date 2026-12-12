@@ -4,6 +4,8 @@
 // Locale-independent ISO 8601 formatting (strftime would consult the C
 // locale; every field here is plain ASCII digits).
 
+#include "mu/tiny/digits.hpp"
+
 #include <time.h>
 
 namespace mu {
@@ -16,17 +18,14 @@ namespace tiny {
  */
 inline char* write_padded_decimal(char* out, unsigned value, int min_width)
 {
-  char reversed[12];
-  int count = 0;
-  do {
-    reversed[count++] = static_cast<char>('0' + (value % 10));
-    value /= 10;
-  } while (value != 0);
-  for (int pad = count; pad < min_width; pad++) {
+  char digits[12];
+  char* const end = digits + sizeof(digits);
+  const char* start = write_unsigned<decimal_base>(end, value, false);
+  for (auto pad = static_cast<int>(end - start); pad < min_width; pad++) {
     *out++ = '0';
   }
-  while (count > 0) {
-    *out++ = reversed[--count];
+  while (start != end) {
+    *out++ = *start++;
   }
   return out;
 }

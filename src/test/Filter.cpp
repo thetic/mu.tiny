@@ -1,5 +1,7 @@
 #include "mu/tiny/test/Filter.hpp"
 
+#include "mu/tiny/StringView.hpp"
+
 namespace mu {
 namespace tiny {
 namespace test {

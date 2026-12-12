@@ -181,22 +181,19 @@ public:
 private:
   void assign(const char* s, size_t len);
   void grow(size_t new_capacity);
+  void release_buffer();
+  void adopt_buffer(char* new_block);
 
-  // Always non-null.  Empty strings that own no storage point at a shared
-  // static NUL, so default construction and clear() never allocate.  Owned
-  // storage carries its capacity in a size_t header just before the first
-  // character, which keeps sizeof(String) at two words.
-  char* buffer_;
+  // Start of the allocation; always non-null.  Empty strings that own no
+  // storage point at a shared static block, so default construction and
+  // clear() never allocate.  The block begins with a size_t capacity header,
+  // then the characters, which keeps sizeof(String) at two words.
+  char* chars() const { return block_ + sizeof(size_t); }
+
+  char* block_;
   size_t size_;
 };
 #endif
-
-/** @brief Return true if @p str contains @p substr. */
-MUTINY_EXPORT bool string_contains(StringView str, StringView substr);
-/** @brief Return true if @p str starts with @p prefix. */
-MUTINY_EXPORT bool string_starts_with(StringView str, StringView prefix);
-/** @brief Return true if @p str ends with @p suffix. */
-MUTINY_EXPORT bool string_ends_with(StringView str, StringView suffix);
 
 /** @brief Replace every @p from character in @p str with @p to. */
 MUTINY_EXPORT void string_replace(String& str, char from, char to);
@@ -287,9 +284,7 @@ MUTINY_EXPORT String hex_string_from(unsigned long long value);
 /** @brief Return @p value as a hexadecimal string (no prefix). */
 inline String hex_string_from(unsigned int value)
 {
-  return hex_string_from(
-      static_cast<unsigned long long>(static_cast<unsigned long long>(value))
-  );
+  return hex_string_from(static_cast<unsigned long long>(value));
 }
 
 /** @brief Return @p value as a hexadecimal string (no prefix). */
@@ -319,17 +314,13 @@ inline String hex_string_from(long value)
 /** @brief Return @p value as a hexadecimal string (no prefix). */
 inline String hex_string_from(unsigned long value)
 {
-  return hex_string_from(
-      static_cast<unsigned long long>(static_cast<unsigned long long>(value))
-  );
+  return hex_string_from(static_cast<unsigned long long>(value));
 }
 
 /** @brief Return @p value as a hexadecimal string (no prefix). */
 inline String hex_string_from(long long value)
 {
-  return hex_string_from(
-      static_cast<unsigned long long>(static_cast<unsigned long long>(value))
-  );
+  return hex_string_from(static_cast<unsigned long long>(value));
 }
 
 /** @brief Return the address of @p value as a hex string (no prefix). */
@@ -502,9 +493,5 @@ inline String brackets_formatted_hex_string_from(signed char value)
 
 #undef MUTINY_HAS_ATTRIBUTE
 #undef MUTINY_CHECK_FORMAT_TYPE
-
-// string_contains() and friends take StringView by value, so callers that
-// pass a String or C string need the complete type.
-#include "mu/tiny/StringView.hpp" // IWYU pragma: export
 
 #endif
