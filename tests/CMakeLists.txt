@@ -2,6 +2,7 @@ add_executable(mutiny_test
     main.cpp
     String.test.cpp
     StringView.test.cpp
+    format_g.test.cpp
     mock/ActualCall.test.cpp
     mock/ExpectedCall.test.cpp
     mock/FunctionComparator.test.cpp
