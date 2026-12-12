@@ -63,6 +63,60 @@ just ``<group>`` for an ordered group, whose tests have to run together (see
      TEST_PROPERTIES DEF_SOURCE_LINE "\\3:\\2"
    )
 
+Report skipped tests
+--------------------
+
+A run that executed no tests and skipped at least one (see
+:c:macro:`SKIPPED_TEST`) exits with ``3``.  CTest reports a test that exits with
+the code of its
+:cmake:prop_test:`SKIP_RETURN_CODE <cmake:prop_test:SKIP_RETURN_CODE>` property
+as skipped instead of passed, so set it to ``3``:
+
+.. code-block:: cmake
+
+   discover_tests(
+     COMMAND my_tests
+     DISCOVERY_ARGS -ll
+     DISCOVERY_MATCH "^([^ ]+) ([0-9]+) (.*)$"
+     TEST_NAME "my_project::\\1"
+     TEST_ARGS -st "\\1"
+     TEST_PROPERTIES SKIP_RETURN_CODE 3
+   )
+
+A run that executes any test, or that fails, is unaffected.
+
+Write JUnit reports
+-------------------
+
+With the :cpp:class:`JUnitOutputPlugin <mu::tiny::test::JUnitOutputPlugin>`
+installed, give each test its own report file so parallel runs don't collide.
+:option:`-pjunit=\<package\> <-pjunit>` sets the package that prefixes the class
+names, and :option:`-pjunit-file=\<name\>` names the file.  Each ``::`` in
+either becomes ``.``:
+
+.. code-block:: cmake
+
+   discover_tests(
+     COMMAND my_tests
+     DISCOVERY_ARGS -lgl
+     DISCOVERY_MATCH "^([^ ]+) ([0-9]+) (.*)$"
+     TEST_NAME "my_project::\\1"
+     TEST_ARGS -pjunit=my_project "-pjunit-file=my_project::\\1" -sg "\\1"
+   )
+
+This writes ``my_project.mock.Support.xml`` with
+``classname="my_project.mock.Support"`` for the group ``mock::Support``.  See
+:doc:`junit-output`.
+
+Exit codes
+----------
+
+Besides ``0`` for success, the executable exits with ``1`` for a user error (an
+invalid argument, or a run that selected no tests), ``2`` if a test failed and
+``3`` if it only skipped tests.
+CTest treats any non-zero code as a failure, and lists a test that selected
+nothing, for example because it was removed since discovery, as failed.
+
 .. _mutiny-discover-tests:
 
 ``mutiny_discover_tests``
@@ -75,11 +129,24 @@ The two differ in when and how they discover tests:
 
 * :cmake:command:`discover_tests` runs the listing command each time
   :cmake:manual:`ctest <cmake:manual:ctest(1)>` runs, so the tests always match
-  the executable, and an executable that can't be run is a :cmake:manual:`ctest <cmake:manual:ctest(1)>` error. :cmake:command:`mutiny_discover_tests` runs
-  the executable once, after it is built, and writes the result to a file that
+  the executable, and an executable that can't be run is a
+  :cmake:manual:`ctest <cmake:manual:ctest(1)>` error.
+  :cmake:command:`mutiny_discover_tests` runs the executable once, after it is
+  built, and writes the result to a file that
   :cmake:manual:`ctest <cmake:manual:ctest(1)>` includes. The tests are only
   refreshed when the executable is relinked, and an executable that can't be
   run fails the build.
+* :cmake:command:`mutiny_discover_tests` already applies the conventions
+  described above: the
+  :cmake:prop_test:`SKIP_RETURN_CODE <cmake:prop_test:SKIP_RETURN_CODE>`,
+  JUnit file names, and the source location of each test. With
+  :cmake:command:`discover_tests` you spell those out, as in the examples.
+* When cross compiling without an
+  :cmake:prop_tgt:`emulator <cmake:prop_tgt:CROSSCOMPILING_EMULATOR>`,
+  :cmake:command:`mutiny_discover_tests` warns and registers a single
+  :cmake:prop_test:`disabled <cmake:prop_test:DISABLED>` placeholder test, so
+  :cmake:manual:`ctest <cmake:manual:ctest(1)>` shows that tests exist but were
+  not run.
 
 .. default-domain:: cmake
 
