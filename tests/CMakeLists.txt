@@ -69,10 +69,11 @@ target_include_directories(mutiny_test
         ${PROJECT_SOURCE_DIR}/src
 )
 
-# Mirrors the library option so help-text assertions match the build.
+# Mirrors the library options so assertions match the build.
 target_compile_definitions(mutiny_test
     PRIVATE
         MUTINY_HELP_TEXT=$<BOOL:${MUTINY_HELP_TEXT}>
+        MUTINY_HOSTED=$<BOOL:${MUTINY_HOSTED}>
 )
 
 include(mu.tiny)

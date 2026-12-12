@@ -1,5 +1,6 @@
 #include "mu/tiny/time.hpp"
 
+#include "mu/tiny/hosted.hpp" // IWYU pragma: keep
 #include "mu/tiny/iso8601.hpp"
 #include "mu/tiny/test.hpp"
 
@@ -75,6 +76,7 @@ TEST(time, Iso8601OfTheEpoch)
   STRCMP_EQUAL("1970-01-01T00:00:00Z", buf);
 }
 
+#if MUTINY_HOSTED
 TEST(time, DefaultTimeStringHasTheIso8601Shape)
 {
   const char* t = mu::tiny::get_time_string();
@@ -104,3 +106,4 @@ TEST(time, DefaultTimeStringIsUtcAndCurrent)
   // The clock may tick between the calls; accept either side.
   CHECK(strcmp(t, expected_before) == 0 || strcmp(t, expected_after) == 0);
 }
+#endif
