@@ -291,7 +291,7 @@ void mutiny_skip(
     int_least32_t line_number
 )
 {
-  mu::tiny::test::Shell::get_current()->skip_test(
+  mu::tiny::test::Shell::skip_test(
       text,
       file_name,
       line_number,
@@ -320,5 +320,5 @@ void mutiny_check(
 
 void mutiny_add_test_property(const char* name, const char* value)
 {
-  mu::tiny::test::Shell::get_current()->add_test_property(name, value);
+  mu::tiny::test::Shell::add_test_property(name, value);
 }

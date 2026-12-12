@@ -40,14 +40,14 @@ void Test::run()
   Shell* current = Shell::get_current();
   bool jump_result = false;
   try {
-    current->print_very_verbose("\n-------- before setup: ");
+    Shell::print_very_verbose("\n-------- before setup: ");
     jump_result = set_jump(helper_do_test_setup, this);
-    current->print_very_verbose("\n-------- after  setup: ");
+    Shell::print_very_verbose("\n-------- after  setup: ");
 
     if (jump_result) {
-      current->print_very_verbose("\n----------  before body: ");
+      Shell::print_very_verbose("\n----------  before body: ");
       set_jump(helper_do_test_body, this);
-      current->print_very_verbose("\n----------  after body: ");
+      Shell::print_very_verbose("\n----------  after body: ");
     }
   } catch (FailedException&) {
     restore_jump_buffer();
@@ -70,9 +70,9 @@ void Test::run()
   }
 
   try {
-    current->print_very_verbose("\n--------  before teardown: ");
+    Shell::print_very_verbose("\n--------  before teardown: ");
     set_jump(helper_do_test_teardown, this);
-    current->print_very_verbose("\n--------  after teardown: ");
+    Shell::print_very_verbose("\n--------  after teardown: ");
   } catch (FailedException&) {
     restore_jump_buffer();
   }

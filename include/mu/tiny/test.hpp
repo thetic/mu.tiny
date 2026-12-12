@@ -146,7 +146,7 @@
  * @param value  Property value string literal or const char*.
  */
 #define TEST_PROPERTY(name, value)                                             \
-  mu::tiny::test::Shell::get_current()->add_test_property((name), (value))
+  mu::tiny::test::Shell::add_test_property((name), (value))
 
 /**
  * @brief Declare a test group that bridges C setup/teardown functions.
