@@ -39,17 +39,17 @@ EventLog g_log;
 
 } // namespace
 
-TEST_GROUP(OrderedDemo)
+TEST_GROUP(OrderedTest)
 {};
 
 // Regular test — unordered tests run before the ordered block.
-TEST(OrderedDemo, StartsUninitialized)
+TEST(OrderedTest, StartsUninitialized)
 {
   CHECK(!g_log.initialized);
 }
 
 // Level 10: initialize.
-TEST_ORDERED(OrderedDemo, Init, 10)
+TEST_ORDERED(OrderedTest, Init, 10)
 {
   g_log.init();
   CHECK(g_log.initialized);
@@ -58,20 +58,20 @@ TEST_ORDERED(OrderedDemo, Init, 10)
 
 // Level 20: record two events. Tests at the same level run in
 // registration order (FirstEvent before SecondEvent).
-TEST_ORDERED(OrderedDemo, FirstEvent, 20)
+TEST_ORDERED(OrderedTest, FirstEvent, 20)
 {
   g_log.append("startup");
   CHECK_EQUAL(1, g_log.count);
 }
 
-TEST_ORDERED(OrderedDemo, SecondEvent, 20)
+TEST_ORDERED(OrderedTest, SecondEvent, 20)
 {
   g_log.append("ready");
   CHECK_EQUAL(2, g_log.count);
 }
 
 // Level 30: verify accumulated state from both level-20 tests.
-TEST_ORDERED(OrderedDemo, VerifyLog, 30)
+TEST_ORDERED(OrderedTest, VerifyLog, 30)
 {
   CHECK_EQUAL(2, g_log.count);
   STRCMP_EQUAL("startup", g_log.entries[0]);
@@ -79,7 +79,7 @@ TEST_ORDERED(OrderedDemo, VerifyLog, 30)
 }
 
 // Level 40: shutdown.
-TEST_ORDERED(OrderedDemo, Shutdown, 40)
+TEST_ORDERED(OrderedTest, Shutdown, 40)
 {
   g_log.flush();
   CHECK_EQUAL(0, g_log.count);

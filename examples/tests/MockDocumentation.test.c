@@ -12,7 +12,7 @@ static const char* to_string_method(const void* object)
   return "string";
 }
 
-TEST(MockDocumentation_C, CInterface)
+TEST(MockDocumentation, CInterface)
 {
   void* object = (void*)0x1;
 

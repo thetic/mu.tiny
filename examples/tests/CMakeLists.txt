@@ -22,8 +22,8 @@ add_executable(ExampleTests
     CheatSheet.test.cpp
     CircularBuffer.test.cpp
     FEDemo.test.cpp
-    hello.test.cpp
     hello.test.c
+    hello.test.c.cpp
     IEEE754ExceptionsPlugin.cpp
     MockCheatSheet.test.cpp
     MockDocumentation.test.c
@@ -31,7 +31,7 @@ add_executable(ExampleTests
     OrderedTest.test.cpp
     Printer.test.cpp
     TeamCityOutputPlugin.cpp
-    TeamCityTestOutput.test.cpp
+    TeamCityOutputPlugin.test.cpp
 )
 
 if(MUTINY_USE_STD_CPP_LIB)
