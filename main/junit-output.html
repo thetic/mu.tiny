@@ -659,20 +659,23 @@ is unchanged.</p>
 <p>When running the executable directly, a single file is produced for the
 entire run.  The file is named <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.xml</span></code>, where <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code> comes from:</p>
 <ul class="simple">
+<li><p>the <code class="docutils literal notranslate"><span class="pre">-pjunit-file=&lt;name&gt;</span></code> argument if given, or</p></li>
 <li><p>the <code class="docutils literal notranslate"><span class="pre">-pjunit=&lt;name&gt;</span></code> argument if given, or</p></li>
 <li><p>the default package name supplied to the <a class="reference internal" href="api/classmu_1_1tiny_1_1test_1_1JUnitOutputPlugin.html#_CPPv4N2mu4tiny4test17JUnitOutputPluginE" title="mu::tiny::test::JUnitOutputPlugin"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">JUnitOutputPlugin</span></code></a> constructor (the executable basename
 when going through <a class="reference internal" href="api/classmu_1_1tiny_1_1test_1_1CommandLineRunner.html#_CPPv4N2mu4tiny4test17CommandLineRunner13run_all_testsEiPPCKc" title="mu::tiny::test::CommandLineRunner::run_all_tests"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">CommandLineRunner::run_all_tests</span></code></a>), or</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mutiny</span></code> if no default was provided.</p></li>
 </ul>
 <p>When using <span class="target" id="index-0-variable:MUTINY_JUNIT_REPORT"></span><a class="reference internal" href="ctest.html#variable:MUTINY_JUNIT_REPORT" title="MUTINY_JUNIT_REPORT"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">MUTINY_JUNIT_REPORT</span></code></a> with <span class="target" id="index-0-command:mutiny_discover_tests"></span><a class="reference internal" href="ctest.html#command:mutiny_discover_tests" title="mutiny_discover_tests"><code class="xref cmake cmake-command docutils literal notranslate"><span class="pre">mutiny_discover_tests()</span></code></a>,
-CTest runs each test group as a separate process and gives each one a unique
-<code class="docutils literal notranslate"><span class="pre">-pjunit=&lt;target&gt;.&lt;group&gt;</span></code> argument, producing files such as
-<code class="docutils literal notranslate"><span class="pre">my_tests.Widget.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">my_tests.Engine.xml</span></code>.  This avoids collisions
-when CTest runs tests in parallel.  The <code class="docutils literal notranslate"><span class="pre">NAME</span></code> argument does not change these
-names.</p>
+CTest runs each test group as a separate process and gives each one
+<code class="docutils literal notranslate"><span class="pre">-pjunit=&lt;package&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">-pjunit-file=&lt;ctest</span> <span class="pre">name&gt;</span></code> arguments.  The package
+is the target name, or the <code class="docutils literal notranslate"><span class="pre">NAME</span></code> given to <code class="docutils literal notranslate"><span class="pre">mutiny_discover_tests</span></code>.  The
+file is named after the CTest test, so each is unique and parallel runs do not
+collide.  With target <code class="docutils literal notranslate"><span class="pre">my_tests</span></code> the files are <code class="docutils literal notranslate"><span class="pre">my_tests.Widget.xml</span></code> and
+<code class="docutils literal notranslate"><span class="pre">my_tests.Engine.xml</span></code>; with <code class="docutils literal notranslate"><span class="pre">NAME</span> <span class="pre">mu::tiny</span></code> they are
+<code class="docutils literal notranslate"><span class="pre">mu.tiny.Widget.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">mu.tiny.Engine.xml</span></code>.</p>
 <p>When <span class="target" id="index-0-variable:MUTINY_TESTS_DETAILED"></span><a class="reference internal" href="ctest.html#variable:MUTINY_TESTS_DETAILED" title="MUTINY_TESTS_DETAILED"><code class="xref cmake cmake-variable docutils literal notranslate"><span class="pre">MUTINY_TESTS_DETAILED</span></code></a> is also enabled, non-ordered
-tests run individually and each receives <code class="docutils literal notranslate"><span class="pre">-pjunit=&lt;target&gt;.&lt;group&gt;.&lt;test&gt;</span></code>,
-so every test case gets its own file (e.g. <code class="docutils literal notranslate"><span class="pre">my_tests.Widget.CanBeSet.xml</span></code>).
+tests run individually and each receives a <code class="docutils literal notranslate"><span class="pre">-pjunit-file</span></code> ending in
+<code class="docutils literal notranslate"><span class="pre">.&lt;test&gt;</span></code>, so every test case gets its own file (e.g. <code class="docutils literal notranslate"><span class="pre">my_tests.Widget.CanBeSet.xml</span></code>).
 Ordered groups are still run as a unit and share one file per group.</p>
 </section>
 <section id="xml-format">
@@ -706,7 +709,10 @@ Ordered groups are still run as a unit and share one file per group.</p>
 <li><p>The top-level <code class="docutils literal notranslate"><span class="pre">&lt;testsuites&gt;</span></code> element carries totals across all groups.</p></li>
 <li><p>Each group produces one <code class="docutils literal notranslate"><span class="pre">&lt;testsuite&gt;</span></code> child.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">classname</span></code> is <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;.&lt;group&gt;</span></code> where <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;</span></code> is the name
-passed to <code class="docutils literal notranslate"><span class="pre">-pjunit</span></code>.</p></li>
+passed to <code class="docutils literal notranslate"><span class="pre">-pjunit</span></code>.  Each <code class="docutils literal notranslate"><span class="pre">::</span></code> in a qualified name is written as <code class="docutils literal notranslate"><span class="pre">.</span></code>,
+so the group <code class="docutils literal notranslate"><span class="pre">mock::Support</span></code> in package <code class="docutils literal notranslate"><span class="pre">my_tests</span></code> has the class name
+<code class="docutils literal notranslate"><span class="pre">my_tests.mock.Support</span></code>.  The report file name follows the same rule.  The
+<code class="docutils literal notranslate"><span class="pre">&lt;testsuite&gt;</span></code> <code class="docutils literal notranslate"><span class="pre">name</span></code> keeps the group’s own name, <code class="docutils literal notranslate"><span class="pre">mock::Support</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">file</span></code> and <code class="docutils literal notranslate"><span class="pre">line</span></code> attributes locate each test in the source tree.</p></li>
 <li><p><a class="reference internal" href="api/define_test_8h_1ab520808816db65b3eab94c6d3e54e26c.html#c.TEST_PROPERTY" title="TEST_PROPERTY"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_PROPERTY</span></code></a> annotations appear as <code class="docutils literal notranslate"><span class="pre">&lt;property&gt;</span></code> elements
 inside a <code class="docutils literal notranslate"><span class="pre">&lt;properties&gt;</span></code> block within <code class="docutils literal notranslate"><span class="pre">&lt;testcase&gt;</span></code>.</p></li>

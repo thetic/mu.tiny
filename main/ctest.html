@@ -699,10 +699,12 @@ Default: <code class="docutils literal notranslate"><span class="pre">OFF</span>
 <dl class="cmake variable">
 <dt class="sig sig-object cmake" id="variable:MUTINY_JUNIT_REPORT">
 <span class="sig-name descname"><span class="pre">MUTINY_JUNIT_REPORT</span></span><a class="headerlink" href="#variable:MUTINY_JUNIT_REPORT" title="Link to this definition">¶</a></dt>
-<dd><p>Boolean option.  When <code class="docutils literal notranslate"><span class="pre">ON</span></code>, each discovered test invocation receives a
-unique <a class="reference internal" href="command-line-reference.html#cmdoption-pjunit"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit=&lt;target&gt;.&lt;group&gt;</span></code></a> argument so the executable
-emits a JUnit-format XML report named <code class="docutils literal notranslate"><span class="pre">&lt;target&gt;.&lt;group&gt;.xml</span></code> in the
-test’s working directory.  One file is produced per CTest test, avoiding
+<dd><p>Boolean option.  When <code class="docutils literal notranslate"><span class="pre">ON</span></code>, each discovered test invocation receives
+<a class="reference internal" href="command-line-reference.html#cmdoption-pjunit"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit=&lt;package&gt;</span></code></a> and <a class="reference internal" href="command-line-reference.html#cmdoption-pjunit-file"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit-file=&lt;name&gt;</span></code></a> arguments,
+so the executable emits a JUnit-format XML report named after the CTest test
+(<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.xml</span></code>, with <code class="docutils literal notranslate"><span class="pre">::</span></code> written as <code class="docutils literal notranslate"><span class="pre">.</span></code>) in the test’s working
+directory.  The package is the target name, or <code class="docutils literal notranslate"><span class="pre">NAME</span></code>.  One file is
+produced per CTest test, avoiding
 collisions when tests run in parallel.  Default: <code class="docutils literal notranslate"><span class="pre">OFF</span></code>.</p>
 </dd></dl>
 

@@ -79,6 +79,13 @@ Plugin flags begin with ``-p``. The plugin must be installed in
    Write JUnit XML output files (requires :cpp:class:`JUnitOutputPlugin <mu::tiny::test::JUnitOutputPlugin>`).
    See :doc:`junit-output`.
 
+.. option:: -pjunit-file=<name>
+
+   Write the JUnit XML to ``<name>.xml`` instead of ``<package>.xml``.  The
+   package given to :option:`-pjunit` still prefixes the class names, and
+   without one the default package is used.  Repeating the argument keeps the
+   last one, and an empty ``<name>`` is an error.
+
 .. option:: -ptap
 
    Write TAP version 13 output to stdout (requires :cpp:class:`TapOutputPlugin <mu::tiny::test::TapOutputPlugin>`).

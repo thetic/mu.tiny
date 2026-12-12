@@ -698,6 +698,15 @@ See <a class="reference internal" href="junit-output.html"><span class="doc">JUn
 </dd></dl>
 
 <dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-pjunit-file">
+<span class="sig-name descname"><span class="pre">-pjunit-file</span></span><span class="sig-prename descclassname"><span class="pre">=&lt;name&gt;</span></span><a class="headerlink" href="#cmdoption-pjunit-file" title="Link to this definition">¶</a></dt>
+<dd><p>Write the JUnit XML to <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.xml</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;.xml</span></code>.  The
+package given to <a class="reference internal" href="#cmdoption-pjunit"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit</span></code></a> still prefixes the class names, and
+without one the default package is used.  Repeating the argument keeps the
+last one, and an empty <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code> is an error.</p>
+</dd></dl>
+
+<dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-ptap">
 <span class="sig-name descname"><span class="pre">-ptap</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-ptap" title="Link to this definition">¶</a></dt>
 <dd><p>Write TAP version 13 output to stdout (requires <a class="reference internal" href="api/classmu_1_1tiny_1_1test_1_1TapOutputPlugin.html#_CPPv4N2mu4tiny4test15TapOutputPluginE" title="mu::tiny::test::TapOutputPlugin"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TapOutputPlugin</span></code></a>).
