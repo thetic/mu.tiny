@@ -57,7 +57,7 @@ char* write_digits(char* out, unsigned value, int min_width)
   return out;
 }
 
-// Writes "YYYY-MM-DDTHH:MM:SS" and a NUL terminator.
+// Writes "YYYY-MM-DDTHH:MM:SSZ" (UTC) and a NUL terminator.
 void write_iso_8601(char* out, const struct tm& t)
 {
   out = write_digits(out, static_cast<unsigned>(t.tm_year + 1900), 1);
@@ -71,6 +71,7 @@ void write_iso_8601(char* out, const struct tm& t)
   out = write_digits(out, static_cast<unsigned>(t.tm_min), 2);
   *out++ = ':';
   out = write_digits(out, static_cast<unsigned>(t.tm_sec), 2);
+  *out++ = 'Z';
   *out = '\0';
 }
 

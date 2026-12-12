@@ -26,7 +26,7 @@ MUTINY_EXPORT extern uint_least64_t (*get_time_in_millis)();
 
 /**
  * @brief Returns the current UTC time as an ISO 8601 string
- *        (`YYYY-MM-DDTHH:MM:SS`).
+ *        (`YYYY-MM-DDTHH:MM:SSZ`).
  *
  * Used by the output layer when printing timestamps. Replace with a custom
  * function to control the format or source of the timestamp.
