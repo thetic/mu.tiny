@@ -50,113 +50,47 @@ macro(add_test_to_script TEST_NAME TEST_LOCATION SELECT_ARG)
     )
 endmacro()
 
+# Every list flag prints one "<unit> <line> <file>" entry per line, where a unit
+# is a group, "group.name", or (for an ordered group) its group name. Only the
+# file may contain spaces or dots.
+string(CONCAT UNIT_LINE_REGEX
+    "^([^ ]+)"  # unit
+    " "
+    "([0-9]+)"  # line number
+    " "
+    "(.*)"      # file name
+    "\n"
+)
+
+if(TESTS_DETAILED)
+    set(list_flag -ll)
+    set(select_flag -st)
+else()
+    set(list_flag -lgl)
+    set(select_flag -sg)
+endif()
 execute_process(
-    COMMAND ${EMULATOR} "${EXECUTABLE}" -ll
-    OUTPUT_VARIABLE discovered_tests
+    COMMAND ${EMULATOR} "${EXECUTABLE}" ${list_flag}
+    OUTPUT_VARIABLE discovered_units
     RESULT_VARIABLE result
     ERROR_VARIABLE error
 )
 if(NOT ${result} EQUAL 0)
     message(FATAL_ERROR
-        "Error executing ${EXECUTABLE}:\n"
+        "Error executing ${EXECUTABLE} ${list_flag}:\n"
         "${error}"
     )
 endif()
 
-string(CONCAT LL_LINE_REGEX
-    "^([^.]*)" # test group
-    "\\."
-    "([^.]*)"  # test name
-    "\\."
-    "(.*)"     # file name (only this field is allowed to contain dots)
-    "\\."
-    "([^.]*)"  # line number
-    "\n"
-)
-string(REGEX MATCHALL "[^\n]+\n" discovered_test_lines "${discovered_tests}")
-
-# Query group declaration locations (-lgl).
-execute_process(
-    COMMAND ${EMULATOR} "${EXECUTABLE}" -lgl
-    OUTPUT_VARIABLE group_locations_output
-    RESULT_VARIABLE lgl_result
-    ERROR_VARIABLE _lgl_error
-)
-if(NOT lgl_result EQUAL 0)
-    message(FATAL_ERROR "Error running ${EXECUTABLE} -lgl:\n${_lgl_error}")
-endif()
-string(CONCAT LGL_LINE_REGEX
-    "^([^.]*)" # group name
-    "\\."
-    "(.*)"     # file name (only this field is allowed to contain dots)
-    "\\."
-    "([^.]*)"  # line number
-    "\n"
-)
-string(REGEX MATCHALL "[^\n]+\n" group_location_lines "${group_locations_output}")
-foreach(line IN LISTS group_location_lines)
-    string(REGEX MATCH "${LGL_LINE_REGEX}" __unused "${line}")
+string(REGEX MATCHALL "[^\n]+\n" discovered_unit_lines "${discovered_units}")
+foreach(line IN LISTS discovered_unit_lines)
+    string(REGEX MATCH "${UNIT_LINE_REGEX}" __unused "${line}")
     if(CMAKE_MATCH_1)
-        file(TO_CMAKE_PATH "${CMAKE_MATCH_2}" _lgl_path)
-        set(_group_loc_${CMAKE_MATCH_1}_file "${_lgl_path}")
-        set(_group_loc_${CMAKE_MATCH_1}_line "${CMAKE_MATCH_3}")
+        file(TO_CMAKE_PATH "${CMAKE_MATCH_3}" _unit_file)
+        add_test_to_script(
+            "${CMAKE_MATCH_1}" "${_unit_file}:${CMAKE_MATCH_2}" ${select_flag}
+        )
     endif()
 endforeach()
-
-if(TESTS_DETAILED)
-    # Identify groups containing ordered tests.
-    execute_process(
-        COMMAND ${EMULATOR} "${EXECUTABLE}" -lo
-        OUTPUT_VARIABLE ordered_locations_output
-        RESULT_VARIABLE lo_result
-        ERROR_VARIABLE _lo_error
-    )
-    if(NOT lo_result EQUAL 0)
-        message(FATAL_ERROR "Error running ${EXECUTABLE} -lo:\n${_lo_error}")
-    endif()
-    set(ordered_groups)
-    string(REGEX MATCHALL "[^\n]+\n" ordered_lines "${ordered_locations_output}")
-    foreach(line IN LISTS ordered_lines)
-        string(REGEX MATCH "${LL_LINE_REGEX}" __unused "${line}")
-        if(CMAKE_MATCH_1)
-            list(APPEND ordered_groups "${CMAKE_MATCH_1}")
-        endif()
-    endforeach()
-    list(REMOVE_DUPLICATES ordered_groups)
-
-    set(registered_ordered_groups)
-    foreach(line IN LISTS discovered_test_lines)
-        string(REGEX MATCH "${LL_LINE_REGEX}" __unused "${line}")
-        set(group_name "${CMAKE_MATCH_1}")
-        file(TO_CMAKE_PATH "${CMAKE_MATCH_3}" test_file)
-        set(test_location "${test_file}:${CMAKE_MATCH_4}")
-
-        if(group_name IN_LIST ordered_groups)
-            # Register the whole ordered group as one CTest test (preserves level ordering).
-            if(NOT group_name IN_LIST registered_ordered_groups)
-                list(APPEND registered_ordered_groups "${group_name}")
-                set(group_location
-                    "${_group_loc_${group_name}_file}:${_group_loc_${group_name}_line}"
-                )
-                add_test_to_script("${group_name}" "${group_location}" -sg)
-            endif()
-        else()
-            set(test_name "${group_name}.${CMAKE_MATCH_2}")
-            add_test_to_script("${test_name}" "${test_location}" -st)
-        endif()
-    endforeach()
-else()
-    foreach(line IN LISTS discovered_test_lines)
-        string(REGEX MATCH "${LL_LINE_REGEX}" __unused "${line}")
-        list(APPEND groups_seen "${CMAKE_MATCH_1}")
-    endforeach()
-    list(REMOVE_DUPLICATES groups_seen)
-    foreach(test_name IN LISTS groups_seen)
-        set(test_location
-            "${_group_loc_${test_name}_file}:${_group_loc_${test_name}_line}"
-        )
-        add_test_to_script("${test_name}" "${test_location}" -sg)
-    endforeach()
-endif()
 
 file(WRITE "${CTEST_FILE}" "${script}")

@@ -41,7 +41,7 @@ run_cmake(CrossCompilingWithEmulator -DCMAKE_SYSTEM_NAME=Generic)
 # ── _mutiny_discovery.cmake script tests ───────────────────────────────────────
 #
 # The "executable" is a cmake -P script (mock_test_exe.cmake) whose stdout
-# matches the -ll / -lo format consumed by the discovery script.
+# matches the -ll / -lgl format consumed by the discovery script.
 # EMULATOR_COMMAND + EMULATOR_ARG are reassembled into a list inside the
 # Discovery*.cmake wrappers to avoid semicolon-in-D-value quoting issues.
 

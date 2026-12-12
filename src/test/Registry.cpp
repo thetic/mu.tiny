@@ -120,90 +120,90 @@ void Registry::list_test_group_names(Result& result)
 
     if (!string_contains(group_list, gname)) {
       group_list += gname;
-      group_list += " ";
     }
   }
 
+  string_replace(group_list, "##", "\n");
   string_replace(group_list, "#", "");
-
-  if (string_ends_with(group_list, " ")) {
-    group_list = group_list.substr(0, group_list.size() - 1);
+  if (!group_list.empty()) {
+    group_list += "\n";
   }
   result.print(group_list.c_str());
 }
 
 void Registry::list_test_group_and_case_names(Result& result)
 {
-  String group_and_name_list;
+  String unit_list;
 
   for (Shell* test = tests_; test != nullptr; test = test->get_next()) {
-    if (test_should_run(test, result)) {
-      String group_and_name;
-      group_and_name += "#";
-      group_and_name += test->get_group();
-      group_and_name += ".";
-      group_and_name += test->get_name();
-      group_and_name += "#";
+    if (!test_should_run(test, result)) {
+      continue;
+    }
+    String unit;
+    unit += "#";
+    unit += test->get_group();
+    if (!test->is_ordered()) {
+      // An ordered group is one unit, named after the group.
+      unit += ".";
+      unit += test->get_name();
+    }
+    unit += "#";
 
-      if (!string_contains(group_and_name_list, group_and_name)) {
-        group_and_name_list += group_and_name;
-        group_and_name_list += " ";
-      }
+    if (!string_contains(unit_list, unit)) {
+      unit_list += unit;
     }
   }
 
-  string_replace(group_and_name_list, "#", "");
-
-  if (string_ends_with(group_and_name_list, " ")) {
-    group_and_name_list =
-        group_and_name_list.substr(0, group_and_name_list.size() - 1);
+  string_replace(unit_list, "##", "\n");
+  string_replace(unit_list, "#", "");
+  if (!unit_list.empty()) {
+    unit_list += "\n";
   }
-  result.print(group_and_name_list.c_str());
+  result.print(unit_list.c_str());
 }
 
 void Registry::list_test_locations(Result& result)
 {
-  String test_locations;
+  String units;
+  String ordered_groups_listed;
 
   for (Shell* test = tests_; test != nullptr; test = test->get_next()) {
-    String test_location;
-    test_location += test->get_group();
-    test_location += ".";
-    test_location += test->get_name();
-    test_location += ".";
-    test_location += test->get_file();
-    test_location += ".";
-    test_location +=
-        string_from_format("%" PRIdLEAST32 "\n", test->get_line_number());
+    String unit;
+    String file = test->get_file();
+    int_least32_t line = test->get_line_number();
 
-    test_locations += test_location;
-  }
-
-  result.print(test_locations.c_str());
-}
-
-void Registry::list_ordered_test_locations(Result& result)
-{
-  String test_locations;
-
-  for (Shell* test = tests_; test != nullptr; test = test->get_next()) {
-    if (!test->is_ordered()) {
-      continue;
+    if (test->is_ordered()) {
+      String key;
+      key += "#";
+      key += test->get_group();
+      key += "#";
+      if (string_contains(ordered_groups_listed, key)) {
+        continue;
+      }
+      ordered_groups_listed += key;
+      unit = test->get_group();
+      // An ordered group runs as one unit, located at its declaration.
+      for (GroupLocation* g = GroupLocation::get_head(); g != nullptr;
+           g = g->get_next()) {
+        if (String(g->get_group()) == test->get_group()) {
+          file = g->get_file();
+          line = g->get_line_number();
+          break;
+        }
+      }
+    } else {
+      unit += test->get_group();
+      unit += ".";
+      unit += test->get_name();
     }
-    String test_location;
-    test_location += test->get_group();
-    test_location += ".";
-    test_location += test->get_name();
-    test_location += ".";
-    test_location += test->get_file();
-    test_location += ".";
-    test_location +=
-        string_from_format("%" PRIdLEAST32 "\n", test->get_line_number());
 
-    test_locations += test_location;
+    units += unit;
+    units += string_from_format(" %" PRIdLEAST32 " ", line);
+    units += file;
+    units += "\n";
   }
 
-  result.print(test_locations.c_str());
+  result.print(units.c_str());
 }
 
 void Registry::list_test_group_locations(Result& result)
@@ -214,10 +214,9 @@ void Registry::list_test_group_locations(Result& result)
        g = g->get_next()) {
     String entry;
     entry += g->get_group();
-    entry += ".";
+    entry += string_from_format(" %" PRIdLEAST32 " ", g->get_line_number());
     entry += g->get_file();
-    entry += ".";
-    entry += string_from_format("%" PRIdLEAST32 "\n", g->get_line_number());
+    entry += "\n";
 
     group_locations += entry;
   }

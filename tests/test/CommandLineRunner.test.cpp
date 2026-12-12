@@ -335,6 +335,60 @@ TEST(test::CommandLineRunner, listTestGroupAndCaseNamesShouldWorkProperly)
   );
 }
 
+TEST(test::CommandLineRunner, listTestGroupNamesPrintsOneGroupPerLine)
+{
+  const char* argv[] = { "tests.exe", "-lg" };
+
+  CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
+      2, argv, &registry
+  );
+  CHECK_EQUAL(0, command_line_test_runner.run_all_tests_main());
+
+  STRCMP_EQUAL(
+      "group1\n",
+      command_line_test_runner.fake_console_output_which_is_really_a_buffer
+          ->get_output()
+          .c_str()
+  );
+}
+
+TEST(test::CommandLineRunner, listTestLocationsPrintsOneUnitPerLine)
+{
+  const char* argv[] = { "tests.exe", "-ll" };
+
+  CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
+      2, argv, &registry
+  );
+  CHECK_EQUAL(0, command_line_test_runner.run_all_tests_main());
+
+  STRCMP_EQUAL(
+      "group1.test1 1 file1\n",
+      command_line_test_runner.fake_console_output_which_is_really_a_buffer
+          ->get_output()
+          .c_str()
+  );
+}
+
+TEST(test::CommandLineRunner, aUnitCanBeSelectedWithStrictGroupDotName)
+{
+  const char* argv[] = { "tests.exe", "-st", "group1.test1" };
+
+  CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
+      3, argv, &registry
+  );
+  CHECK_EQUAL(0, command_line_test_runner.run_all_tests_main());
+}
+
+TEST(test::CommandLineRunner, aGroupUnitCanBeSelectedWithStrictGroup)
+{
+  const char* argv[] = { "tests.exe", "-st", "group1" };
+
+  CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
+      3, argv, &registry
+  );
+  CHECK_EQUAL(0, command_line_test_runner.run_all_tests_main());
+}
+
 TEST(test::CommandLineRunner, listTestLocationsShouldWorkProperly)
 {
   const char* argv[] = { "tests.exe", "-ll" };
@@ -503,15 +557,6 @@ TEST(test::CommandLineRunner, SkippedTestWillBeSkippedIfNoOptionSpecified)
 
   CHECK(!RunSkippedTest::checker_);
   RunSkippedTest::checker_ = false;
-}
-
-TEST(test::CommandLineRunner, listOrderedTestLocations)
-{
-  const char* argv[] = { "tests.exe", "-lo" };
-  CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
-      2, argv, &registry
-  );
-  CHECK_EQUAL(0, command_line_test_runner.run_all_tests_main());
 }
 
 TEST(test::CommandLineRunner, SkippedTestWillGetRunIfOptionSpecified)
