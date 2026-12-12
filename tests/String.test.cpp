@@ -825,10 +825,13 @@ TEST(String, MovedFromStringIsEmptyAndUsable)
 {
   mu::tiny::String a("some text here");
   mu::tiny::String b(static_cast<mu::tiny::String&&>(a));
+  // This test exists to pin down the moved-from state.
+  // NOLINTBEGIN(clang-analyzer-cplusplus.Move)
   CHECK(a.empty());
   STRCMP_EQUAL("", a.c_str());
   a += "reuse";
   STRCMP_EQUAL("reuse", a.c_str());
+  // NOLINTEND(clang-analyzer-cplusplus.Move)
   STRCMP_EQUAL("some text here", b.c_str());
 }
 
@@ -961,8 +964,8 @@ TEST(String, OrdinalSuffixes)
 
 TEST(String, FloatMatchesDouble)
 {
-  STRCMP_EQUAL("1.5", mu::tiny::string_from(1.5f).c_str());
-  STRCMP_EQUAL("3.14", mu::tiny::string_from(3.14159f, 3).c_str());
+  STRCMP_EQUAL("1.5", mu::tiny::string_from(1.5F).c_str());
+  STRCMP_EQUAL("3.14", mu::tiny::string_from(3.14159F, 3).c_str());
 }
 
 TEST(String, BinaryWithSizeHeader)
