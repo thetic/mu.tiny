@@ -13,7 +13,8 @@ Activating TAP Output
 Via command-line flag
 ~~~~~~~~~~~~~~~~~~~~~
 
-Pass :option:`-ptap` when running your test executable:
+Once the plugin is installed (see below), pass :option:`-ptap` when running
+your test executable:
 
 .. code-block:: bash
 
@@ -24,10 +25,9 @@ TAP output is written to stdout. Normal console output is suppressed.
 Via plugin in ``main()``
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-:cpp:class:`TapOutputPlugin <mu::tiny::test::TapOutputPlugin>` is installed
-automatically when using
-:cpp:func:`CommandLineRunner::run_all_tests <mu::tiny::test::CommandLineRunner::run_all_tests>`.
-If you use a custom runner you can install it manually:
+:cpp:class:`TapOutputPlugin <mu::tiny::test::TapOutputPlugin>` is not installed
+for you: install it in ``main()`` before calling
+:cpp:func:`CommandLineRunner::run_all_tests <mu::tiny::test::CommandLineRunner::run_all_tests>`:
 
 .. code-block:: cpp
 
@@ -44,6 +44,15 @@ If you use a custom runner you can install it manually:
 
 With the plugin installed, ``-ptap`` on the command line enables TAP output.
 Without the flag, the console output is unchanged.
+
+Command-Line Flags
+------------------
+
+.. option:: -ptap
+
+   Write TAP version 13 output to stdout in place of the normal console
+   output.  Requires :cpp:class:`TapOutputPlugin
+   <mu::tiny::test::TapOutputPlugin>` to be installed.
 
 Output Format
 -------------

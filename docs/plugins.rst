@@ -108,6 +108,11 @@ Use it in ``main()``:
 Built-in Plugins
 ----------------
 
+These plugins ship with the library.  The command-line runner installs only
+:cpp:class:`SetPointerPlugin <mu::tiny::test::SetPointerPlugin>`; install any
+other one in ``main()`` with :cpp:func:`CommandLineRunner::install_plugin
+<mu::tiny::test::CommandLineRunner::install_plugin>`, as described on its page.
+
 .. list-table::
    :header-rows: 1
 
