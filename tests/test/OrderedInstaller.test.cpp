@@ -1,6 +1,7 @@
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/test.hpp"
 
 namespace {
@@ -84,7 +85,7 @@ TEST(test::OrderedInstaller, TestInstallerSetsFields)
       ordered_test, "testgroup", "testname", "this.cpp", 10, 5
   );
   STRCMP_EQUAL("testgroup", ordered_test.get_group());
-  STRCMP_EQUAL("testname", ordered_test.get_name());
+  STRCMP_EQUAL("testname", ordered_test.get_name().c_str());
   STRCMP_EQUAL("this.cpp", ordered_test.get_file());
   CHECK_EQUAL(10, ordered_test.get_line_number());
   CHECK_EQUAL(5, ordered_test.get_level());

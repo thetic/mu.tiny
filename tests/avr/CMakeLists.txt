@@ -4,6 +4,7 @@
 # if its static data no longer fits in RAM.
 add_executable(mutiny_test_avr
     main.cpp
+    ../RomString.test.cpp
     ../format_g.test.cpp
     ../test/CheckEqualFailure.test.cpp
     ../test/CheckFailure.test.cpp

@@ -158,7 +158,7 @@ bool Shell::rethrow_exceptions_ = false;
 
 Shell::Shell() noexcept
   : group_("UndefinedTestGroup")
-  , name_("UndefinedTest")
+  , name_(RomString("UndefinedTest"))
   , file_("UndefinedFile")
   , line_number_(0)
   , next_(nullptr)
@@ -174,7 +174,7 @@ Shell::Shell(
     int_least32_t line_number
 ) noexcept
   : group_(group_name)
-  , name_(test_name)
+  , name_(RomString(test_name))
   , file_(file_name)
   , line_number_(line_number)
   , next_(nullptr)
@@ -289,9 +289,9 @@ String Shell::get_macro_name() const
   return "TEST";
 }
 
-const char* Shell::get_name() const
+String Shell::get_name() const
 {
-  return name_;
+  return name_.to_string();
 }
 
 const char* Shell::get_group() const
@@ -305,7 +305,7 @@ String Shell::get_formatted_name() const
   formatted_name += "(";
   formatted_name += group_;
   formatted_name += ", ";
-  formatted_name += name_;
+  formatted_name += name_.to_string();
   formatted_name += ")";
 
   return formatted_name;
@@ -350,6 +350,11 @@ void Shell::set_group_name(const char* group_name)
 
 void Shell::set_test_name(const char* test_name)
 {
+  name_ = RomString(test_name);
+}
+
+void Shell::set_test_name(RomString test_name)
+{
   name_ = test_name;
 }
 
@@ -368,7 +373,15 @@ bool Shell::should_run(
     const Filter* name_filters
 ) const
 {
-  return match(group_, group_filters) && match(name_, name_filters);
+  if (!match(group_, group_filters)) {
+    return false;
+  }
+  const char* ram_name = name_.ram_text();
+  if (ram_name != nullptr) {
+    return match(ram_name, name_filters);
+  }
+  const String name = name_.to_string();
+  return match(name.c_str(), name_filters);
 }
 
 void Shell::add_failure(const Failure& failure)

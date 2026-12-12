@@ -22,7 +22,7 @@ Installer::Installer(
     Shell& shell,
     Test* (*factory)(),
     const char* group_name,
-    const char* test_name,
+    RomString test_name,
     const char* file_name,
     int_least32_t line_number
 ) noexcept

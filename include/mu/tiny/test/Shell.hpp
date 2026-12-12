@@ -14,6 +14,7 @@
 #include "mu/tiny/test/ApproxEqualFailure.hpp"
 #include "mu/tiny/test/Terminator.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 #include "mu/tiny/features.hpp"
@@ -153,8 +154,8 @@ public:
       const Filter* group_filters,
       const Filter* name_filters
   ) const;
-  /** @return The test name string. */
-  const char* get_name() const;
+  /** @return A copy of the test name. */
+  String get_name() const;
   /** @return The group name string. */
   const char* get_group() const;
   /** @return A formatted "group::name" string for display. */
@@ -363,6 +364,8 @@ public:
   void set_group_name(const char* group_name);
   /** @brief Update the test name stored in this shell. */
   void set_test_name(const char* test_name);
+  /** @brief Update the test name stored in this shell; may be in ROM. */
+  void set_test_name(RomString test_name);
 
   /** @brief Invoke the registered crash function (default: abort). */
   static void crash();
@@ -422,7 +425,7 @@ protected:
 
 private:
   const char* group_;
-  const char* name_;
+  RomString name_;
   const char* file_;
   int_least32_t line_number_;
   Shell* next_;

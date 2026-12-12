@@ -94,7 +94,7 @@ Example: a plugin that logs the name of every test that runs.
        void pre_test_action(mu::tiny::test::Shell& test, mu::tiny::test::Result&) override
        {
            std::printf("[LOG] running %s::%s\n",
-                       test.get_group(), test.get_name());
+                       test.get_group(), test.get_name().c_str());
        }
    };
 

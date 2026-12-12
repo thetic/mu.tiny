@@ -6,6 +6,7 @@
 #ifndef INCLUDED_MU_TINY_TEST_ORDEREDINSTALLER_HPP
 #define INCLUDED_MU_TINY_TEST_ORDEREDINSTALLER_HPP
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/export.h"
 
 #include <stdint.h>
@@ -59,7 +60,7 @@ public:
       OrderedShell& test,
       Test* (*factory)(),
       const char* group_name,
-      const char* test_name,
+      RomString test_name,
       const char* file_name,
       int_least32_t line_number,
       int level

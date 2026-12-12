@@ -138,13 +138,14 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
     }                                                                          \
   };                                                                           \
   namespace {                                                                  \
+  const char MUTINY_UNIQUE(mutiny_name_)[] MUTINY_ROM_DATA = #testName;        \
   shell_base MUTINY_UNIQUE(mutiny_shell_);                                     \
   installer MUTINY_UNIQUE(mutiny_installer_)(                                  \
       MUTINY_UNIQUE(mutiny_shell_),                                            \
       &MUTINY_CAT(Mutiny_, MUTINY_CAT(kind, _Test)) < MUTINY_HASH(testGroup),  \
       MUTINY_HASH(testName) > ::create,                                        \
       MutinyGroupName<MUTINY_HASH(testGroup)>::get(),                          \
-      #testName,                                                               \
+      mu::tiny::RomString::in_rom(MUTINY_UNIQUE(mutiny_name_)),                \
       __VA_ARGS__                                                              \
   );                                                                           \
   } /* namespace */                                                            \

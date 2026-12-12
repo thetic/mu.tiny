@@ -5,6 +5,7 @@ endif()
 
 add_executable(mutiny_test
     main.cpp
+    RomString.test.cpp
     String.test.cpp
     StringView.test.cpp
     format_g.test.cpp

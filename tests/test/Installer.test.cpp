@@ -1,6 +1,6 @@
-
 #include "mu/tiny/test/Registry.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/test.hpp"
 
 #include <stddef.h>
@@ -45,7 +45,7 @@ TEST(test::Installer, SetsTheNameAndLocationOfTheShell)
   mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 42);
 
   STRCMP_EQUAL("group", shell.get_group());
-  STRCMP_EQUAL("test", shell.get_name());
+  STRCMP_EQUAL("test", shell.get_name().c_str());
   STRCMP_EQUAL("file.cpp", shell.get_file());
   CHECK_EQUAL(42, shell.get_line_number());
 }
@@ -121,7 +121,7 @@ TEST(test::Installer, RegistersTheShellWhenGivenAFactory)
   CHECK_EQUAL(size_t{ 1 }, registry.count_tests());
   CHECK(registry.get_first_test() == &shell);
   STRCMP_EQUAL("group", shell.get_group());
-  STRCMP_EQUAL("test", shell.get_name());
+  STRCMP_EQUAL("test", shell.get_name().c_str());
   STRCMP_EQUAL("file.cpp", shell.get_file());
   CHECK_EQUAL(42, shell.get_line_number());
 }
