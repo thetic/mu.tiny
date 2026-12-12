@@ -123,19 +123,19 @@ other one in ``main()`` with :cpp:func:`CommandLineRunner::install_plugin
    * - :cpp:class:`SetPointerPlugin <mu::tiny::test::SetPointerPlugin>`
      - :ref:`mu/tiny/test/SetPointerPlugin.hpp <file_include_mu_tiny_test_SetPointerPlugin.hpp>`
      - Restore overwritten pointers after each test
-     - :doc:`plugins/set-pointer-plugin`
+     - :doc:`set-pointer-plugin`
    * - :cpp:class:`SupportPlugin <mu::tiny::mock::SupportPlugin>`
      - :ref:`mu/tiny/mock/SupportPlugin.hpp <file_include_mu_tiny_mock_SupportPlugin.hpp>`
      - Auto-verify and clear mock expectations
-     - :doc:`mocking`
+     - :doc:`/mocking`
    * - :cpp:class:`JUnitOutputPlugin <mu::tiny::test::JUnitOutputPlugin>`
      - :ref:`mu/tiny/test/JUnitOutputPlugin.hpp <file_include_mu_tiny_test_JUnitOutputPlugin.hpp>`
      - Write JUnit XML output via :option:`-pjunit`
-     - :doc:`plugins/junit-output`
+     - :doc:`junit-output`
    * - :cpp:class:`TapOutputPlugin <mu::tiny::test::TapOutputPlugin>`
      - :ref:`mu/tiny/test/TapOutputPlugin.hpp <file_include_mu_tiny_test_TapOutputPlugin.hpp>`
      - Write TAP version 13 output to stdout via :option:`-ptap`
-     - :doc:`plugins/tap-output`
+     - :doc:`tap-output`
 
 :cpp:class:`SetPointerPlugin <mu::tiny::test::SetPointerPlugin>` is automatically
 created and available through the :c:macro:`MUTINY_PTR_SET` macro — you do not need to
@@ -147,12 +147,12 @@ Examples
 Installing :cpp:class:`SupportPlugin <mu::tiny::mock::SupportPlugin>` with a custom
 comparator alongside other plugins:
 
-.. literalinclude:: ../examples/tests/main.cpp
+.. literalinclude:: ../../examples/tests/main.cpp
    :language: cpp
 
 .. toctree::
    :hidden:
 
-   plugins/set-pointer-plugin
-   plugins/junit-output
-   plugins/tap-output
+   set-pointer-plugin
+   junit-output
+   tap-output
