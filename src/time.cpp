@@ -80,11 +80,13 @@ const char* get_time_string_impl()
   constexpr size_t date_time_len{ 80 };
   static char date_time[date_time_len];
 #if defined(__STDC_LIB_EXT1__) || defined(__STDC_SECURE_LIB__)
-  static struct tm lastlocaltime;
-  localtime_s(&lastlocaltime, &the_time);
-  struct tm* tmp = &lastlocaltime;
+  static struct tm last_utc_time;
+  gmtime_s(&last_utc_time, &the_time);
+  struct tm* tmp = &last_utc_time;
 #else
-  struct tm* tmp = localtime(&the_time);
+  // UTC rather than local time: localtime() reads the TZ environment through
+  // tzset(), which links scanf, strtoul and the locale machinery.
+  struct tm* tmp = gmtime(&the_time);
 #endif
   // strftime consults the C locale; every field here is plain ASCII digits.
   write_iso_8601(date_time, *tmp);

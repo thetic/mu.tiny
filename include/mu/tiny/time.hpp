@@ -25,7 +25,8 @@ namespace tiny {
 MUTINY_EXPORT extern uint_least64_t (*get_time_in_millis)();
 
 /**
- * @brief Returns a human-readable current time string.
+ * @brief Returns the current UTC time as an ISO 8601 string
+ *        (`YYYY-MM-DDTHH:MM:SS`).
  *
  * Used by the output layer when printing timestamps. Replace with a custom
  * function to control the format or source of the timestamp.
