@@ -41,7 +41,6 @@ class OutsideTestRunnerUTest final : public Shell
 public:
   static OutsideTestRunnerUTest& instance();
   Result& get_result() { return default_test_result_; }
-  ~OutsideTestRunnerUTest() override = default;
 
 private:
   OutsideTestRunnerUTest()
