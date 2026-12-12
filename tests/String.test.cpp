@@ -1162,3 +1162,25 @@ TEST(String, FormatGeneralBinary32)
   STRCMP_EQUAL("0", general_from_binary32(0.0F, -1).c_str());
   STRCMP_EQUAL("inf", general_from_binary32(HUGE_VALF, -1).c_str());
 }
+
+TEST(String, FormatGeneralBinary32SpecialValuesAndCarries)
+{
+  const uint32_t quiet_nan_bits = 0x7FC00000U;
+  char buffer[mu::tiny::g_buffer_size];
+  const size_t length = mu::tiny::format_g_bits(buffer, quiet_nan_bits, -1);
+  STRCMP_EQUAL("nan", mu::tiny::String(buffer, length).c_str());
+
+  // Rounding up carries out of the leading digit.
+  STRCMP_EQUAL("1", general_from_binary32(0.99999994F, 3).c_str());
+  STRCMP_EQUAL("1e+10", general_from_binary32(9.9999999e9F, 2).c_str());
+  // Powers of ten sit on the boundary the scaling estimate must correct.
+  STRCMP_EQUAL("1000", general_from_binary32(1000.0F, -1).c_str());
+  STRCMP_EQUAL("100000", general_from_binary32(100000.0F, -1).c_str());
+  STRCMP_EQUAL("1e+07", general_from_binary32(1e7F, -1).c_str());
+  STRCMP_EQUAL("0.001", general_from_binary32(0.001F, 1).c_str());
+  // Wide values shift across limb boundaries.
+  STRCMP_EQUAL("16777216", general_from_binary32(16777216.0F, 9).c_str());
+  STRCMP_EQUAL(
+      "1.70141183e+38", general_from_binary32(1.7014118e38F, 9).c_str()
+  );
+}
