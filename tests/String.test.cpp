@@ -1,5 +1,6 @@
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/features.hpp"
+#include "mu/tiny/format_g.hpp"
 #include "mu/tiny/test.hpp"
 
 #include <limits.h>
@@ -8,6 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
 #include <stdexcept>
@@ -1132,4 +1134,31 @@ TEST(String, NegativeAndPointerConversions)
   STRCMP_EQUAL(
       "0x1f", mu::tiny::string_from(reinterpret_cast<const void*>(0x1f)).c_str()
   );
+}
+
+namespace {
+
+mu::tiny::String general_from_binary32(float value, int precision)
+{
+  uint32_t bits = 0;
+  memcpy(&bits, &value, sizeof(bits));
+  char buffer[mu::tiny::g_buffer_size];
+  return mu::tiny::String(
+      buffer, mu::tiny::format_g_bits(buffer, bits, precision)
+  );
+}
+
+} // namespace
+
+TEST(String, FormatGeneralBinary32)
+{
+  STRCMP_EQUAL("1.5", general_from_binary32(1.5F, -1).c_str());
+  STRCMP_EQUAL("0.1", general_from_binary32(0.1F, 6).c_str());
+  STRCMP_EQUAL("0.100000001490116", general_from_binary32(0.1F, 15).c_str());
+  STRCMP_EQUAL(
+      "-3.4028235e+38", general_from_binary32(-3.4028235e38F, 8).c_str()
+  );
+  STRCMP_EQUAL("1e-45", general_from_binary32(1.4e-45F, 1).c_str());
+  STRCMP_EQUAL("0", general_from_binary32(0.0F, -1).c_str());
+  STRCMP_EQUAL("inf", general_from_binary32(HUGE_VALF, -1).c_str());
 }
