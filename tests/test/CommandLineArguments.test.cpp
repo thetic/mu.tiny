@@ -267,10 +267,11 @@ TEST(test::CommandLineArguments, setCompleteExcludeGroupDotNameFilter)
   CHECK(new_argument_parser(argc, argv));
   mu::tiny::test::Filter group_filter("group");
   group_filter.invert_matching();
-  CHECK_EQUAL(group_filter, *args->get_group_filters());
   mu::tiny::test::Filter name_filter("name");
   name_filter.invert_matching();
-  CHECK_EQUAL(name_filter, *args->get_name_filters());
+  group_filter.set_paired_name_filter(&name_filter);
+  CHECK_EQUAL(group_filter, *args->get_group_filters());
+  CHECK(args->get_name_filters() == nullptr);
 }
 
 TEST(test::CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilterWithoutNameMatchesAnyName)
@@ -292,11 +293,12 @@ TEST(test::CommandLineArguments, setCompleteExcludeStrictGroupDotNameFilter)
   mu::tiny::test::Filter group_filter("group");
   group_filter.strict_matching();
   group_filter.invert_matching();
-  CHECK_EQUAL(group_filter, *args->get_group_filters());
   mu::tiny::test::Filter name_filter("name");
   name_filter.strict_matching();
   name_filter.invert_matching();
-  CHECK_EQUAL(name_filter, *args->get_name_filters());
+  group_filter.set_paired_name_filter(&name_filter);
+  CHECK_EQUAL(group_filter, *args->get_group_filters());
+  CHECK(args->get_name_filters() == nullptr);
 }
 
 TEST(test::CommandLineArguments, setGroupFilterSameParameter)

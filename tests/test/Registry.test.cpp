@@ -306,6 +306,84 @@ TEST(test::Registry, groupFilterWorks)
   CHECK(!test2->has_run);
 }
 
+TEST(test::Registry, excludingTwoGroupsExcludesBoth)
+{
+  test1->set_group_name("first");
+  test2->set_group_name("second");
+  mu::tiny::test::Filter second("second");
+  second.invert_matching();
+  mu::tiny::test::Filter first("first");
+  first.invert_matching();
+  my_registry->set_group_filters(first.add(&second));
+  add_and_run_all_tests();
+  CHECK(!test1->has_run);
+  CHECK(!test2->has_run);
+}
+
+TEST(test::Registry, excludingTwoNamesExcludesBoth)
+{
+  test1->set_test_name("one");
+  test2->set_test_name("two");
+  mu::tiny::test::Filter two("two");
+  two.invert_matching();
+  mu::tiny::test::Filter one("one");
+  one.invert_matching();
+  my_registry->set_name_filters(one.add(&two));
+  add_and_run_all_tests();
+  CHECK(!test1->has_run);
+  CHECK(!test2->has_run);
+}
+
+TEST(test::Registry, excludingGroupAndNamePairLeavesTheRestOfTheGroup)
+{
+  test1->set_group_name("group");
+  test1->set_test_name("name");
+  test2->set_group_name("group");
+  test2->set_test_name("other");
+  mu::tiny::test::Filter name("name");
+  name.invert_matching();
+  mu::tiny::test::Filter group("group");
+  group.invert_matching();
+  group.set_paired_name_filter(&name);
+  my_registry->set_group_filters(&group);
+  add_and_run_all_tests();
+  CHECK(!test1->has_run);
+  CHECK(test2->has_run);
+}
+
+TEST(test::Registry, excludingGroupAndNamePairLeavesSameNameInOtherGroups)
+{
+  test1->set_group_name("group");
+  test1->set_test_name("name");
+  test2->set_group_name("elsewhere");
+  test2->set_test_name("name");
+  mu::tiny::test::Filter name("name");
+  name.invert_matching();
+  mu::tiny::test::Filter group("group");
+  group.invert_matching();
+  group.set_paired_name_filter(&name);
+  my_registry->set_group_filters(&group);
+  add_and_run_all_tests();
+  CHECK(!test1->has_run);
+  CHECK(test2->has_run);
+}
+
+TEST(test::Registry, exclusionWinsOverInclusion)
+{
+  test1->set_group_name("group");
+  test1->set_test_name("keep");
+  test2->set_group_name("group");
+  test2->set_test_name("drop");
+  mu::tiny::test::Filter include("group");
+  mu::tiny::test::Filter exclude_name("drop");
+  exclude_name.invert_matching();
+  my_registry->set_group_filters(&include);
+  my_registry->set_name_filters(&exclude_name);
+  add_and_run_all_tests();
+  CHECK(test1->has_run);
+  CHECK(!test2->has_run);
+}
+
 TEST(test::Registry, CurrentRepetitionIsCorrectNone)
 {
   CHECK(0 == my_registry->get_current_repetition());

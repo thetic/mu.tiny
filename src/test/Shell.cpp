@@ -111,19 +111,24 @@ void (*please_crash_me_right_now)() = abort;
 Result* test_result = nullptr;
 Shell* current_test = nullptr;
 
-bool match(const char* target, const Filter* filters)
+// A test is selected when it matches any including filter, or when the chain
+// has none, and is dropped when any excluding filter matches it.
+bool match(const char* target, const char* name, const Filter* filters)
 {
-  if (filters == nullptr) {
-    return true;
-  }
-
+  bool has_including_filter = false;
+  bool matches_including_filter = false;
   for (; filters != nullptr; filters = filters->get_next()) {
-    if (filters->match(target)) {
-      return true;
+    if (filters->is_inverted()) {
+      if (filters->excludes(target, name)) {
+        return false;
+      }
+    } else {
+      has_including_filter = true;
+      matches_including_filter =
+          matches_including_filter || filters->match(target);
     }
   }
-
-  return false;
+  return !has_including_filter || matches_including_filter;
 }
 
 void set_test_result(Result* result)
@@ -358,7 +363,8 @@ bool Shell::should_run(
     const Filter* name_filters
 ) const
 {
-  return match(group_, group_filters) && match(name_, name_filters);
+  return match(group_, name_, group_filters) &&
+         match(name_, name_, name_filters);
 }
 
 void Shell::add_failure(const Failure& failure)
