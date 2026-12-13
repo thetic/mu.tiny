@@ -1,6 +1,6 @@
 #include "MockFailureReporter.hpp"
+#include "MyTypeForTesting.hpp"
 
-#include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
 #include "mu/tiny/mock/NoWayToCompareCustomTypeFailure.hpp"
 #include "mu/tiny/mock/NoWayToCopyCustomTypeFailure.hpp"
 
@@ -1095,44 +1095,6 @@ TEST(mock::ExpectedCall, uint64ParameterEndToEnd)
   mock_write_uint64(0x90, value);
 }
 
-namespace {
-class MyTypeForTesting
-{
-public:
-  MyTypeForTesting(long val) { value = new long(val); }
-  virtual ~MyTypeForTesting() { delete value; }
-  long* value;
-};
-
-class MyTypeForTestingComparator : public mu::tiny::mock::NamedValueComparator
-{
-public:
-  bool is_equal(const void* object1, const void* object2) override
-  {
-    const auto* obj1 = static_cast<const MyTypeForTesting*>(object1);
-    const auto* obj2 = static_cast<const MyTypeForTesting*>(object2);
-    return *(obj1->value) == *(obj2->value);
-  }
-
-  mu::tiny::String value_to_string(const void* object) override
-  {
-    const auto* obj = static_cast<const MyTypeForTesting*>(object);
-    return mu::tiny::string_from(*(obj->value));
-  }
-};
-
-class MyTypeForTestingCopier : public mu::tiny::mock::NamedValueCopier
-{
-public:
-  void copy(void* dst, const void* src) override
-  {
-    auto* typed_dst = static_cast<MyTypeForTesting*>(dst);
-    const auto* typed_src = static_cast<const MyTypeForTesting*>(src);
-    *(typed_dst->value) = *(typed_src->value);
-  }
-};
-} // namespace
-
 TEST(mock::ExpectedCall, customObjectParameterFailsWhenNotHavingAComparisonRepository)
 {
   FailureReporterInstaller failure_reporter_installer;
@@ -1668,118 +1630,6 @@ TEST(mock::ExpectedCall, customObjectWithFunctionCopier)
   CHECK_EQUAL(9874452, *(expected_object.value));
   CHECK_EQUAL(9874452, *(actual_object.value));
 
-  mock().remove_all_comparators_and_copiers();
-}
-
-TEST(mock::ExpectedCall, removingComparatorsWorksHierachically)
-{
-  FailureReporterInstaller failure_reporter_installer;
-
-  MyTypeForTesting object(1);
-  MyTypeForTestingComparator comparator;
-
-  mock("scope").install_comparator("MyTypeForTesting", comparator);
-  mock().remove_all_comparators_and_copiers();
-  mock("scope")
-      .expect_one_call("function")
-      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
-  mock("scope")
-      .actual_call("function")
-      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
-
-  mu::tiny::mock::NoWayToCompareCustomTypeFailure expected_failure(
-      FailureReporterForTest::get_reporter()->get_test_to_fail(),
-      "MyTypeForTesting"
-  );
-  CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
-}
-
-TEST(mock::ExpectedCall, removingCopiersWorksHierachically)
-{
-  FailureReporterInstaller failure_reporter_installer;
-  MyTypeForTesting object(1);
-
-  MyTypeForTestingCopier copier;
-
-  mock("scope").install_copier("MyTypeForTesting", copier);
-  mock().remove_all_comparators_and_copiers();
-  mock("scope").expect_one_call("foo").with_output_parameter_of_type_returning(
-      "MyTypeForTesting", "bar", &object
-  );
-  mock("scope").actual_call("foo").with_output_parameter_of_type(
-      "MyTypeForTesting", "bar", &object
-  );
-
-  mu::tiny::mock::NoWayToCopyCustomTypeFailure expected_failure(
-      FailureReporterForTest::get_reporter()->get_test_to_fail(),
-      "MyTypeForTesting"
-  );
-  CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
-}
-
-TEST(mock::ExpectedCall, installComparatorWorksHierarchicalOnBothExistingAndDynamicallyCreatedMockSupports)
-{
-  MyTypeForTesting object(1);
-  MyTypeForTestingComparator comparator;
-
-  mock("existing");
-  mock().install_comparator("MyTypeForTesting", comparator);
-  mock("existing")
-      .expect_one_call("function")
-      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
-  mock("existing")
-      .actual_call("function")
-      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
-  mock("dynamic")
-      .expect_one_call("function")
-      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
-  mock("dynamic")
-      .actual_call("function")
-      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
-
-  mock().check_expectations();
-  mock().remove_all_comparators_and_copiers();
-}
-
-TEST(mock::ExpectedCall, installComparatorsWorksHierarchical)
-{
-  MyTypeForTesting object(1);
-  MyTypeForTestingComparator comparator;
-  mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repos;
-  repos.install_comparator("MyTypeForTesting", comparator);
-
-  mock("existing");
-  mock().install_comparators_and_copiers(repos);
-  mock("existing")
-      .expect_one_call("function")
-      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
-  mock("existing")
-      .actual_call("function")
-      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
-
-  mock().check_expectations();
-  mock().remove_all_comparators_and_copiers();
-}
-
-TEST(mock::ExpectedCall, installCopiersWorksHierarchically)
-{
-  MyTypeForTesting object(1);
-  MyTypeForTestingCopier copier;
-
-  mock("existing");
-  mock().install_copier("MyTypeForTesting", copier);
-  mock("existing")
-      .expect_one_call("function")
-      .with_output_parameter_of_type_returning(
-          "MyTypeForTesting", "parameterName", &object
-      );
-  mock("existing")
-      .actual_call("function")
-      .with_output_parameter_of_type(
-          "MyTypeForTesting", "parameterName", &object
-      );
-
-  mock().check_expectations();
   mock().remove_all_comparators_and_copiers();
 }
 

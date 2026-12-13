@@ -1,4 +1,9 @@
 #include "MockFailureReporter.hpp"
+#include "MyTypeForTesting.hpp"
+
+#include "mu/tiny/mock/NamedValueComparatorsAndCopiersRepository.hpp"
+#include "mu/tiny/mock/NoWayToCompareCustomTypeFailure.hpp"
+#include "mu/tiny/mock/NoWayToCopyCustomTypeFailure.hpp"
 
 #include "mu/tiny/test/TestingFixture.hpp"
 
@@ -921,4 +926,113 @@ TEST(mock::Support, setDataUint32RetrieveViaTemplate)
   uint32_t expected = 0xDEADBEEF;
   mock().set_data("data", expected);
   CHECK_EQUAL(expected, mock().get_data("data").get_value<uint32_t>());
+}
+
+TEST(mock::Support, removingComparatorsWorksHierachically)
+{
+  MyTypeForTesting object(1);
+  MyTypeForTestingComparator comparator;
+
+  mock("scope").install_comparator("MyTypeForTesting", comparator);
+  mock().remove_all_comparators_and_copiers();
+  mock("scope")
+      .expect_one_call("function")
+      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
+  mock("scope")
+      .actual_call("function")
+      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
+
+  mu::tiny::mock::NoWayToCompareCustomTypeFailure expected_failure(
+      FailureReporterForTest::get_reporter()->get_test_to_fail(),
+      "MyTypeForTesting"
+  );
+  CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
+}
+
+TEST(mock::Support, removingCopiersWorksHierachically)
+{
+  MyTypeForTesting object(1);
+
+  MyTypeForTestingCopier copier;
+
+  mock("scope").install_copier("MyTypeForTesting", copier);
+  mock().remove_all_comparators_and_copiers();
+  mock("scope").expect_one_call("foo").with_output_parameter_of_type_returning(
+      "MyTypeForTesting", "bar", &object
+  );
+  mock("scope").actual_call("foo").with_output_parameter_of_type(
+      "MyTypeForTesting", "bar", &object
+  );
+
+  mu::tiny::mock::NoWayToCopyCustomTypeFailure expected_failure(
+      FailureReporterForTest::get_reporter()->get_test_to_fail(),
+      "MyTypeForTesting"
+  );
+  CHECK_EXPECTED_MOCK_FAILURE(expected_failure);
+}
+
+TEST(mock::Support, installComparatorWorksHierarchicalOnBothExistingAndDynamicallyCreatedMockSupports)
+{
+  MyTypeForTesting object(1);
+  MyTypeForTestingComparator comparator;
+
+  mock("existing");
+  mock().install_comparator("MyTypeForTesting", comparator);
+  mock("existing")
+      .expect_one_call("function")
+      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
+  mock("existing")
+      .actual_call("function")
+      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
+  mock("dynamic")
+      .expect_one_call("function")
+      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
+  mock("dynamic")
+      .actual_call("function")
+      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
+
+  mock().check_expectations();
+  mock().remove_all_comparators_and_copiers();
+}
+
+TEST(mock::Support, installComparatorsWorksHierarchical)
+{
+  MyTypeForTesting object(1);
+  MyTypeForTestingComparator comparator;
+  mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repos;
+  repos.install_comparator("MyTypeForTesting", comparator);
+
+  mock("existing");
+  mock().install_comparators_and_copiers(repos);
+  mock("existing")
+      .expect_one_call("function")
+      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
+  mock("existing")
+      .actual_call("function")
+      .with_parameter_of_type("MyTypeForTesting", "parameterName", &object);
+
+  mock().check_expectations();
+  mock().remove_all_comparators_and_copiers();
+}
+
+TEST(mock::Support, installCopiersWorksHierarchically)
+{
+  MyTypeForTesting object(1);
+  MyTypeForTestingCopier copier;
+
+  mock("existing");
+  mock().install_copier("MyTypeForTesting", copier);
+  mock("existing")
+      .expect_one_call("function")
+      .with_output_parameter_of_type_returning(
+          "MyTypeForTesting", "parameterName", &object
+      );
+  mock("existing")
+      .actual_call("function")
+      .with_output_parameter_of_type(
+          "MyTypeForTesting", "parameterName", &object
+      );
+
+  mock().check_expectations();
+  mock().remove_all_comparators_and_copiers();
 }
