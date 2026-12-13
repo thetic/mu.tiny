@@ -107,6 +107,8 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
 #define MUTINY_HASH(name) (::mu::tiny::test::hash_name(#name))
 
 #define MUTINY_GROUP_BASE_DECLARATIONS                                         \
+  template<unsigned long long, typename>                                       \
+  struct MutinyGroupStorage;                                                   \
   template<unsigned long long>                                                 \
   struct MutinyGroupBase;                                                      \
   template<unsigned long long>                                                 \
@@ -152,10 +154,8 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
     mu::tiny::test::Descriptor::Kind::descriptor_kind,                         \
     level                                                                      \
   };                                                                           \
-  mu::tiny::test::Node MUTINY_UNIQUE(mutiny_node_)(                            \
-      MUTINY_UNIQUE(mutiny_descriptor_),                                       \
-      mu::tiny::test::Node::InRom()                                            \
-  );                                                                           \
+  mu::tiny::test::Node MUTINY_UNIQUE(mutiny_node_) =                           \
+      mu::tiny::test::Node::in_rom(MUTINY_UNIQUE(mutiny_descriptor_));         \
   mu::tiny::test::Installer MUTINY_UNIQUE(mutiny_installer_)(                  \
       MUTINY_UNIQUE(mutiny_node_)                                              \
   );                                                                           \

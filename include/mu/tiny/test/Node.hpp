@@ -39,20 +39,15 @@ public:
   {
   }
 
-  /** @brief Marks a descriptor that the @ref TEST macros put in ROM. */
-  struct InRom
-  {};
-
   /**
+   * @brief A node for a descriptor that the @ref TEST macros put in ROM.
+   *
    * @param descriptor  Description of the test, in ROM where the platform has
    *                    a separate ROM address space. Must outlive the node.
    */
-  constexpr Node(const Descriptor& descriptor, InRom /*tag*/) noexcept
-    : descriptor_(&descriptor)
-#if MUTINY_ROM_STRINGS
-    , in_rom_(true)
-#endif
+  static constexpr Node in_rom(const Descriptor& descriptor) noexcept
   {
+    return Node(descriptor, true);
   }
 
   /**
@@ -88,6 +83,19 @@ public:
   size_t count_tests() const;
 
 private:
+#if MUTINY_ROM_STRINGS
+  constexpr Node(const Descriptor& descriptor, bool in_rom) noexcept
+    : descriptor_(&descriptor)
+    , in_rom_(in_rom)
+  {
+  }
+#else
+  constexpr Node(const Descriptor& descriptor, bool /*in_rom*/) noexcept
+    : descriptor_(&descriptor)
+  {
+  }
+#endif
+
   const Descriptor* descriptor_;
 #if MUTINY_ROM_STRINGS
   bool in_rom_;

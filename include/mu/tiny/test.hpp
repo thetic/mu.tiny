@@ -52,23 +52,23 @@
  */
 #define TEST_GROUP(testGroup)                                                  \
   MUTINY_GROUP_BASE_DECLARATIONS;                                              \
-  template<>                                                                   \
-  struct MutinyGroupName<MUTINY_HASH(testGroup)>                               \
+  template<typename T>                                                         \
+  struct MutinyGroupStorage<MUTINY_HASH(testGroup), T>                         \
   {                                                                            \
-    template<typename T = void>                                                \
-    struct Storage                                                             \
-    {                                                                          \
-      static constexpr mu::tiny::test::StrippedName<sizeof(#testGroup)> name = \
-          mu::tiny::test::strip_name<sizeof(#testGroup)>(#testGroup);          \
-    };                                                                         \
-    static constexpr const char* get() noexcept                                \
-    {                                                                          \
-      return Storage<>::name.text;                                             \
-    }                                                                          \
+    static constexpr mu::tiny::test::StrippedName<sizeof(#testGroup)> name =   \
+        mu::tiny::test::strip_name<sizeof(#testGroup)>(#testGroup);            \
   };                                                                           \
   template<typename T>                                                         \
   constexpr mu::tiny::test::StrippedName<sizeof(#testGroup)>                   \
-      MutinyGroupName<MUTINY_HASH(testGroup)>::Storage<T>::name;               \
+      MutinyGroupStorage<MUTINY_HASH(testGroup), T>::name;                     \
+  template<>                                                                   \
+  struct MutinyGroupName<MUTINY_HASH(testGroup)>                               \
+  {                                                                            \
+    static constexpr const char* get() noexcept                                \
+    {                                                                          \
+      return MutinyGroupStorage<MUTINY_HASH(testGroup), void>::name.text;      \
+    }                                                                          \
+  };                                                                           \
   namespace {                                                                  \
   mu::tiny::test::GroupLocation MUTINY_UNIQUE(mutiny_group_location_)(         \
       MutinyGroupName<MUTINY_HASH(testGroup)>::get(),                          \
