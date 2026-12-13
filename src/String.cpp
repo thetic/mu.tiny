@@ -94,10 +94,18 @@ constexpr int radix_ten{ 10 };
 constexpr size_t format_reserve_slack{ 16 };
 
 // Length modifier matching the width of size_t (z) and ptrdiff_t (t).
-constexpr MutinyLength size_length =
-    (sizeof(size_t) > sizeof(long)) ? length_long_long : length_long;
-constexpr MutinyLength ptrdiff_length =
-    (sizeof(ptrdiff_t) > sizeof(long)) ? length_long_long : length_long;
+constexpr MutinyLength length_at_least_int(size_t size)
+{
+  return (size > sizeof(int)) ? length_long : length_normal;
+}
+
+constexpr MutinyLength length_of_size(size_t size)
+{
+  return (size > sizeof(long)) ? length_long_long : length_at_least_int(size);
+}
+
+constexpr MutinyLength size_length = length_of_size(sizeof(size_t));
+constexpr MutinyLength ptrdiff_length = length_of_size(sizeof(ptrdiff_t));
 
 class FormatSpec
 {
