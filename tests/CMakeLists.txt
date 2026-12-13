@@ -9,6 +9,8 @@ add_executable(mutiny_test
     mock/FunctionCopier.test.cpp
     mock/mock.test.c
     mock/mock.test.c.cpp
+    mock/mock_values.test.c
+    mock/mock_values.test.c.cpp
     mock/MockFailureReporter.cpp
     mock/NamedValue.test.cpp
     mock/NamedValueComparatorsAndCopiersRepository.test.cpp
