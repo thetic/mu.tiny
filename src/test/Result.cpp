@@ -39,9 +39,9 @@ void Result::print(const char* text)
   output_.print(text);
 }
 
-void Result::print_very_verbose(const char* text)
+void Result::print_very_verbose(RomString text)
 {
-  output_.print_very_verbose(text);
+  output_.print_very_verbose(text.c_str());
 }
 
 void Result::current_test_ended(Shell* /*test*/)

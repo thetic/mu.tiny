@@ -10,6 +10,7 @@
 #include "mu/tiny/test/SetPointerPlugin.hpp"
 #include "mu/tiny/test/Shell.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/String.hpp"
 
 namespace mu {
@@ -143,7 +144,7 @@ int CommandLineRunner::run_all_tests()
   }
 
   if (arguments_->is_shuffling()) {
-    output_->print("Test order shuffling enabled with seed: ");
+    output_->print(MUTINY_ROM_CSTR("Test order shuffling enabled with seed: "));
     output_->print(arguments_->get_shuffle_seed());
     output_->print("\n");
   }

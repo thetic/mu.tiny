@@ -4,6 +4,7 @@
 #include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Registry.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/StringCollection.hpp"
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/ascii.hpp"
@@ -256,7 +257,7 @@ String CommandLineArguments::help()
   String plugin_help = plugin->get_all_help();
 
   if (!plugin_help.empty()) {
-    help_str += "\nOptions that are provided by plugins:\n";
+    help_str += MUTINY_ROM_STR("\nOptions that are provided by plugins:\n");
     help_str += plugin_help;
   }
 

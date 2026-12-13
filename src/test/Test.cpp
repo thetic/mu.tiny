@@ -2,6 +2,7 @@
 
 #include "mu/tiny/test/jump_buffer.hpp"
 
+#include "mu/tiny/RomString.hpp" // IWYU pragma: keep
 #include "mu/tiny/features.hpp"
 
 #if MUTINY_HAVE_EXCEPTIONS
@@ -40,14 +41,22 @@ void Test::run()
   Shell* current = Shell::get_current();
   bool jump_result = false;
   try {
-    current->print_very_verbose("\n-------- before setup: ");
+    current->print_very_verbose(
+        MUTINY_ROM_LITERAL("\n-------- before setup: ")
+    );
     jump_result = set_jump(helper_do_test_setup, this);
-    current->print_very_verbose("\n-------- after  setup: ");
+    current->print_very_verbose(
+        MUTINY_ROM_LITERAL("\n-------- after  setup: ")
+    );
 
     if (jump_result) {
-      current->print_very_verbose("\n----------  before body: ");
+      current->print_very_verbose(
+          MUTINY_ROM_LITERAL("\n----------  before body: ")
+      );
       set_jump(helper_do_test_body, this);
-      current->print_very_verbose("\n----------  after body: ");
+      current->print_very_verbose(
+          MUTINY_ROM_LITERAL("\n----------  after body: ")
+      );
     }
     // NOLINTNEXTLINE(bugprone-empty-catch)
   } catch (FailedException&) {
@@ -69,9 +78,13 @@ void Test::run()
   }
 
   try {
-    current->print_very_verbose("\n--------  before teardown: ");
+    current->print_very_verbose(
+        MUTINY_ROM_LITERAL("\n--------  before teardown: ")
+    );
     set_jump(helper_do_test_teardown, this);
-    current->print_very_verbose("\n--------  after teardown: ");
+    current->print_very_verbose(
+        MUTINY_ROM_LITERAL("\n--------  after teardown: ")
+    );
     // NOLINTNEXTLINE(bugprone-empty-catch)
   } catch (FailedException&) {
     // The test already recorded its failure.

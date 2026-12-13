@@ -352,7 +352,7 @@ public:
   );
 
   /** @brief Print a message only when verbose output is active. */
-  static void print_very_verbose(const char* text);
+  static void print_very_verbose(RomString text);
 
   /** @brief Invoke the registered crash function (default: abort). */
   static void crash();

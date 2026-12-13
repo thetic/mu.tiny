@@ -5,6 +5,8 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
+#include "mu/tiny/RomString.hpp"
+
 #include <string.h>
 
 namespace mu {
@@ -732,7 +734,7 @@ String NamedValue::to_string() const
   }
 
   return string_from_format(
-      "No comparator found for type: \"%s\"", type_.c_str()
+      MUTINY_ROM_CSTR("No comparator found for type: \"%s\""), type_.c_str()
   );
 }
 

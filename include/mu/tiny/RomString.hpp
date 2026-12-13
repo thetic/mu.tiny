@@ -78,6 +78,24 @@
 #define MUTINY_ROM_CSTR(text) text
 #endif
 
+/**
+ * @def MUTINY_ROM_LITERAL
+ * @brief A @ref mu::tiny::RomString for the string literal @p text, kept in
+ * program memory where @ref MUTINY_ROM_STRINGS is 1.
+ *
+ * Unlike @ref MUTINY_ROM_STR it does not copy the text; the RomString refers
+ * to it where it is.
+ */
+#if MUTINY_ROM_STRINGS
+#define MUTINY_ROM_LITERAL(text)                                               \
+  ([]() -> mu::tiny::RomString {                                               \
+    MUTINY_ROM_TEXT(mutiny_rom_literal_, text);                                \
+    return mutiny_rom_literal_;                                                \
+  }())
+#else
+#define MUTINY_ROM_LITERAL(text) mu::tiny::RomString(text)
+#endif
+
 namespace mu {
 namespace tiny {
 
