@@ -116,7 +116,9 @@ private:
   bool out_of_order_{ false };
   NamedValueList* input_parameters_;
   NamedValueList* output_parameters_;
-  NamedValue return_value_{ "" };
+  // Most expectations return nothing, and a NamedValue is more than half the
+  // size of this class, so it is only allocated by and_return_typed_value().
+  NamedValue* return_value_{ nullptr };
   void* object_ptr_{ nullptr };
   bool is_specific_object_expected_{ false };
   bool was_passed_to_object_{ true };

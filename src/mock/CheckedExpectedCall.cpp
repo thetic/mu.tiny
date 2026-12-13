@@ -37,6 +37,7 @@ CheckedExpectedCall::~CheckedExpectedCall()
   delete input_parameters_;
   output_parameters_->clear();
   delete output_parameters_;
+  delete return_value_;
 }
 
 ExpectedCall& CheckedExpectedCall::with_name(StringView name)
@@ -385,7 +386,11 @@ bool CheckedExpectedCall::MockExpectedFunctionParameter::
 
 ExpectedCall& CheckedExpectedCall::and_return_typed_value(NamedValue value)
 {
-  return_value_ = static_cast<NamedValue&&>(value);
+  if (return_value_ == nullptr) {
+    return_value_ = new NamedValue(static_cast<NamedValue&&>(value));
+  } else {
+    *return_value_ = static_cast<NamedValue&&>(value);
+  }
   return *this;
 }
 
@@ -399,7 +404,7 @@ ExpectedCall& CheckedExpectedCall::on_object(void* object_ptr)
 
 NamedValue CheckedExpectedCall::return_value()
 {
-  return return_value_;
+  return return_value_ != nullptr ? *return_value_ : NamedValue("");
 }
 
 ExpectedCall& CheckedExpectedCall::with_call_order(
