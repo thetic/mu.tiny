@@ -1065,6 +1065,24 @@ TEST(String, StringFromDoubleIsIndependentOfPrecisionArgumentSign)
   STRCMP_EQUAL("3.14", mu::tiny::string_from(3.14159265, 3).c_str());
 }
 
+TEST(String, FormatSizeAndPtrdiffModifiersCoverTheFullRangeOfTheirTypes)
+{
+  using mu::tiny::string_from;
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL(
+      string_from(static_cast<unsigned long long>(SIZE_MAX)).c_str(),
+      string_from_format("%zu", SIZE_MAX).c_str()
+  );
+  STRCMP_EQUAL(
+      string_from(static_cast<long long>(PTRDIFF_MAX)).c_str(),
+      string_from_format("%td", PTRDIFF_MAX).c_str()
+  );
+  STRCMP_EQUAL(
+      string_from(static_cast<long long>(PTRDIFF_MIN)).c_str(),
+      string_from_format("%td", PTRDIFF_MIN).c_str()
+  );
+}
+
 TEST(String, FormatLengthModifiers)
 {
   using mu::tiny::string_from_format;
