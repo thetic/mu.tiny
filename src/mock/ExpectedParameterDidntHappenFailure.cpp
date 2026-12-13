@@ -2,6 +2,8 @@
 
 #include "mu/tiny/mock/ExpectedCallsList.hpp"
 
+#include "mu/tiny/RomString.hpp"
+
 namespace mu {
 namespace tiny {
 namespace test {
@@ -18,11 +20,13 @@ ExpectedParameterDidntHappenFailure::ExpectedParameterDidntHappenFailure(
 )
   : Failure(test)
 {
-  message_ = "Mock Failure: Expected parameter for function \"";
+  message_ = MUTINY_ROM_STR("Mock Failure: Expected parameter for function \"");
   message_ += function_name;
   message_ += "\" did not happen.\n";
 
-  message_ += "\tEXPECTED calls with MISSING parameters related to function: ";
+  message_ += MUTINY_ROM_STR(
+      "\tEXPECTED calls with MISSING parameters related to function: "
+  );
   message_ += function_name;
   message_ += "\n";
   message_ += matching_expectations.calls_with_missing_parameters_to_string(

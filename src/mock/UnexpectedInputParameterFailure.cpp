@@ -4,6 +4,7 @@
 #include "mu/tiny/mock/ExpectedCallsList.hpp"
 #include "mu/tiny/mock/NamedValue.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/StringView.hpp"
 
 namespace mu {
@@ -30,12 +31,16 @@ UnexpectedInputParameterFailure::UnexpectedInputParameterFailure(
       .only_keep_expectations_with_input_parameter_name(parameter.get_name());
 
   if (expectations_for_function_with_parameter_name.empty()) {
-    message_ = "Mock Failure: Unexpected parameter name to function \"";
+    message_ = MUTINY_ROM_STR(
+        "Mock Failure: Unexpected parameter name to function \""
+    );
     message_ += function_name;
     message_ += "\": ";
     message_ += parameter.get_name();
   } else {
-    message_ = "Mock Failure: Unexpected parameter value to parameter \"";
+    message_ = MUTINY_ROM_STR(
+        "Mock Failure: Unexpected parameter value to parameter \""
+    );
     message_ += parameter.get_name();
     message_ += "\" to function \"";
     message_ += function_name;
@@ -47,7 +52,8 @@ UnexpectedInputParameterFailure::UnexpectedInputParameterFailure(
   message_ += "\n";
   add_expectations_and_call_history_related_to(function_name, expectations);
 
-  message_ += "\n\tACTUAL unexpected parameter passed to function: ";
+  message_ +=
+      MUTINY_ROM_STR("\n\tACTUAL unexpected parameter passed to function: ");
   message_ += function_name;
   message_ += "\n";
 

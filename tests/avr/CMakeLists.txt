@@ -148,3 +148,8 @@ mutiny_add_avr_test(15
 mutiny_add_avr_test(16
     ../mock/NamedValue.test.cpp
 )
+
+mutiny_add_avr_test(17
+    ../mock/MockFailureReporter.cpp
+    ../mock/SupportPlugin.test.cpp
+)

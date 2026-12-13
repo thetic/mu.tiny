@@ -1,5 +1,7 @@
 #include "mu/tiny/mock/NoWayToCopyCustomTypeFailure.hpp"
 
+#include "mu/tiny/RomString.hpp"
+
 namespace mu {
 namespace tiny {
 namespace test {
@@ -15,8 +17,10 @@ NoWayToCopyCustomTypeFailure::NoWayToCopyCustomTypeFailure(
   : Failure(test)
 {
   message_ = string_from_format(
-      "Failure: No way to copy type <%s>. Please "
-      "install a NamedValueCopier.",
+      MUTINY_ROM_CSTR(
+          "Failure: No way to copy type <%s>. Please "
+          "install a NamedValueCopier."
+      ),
       type_name.c_str()
   );
 }

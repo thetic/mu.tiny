@@ -51,6 +51,33 @@
   const mu::tiny::RomString name = mu::tiny::RomString(text)
 #endif
 
+/**
+ * @def MUTINY_ROM_STR
+ * @brief The string literal @p text, kept in program memory where @ref
+ * MUTINY_ROM_STRINGS is 1.
+ *
+ * Where it is 1 this is a `String` holding a copy of the text, built when the
+ * expression runs; elsewhere it is the literal itself, so use it only where
+ * either works, such as `message += MUTINY_ROM_STR("text")`. Worth it for text
+ * longer than a few dozen characters that is not needed on every run.
+ */
+/**
+ * @def MUTINY_ROM_CSTR
+ * @brief Like @ref MUTINY_ROM_STR, as a `const char*` that stays valid until
+ * the end of the full expression.
+ */
+#if MUTINY_ROM_STRINGS
+#define MUTINY_ROM_STR(text)                                                   \
+  ([]() -> mu::tiny::String {                                                  \
+    MUTINY_ROM_TEXT(mutiny_rom_text_, text);                                   \
+    return mutiny_rom_text_.to_string();                                       \
+  }())
+#define MUTINY_ROM_CSTR(text) (MUTINY_ROM_STR(text).c_str())
+#else
+#define MUTINY_ROM_STR(text) text
+#define MUTINY_ROM_CSTR(text) text
+#endif
+
 namespace mu {
 namespace tiny {
 

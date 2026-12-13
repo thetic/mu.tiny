@@ -31,6 +31,9 @@ namespace test {
 
 namespace {
 
+const char outside_test_name[] MUTINY_ROM_DATA =
+    "\n\t       Something is very wrong. Check this assertion and fix";
+
 /* Sometimes stubs use the mutiny assertions.
  * Its not correct to do so, but this small helper class will prevent a
  * segmentation fault and instead will give an error message and also the
@@ -47,12 +50,13 @@ private:
     : Shell(
           "\n\t NOTE: Assertion happened without being in a test run "
           "(perhaps in main?)",
-          "\n\t       Something is very wrong. Check this assertion and fix",
+          "",
           "unknown file",
           0
       )
     , default_test_result_(default_output_)
   {
+    set_test_name(RomString::in_rom(outside_test_name));
   }
   ConsoleOutput default_output_;
   Result default_test_result_;

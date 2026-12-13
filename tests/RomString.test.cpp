@@ -53,3 +53,17 @@ TEST(RomString, ARomStringHasNoRamText)
   const char* expected = MUTINY_ROM_STRINGS ? nullptr : rom_text;
   CHECK(expected == text.ram_text());
 }
+
+TEST(RomString, RomStrIsTheTextWhereverItIsKept)
+{
+  mu::tiny::String text = "start";
+  text += MUTINY_ROM_STR(", then a literal longer than one chunk of sixteen");
+  STRCMP_EQUAL(
+      "start, then a literal longer than one chunk of sixteen", text.c_str()
+  );
+}
+
+TEST(RomString, RomCstrIsTheTextWhereverItIsKept)
+{
+  STRCMP_EQUAL("a C string", MUTINY_ROM_CSTR("a C string"));
+}

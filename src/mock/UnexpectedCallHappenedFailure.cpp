@@ -2,6 +2,8 @@
 
 #include "mu/tiny/mock/ExpectedCallsList.hpp"
 
+#include "mu/tiny/RomString.hpp"
+
 namespace mu {
 namespace tiny {
 namespace test {
@@ -23,11 +25,13 @@ UnexpectedCallHappenedFailure::UnexpectedCallHappenedFailure(
     String ordinal_number =
         string_from_ordinal_number(amount_of_actual_calls + 1);
     message_ = string_from_format(
-        "Mock Failure: Unexpected additional (%s) call to function: ",
+        MUTINY_ROM_CSTR(
+            "Mock Failure: Unexpected additional (%s) call to function: "
+        ),
         ordinal_number.c_str()
     );
   } else {
-    message_ = "Mock Failure: Unexpected call to function: ";
+    message_ = MUTINY_ROM_STR("Mock Failure: Unexpected call to function: ");
   }
   message_ += name;
   message_ += "\n";

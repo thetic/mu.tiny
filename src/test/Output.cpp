@@ -4,6 +4,7 @@
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Shell.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/hosted.hpp" // IWYU pragma: keep
 
 #include <stdio.h>
@@ -186,13 +187,13 @@ void Output::print_tests_ended(const Result& result)
     print("\033[m");
   }
   if (is_failure && failure_count == 0) {
-    print(
+    print(MUTINY_ROM_CSTR(
         "\nNote: test run failed because no tests were run or skipped. "
         "Assuming "
         "something went wrong. "
         "This often happens because of linking errors or typos in test "
         "filter."
-    );
+    ));
   }
   print("\n\n");
 

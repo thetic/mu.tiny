@@ -1,5 +1,7 @@
 #include "mu/tiny/mock/NoWayToCompareCustomTypeFailure.hpp"
 
+#include "mu/tiny/RomString.hpp"
+
 namespace mu {
 namespace tiny {
 namespace test {
@@ -15,8 +17,10 @@ NoWayToCompareCustomTypeFailure::NoWayToCompareCustomTypeFailure(
   : Failure(test)
 {
   message_ = string_from_format(
-      "Failure: No way to compare type <%s>. "
-      "Please install a NamedValueComparator.",
+      MUTINY_ROM_CSTR(
+          "Failure: No way to compare type <%s>. "
+          "Please install a NamedValueComparator."
+      ),
       type_name.c_str()
   );
 }

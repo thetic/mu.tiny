@@ -1,5 +1,7 @@
 #include "mu/tiny/mock/ExpectedObjectDidntHappenFailure.hpp"
 
+#include "mu/tiny/RomString.hpp"
+
 namespace mu {
 namespace tiny {
 namespace test {
@@ -16,8 +18,10 @@ ExpectedObjectDidntHappenFailure::ExpectedObjectDidntHappenFailure(
   : Failure(test)
 {
   message_ = string_from_format(
-      "Mock Failure: Expected call on object for "
-      "function \"%s\" but it did not happen.\n",
+      MUTINY_ROM_CSTR(
+          "Mock Failure: Expected call on object for "
+          "function \"%s\" but it did not happen.\n"
+      ),
       function_name.c_str()
   );
   add_expectations_and_call_history_related_to(function_name, expectations);
