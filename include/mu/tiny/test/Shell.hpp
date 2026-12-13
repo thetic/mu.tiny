@@ -402,7 +402,7 @@ private:
   void run_expected_failure_test(Plugin* plugin, Result& result);
 
   Descriptor own_descriptor_;
-  const Descriptor* descriptor_;
+  const Descriptor* const descriptor_;
   bool has_failed_;
   bool run_skipped_;
 

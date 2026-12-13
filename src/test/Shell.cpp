@@ -62,8 +62,8 @@ public:
   {
   }
 
-  String group;
-  Descriptor descriptor;
+  const String group;
+  const Descriptor descriptor;
 };
 
 class OutsideTestRunnerUTest final
