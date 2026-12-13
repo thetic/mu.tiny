@@ -6,6 +6,8 @@
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 
+#include <stdint.h>
+
 using mu::tiny::mock::mock;
 
 namespace {
@@ -857,4 +859,32 @@ TEST(mock::Support, failedMockShouldFailAgainWhenRepeated)
     );
     fixture.flush_output_and_reset_result();
   }
+}
+
+// ---------------------------------------------------------------------------
+// Support::return_value<T>() and return_value_or_default<T>()
+// ---------------------------------------------------------------------------
+
+TEST(mock::Support, supportReturnValueInt32)
+{
+  int32_t expected = -100000;
+  mock().expect_one_call("foo").and_return_value(expected);
+  mock().actual_call("foo");
+  CHECK_EQUAL(expected, mock().return_value<int32_t>());
+}
+
+TEST(mock::Support, supportReturnValueUint64)
+{
+  uint64_t expected = 0xFFFFAAAAFFFFAAAAULL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  mock().actual_call("foo");
+  CHECK_EQUAL(expected, mock().return_value<uint64_t>());
+}
+
+TEST(mock::Support, supportReturnValueOrDefaultFallback)
+{
+  uint32_t fallback = 99;
+  mock().expect_one_call("foo");
+  mock().actual_call("foo");
+  CHECK_EQUAL(fallback, mock().return_value_or_default<uint32_t>(fallback));
 }

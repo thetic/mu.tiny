@@ -1,6 +1,8 @@
 #include "mu/tiny/mock.hpp"
 #include "mu/tiny/test.hpp"
 
+#include <stdint.h>
+
 using mu::tiny::mock::mock;
 
 TEST_GROUP(mock::ActualCall)
@@ -1284,4 +1286,207 @@ TEST(mock::ActualCall, ignoredActualCallReturnValueOrDefaultReturnsDefault)
       ignored.return_value_or_default<
           mu::tiny::mock::ActualCall::FunctionPointerReturnValue>(nullptr)
   );
+}
+
+// ---------------------------------------------------------------------------
+// return_value<T>() for every fixed-width type
+// ---------------------------------------------------------------------------
+
+TEST(mock::ActualCall, returnValueInt8)
+{
+  int8_t expected = -128;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<int8_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(mock::ActualCall, returnValueUint8)
+{
+  uint8_t expected = 255;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<uint8_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(mock::ActualCall, returnValueInt16)
+{
+  int16_t expected = -32768;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<int16_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(mock::ActualCall, returnValueUint16)
+{
+  uint16_t expected = 65535;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<uint16_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(mock::ActualCall, returnValueInt32)
+{
+  int32_t expected = -2000000000L;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<int32_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(mock::ActualCall, returnValueUint32)
+{
+  uint32_t expected = 4000000000U;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<uint32_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(mock::ActualCall, returnValueInt64)
+{
+  int64_t expected = -4000000000LL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<int64_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(mock::ActualCall, returnValueUint64)
+{
+  uint64_t expected = 0xDEADBEEFDEADBEEFULL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value<uint64_t>();
+  CHECK_EQUAL(expected, actual);
+}
+
+// ---------------------------------------------------------------------------
+// return_value_or_default<T>() for every fixed-width type — value set
+// ---------------------------------------------------------------------------
+
+TEST(mock::ActualCall, returnValueOrDefaultInt8WhenSet)
+{
+  int8_t expected = -1;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value_or_default<int8_t>(0);
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(mock::ActualCall, returnValueOrDefaultUint16WhenSet)
+{
+  uint16_t expected = 12345;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value_or_default<uint16_t>(0);
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(mock::ActualCall, returnValueOrDefaultInt64WhenSet)
+{
+  int64_t expected = -4000000000LL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value_or_default<int64_t>(0);
+  CHECK_EQUAL(expected, actual);
+}
+
+TEST(mock::ActualCall, returnValueOrDefaultUint64WhenSet)
+{
+  uint64_t expected = 0xDEADBEEFDEADBEEFULL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto actual = mock().actual_call("foo").return_value_or_default<uint64_t>(0);
+  CHECK_EQUAL(expected, actual);
+}
+
+// ---------------------------------------------------------------------------
+// return_value_or_default<T>() — no value set, falls back to default
+// ---------------------------------------------------------------------------
+
+TEST(mock::ActualCall, returnValueOrDefaultInt8Fallback)
+{
+  int8_t fallback = -99;
+  mock().expect_one_call("foo");
+  auto actual =
+      mock().actual_call("foo").return_value_or_default<int8_t>(fallback);
+  CHECK_EQUAL(fallback, actual);
+}
+
+TEST(mock::ActualCall, returnValueOrDefaultUint32Fallback)
+{
+  uint32_t fallback = 0xCAFEBABE;
+  mock().expect_one_call("foo");
+  auto actual =
+      mock().actual_call("foo").return_value_or_default<uint32_t>(fallback);
+  CHECK_EQUAL(fallback, actual);
+}
+
+TEST(mock::ActualCall, returnValueOrDefaultInt64Fallback)
+{
+  int64_t fallback = -9999999999LL;
+  mock().expect_one_call("foo");
+  auto actual =
+      mock().actual_call("foo").return_value_or_default<int64_t>(fallback);
+  CHECK_EQUAL(fallback, actual);
+}
+
+// ---------------------------------------------------------------------------
+// get_value<T>() on NamedValue for every fixed-width type
+// ---------------------------------------------------------------------------
+
+TEST(mock::ActualCall, getValueInt8)
+{
+  int8_t expected = -42;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<int8_t>());
+}
+
+TEST(mock::ActualCall, getValueUint8)
+{
+  uint8_t expected = 255;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<uint8_t>());
+}
+
+TEST(mock::ActualCall, getValueInt16)
+{
+  int16_t expected = -32768;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<int16_t>());
+}
+
+TEST(mock::ActualCall, getValueUint16)
+{
+  uint16_t expected = 65535;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<uint16_t>());
+}
+
+TEST(mock::ActualCall, getValueInt32)
+{
+  int32_t expected = -2000000000L;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<int32_t>());
+}
+
+TEST(mock::ActualCall, getValueUint32)
+{
+  uint32_t expected = 4000000000U;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<uint32_t>());
+}
+
+TEST(mock::ActualCall, getValueInt64)
+{
+  int64_t expected = -4000000000LL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<int64_t>());
+}
+
+TEST(mock::ActualCall, getValueUint64)
+{
+  uint64_t expected = 0xDEADBEEFDEADBEEFULL;
+  mock().expect_one_call("foo").and_return_value(expected);
+  auto nv = mock().actual_call("foo").return_value();
+  CHECK_EQUAL(expected, nv.get_value<uint64_t>());
 }
