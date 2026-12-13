@@ -92,14 +92,14 @@ mutiny_add_avr_test(7
 )
 
 mutiny_add_avr_test(8
-    ../test/ExpectFailShell.test.cpp
+    ../test/Descriptor.test.cpp
     ../test/GroupName.test.cpp
+    ../test/Node.test.cpp
     ../test/ordered.test.c
     ../test/ordered.test.cpp
 )
 
 mutiny_add_avr_test(9
-    ../test/OrderedInstaller.test.cpp
     ../test/Plugin.test.cpp
     ../test/Result.test.cpp
 )
@@ -114,7 +114,7 @@ mutiny_add_avr_test(10
 mutiny_add_avr_test(11
     ../test/FeatureUnsupportedFailure.test.cpp
     ../test/SetPointerPlugin.test.cpp
-    ../test/ShellPointerArray.test.cpp
+    ../test/NodePointerArray.test.cpp
     ../test/Terminator.test.cpp
     ../test/fail_method_c_body.c
 )
@@ -123,7 +123,6 @@ mutiny_add_avr_test(12
     ../RomString.test.cpp
     ../test/EqualsFailure.test.cpp
     ../test/IntMaxEqualFailure.test.cpp
-    ../test/OrderedShell.test.cpp
 )
 
 mutiny_add_avr_test(13
@@ -140,7 +139,6 @@ mutiny_add_avr_test(14
     ../mock/MockFailureReporter.cpp
     ../mock/TypedMockCopier.test.cpp
     ../test/Failure.test.cpp
-    ../test/SkippedShell.test.cpp
     ../test/UintMaxEqualFailure.test.cpp
     ../test/UnexpectedExceptionFailure.test.cpp
 )

@@ -1,6 +1,7 @@
 #include "mu/tiny/test/JUnitOutputPlugin.hpp"
 #include "mu/tiny/test/Output.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 

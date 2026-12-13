@@ -2,6 +2,8 @@
 
 #include "mu/tiny/test/Descriptor.hpp"
 
+#include "mu/tiny/RomString.hpp"
+
 #include <stddef.h>
 #include <stdint.h>
 

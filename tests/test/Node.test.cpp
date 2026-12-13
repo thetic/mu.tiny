@@ -1,3 +1,4 @@
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/test.hpp"
 
 #include <stddef.h>

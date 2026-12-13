@@ -6,6 +6,7 @@
 #include "mu/tiny/test/StringBufferOutput.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.h"
 #include "mu/tiny/test.hpp"

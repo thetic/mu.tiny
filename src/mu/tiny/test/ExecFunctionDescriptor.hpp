@@ -5,6 +5,8 @@
 #include "mu/tiny/test/ExecFunction.hpp"
 #include "mu/tiny/test/Test.hpp"
 
+#include "mu/tiny/RomString.hpp"
+
 namespace mu {
 namespace tiny {
 namespace test {

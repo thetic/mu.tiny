@@ -15,6 +15,7 @@
 #include "mu/tiny/test/Descriptor.hpp"
 #include "mu/tiny/test/Terminator.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 #include "mu/tiny/features.hpp"
@@ -63,15 +64,12 @@ bool approx_equal(T d1, T d2, T threshold)
 }
 
 /**
- * @brief Shell for a single test — tracks metadata and drives execution.
+ * @brief Runs a single test and receives its assertions.
  *
- * Each @ref TEST() macro instantiates a Shell subclass and registers it with
- * the @ref Registry at static initialisation time. The test runner then calls
- * @ref run_one_test() for each registered shell.
- *
- * Users interact with Shell primarily through the assertion macros
- * (@ref CHECK, @ref CHECK_EQUAL, @ref FAIL_TEST, etc.), which forward to the
- * assert_* methods of the current Shell.
+ * The @ref Registry creates a Shell for each test as it runs it, from the
+ * @ref Descriptor the @ref TEST() macro generated. Users interact with Shell
+ * primarily through the assertion macros (@ref CHECK, @ref CHECK_EQUAL, @ref
+ * FAIL_TEST, etc.), which forward to the assert_* methods of the current Shell.
  *
  * The static methods control global runner state: the currently running test,
  * the active @ref Terminator, and crash-on-failure mode.

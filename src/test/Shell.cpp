@@ -39,6 +39,17 @@ const char outside_test_name[] MUTINY_ROM_DATA =
  * segmentation fault and instead will give an error message and also the
  * file/line of the check that was executed outside the tests.
  */
+const Descriptor outside_test_descriptor = {
+  "\n\t NOTE: Assertion happened without being in a test run "
+  "(perhaps in main?)",
+  RomString::in_rom(outside_test_name),
+  "unknown file",
+  0,
+  nullptr,
+  Descriptor::Kind::normal,
+  0,
+};
+
 class OutsideTestRunnerUTest final : public Shell
 {
 public:
@@ -47,16 +58,9 @@ public:
 
 private:
   OutsideTestRunnerUTest()
-    : Shell(
-          "\n\t NOTE: Assertion happened without being in a test run "
-          "(perhaps in main?)",
-          "",
-          "unknown file",
-          0
-      )
+    : Shell(outside_test_descriptor)
     , default_test_result_(default_output_)
   {
-    set_test_name(RomString::in_rom(outside_test_name));
   }
   ConsoleOutput default_output_;
   Result default_test_result_;
