@@ -60,6 +60,7 @@ protected:
   test::Shell* get_test() const;
   void call_has_succeeded();
   void copy_output_parameters(CheckedExpectedCall* call);
+  void fail_with_no_way_to_copy(StringView type);
   void complete_call_when_match_is_found();
   void fail_with(Failure failure);
   void check_input_parameter(NamedValue actual_parameter);

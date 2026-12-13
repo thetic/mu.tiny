@@ -83,12 +83,16 @@ void CheckedActualCall::copy_output_parameters(
       size_t size = output_parameter.get_size();
       memcpy(p->ptr, data, size);
     } else if (!output_parameter.get_name().empty()) {
-      fail_with(NoWayToCopyCustomTypeFailure(
-          get_test(),
-          expected_call->get_output_parameter(p->name).get_type().c_str()
-      ));
+      fail_with_no_way_to_copy(output_parameter.get_type());
     }
   }
+}
+
+// Kept out of copy_output_parameters so that its frame, which is on the stack
+// for every call that has an output parameter, does not hold the failure.
+void CheckedActualCall::fail_with_no_way_to_copy(StringView type)
+{
+  fail_with(NoWayToCopyCustomTypeFailure(get_test(), type.c_str()));
 }
 
 void CheckedActualCall::complete_call_when_match_is_found()
