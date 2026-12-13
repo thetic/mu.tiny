@@ -7,7 +7,6 @@
 #define INCLUDED_MU_TINY_TEST_NODE_HPP
 
 #include "mu/tiny/RomString.hpp"
-#include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
 #include <stddef.h>
@@ -60,8 +59,13 @@ public:
   const Descriptor& get_descriptor(Descriptor& copy) const;
   /** @return The group the test belongs to. */
   const char* get_group() const;
-  /** @return A copy of the name of the test. */
-  String get_name() const;
+  /**
+   * @return The name of the test. Where names are kept in program memory, the
+   *         pointer is valid only until the next text is read from program
+   *         memory (another get_name(), RomString::c_str()); copy it to keep
+   * it.
+   */
+  const char* get_name() const;
   /** @return The source file that defines the test. */
   const char* get_file() const;
   /** @return The line of the definition. */

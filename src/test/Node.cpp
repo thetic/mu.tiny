@@ -30,10 +30,10 @@ const char* Node::get_group() const
   return get_descriptor(copy).group;
 }
 
-String Node::get_name() const
+const char* Node::get_name() const
 {
   Descriptor copy{};
-  return get_descriptor(copy).name.to_string();
+  return get_descriptor(copy).name.c_str();
 }
 
 const char* Node::get_file() const

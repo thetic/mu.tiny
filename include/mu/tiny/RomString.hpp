@@ -123,6 +123,17 @@ public:
   /** @return A copy of the text in RAM. */
   String to_string() const;
 
+  /**
+   * @brief The text as a C string.
+   *
+   * Where the text is in RAM this is the text itself. Where it is in program
+   * memory the text is copied into a buffer shared by all RomStrings, so the
+   * pointer is valid only until the next call to c_str().
+   *
+   * @return The text.
+   */
+  const char* c_str() const;
+
   /** @return The text if it is in RAM, otherwise nullptr. */
   const char* ram_text() const noexcept
   {
@@ -147,6 +158,21 @@ private:
   bool in_rom_;
 #endif
 };
+
+inline const char* RomString::c_str() const
+{
+#if MUTINY_ROM_STRINGS
+  if (in_rom_) {
+    // One buffer for every caller, which is fine where program memory is a
+    // separate address space (classic AVR): one program, one thread, and no
+    // shared libraries to hold a buffer each.
+    static String buffer;
+    buffer = to_string();
+    return buffer.c_str();
+  }
+#endif
+  return text_;
+}
 
 inline String RomString::to_string() const
 {

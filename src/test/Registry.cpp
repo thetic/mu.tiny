@@ -322,9 +322,9 @@ void Registry::set_run_skipped()
 
 bool Registry::test_should_run(const Node* test, Result& result)
 {
-  const String name = test->get_name();
-  if (match(test->get_group(), name.c_str(), group_filters_) &&
-      match(name.c_str(), name.c_str(), name_filters_)) {
+  const char* name = test->get_name();
+  if (match(test->get_group(), name, group_filters_) &&
+      match(name, name, name_filters_)) {
     return true;
   }
   result.count_filtered_out();

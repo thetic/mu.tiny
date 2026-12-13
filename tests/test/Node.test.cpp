@@ -26,7 +26,7 @@ TEST(test::Node, ReportsWhatItsDescriptorSays)
   mu::tiny::test::Descriptor copy{};
   CHECK(&node.get_descriptor(copy) == &plain);
   STRCMP_EQUAL("Group", node.get_group());
-  STRCMP_EQUAL("name", node.get_name().c_str());
+  STRCMP_EQUAL("name", node.get_name());
   STRCMP_EQUAL("file.cpp", node.get_file());
   CHECK_EQUAL(7, node.get_line_number());
 }
@@ -70,5 +70,5 @@ TEST(test::Node, CountsTheTestsFromItToTheEnd)
 TEST(test::Node, CanBeInitialisedAtCompileTime)
 {
   static constexpr mu::tiny::test::Node node(plain);
-  STRCMP_EQUAL("name", node.get_name().c_str());
+  STRCMP_EQUAL("name", node.get_name());
 }

@@ -47,6 +47,28 @@ TEST(RomString, ALongRomStringIsCopiedWhole)
   );
 }
 
+TEST(RomString, ARamStringIsItsOwnCString)
+{
+  const char ram[] = "in ram";
+  const mu::tiny::RomString text(ram);
+  CHECK(ram == text.c_str());
+}
+
+TEST(RomString, ARomStringHasItsTextAsACString)
+{
+  const mu::tiny::RomString text = mu::tiny::RomString::in_rom(rom_text);
+  STRCMP_EQUAL("in program memory", text.c_str());
+}
+
+TEST(RomString, TheCStringOfALongRomStringIsWhole)
+{
+  const mu::tiny::RomString text = mu::tiny::RomString::in_rom(long_rom_text);
+  STRCMP_EQUAL(
+      "longer than one sixteen byte chunk, so it is copied in several pieces",
+      text.c_str()
+  );
+}
+
 TEST(RomString, ARomStringHasNoRamText)
 {
   const mu::tiny::RomString text = mu::tiny::RomString::in_rom(rom_text);

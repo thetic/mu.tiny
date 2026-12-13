@@ -149,8 +149,12 @@ public:
   Shell(const Shell&) = delete;
   Shell& operator=(const Shell&) = delete;
 
-  /** @return A copy of the test name. */
-  String get_name() const;
+  /**
+   * @return The test name. Where names are kept in program memory, the pointer
+   *         is valid only until the next text is read from program memory
+   *         (another get_name(), RomString::c_str()); copy it to keep it.
+   */
+  const char* get_name() const;
   /** @return The group name string. */
   const char* get_group() const;
   /** @return A formatted "group::name" string for display. */
