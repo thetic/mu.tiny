@@ -90,8 +90,17 @@ int main()
   Output::fclose_ = close_file;
 
   char program_name[] = "mutiny_test_avr";
+#ifdef MUTINY_AVR_EXCLUDE_TEST
+  char exclude_option[] = "-xst";
+  char exclude_test[] = MUTINY_AVR_EXCLUDE_TEST;
+  char* argv[] = { program_name, exclude_option, exclude_test, nullptr };
+  const int argc = 3;
+#else
   char* argv[] = { program_name, nullptr };
-  const int status = mu::tiny::test::CommandLineRunner::run_all_tests(1, argv);
+  const int argc = 1;
+#endif
+  const int status =
+      mu::tiny::test::CommandLineRunner::run_all_tests(argc, argv);
   put_string(status == 0 ? "\nDONE rc=0\n" : "\nDONE rc=1\n");
   for (;;) {
   }

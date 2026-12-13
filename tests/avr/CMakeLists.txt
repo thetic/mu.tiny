@@ -10,17 +10,20 @@
 #
 # Tests that are not listed here do not run on AVR, each on its own: their
 # string literals and test objects leave too little of the 8 KiB of RAM for the
-# heap.  That is String, test/Shell, test/JUnitOutput, test/CommandLineRunner,
-# mock/ExpectedCall, mock/Support and mock/mock.test.c.cpp, which also needs
-# about 10 KB of static data.  String.test.cpp does not compile for a 32-bit
-# double either.
+# heap.  That is String, test/Shell, test/JUnitOutput, mock/ExpectedCall,
+# mock/Support and mock/mock.test.c.cpp, which also needs about 10 KB of static
+# data.  String.test.cpp does not compile for a 32-bit double either.
 include(${CMAKE_CURRENT_SOURCE_DIR}/lowdata_script.cmake)
 set(lowdata_script ${CMAKE_CURRENT_BINARY_DIR}/avr6_lowdata.x)
 mutiny_avr_lowdata_script(${lowdata_script})
 
+# mutiny_add_avr_test(<index> [EXCLUDE_TEST <group>.<name>] <file>...)
+#
+# EXCLUDE_TEST leaves out one test that needs more RAM than a program has.
 function(mutiny_add_avr_test index)
+    cmake_parse_arguments(PARSE_ARGV 1 arg "" "EXCLUDE_TEST" "")
     set(target mutiny_test_avr_${index})
-    add_executable(${target} main.cpp ${ARGN})
+    add_executable(${target} main.cpp ${arg_UNPARSED_ARGUMENTS})
 
     target_link_libraries(${target}
         PRIVATE
@@ -38,6 +41,12 @@ function(mutiny_add_avr_test index)
             MUTINY_HELP_TEXT=$<BOOL:${MUTINY_HELP_TEXT}>
             MUTINY_HOSTED=$<BOOL:${MUTINY_HOSTED}>
     )
+    if(arg_EXCLUDE_TEST)
+        target_compile_definitions(${target}
+            PRIVATE
+                MUTINY_AVR_EXCLUDE_TEST="${arg_EXCLUDE_TEST}"
+        )
+    endif()
 
     target_link_options(${target}
         PRIVATE
@@ -154,4 +163,11 @@ mutiny_add_avr_test(17
 mutiny_add_avr_test(18
     ../mock/ActualCall.test.cpp
     ../mock/MockFailureReporter.cpp
+)
+
+# manyFailingTestsStillExitWithTwo runs 256 failing tests and keeps the output
+# of all of them, which needs far more than 8 KiB.
+mutiny_add_avr_test(19
+    EXCLUDE_TEST test::CommandLineRunner.manyFailingTestsStillExitWithTwo
+    ../test/CommandLineRunner.test.cpp
 )
