@@ -10,18 +10,18 @@
 #
 # Tests that are not listed here do not run on AVR, each on its own: their
 # string literals and test objects leave too little of the 8 KiB of RAM for the
-# heap.  That is String, test/Shell, test/JUnitOutput, mock/ExpectedCall,
-# mock/Support and mock/mock.test.c.cpp, which also needs about 10 KB of static
-# data.  String.test.cpp does not compile for a 32-bit double either.
+# heap.  That is String, test/Shell, test/JUnitOutput and
+# mock/mock.test.c.cpp, which also needs about 10 KB of static data.
+# String.test.cpp does not compile for a 32-bit double either.
 include(${CMAKE_CURRENT_SOURCE_DIR}/lowdata_script.cmake)
 set(lowdata_script ${CMAKE_CURRENT_BINARY_DIR}/avr6_lowdata.x)
 mutiny_avr_lowdata_script(${lowdata_script})
 
-# mutiny_add_avr_test(<index> [EXCLUDE_TEST <group>.<name>] <file>...)
+# mutiny_add_avr_test(<index> <file>... [EXCLUDE_TEST <group>.<name>...])
 #
-# EXCLUDE_TEST leaves out one test that needs more RAM than a program has.
+# EXCLUDE_TEST leaves out tests that need more RAM than a program has.
 function(mutiny_add_avr_test index)
-    cmake_parse_arguments(PARSE_ARGV 1 arg "" "EXCLUDE_TEST" "")
+    cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "EXCLUDE_TEST")
     set(target mutiny_test_avr_${index})
     add_executable(${target} main.cpp ${arg_UNPARSED_ARGUMENTS})
 
@@ -42,9 +42,10 @@ function(mutiny_add_avr_test index)
             MUTINY_HOSTED=$<BOOL:${MUTINY_HOSTED}>
     )
     if(arg_EXCLUDE_TEST)
+        list(JOIN arg_EXCLUDE_TEST "|" excluded_tests)
         target_compile_definitions(${target}
             PRIVATE
-                MUTINY_AVR_EXCLUDE_TEST="${arg_EXCLUDE_TEST}"
+                MUTINY_AVR_EXCLUDE_TEST="${excluded_tests}"
         )
     endif()
 
@@ -168,6 +169,30 @@ mutiny_add_avr_test(18
 # manyFailingTestsStillExitWithTwo runs 256 failing tests and keeps the output
 # of all of them, which needs far more than 8 KiB.
 mutiny_add_avr_test(19
-    EXCLUDE_TEST test::CommandLineRunner.manyFailingTestsStillExitWithTwo
     ../test/CommandLineRunner.test.cpp
+    EXCLUDE_TEST
+        test::CommandLineRunner.manyFailingTestsStillExitWithTwo
+)
+
+# These tests build failure messages of several hundred bytes, which a program
+# of this size does not have the heap for.
+mutiny_add_avr_test(20
+    ../mock/ExpectedCall.test.cpp
+    ../mock/MockFailureReporter.cpp
+    EXCLUDE_TEST
+        mock::ExpectedCall.expectOneStringParameterAndValueFails
+        mock::ExpectedCall.expectOneMemBufferParameterAndValueFailsDueToSize
+        mock::ExpectedCall.expectOneMemBufferParameterAndValueFailsDueToContents
+        mock::ExpectedCall.unsignedLongAndLongWithSameBitRepresentationShouldnotBeTreatedAsEqual
+)
+
+mutiny_add_avr_test(21
+    ../mock/MockFailureReporter.cpp
+    ../mock/Support.test.cpp
+    EXCLUDE_TEST
+        mock::Support.CHECK_NO_MOCK_FAILURE_LOCATION_failed
+        mock::Support.CHECK_EXPECTED_MOCK_FAILURE_LOCATION_failed
+        mock::Support.checkExpectationsWorksHierarchicallyForLastCallNotFinished
+        mock::Support.discardingPriorMatchRemovesStillFinalizedExpectation
+        mock::Support.missingParametersToStringWithMultipleInputParameters
 )

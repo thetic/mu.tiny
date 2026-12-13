@@ -1,7 +1,12 @@
 #include "mu/tiny/test/CommandLineRunner.hpp"
+#include "mu/tiny/test/Node.hpp"
 #include "mu/tiny/test/Output.hpp"
+#include "mu/tiny/test/Registry.hpp"
+
+#include "mu/tiny/String.hpp"
 
 #include <avr/io.h>
+#include <avr/pgmspace.h>
 
 #include <stddef.h>
 #include <stdint.h>
@@ -49,6 +54,63 @@ void* allocate(size_t size)
   return pointer;
 }
 
+#ifdef MUTINY_AVR_EXCLUDE_TEST
+// The names of the tests to leave out, "group.name" separated by '|'.  They are
+// kept in flash because RAM is what these tests run short of.
+const char excluded_tests[] PROGMEM = MUTINY_AVR_EXCLUDE_TEST;
+
+bool is_excluded(const mu::tiny::test::Node& test)
+{
+  mu::tiny::String name = test.get_group();
+  name += ".";
+  name += test.get_name();
+
+  const char* entry = excluded_tests;
+  while (pgm_read_byte(entry) != '\0') {
+    size_t length = 0;
+    while (pgm_read_byte(entry + length) != '|' &&
+           pgm_read_byte(entry + length) != '\0') {
+      ++length;
+    }
+    if (name.size() == length && strncmp_P(name.c_str(), entry, length) == 0) {
+      return true;
+    }
+    entry += length;
+    if (pgm_read_byte(entry) == '|') {
+      ++entry;
+    }
+  }
+  return false;
+}
+
+// Move the tests that are not excluded into a registry of their own, which the
+// runner then uses.  Leaving them out of the registry costs no RAM, where a
+// command-line filter for each would be kept in RAM twice.
+//
+// Only the tests move.  Plugins and filters stay in the registry that was
+// current before, so a program that installs a plugin statically, or needs a
+// filter, loses it here.
+void exclude_tests()
+{
+  using mu::tiny::test::Node;
+  using mu::tiny::test::Registry;
+
+  static Registry kept;
+  Node* test = Registry::get_current_registry()->get_first_test();
+  while (test != nullptr) {
+    Node* next = test->get_next();
+    if (!is_excluded(*test)) {
+      test->set_next(nullptr);
+      kept.add_test(test);
+    }
+    test = next;
+  }
+  // add_test puts each test first, which reversed them.
+  kept.reverse_tests();
+  Registry::set_current_registry(&kept);
+}
+#endif
+
 } // namespace
 
 // The library does not allocate memory on its own, so provide the allocator
@@ -91,14 +153,10 @@ int main()
 
   char program_name[] = "mutiny_test_avr";
 #ifdef MUTINY_AVR_EXCLUDE_TEST
-  char exclude_option[] = "-xst";
-  char exclude_test[] = MUTINY_AVR_EXCLUDE_TEST;
-  char* argv[] = { program_name, exclude_option, exclude_test, nullptr };
-  const int argc = 3;
-#else
+  exclude_tests();
+#endif
   char* argv[] = { program_name, nullptr };
   const int argc = 1;
-#endif
   const int status =
       mu::tiny::test::CommandLineRunner::run_all_tests(argc, argv);
   put_string(status == 0 ? "\nDONE rc=0\n" : "\nDONE rc=1\n");
