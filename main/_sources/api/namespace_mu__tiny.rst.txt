@@ -82,8 +82,6 @@ Functions
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1aea35f9d8fe14d603bcc4f282bcb4e629`
 
-- :ref:`exhale_function_namespacemu_1_1tiny_1a7a1573867da5c0180b3e6f9f0e58d05c`
-
 - :ref:`exhale_function_namespacemu_1_1tiny_1a9e5aeb8f25221ede2e67ee5024322891`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1a7cda397d4ac312cd78d1a31c20199423`
@@ -91,6 +89,8 @@ Functions
 - :ref:`exhale_function_namespacemu_1_1tiny_1a5a1691ff0db11b6489f1d88362417e1b`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1a4ed86e1c76fb1cdf83fde89089dfa51e`
+
+- :ref:`exhale_function_namespacemu_1_1tiny_1a7a1573867da5c0180b3e6f9f0e58d05c`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1ab646edd6a31bf036cddefc1856fd0fca`
 
