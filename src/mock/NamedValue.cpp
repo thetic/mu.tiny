@@ -39,10 +39,9 @@ NamedValue::NamedValue(NamedValue&& other) noexcept
   : name_(static_cast<String&&>(other.name_))
   , type_(other.type_)
   , is_const_object_(other.is_const_object_)
+  , extra_kind_(other.extra_kind_)
   , value_(other.value_)
-  , size_(other.size_)
-  , comparator_(other.comparator_)
-  , copier_(other.copier_)
+  , extra_(other.extra_)
 {
 }
 
@@ -142,7 +141,7 @@ void NamedValue::set_memory_buffer(const unsigned char* value, size_t size)
 {
   type_ = "const unsigned char*";
   value_.memory_buffer_value = value;
-  size_ = size;
+  set_size(size);
 }
 
 void NamedValue::set_const_object_pointer(
@@ -153,10 +152,7 @@ void NamedValue::set_const_object_pointer(
   type_ = type;
   is_const_object_ = true;
   value_.const_object_pointer_value = object_ptr;
-  if (default_repository_ != nullptr) {
-    comparator_ = default_repository_->get_comparator_for_type(type);
-    copier_ = default_repository_->get_copier_for_type(type);
-  }
+  set_comparator_and_copier(type);
 }
 
 void NamedValue::set_object_pointer(StringView type, void* object_ptr)
@@ -164,15 +160,25 @@ void NamedValue::set_object_pointer(StringView type, void* object_ptr)
   type_ = type;
   is_const_object_ = false;
   value_.object_pointer_value = object_ptr;
-  if (default_repository_ != nullptr) {
-    comparator_ = default_repository_->get_comparator_for_type(type);
-    copier_ = default_repository_->get_copier_for_type(type);
-  }
+  set_comparator_and_copier(type);
 }
 
 void NamedValue::set_size(size_t size)
 {
-  size_ = size;
+  extra_kind_ = Extra::size;
+  extra_.size = size;
+}
+
+void NamedValue::set_comparator_and_copier(StringView type)
+{
+  extra_kind_ = Extra::comparator_and_copier;
+  extra_.object.comparator = nullptr;
+  extra_.object.copier = nullptr;
+  if (default_repository_ != nullptr) {
+    extra_.object.comparator =
+        default_repository_->get_comparator_for_type(type);
+    extra_.object.copier = default_repository_->get_copier_for_type(type);
+  }
 }
 
 void NamedValue::set_name(const char* name)
@@ -349,17 +355,19 @@ bool NamedValue::is_const_object() const
 
 size_t NamedValue::get_size() const
 {
-  return size_;
+  return extra_kind_ == Extra::size ? extra_.size : 0;
 }
 
 NamedValueComparator* NamedValue::get_comparator() const
 {
-  return comparator_;
+  return extra_kind_ == Extra::comparator_and_copier ? extra_.object.comparator
+                                                     : nullptr;
 }
 
 NamedValueCopier* NamedValue::get_copier() const
 {
-  return copier_;
+  return extra_kind_ == Extra::comparator_and_copier ? extra_.object.copier
+                                                     : nullptr;
 }
 
 bool NamedValue::equals_cross_int_long(
@@ -635,16 +643,18 @@ bool NamedValue::equals(const NamedValue& p) const
     ));
   }
   if (type_ == "const unsigned char*") {
-    if (size_ != p.size_) {
+    if (get_size() != p.get_size()) {
       return false;
     }
     return memcmp(
-               value_.memory_buffer_value, p.value_.memory_buffer_value, size_
+               value_.memory_buffer_value,
+               p.value_.memory_buffer_value,
+               get_size()
            ) == 0;
   }
 
-  if (comparator_ != nullptr) {
-    return comparator_->is_equal(
+  if (get_comparator() != nullptr) {
+    return get_comparator()->is_equal(
         value_.const_object_pointer_value, p.value_.const_object_pointer_value
     );
   }
@@ -713,12 +723,12 @@ String NamedValue::to_string() const
   }
   if (type_ == "const unsigned char*") {
     return string_from_binary_with_size_or_null(
-        value_.memory_buffer_value, size_
+        value_.memory_buffer_value, get_size()
     );
   }
 
-  if (comparator_ != nullptr) {
-    return comparator_->value_to_string(value_.const_object_pointer_value);
+  if (get_comparator() != nullptr) {
+    return get_comparator()->value_to_string(value_.const_object_pointer_value);
   }
 
   return string_from_format(
