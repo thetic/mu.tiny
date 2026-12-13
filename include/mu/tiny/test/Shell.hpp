@@ -322,7 +322,7 @@ public:
    *
    * @param test_terminator  Controls how control leaves the test body.
    */
-  void exit_test(
+  static void exit_test(
       const Terminator& test_terminator = get_current_test_terminator()
   );
 
@@ -334,7 +334,7 @@ public:
    * @param line_number     Source line (__LINE__).
    * @param test_terminator Controls how control leaves the test body.
    */
-  void skip_test(
+  static void skip_test(
       const char* text,
       const char* file_name,
       int_least32_t line_number,
@@ -342,7 +342,7 @@ public:
   );
 
   /** @brief Print a message only when verbose output is active. */
-  void print_very_verbose(const char* text);
+  static void print_very_verbose(const char* text);
 
   /** @brief Invoke the registered crash function (default: abort). */
   static void crash();
@@ -362,7 +362,7 @@ public:
   /** @brief Create the Test the descriptor describes, or a plain one. */
   class Test* create_test();
   /** @brief Destroy a Test object previously returned by create_test(). */
-  void destroy_test(class Test* test);
+  static void destroy_test(class Test* test);
 
   /** @brief Run this test (create → setup → body → teardown → destroy). */
   void run_one_test(Plugin* plugin, Result& result);
@@ -379,7 +379,7 @@ public:
    * @param name   Property name.
    * @param value  Property value.
    */
-  void add_test_property(const char* name, const char* value);
+  static void add_test_property(const char* name, const char* value);
 
   /** @return The macro keyword used in formatted output (e.g. "TEST"). */
   String get_macro_name() const;
