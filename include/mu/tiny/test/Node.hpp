@@ -91,7 +91,7 @@ private:
   }
 
   const Descriptor* descriptor_;
-  bool in_rom_;
+  const bool in_rom_;
   Node* next_{ nullptr };
 };
 
