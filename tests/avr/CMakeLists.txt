@@ -10,9 +10,9 @@
 #
 # Tests that are not listed here do not run on AVR, each on its own: their
 # string literals and test objects leave too little of the 8 KiB of RAM for the
-# heap.  That is String, test/Shell, test/JUnitOutput and
-# mock/mock.test.c.cpp, which also needs about 10 KB of static data.
-# String.test.cpp does not compile for a 32-bit double either.
+# heap.  That is String, test/JUnitOutput and mock/mock.test.c.cpp, which also
+# needs about 10 KB of static data.  String.test.cpp does not compile for a
+# 32-bit double either.
 include(${CMAKE_CURRENT_SOURCE_DIR}/lowdata_script.cmake)
 set(lowdata_script ${CMAKE_CURRENT_BINARY_DIR}/avr6_lowdata.x)
 mutiny_avr_lowdata_script(${lowdata_script})
@@ -195,4 +195,13 @@ mutiny_add_avr_test(21
         mock::Support.checkExpectationsWorksHierarchicallyForLastCallNotFinished
         mock::Support.discardingPriorMatchRemovesStillFinalizedExpectation
         mock::Support.missingParametersToStringWithMultipleInputParameters
+)
+
+mutiny_add_avr_test(22
+    ../test/Shell.test.cpp
+)
+
+# Each of these runs a second test inside it, so it needs a program of its own.
+mutiny_add_avr_test(23
+    ../test/ShellFailure.test.cpp
 )
