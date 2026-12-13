@@ -190,23 +190,30 @@ void Shell::run_one_test(Plugin* plugin, Result& result)
   }
 
   if (descriptor_->kind == Descriptor::Kind::expected_failure) {
-    StringBufferOutput shadow_output;
-    Result shadow_result(shadow_output);
-    run_test(plugin, shadow_result);
-
-    result.count_run();
-    if (shadow_result.get_failure_count() == 0) {
-      result.add_failure(FailFailure(
-          this,
-          get_file(),
-          get_line_number(),
-          "XFAIL_TEST: test was expected to fail but it passed"
-      ));
-    }
+    run_expected_failure_test(plugin, result);
     return;
   }
 
   run_test(plugin, result);
+}
+
+// Kept out of run_one_test so that its frame, which every test run pays for,
+// does not hold the shadow output and result of the rare expected failure.
+void Shell::run_expected_failure_test(Plugin* plugin, Result& result)
+{
+  StringBufferOutput shadow_output;
+  Result shadow_result(shadow_output);
+  run_test(plugin, shadow_result);
+
+  result.count_run();
+  if (shadow_result.get_failure_count() == 0) {
+    result.add_failure(FailFailure(
+        this,
+        get_file(),
+        get_line_number(),
+        "XFAIL_TEST: test was expected to fail but it passed"
+    ));
+  }
 }
 
 void Shell::run_test(Plugin* plugin, Result& result)

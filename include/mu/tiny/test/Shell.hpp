@@ -391,6 +391,7 @@ protected:
 
 private:
   void run_test(Plugin* plugin, Result& result);
+  void run_expected_failure_test(Plugin* plugin, Result& result);
 
   Descriptor own_descriptor_;
   const Descriptor* descriptor_;
