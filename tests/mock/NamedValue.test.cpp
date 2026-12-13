@@ -8,6 +8,7 @@
 #include "mu/tiny/test.hpp"
 
 #include <stddef.h>
+#include <stdint.h>
 
 namespace {
 
@@ -718,4 +719,72 @@ TEST(mock::NamedValue, ToStringObjectTypeWithComparator)
   mu::tiny::mock::NamedValue named("v");
   named.set_const_object_pointer("int_obj", &obj);
   STRCMP_EQUAL("42", named.to_string().c_str());
+}
+
+// ---------------------------------------------------------------------------
+// NamedValue::set_value<T>() for every fixed-width type
+// ---------------------------------------------------------------------------
+
+TEST(mock::NamedValue, setValueInt8)
+{
+  int8_t expected = INT8_C(-42);
+  mu::tiny::mock::NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<int8_t>());
+}
+
+TEST(mock::NamedValue, setValueUint8)
+{
+  uint8_t expected = UINT8_C(255);
+  mu::tiny::mock::NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<uint8_t>());
+}
+
+TEST(mock::NamedValue, setValueInt16)
+{
+  int16_t expected = INT16_C(-32768);
+  mu::tiny::mock::NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<int16_t>());
+}
+
+TEST(mock::NamedValue, setValueUint16)
+{
+  uint16_t expected = UINT16_C(65535);
+  mu::tiny::mock::NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<uint16_t>());
+}
+
+TEST(mock::NamedValue, setValueInt32)
+{
+  int32_t expected = INT32_C(-2000000000);
+  mu::tiny::mock::NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<int32_t>());
+}
+
+TEST(mock::NamedValue, setValueUint32)
+{
+  uint32_t expected = UINT32_C(4000000000);
+  mu::tiny::mock::NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<uint32_t>());
+}
+
+TEST(mock::NamedValue, setValueInt64)
+{
+  int64_t expected = INT64_C(-4000000000);
+  mu::tiny::mock::NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<int64_t>());
+}
+
+TEST(mock::NamedValue, setValueUint64)
+{
+  uint64_t expected = UINT64_C(0xDEADBEEFDEADBEEF);
+  mu::tiny::mock::NamedValue nv("x");
+  nv.set_value(expected);
+  CHECK_EQUAL(expected, nv.get_value<uint64_t>());
 }
