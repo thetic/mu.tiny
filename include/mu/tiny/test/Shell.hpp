@@ -27,6 +27,7 @@ namespace mu {
 namespace tiny {
 namespace test {
 
+class Node;
 class Failure;
 class Result;
 class Plugin;
@@ -123,6 +124,13 @@ public:
    * @param descriptor  Description of the test. Must outlive the Shell.
    */
   explicit Shell(const Descriptor& descriptor) noexcept;
+
+  /**
+   * @brief Create the shell for a registered test.
+   *
+   * @param node  The test. Its description is copied if it is in ROM.
+   */
+  explicit Shell(const Node& node) noexcept;
   /**
    * @brief Construct a Shell for a plain test with the given name and location.
    *

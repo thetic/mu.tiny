@@ -6,6 +6,7 @@
 #ifndef INCLUDED_MU_TINY_TEST_NODE_HPP
 #define INCLUDED_MU_TINY_TEST_NODE_HPP
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 
@@ -32,11 +33,36 @@ public:
    */
   explicit constexpr Node(const Descriptor& descriptor) noexcept
     : descriptor_(&descriptor)
+#if MUTINY_ROM_STRINGS
+    , in_rom_(false)
+#endif
   {
   }
 
-  /** @return The description of the test. */
-  const Descriptor& get_descriptor() const;
+  /** @brief Marks a descriptor that the @ref TEST macros put in ROM. */
+  struct InRom
+  {};
+
+  /**
+   * @param descriptor  Description of the test, in ROM where the platform has
+   *                    a separate ROM address space. Must outlive the node.
+   */
+  constexpr Node(const Descriptor& descriptor, InRom /*tag*/) noexcept
+    : descriptor_(&descriptor)
+#if MUTINY_ROM_STRINGS
+    , in_rom_(true)
+#endif
+  {
+  }
+
+  /**
+   * @brief The description of the test.
+   *
+   * @param copy  Where to put the description if it has to be copied out of
+   *              ROM; unused otherwise.
+   * @return The description: the original when it is in RAM, else @p copy.
+   */
+  const Descriptor& get_descriptor(Descriptor& copy) const;
   /** @return The group the test belongs to. */
   const char* get_group() const;
   /** @return A copy of the name of the test. */
@@ -63,6 +89,9 @@ public:
 
 private:
   const Descriptor* descriptor_;
+#if MUTINY_ROM_STRINGS
+  bool in_rom_;
+#endif
   Node* next_{ nullptr };
 };
 

@@ -54,7 +54,8 @@ TEST(test::Descriptor, TheTestMacroDescribesTheTestItDefines)
     FAIL_TEST("the test is not registered");
     return;
   }
-  const mu::tiny::test::Descriptor& descriptor = node->get_descriptor();
+  mu::tiny::test::Descriptor copy{};
+  const mu::tiny::test::Descriptor& descriptor = node->get_descriptor(copy);
 
   STRCMP_EQUAL("test::Descriptor", descriptor.group);
   STRCMP_EQUAL(__FILE__, descriptor.file);

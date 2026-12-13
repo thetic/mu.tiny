@@ -9,6 +9,7 @@
 #include "mu/tiny/test/EqualsFailure.hpp"
 #include "mu/tiny/test/FailFailure.hpp"
 #include "mu/tiny/test/IntMaxEqualFailure.hpp"
+#include "mu/tiny/test/Node.hpp"
 #include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
@@ -153,6 +154,14 @@ bool Shell::rethrow_exceptions_ = false;
 Shell::Shell(const Descriptor& descriptor) noexcept
   : own_descriptor_()
   , descriptor_(&descriptor)
+  , has_failed_(false)
+  , run_skipped_(false)
+{
+}
+
+Shell::Shell(const Node& node) noexcept
+  : own_descriptor_()
+  , descriptor_(&node.get_descriptor(own_descriptor_))
   , has_failed_(false)
   , run_skipped_(false)
 {

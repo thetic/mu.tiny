@@ -141,7 +141,9 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
   };                                                                           \
   namespace {                                                                  \
   const char MUTINY_UNIQUE(mutiny_name_)[] MUTINY_ROM_DATA = #testName;        \
-  const mu::tiny::test::Descriptor MUTINY_UNIQUE(mutiny_descriptor_) = {       \
+  const mu::tiny::test::Descriptor MUTINY_UNIQUE(                              \
+      mutiny_descriptor_                                                       \
+  ) MUTINY_ROM_DATA = {                                                        \
     MutinyGroupName<MUTINY_HASH(testGroup)>::get(),                            \
     mu::tiny::RomString::in_rom(MUTINY_UNIQUE(mutiny_name_)),                  \
     __VA_ARGS__,                                                               \
@@ -151,7 +153,8 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
     level                                                                      \
   };                                                                           \
   mu::tiny::test::Node MUTINY_UNIQUE(mutiny_node_)(                            \
-      MUTINY_UNIQUE(mutiny_descriptor_)                                        \
+      MUTINY_UNIQUE(mutiny_descriptor_),                                       \
+      mu::tiny::test::Node::InRom()                                            \
   );                                                                           \
   mu::tiny::test::Installer MUTINY_UNIQUE(mutiny_installer_)(                  \
       MUTINY_UNIQUE(mutiny_node_)                                              \

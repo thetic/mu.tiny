@@ -128,7 +128,7 @@ void Registry::run_all_tests(Result& result)
 
   result.tests_started();
   for (const Node* node = tests_; node != nullptr; node = node->get_next()) {
-    Shell test(node->get_descriptor());
+    Shell test(*node);
     if (run_skipped_) {
       test.set_run_skipped();
     }

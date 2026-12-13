@@ -11,39 +11,53 @@ namespace mu {
 namespace tiny {
 namespace test {
 
-const Descriptor& Node::get_descriptor() const
+const Descriptor& Node::get_descriptor(Descriptor& copy) const
 {
+#if MUTINY_ROM_STRINGS
+  if (in_rom_) {
+    memcpy_P(&copy, descriptor_, sizeof(copy));
+    return copy;
+  }
+#else
+  static_cast<void>(copy);
+#endif
   return *descriptor_;
 }
 
 const char* Node::get_group() const
 {
-  return descriptor_->group;
+  Descriptor copy{};
+  return get_descriptor(copy).group;
 }
 
 String Node::get_name() const
 {
-  return descriptor_->name.to_string();
+  Descriptor copy{};
+  return get_descriptor(copy).name.to_string();
 }
 
 const char* Node::get_file() const
 {
-  return descriptor_->file;
+  Descriptor copy{};
+  return get_descriptor(copy).file;
 }
 
 int_least32_t Node::get_line_number() const
 {
-  return descriptor_->line;
+  Descriptor copy{};
+  return get_descriptor(copy).line;
 }
 
 bool Node::is_ordered() const
 {
-  return descriptor_->kind == Descriptor::Kind::ordered;
+  Descriptor copy{};
+  return get_descriptor(copy).kind == Descriptor::Kind::ordered;
 }
 
 int Node::get_level() const
 {
-  return descriptor_->level;
+  Descriptor copy{};
+  return get_descriptor(copy).level;
 }
 
 Node* Node::get_next() const
