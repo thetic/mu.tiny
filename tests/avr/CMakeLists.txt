@@ -10,8 +10,7 @@
 #
 # Tests that are not listed here do not run on AVR, each on its own: their
 # string literals and test objects leave too little of the 8 KiB of RAM for the
-# heap.  That is test/JUnitOutput and mock/mock.test.c.cpp, which also needs
-# about 10 KB of static data.
+# heap.  That is test/JUnitOutput.
 include(${CMAKE_CURRENT_SOURCE_DIR}/lowdata_script.cmake)
 set(lowdata_script ${CMAKE_CURRENT_BINARY_DIR}/avr6_lowdata.x)
 mutiny_avr_lowdata_script(${lowdata_script})
@@ -207,4 +206,22 @@ mutiny_add_avr_test(23
 
 mutiny_add_avr_test(24
     ../String.test.cpp
+)
+
+# The C tests of the mock keep the text of every CHECK in RAM, which is why they
+# are in two files.
+mutiny_add_avr_test(25
+    ../mock/mock.test.c
+    ../mock/mock.test.c.cpp
+    ../mock/nested_test.c.cpp
+)
+
+# These two build failure messages larger than the heap that is left.
+mutiny_add_avr_test(26
+    ../mock/mock_values.test.c
+    ../mock/mock_values.test.c.cpp
+    ../mock/nested_test.c.cpp
+    EXCLUDE_TEST
+        mock_values.failureWithParameterOfTypeCoversValueToString
+        mock_values.expectOneMemBufferParameterAndValueFailsDueToContents
 )
