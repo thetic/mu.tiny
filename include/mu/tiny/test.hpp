@@ -12,19 +12,19 @@
 #ifndef INCLUDED_MU_TINY_TEST_HPP
 #define INCLUDED_MU_TINY_TEST_HPP
 
-#include "mu/tiny/test/ExpectFailShell.hpp"   // IWYU pragma: export
-#include "mu/tiny/test/Failure.hpp"           // IWYU pragma: export
-#include "mu/tiny/test/GroupLocation.hpp"     // IWYU pragma: export
-#include "mu/tiny/test/GroupName.hpp"         // IWYU pragma: export
-#include "mu/tiny/test/Installer.hpp"         // IWYU pragma: export
-#include "mu/tiny/test/Plugin.hpp"            // IWYU pragma: export
-#include "mu/tiny/test/Result.hpp"            // IWYU pragma: export
-#include "mu/tiny/test/SetPointerPlugin.hpp"  // IWYU pragma: export
-#include "mu/tiny/test/Shell.hpp"             // IWYU pragma: export
-#include "mu/tiny/test/ShellPointerArray.hpp" // IWYU pragma: export
-#include "mu/tiny/test/SkippedShell.hpp"      // IWYU pragma: export
-#include "mu/tiny/test/Test.hpp"              // IWYU pragma: export
-#include "mu/tiny/test/ordered.hpp"           // IWYU pragma: export
+#include "mu/tiny/test/Descriptor.hpp"       // IWYU pragma: export
+#include "mu/tiny/test/Failure.hpp"          // IWYU pragma: export
+#include "mu/tiny/test/GroupLocation.hpp"    // IWYU pragma: export
+#include "mu/tiny/test/GroupName.hpp"        // IWYU pragma: export
+#include "mu/tiny/test/Installer.hpp"        // IWYU pragma: export
+#include "mu/tiny/test/Node.hpp"             // IWYU pragma: export
+#include "mu/tiny/test/NodePointerArray.hpp" // IWYU pragma: export
+#include "mu/tiny/test/Plugin.hpp"           // IWYU pragma: export
+#include "mu/tiny/test/Result.hpp"           // IWYU pragma: export
+#include "mu/tiny/test/SetPointerPlugin.hpp" // IWYU pragma: export
+#include "mu/tiny/test/Shell.hpp"            // IWYU pragma: export
+#include "mu/tiny/test/Test.hpp"             // IWYU pragma: export
+#include "mu/tiny/test/ordered.hpp"          // IWYU pragma: export
 
 #include "mu/tiny/String.hpp" // IWYU pragma: export
 
@@ -84,15 +84,7 @@
  * @param testName   Unique name within the group.
  */
 #define TEST(testGroup, testName)                                              \
-  MUTINY_TEST_IMPL(                                                            \
-      Test,                                                                    \
-      mu::tiny::test::Shell,                                                   \
-      mu::tiny::test::Installer,                                               \
-      testGroup,                                                               \
-      testName,                                                                \
-      __FILE__,                                                                \
-      __LINE__                                                                 \
-  )
+  MUTINY_TEST_IMPL(Test, normal, 0, testGroup, testName, __FILE__, __LINE__)
 
 /**
  * @brief Define a test that is skipped during a test run.
@@ -104,15 +96,7 @@
  * @param testName   Name of the test.
  */
 #define SKIPPED_TEST(testGroup, testName)                                      \
-  MUTINY_TEST_IMPL(                                                            \
-      Skipped,                                                                 \
-      mu::tiny::test::SkippedShell,                                            \
-      mu::tiny::test::Installer,                                               \
-      testGroup,                                                               \
-      testName,                                                                \
-      __FILE__,                                                                \
-      __LINE__                                                                 \
-  )
+  MUTINY_TEST_IMPL(Skipped, skipped, 0, testGroup, testName, __FILE__, __LINE__)
 
 /**
  * @brief Define a test that is expected to fail.
@@ -127,13 +111,7 @@
  */
 #define XFAIL_TEST(testGroup, testName)                                        \
   MUTINY_TEST_IMPL(                                                            \
-      Xfail,                                                                   \
-      mu::tiny::test::ExpectFailShell,                                         \
-      mu::tiny::test::Installer,                                               \
-      testGroup,                                                               \
-      testName,                                                                \
-      __FILE__,                                                                \
-      __LINE__                                                                 \
+      Xfail, expected_failure, 0, testGroup, testName, __FILE__, __LINE__      \
   )
 
 /**

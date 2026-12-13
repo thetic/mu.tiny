@@ -36,6 +36,11 @@ TEST_GROUP(TeamCityOutputPlugin)
 {
   TeamCityTestOutput* tcout;
   TeamCityOutputToBuffer* mock;
+  mu::tiny::test::Descriptor descriptor = {
+    "group", "test",  "file",
+    10,      nullptr, mu::tiny::test::Descriptor::Kind::normal,
+    0,
+  };
   mu::tiny::test::Shell* tst;
   mu::tiny::test::Failure *f, *f2, *f3;
   mu::tiny::test::Result* result;
@@ -44,7 +49,7 @@ TEST_GROUP(TeamCityOutputPlugin)
   {
     mock = new TeamCityOutputToBuffer();
     tcout = mock;
-    tst = new mu::tiny::test::Shell("group", "test", "file", 10);
+    tst = new mu::tiny::test::Shell(descriptor);
     f = new mu::tiny::test::Failure(tst, "failfile", 20, "failure message");
     f2 = new mu::tiny::test::Failure(tst, "file", 20, "message");
     f3 = new mu::tiny::test::Failure(
@@ -121,12 +126,12 @@ TEST(TeamCityOutputPlugin, PrintTestIgnored)
                          "##teamcity[testIgnored name='test']\n"
                          "##teamcity[testFinished name='test' duration='41']\n";
 
-  auto* itst = new mu::tiny::test::SkippedShell("group", "test", "file", 10);
-  result->current_test_started(itst);
+  descriptor.kind = mu::tiny::test::Descriptor::Kind::skipped;
+  mu::tiny::test::Shell itst(descriptor);
+  result->current_test_started(&itst);
   millis_time = 41;
-  result->current_test_ended(itst);
+  result->current_test_ended(&itst);
   STRCMP_EQUAL(expected, mock->get_output().c_str());
-  delete itst;
 }
 
 TEST(TeamCityOutputPlugin, PrintWithFailureInSameFile)
@@ -157,7 +162,7 @@ TEST(TeamCityOutputPlugin, PrintFailureWithFailInDifferentFile)
 
 TEST(TeamCityOutputPlugin, TestGroupEscaped_Start)
 {
-  tst->set_group_name("'[]\n\r");
+  descriptor.group = "'[]\n\r";
   result->current_group_started(tst);
   const char* expected = "##teamcity[testSuiteStarted name='|'|[|]|n|r']\n";
   STRCMP_EQUAL(expected, mock->get_output().c_str());
@@ -165,7 +170,7 @@ TEST(TeamCityOutputPlugin, TestGroupEscaped_Start)
 
 TEST(TeamCityOutputPlugin, TestGroupEscaped_End)
 {
-  tst->set_group_name("'[]\n\r");
+  descriptor.group = "'[]\n\r";
   result->current_group_started(tst);
   result->current_group_ended(tst);
   const char* expected = "##teamcity[testSuiteStarted name='|'|[|]|n|r']\n"
@@ -175,7 +180,7 @@ TEST(TeamCityOutputPlugin, TestGroupEscaped_End)
 
 TEST(TeamCityOutputPlugin, TestNameEscaped_Start)
 {
-  tst->set_test_name("'[]\n\r");
+  descriptor.name = "'[]\n\r";
   result->current_test_started(tst);
   const char* expected = "##teamcity[testStarted name='|'|[|]|n|r']\n";
   STRCMP_EQUAL(expected, mock->get_output().c_str());
@@ -183,7 +188,7 @@ TEST(TeamCityOutputPlugin, TestNameEscaped_Start)
 
 TEST(TeamCityOutputPlugin, TestNameEscaped_End)
 {
-  tst->set_test_name("'[]\n\r");
+  descriptor.name = "'[]\n\r";
   result->current_test_started(tst);
   result->current_test_ended(tst);
   const char* expected =
@@ -194,7 +199,9 @@ TEST(TeamCityOutputPlugin, TestNameEscaped_End)
 
 TEST(TeamCityOutputPlugin, TestNameEscaped_Ignore)
 {
-  mu::tiny::test::SkippedShell itst("group", "'[]\n\r", "file", 10);
+  descriptor.name = "'[]\n\r";
+  descriptor.kind = mu::tiny::test::Descriptor::Kind::skipped;
+  mu::tiny::test::Shell itst(descriptor);
   result->current_test_started(&itst);
   const char* expected = "##teamcity[testStarted name='|'|[|]|n|r']\n"
                          "##teamcity[testIgnored name='|'|[|]|n|r']\n";
@@ -203,7 +210,7 @@ TEST(TeamCityOutputPlugin, TestNameEscaped_Ignore)
 
 TEST(TeamCityOutputPlugin, TestNameEscaped_Fail)
 {
-  tst->set_test_name("'[]\n\r");
+  descriptor.name = "'[]\n\r";
   mu::tiny::test::Failure fail(tst, "failfile", 20, "failure message");
   tcout->print_failure(fail);
   const char* expected = "##teamcity[testFailed name='|'|[|]|n|r' "

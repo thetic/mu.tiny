@@ -149,6 +149,7 @@ class JUnitTestOutputTestRunner
   mu::tiny::test::Result result_;
 
   const char* current_group_name_{ nullptr };
+  mu::tiny::test::Descriptor current_descriptor_{};
   mu::tiny::test::Shell* current_test_{ nullptr };
   bool first_test_in_group_{ true };
   unsigned int time_the_test_takes_{ 0 };
@@ -210,8 +211,16 @@ public:
   {
     run_previous_test();
     delete current_test_;
-    current_test_ =
-        new mu::tiny::test::Shell(current_group_name_, test_name, "file", 1);
+    current_descriptor_ = {
+      current_group_name_,
+      test_name,
+      "file",
+      1,
+      nullptr,
+      mu::tiny::test::Descriptor::Kind::normal,
+      0,
+    };
+    current_test_ = new mu::tiny::test::Shell(current_descriptor_);
     return *this;
   }
 
@@ -219,16 +228,23 @@ public:
   {
     run_previous_test();
     delete current_test_;
-    current_test_ = new mu::tiny::test::SkippedShell(
-        current_group_name_, test_name, "file", 1
-    );
+    current_descriptor_ = {
+      current_group_name_,
+      test_name,
+      "file",
+      1,
+      nullptr,
+      mu::tiny::test::Descriptor::Kind::skipped,
+      0,
+    };
+    current_test_ = new mu::tiny::test::Shell(current_descriptor_);
     return *this;
   }
 
   JUnitTestOutputTestRunner& in_file(const char* file_name)
   {
     if (current_test_ != nullptr) {
-      current_test_->set_file_name(file_name);
+      current_descriptor_.file = file_name;
     }
     return *this;
   }
@@ -236,7 +252,7 @@ public:
   JUnitTestOutputTestRunner& on_line(int_least32_t line_number)
   {
     if (current_test_ != nullptr) {
-      current_test_->set_line_number(line_number);
+      current_descriptor_.line = line_number;
     }
     return *this;
   }

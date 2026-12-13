@@ -23,8 +23,8 @@ add_executable(mutiny_test
     test/CommandLineArguments.test.cpp
     test/CommandLineRunner.test.cpp
     test/CompositeOutput.test.cpp
+    test/Descriptor.test.cpp
     test/EqualsFailure.test.cpp
-    test/ExpectFailShell.test.cpp
     test/fail_method_c_body.c
     test/FailFailure.test.cpp
     test/Failure.test.cpp
@@ -35,18 +35,16 @@ add_executable(mutiny_test
     test/Installer.test.cpp
     test/IntMaxEqualFailure.test.cpp
     test/JUnitOutput.test.cpp
+    test/Node.test.cpp
+    test/NodePointerArray.test.cpp
     test/ordered.test.c
     test/ordered.test.cpp
-    test/OrderedInstaller.test.cpp
-    test/OrderedShell.test.cpp
     test/Output.test.cpp
     test/Plugin.test.cpp
     test/Registry.test.cpp
     test/Result.test.cpp
     test/SetPointerPlugin.test.cpp
     test/Shell.test.cpp
-    test/ShellPointerArray.test.cpp
-    test/SkippedShell.test.cpp
     test/StringEqualFailure.test.cpp
     test/StringEqualNoCaseFailure.test.cpp
     test/TapOutput.test.cpp

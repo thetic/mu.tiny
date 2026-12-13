@@ -12,6 +12,7 @@
 #define INCLUDED_MU_TINY_TEST_SHELL_HPP
 
 #include "mu/tiny/test/ApproxEqualFailure.hpp"
+#include "mu/tiny/test/Descriptor.hpp"
 #include "mu/tiny/test/Terminator.hpp"
 
 #include "mu/tiny/String.hpp"
@@ -28,7 +29,6 @@ namespace test {
 class Failure;
 class Result;
 class Plugin;
-class Filter;
 
 /**
  * @brief Returns true if @p d1 and @p d2 differ by at most @p threshold.
@@ -118,9 +118,16 @@ public:
   static bool is_rethrowing_exceptions();
 
   /**
-   * @brief Construct a Shell with source-location metadata.
+   * @brief Construct the Shell that runs the test @p descriptor describes.
    *
-   * Called by the @ref TEST() macro; users do not construct Shells directly.
+   * Created by the @ref Registry for each test it runs; users do not construct
+   * Shells directly.
+   *
+   * @param descriptor  Description of the test. Must outlive the Shell.
+   */
+  explicit Shell(const Descriptor& descriptor) noexcept;
+  /**
+   * @brief Construct a Shell for a plain test with the given name and location.
    *
    * @param group_name   Name of the test group.
    * @param test_name    Name of the individual test.
@@ -134,25 +141,9 @@ public:
       int_least32_t line_number
   ) noexcept;
   virtual ~Shell() = default;
+  Shell(const Shell&) = delete;
+  Shell& operator=(const Shell&) = delete;
 
-  /** @brief Append @p test to this shell's linked list. @return @p test. */
-  virtual Shell* add_test(Shell* test);
-  /** @return The next Shell in the registered list, or nullptr. */
-  virtual Shell* get_next() const;
-  /** @return Total number of test shells reachable from this node. */
-  virtual size_t count_tests();
-
-  /**
-   * @brief Decide whether this test should run given the active filters.
-   *
-   * @param group_filters  Filters applied to the group name (may be nullptr).
-   * @param name_filters   Filters applied to the test name (may be nullptr).
-   * @return true if the test should be executed.
-   */
-  bool should_run(
-      const Filter* group_filters,
-      const Filter* name_filters
-  ) const;
   /** @return The test name string. */
   const char* get_name() const;
   /** @return The group name string. */
@@ -354,16 +345,6 @@ public:
   /** @brief Print a message only when verbose output is active. */
   virtual void print_very_verbose(const char* text);
 
-  /** @brief Update the source file stored in this shell (used by ordered
-   * tests). */
-  void set_file_name(const char* file_name);
-  /** @brief Update the source line stored in this shell. */
-  void set_line_number(int_least32_t line_number);
-  /** @brief Update the group name stored in this shell. */
-  void set_group_name(const char* group_name);
-  /** @brief Update the test name stored in this shell. */
-  void set_test_name(const char* test_name);
-
   /** @brief Invoke the registered crash function (default: abort). */
   static void crash();
   /**
@@ -376,10 +357,10 @@ public:
   /** @brief Restore the default crash function. */
   static void reset_crash_method();
 
-  /** @brief Mark this test to run even though it is an ignored test. */
+  /** @brief Mark this test to run even though it is a skipped test. */
   virtual void set_run_skipped();
 
-  /** @brief Allocate the Test object for this shell's test group. */
+  /** @brief Create the Test the descriptor describes, or a plain one. */
   virtual class Test* create_test();
   /** @brief Destroy a Test object previously returned by create_test(). */
   virtual void destroy_test(class Test* test);
@@ -405,19 +386,16 @@ public:
   virtual String get_macro_name() const;
 
 protected:
-  /** @brief Default constructor for use by subclasses.
-   */
-  Shell() noexcept;
   /** @return The Result for the current run. */
   static Result* get_test_result();
 
 private:
-  const char* group_;
-  const char* name_;
-  const char* file_;
-  int_least32_t line_number_;
-  Shell* next_;
+  void run_test(Plugin* plugin, Result& result);
+
+  Descriptor own_descriptor_;
+  const Descriptor* descriptor_;
   bool has_failed_;
+  bool run_skipped_;
 
   static const Terminator* current_test_terminator_;
   static const Terminator* current_test_terminator_without_exceptions_;

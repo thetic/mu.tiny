@@ -1,13 +1,13 @@
 /**
  * @file
- * @brief Array-of-Shell-pointers helper for shuffling and reversing tests.
+ * @brief Array-of-Node-pointers helper for shuffling and reversing tests.
  *
  * Used by @ref mu::tiny::test::Registry::shuffle_tests() and @ref
  * mu::tiny::test::Registry::reverse_tests().
  */
 
-#ifndef INCLUDED_MU_TINY_TEST_SHELLPOINTERARRAY_HPP
-#define INCLUDED_MU_TINY_TEST_SHELLPOINTERARRAY_HPP
+#ifndef INCLUDED_MU_TINY_TEST_NODEPOINTERARRAY_HPP
+#define INCLUDED_MU_TINY_TEST_NODEPOINTERARRAY_HPP
 
 #include "mu/tiny/export.h"
 
@@ -22,30 +22,30 @@ namespace test {
  *
  * Defaults to the platform's `rand()`. Replace with a deterministic function
  * to make shuffle order reproducible in tests. Used by
- * @ref ShellPointerArray::shuffle().
+ * @ref NodePointerArray::shuffle().
  */
 MUTINY_EXPORT extern int (*rand)();
 
-class Shell;
+class Node;
 
 /**
- * @brief Flat array of Shell pointers that supports in-place shuffle/reverse.
+ * @brief Flat array of Node pointers that supports in-place shuffle/reverse.
  *
  * Built from the linked list of tests held by @ref Registry so that O(n)
  * random access is available for shuffling. Call @ref relink_tests_in_order()
  * after sorting to restore the linked-list structure. Used by
  * @ref Registry::shuffle_tests() and @ref Registry::reverse_tests().
  */
-class MUTINY_EXPORT ShellPointerArray
+class MUTINY_EXPORT NodePointerArray
 {
 public:
   /**
    * @brief Build the array by walking the linked list starting at
    * @p first_test.
-   * @param first_test  Head of the Shell linked list.
+   * @param first_test  Head of the Node linked list.
    */
-  ShellPointerArray(Shell* first_test);
-  ~ShellPointerArray();
+  NodePointerArray(Node* first_test);
+  ~NodePointerArray();
 
   /**
    * @brief Shuffle the array using a seeded Fisher-Yates algorithm.
@@ -56,24 +56,24 @@ public:
   /** @brief Reverse the order of the array. */
   void reverse();
 
-  /** @brief Rewrite the Shell next-pointers to match the current array order.
+  /** @brief Rewrite the Node next-pointers to match the current array order.
    */
   void relink_tests_in_order();
 
-  /** @return The first Shell in the (possibly reordered) array. */
-  Shell* get_first_test() const;
+  /** @return The first Node in the (possibly reordered) array. */
+  Node* get_first_test() const;
 
   /**
    * @brief Random-access into the array.
    * @param index  Zero-based index.
-   * @return The Shell at @p index, or nullptr if out of range.
+   * @return The Node at @p index, or nullptr if out of range.
    */
-  Shell* get(size_t index) const;
+  Node* get(size_t index) const;
 
 private:
   void swap(size_t index1, size_t index2);
 
-  Shell** array_of_tests_{ nullptr };
+  Node** array_of_tests_{ nullptr };
   size_t count_{ 0 };
 };
 

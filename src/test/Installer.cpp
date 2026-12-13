@@ -1,25 +1,14 @@
 #include "mu/tiny/test/Installer.hpp"
 
 #include "mu/tiny/test/Registry.hpp"
-#include "mu/tiny/test/Shell.hpp"
 
 namespace mu {
 namespace tiny {
 namespace test {
 
-Installer::Installer(
-    Shell& shell,
-    const char* group_name,
-    const char* test_name,
-    const char* file_name,
-    int_least32_t line_number
-) noexcept
+Installer::Installer(Node& node) noexcept
 {
-  shell.set_group_name(group_name);
-  shell.set_test_name(test_name);
-  shell.set_file_name(file_name);
-  shell.set_line_number(line_number);
-  Registry::get_current_registry()->add_test(&shell);
+  Registry::get_current_registry()->add_test(&node);
 }
 
 void Installer::un_do()

@@ -20,12 +20,12 @@ namespace mu {
 namespace tiny {
 namespace test {
 
-class ExecFunctionShell;
+class ExecFunctionDescriptor;
 class Plugin;
 class Result;
 class ExecFunction;
 class Registry;
-class Shell;
+class Node;
 class StringBufferOutput;
 
 /**
@@ -48,9 +48,9 @@ public:
 
   /**
    * @brief Add @p test to the private Registry.
-   * @param test  Shell to register.
+   * @param test  Test to register.
    */
-  void add_test(Shell* test);
+  void add_test(Node* test);
 
   /**
    * @brief Install @p plugin into the private Registry.
@@ -160,7 +160,8 @@ private:
   static bool line_of_code_executed_after_check_;
 
   Registry* registry_;
-  ExecFunctionShell* gen_test_;
+  ExecFunctionDescriptor* gen_descriptor_;
+  Node* gen_node_;
   bool owns_exec_function_;
   StringBufferOutput* output_;
   Result* result_;

@@ -86,8 +86,7 @@ target_sources(mutiny
         src/test/ConsoleOutput.cpp
         src/test/ContainsFailure.cpp
         src/test/EqualsFailure.cpp
-        src/test/ExecFunctionShell.cpp
-        src/test/ExpectFailShell.cpp
+        src/test/ExecFunctionDescriptor.cpp
         src/test/FailFailure.cpp
         src/test/Failure.cpp
         src/test/FeatureUnsupportedFailure.cpp
@@ -97,17 +96,15 @@ target_sources(mutiny
         src/test/IntMaxEqualFailure.cpp
         src/test/JUnitOutput.cpp
         src/test/JUnitOutputPlugin.cpp
+        src/test/Node.cpp
+        src/test/NodePointerArray.cpp
         src/test/NullPlugin.cpp
-        src/test/OrderedInstaller.cpp
-        src/test/OrderedShell.cpp
         src/test/Output.cpp
         src/test/Plugin.cpp
         src/test/Registry.cpp
         src/test/Result.cpp
         src/test/SetPointerPlugin.cpp
         src/test/Shell.cpp
-        src/test/ShellPointerArray.cpp
-        src/test/SkippedShell.cpp
         src/test/StringEqualFailure.cpp
         src/test/StringEqualNoCaseFailure.cpp
         src/test/TapOutput.cpp
@@ -166,9 +163,9 @@ target_sources(mutiny
             include/mu/tiny/test/ComparisonFailure.hpp
             include/mu/tiny/test/ConsoleOutput.hpp
             include/mu/tiny/test/ContainsFailure.hpp
+            include/mu/tiny/test/Descriptor.hpp
             include/mu/tiny/test/EqualsFailure.hpp
             include/mu/tiny/test/ExecFunction.hpp
-            include/mu/tiny/test/ExpectFailShell.hpp
             include/mu/tiny/test/FailFailure.hpp
             include/mu/tiny/test/Failure.hpp
             include/mu/tiny/test/FeatureUnsupportedFailure.hpp
@@ -178,16 +175,14 @@ target_sources(mutiny
             include/mu/tiny/test/Installer.hpp
             include/mu/tiny/test/IntMaxEqualFailure.hpp
             include/mu/tiny/test/JUnitOutputPlugin.hpp
-            include/mu/tiny/test/OrderedInstaller.hpp
-            include/mu/tiny/test/OrderedShell.hpp
+            include/mu/tiny/test/Node.hpp
+            include/mu/tiny/test/NodePointerArray.hpp
             include/mu/tiny/test/Output.hpp
             include/mu/tiny/test/Plugin.hpp
             include/mu/tiny/test/Registry.hpp
             include/mu/tiny/test/Result.hpp
             include/mu/tiny/test/SetPointerPlugin.hpp
             include/mu/tiny/test/Shell.hpp
-            include/mu/tiny/test/ShellPointerArray.hpp
-            include/mu/tiny/test/SkippedShell.hpp
             include/mu/tiny/test/StringBufferOutput.hpp
             include/mu/tiny/test/StringEqualFailure.hpp
             include/mu/tiny/test/StringEqualNoCaseFailure.hpp
@@ -218,7 +213,7 @@ target_sources(mutiny
             src/mu/tiny/mock/IgnoredExpectedCall.hpp
             src/mu/tiny/mock/NamedValueList.hpp
             src/mu/tiny/test/CompositeOutput.hpp
-            src/mu/tiny/test/ExecFunctionShell.hpp
+            src/mu/tiny/test/ExecFunctionDescriptor.hpp
             src/mu/tiny/test/JUnitOutput.hpp
             src/mu/tiny/test/NullPlugin.hpp
             src/mu/tiny/test/TapOutput.hpp

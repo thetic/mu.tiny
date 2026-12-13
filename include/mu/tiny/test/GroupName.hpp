@@ -118,12 +118,10 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
  * TEST, SKIPPED_TEST and XFAIL_TEST may share a name.
  */
 #define MUTINY_TEST_IMPL(                                                      \
-    kind, shell_base, installer, testGroup, testName, ...                      \
+    kind, descriptor_kind, level, testGroup, testName, ...                     \
 )                                                                              \
   template<unsigned long long, unsigned long long>                             \
   class MUTINY_CAT(Mutiny_, MUTINY_CAT(kind, _Test));                          \
-  template<unsigned long long, unsigned long long>                             \
-  class MUTINY_CAT(Mutiny_, MUTINY_CAT(kind, _Shell));                         \
   template<>                                                                   \
   class MUTINY_CAT(                                                            \
       Mutiny_, MUTINY_CAT(kind, _Test)                                         \
@@ -131,31 +129,31 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
     : public MutinyGroupBase<MUTINY_HASH(testGroup)>                           \
   {                                                                            \
   public:                                                                      \
-    void test_body() override;                                                 \
-  };                                                                           \
-  template<>                                                                   \
-  class MUTINY_CAT(                                                            \
-      Mutiny_, MUTINY_CAT(kind, _Shell)                                        \
-  )<MUTINY_HASH(testGroup), MUTINY_HASH(testName)> : public shell_base         \
-  {                                                                            \
-    mu::tiny::test::Test* create_test() override                               \
+    static mu::tiny::test::Test* create(                                       \
+        const mu::tiny::test::Descriptor& /*descriptor*/                       \
+    )                                                                          \
     {                                                                          \
       return new MUTINY_CAT(                                                   \
           Mutiny_, MUTINY_CAT(kind, _Test)                                     \
       )<MUTINY_HASH(testGroup), MUTINY_HASH(testName)>;                        \
     }                                                                          \
+    void test_body() override;                                                 \
   };                                                                           \
   namespace {                                                                  \
-  MUTINY_CAT(                                                                  \
-      Mutiny_,                                                                 \
-      MUTINY_CAT(kind, _Shell)                                                 \
-  )<MUTINY_HASH(testGroup),                                                    \
-    MUTINY_HASH(testName)> MUTINY_UNIQUE(mutiny_shell_);                       \
-  installer MUTINY_UNIQUE(mutiny_installer_)(                                  \
-      MUTINY_UNIQUE(mutiny_shell_),                                            \
-      MutinyGroupName<MUTINY_HASH(testGroup)>::get(),                          \
-      #testName,                                                               \
-      __VA_ARGS__                                                              \
+  const mu::tiny::test::Descriptor MUTINY_UNIQUE(mutiny_descriptor_) = {       \
+    MutinyGroupName<MUTINY_HASH(testGroup)>::get(),                            \
+    #testName,                                                                 \
+    __VA_ARGS__,                                                               \
+    &MUTINY_CAT(Mutiny_, MUTINY_CAT(kind, _Test)) < MUTINY_HASH(testGroup),    \
+    MUTINY_HASH(testName) > ::create,                                          \
+    mu::tiny::test::Descriptor::Kind::descriptor_kind,                         \
+    level                                                                      \
+  };                                                                           \
+  mu::tiny::test::Node MUTINY_UNIQUE(mutiny_node_)(                            \
+      MUTINY_UNIQUE(mutiny_descriptor_)                                        \
+  );                                                                           \
+  mu::tiny::test::Installer MUTINY_UNIQUE(mutiny_installer_)(                  \
+      MUTINY_UNIQUE(mutiny_node_)                                              \
   );                                                                           \
   } /* namespace */                                                            \
   void MUTINY_CAT(                                                             \

@@ -12,10 +12,11 @@
 #ifndef INCLUDED_MU_TINY_TEST_ORDERED_HPP
 #define INCLUDED_MU_TINY_TEST_ORDERED_HPP
 
-#include "mu/tiny/test/GroupName.hpp"        // IWYU pragma: export
-#include "mu/tiny/test/OrderedInstaller.hpp" // IWYU pragma: export
-#include "mu/tiny/test/OrderedShell.hpp"     // IWYU pragma: export
-#include "mu/tiny/test/Test.hpp"             // IWYU pragma: export
+#include "mu/tiny/test/Descriptor.hpp" // IWYU pragma: export
+#include "mu/tiny/test/GroupName.hpp"  // IWYU pragma: export
+#include "mu/tiny/test/Installer.hpp"  // IWYU pragma: export
+#include "mu/tiny/test/Node.hpp"       // IWYU pragma: export
+#include "mu/tiny/test/Test.hpp"       // IWYU pragma: export
 
 /**
  * @brief Define a test that runs at a specific position relative to other
@@ -40,14 +41,7 @@
  */
 #define TEST_ORDERED(testGroup, testName, testLevel)                           \
   MUTINY_TEST_IMPL(                                                            \
-      Ordered,                                                                 \
-      mu::tiny::test::OrderedShell,                                            \
-      mu::tiny::test::OrderedInstaller,                                        \
-      testGroup,                                                               \
-      testName,                                                                \
-      __FILE__,                                                                \
-      __LINE__,                                                                \
-      testLevel                                                                \
+      Ordered, ordered, testLevel, testGroup, testName, __FILE__, __LINE__     \
   )
 
 /**

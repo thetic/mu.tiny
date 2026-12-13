@@ -1,12 +1,12 @@
 #include "mu/tiny/test/CommandLineRunner.hpp"
 
+#include "FakeTest.hpp"
+
 #include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
 #include "mu/tiny/test.hpp"
-
-#include <stdint.h>
 
 namespace {
 class DummyPluginWhichCountsThePlugins : public mu::tiny::test::Plugin
@@ -69,19 +69,20 @@ public:
 
 bool RunSkippedTest::checker_ = false;
 
-class RunSkippedShell : public mu::tiny::test::SkippedShell
+mu::tiny::test::Test* create_run_skipped_test(
+    const mu::tiny::test::Descriptor& /*descriptor*/
+)
+{
+  return new RunSkippedTest;
+}
+
+class RunSkippedShell : public FakeTest
 {
 public:
-  RunSkippedShell(
-      const char* group_name,
-      const char* test_name,
-      const char* file_name,
-      int_least32_t line_number
-  )
-    : SkippedShell(group_name, test_name, file_name, line_number)
+  RunSkippedShell(const char* group_name, const char* test_name)
+    : FakeTest(group_name, test_name, Kind::skipped, create_run_skipped_test)
   {
   }
-  mu::tiny::test::Test* create_test() override { return new RunSkippedTest; }
 };
 
 class FailingTest : public mu::tiny::test::Test
@@ -90,14 +91,20 @@ public:
   void test_body() override { FAIL_TEST("fails on purpose"); }
 };
 
-class FailingShell : public mu::tiny::test::Shell
+mu::tiny::test::Test* create_failing_test(
+    const mu::tiny::test::Descriptor& /*descriptor*/
+)
+{
+  return new FailingTest;
+}
+
+class FailingShell : public FakeTest
 {
 public:
   FailingShell()
-    : Shell("FailingGroup", "FailingTest", "file", 1)
+    : FakeTest("FailingGroup", "FailingTest", Kind::normal, create_failing_test)
   {
   }
-  mu::tiny::test::Test* create_test() override { return new FailingTest; }
 };
 
 // Runs `failures` failing tests and returns the exit code.
@@ -107,7 +114,7 @@ int run_failing_tests(unsigned int failures, int argc, const char* const* argv)
   auto** shells = new FailingShell*[failures];
   for (unsigned int i = 0; i < failures; ++i) {
     shells[i] = new FailingShell;
-    failing_registry.add_test(shells[i]);
+    failing_registry.add_test(&shells[i]->node);
   }
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
       argc, argv, &failing_registry
@@ -128,16 +135,24 @@ public:
 };
 bool TestExecutionVerifier::was_run_ = false;
 
-class TestExecutionVerifierShell : public mu::tiny::test::Shell
+mu::tiny::test::Test* create_test_execution_verifier(
+    const mu::tiny::test::Descriptor& /*descriptor*/
+)
+{
+  return new TestExecutionVerifier;
+}
+
+class TestExecutionVerifierShell : public FakeTest
 {
 public:
   TestExecutionVerifierShell()
-    : Shell("VerifierGroup", "VerifierTest", "file", 1)
+    : FakeTest(
+          "VerifierGroup",
+          "VerifierTest",
+          Kind::normal,
+          create_test_execution_verifier
+      )
   {
-  }
-  mu::tiny::test::Test* create_test() override
-  {
-    return new TestExecutionVerifier;
   }
 };
 } // namespace
@@ -145,15 +160,18 @@ public:
 TEST_GROUP(test::CommandLineRunner)
 {
   mu::tiny::test::Registry registry;
-  mu::tiny::test::Shell* test1;
-  mu::tiny::test::Shell* test2;
+  FakeTest* test1;
+  FakeTest* test2;
   DummyPluginWhichCountsThePlugins* plugin_counting_plugin;
 
   void setup() override
   {
-    test1 = new mu::tiny::test::Shell("group1", "test1", "file1", 1);
-    test2 = new mu::tiny::test::Shell("group2", "test2", "file2", 2);
-    registry.add_test(test1);
+    test1 = new FakeTest("group1", "test1", FakeTest::Kind::normal, nullptr);
+    test1->file = "file1";
+    test2 = new FakeTest("group2", "test2", FakeTest::Kind::normal, nullptr);
+    test2->file = "file2";
+    test2->line = 2;
+    registry.add_test(&test1->node);
     plugin_counting_plugin =
         new DummyPluginWhichCountsThePlugins("PluginCountingPlugin", &registry);
   }
@@ -219,7 +237,7 @@ TEST(test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
 {
   const char* argv[] = { "tests.exe", "-h" };
   TestExecutionVerifierShell verifier_test;
-  registry.add_test(&verifier_test);
+  registry.add_test(&verifier_test.node);
   TestExecutionVerifier::was_run_ = false;
 
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
@@ -241,7 +259,7 @@ TEST(test::CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
 {
   const char* argv[] = { "tests.exe", "-h", "-invalid" };
   TestExecutionVerifierShell verifier_test;
-  registry.add_test(&verifier_test);
+  registry.add_test(&verifier_test.node);
   TestExecutionVerifier::was_run_ = false;
 
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
@@ -309,7 +327,7 @@ TEST(test::CommandLineRunner, defaultTestsAreRunInOrderTheyAreInRepository)
 {
   const char* argv[] = { "tests.exe", "-v" };
 
-  registry.add_test(test2);
+  registry.add_test(&test2->node);
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
       2, argv, &registry
   );
@@ -325,7 +343,7 @@ TEST(test::CommandLineRunner, testsCanBeRunInReverseOrder)
 {
   const char* argv[] = { "tests.exe", "-v", "-b" };
 
-  registry.add_test(test2);
+  registry.add_test(&test2->node);
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
       3, argv, &registry
   );
@@ -445,8 +463,9 @@ TEST(test::CommandLineRunner, listTestLocationsShouldWorkProperly)
 TEST(test::CommandLineRunner, randomShuffleSeedIsPrintedAndRandFuncIsExercised)
 {
   // more than 1 item in test list ensures that shuffle algorithm calls rand_()
-  auto* another_test = new mu::tiny::test::Shell("group", "test2", "file", 1);
-  registry.add_test(another_test);
+  auto* another_test =
+      new FakeTest("group", "test2", FakeTest::Kind::normal, nullptr);
+  registry.add_test(&another_test->node);
 
   const char* argv[] = { "tests.exe", "-s" };
   mu::tiny::String text = run_and_get_output(2, argv);
@@ -579,8 +598,8 @@ TEST(test::CommandLineRunner, junitPackageNameEmptyWhenArgvZeroIsEmpty)
 TEST(test::CommandLineRunner, SkippedTestWillBeSkippedIfNoOptionSpecified)
 {
   mu::tiny::test::Registry skipped_registry;
-  RunSkippedShell run_skipped_test("group", "test", "file", 1);
-  skipped_registry.add_test(&run_skipped_test);
+  RunSkippedShell run_skipped_test("group", "test");
+  skipped_registry.add_test(&run_skipped_test.node);
   DummyPluginWhichCountsThePlugins skipped_plugin(
       "PluginCountingPlugin", &skipped_registry
   );
@@ -599,8 +618,8 @@ namespace {
 int run_only_a_skipped_test(int argc, const char* const* argv)
 {
   mu::tiny::test::Registry skipped_registry;
-  RunSkippedShell run_skipped_test("group", "test", "file", 1);
-  skipped_registry.add_test(&run_skipped_test);
+  RunSkippedShell run_skipped_test("group", "test");
+  skipped_registry.add_test(&run_skipped_test.node);
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
       argc, argv, &skipped_registry
   );
@@ -643,8 +662,8 @@ TEST(test::CommandLineRunner, manyFailingTestsStillExitWithTwo)
 TEST(test::CommandLineRunner, SkippedTestWillGetRunIfOptionSpecified)
 {
   mu::tiny::test::Registry skipped_registry;
-  RunSkippedShell run_skipped_test("group", "test", "file", 1);
-  skipped_registry.add_test(&run_skipped_test);
+  RunSkippedShell run_skipped_test("group", "test");
+  skipped_registry.add_test(&run_skipped_test.node);
   DummyPluginWhichCountsThePlugins skipped_plugin(
       "PluginCountingPlugin", &skipped_registry
   );

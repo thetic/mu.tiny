@@ -1,6 +1,6 @@
-#include "mu/tiny/test/ShellPointerArray.hpp"
+#include "mu/tiny/test/NodePointerArray.hpp"
 
-#include "mu/tiny/test/Shell.hpp"
+#include "mu/tiny/test/Node.hpp"
 
 #include <stdlib.h>
 
@@ -10,36 +10,36 @@ namespace test {
 
 int (*rand)() = ::rand;
 
-ShellPointerArray::ShellPointerArray(Shell* first_test)
+NodePointerArray::NodePointerArray(Node* first_test)
 {
   count_ = (first_test != nullptr) ? first_test->count_tests() : 0;
   if (count_ == 0) {
     return;
   }
 
-  array_of_tests_ = new Shell*[count_];
+  array_of_tests_ = new Node*[count_];
 
-  Shell* current_test = first_test;
+  Node* current_test = first_test;
   for (size_t i = 0; i < count_; i++) {
     array_of_tests_[i] = current_test;
     current_test = current_test->get_next();
   }
 }
 
-ShellPointerArray::~ShellPointerArray()
+NodePointerArray::~NodePointerArray()
 {
   delete[] array_of_tests_;
 }
 
-void ShellPointerArray::swap(size_t index1, size_t index2)
+void NodePointerArray::swap(size_t index1, size_t index2)
 {
-  Shell* e2 = array_of_tests_[index2];
-  Shell* e1 = array_of_tests_[index1];
+  Node* e2 = array_of_tests_[index2];
+  Node* e1 = array_of_tests_[index1];
   array_of_tests_[index1] = e2;
   array_of_tests_[index2] = e1;
 }
 
-void ShellPointerArray::shuffle(size_t seed)
+void NodePointerArray::shuffle(size_t seed)
 {
   if (count_ == 0) {
     return;
@@ -56,7 +56,7 @@ void ShellPointerArray::shuffle(size_t seed)
   relink_tests_in_order();
 }
 
-void ShellPointerArray::reverse()
+void NodePointerArray::reverse()
 {
   if (count_ == 0) {
     return;
@@ -70,20 +70,21 @@ void ShellPointerArray::reverse()
   relink_tests_in_order();
 }
 
-void ShellPointerArray::relink_tests_in_order()
+void NodePointerArray::relink_tests_in_order()
 {
-  Shell* tests = nullptr;
+  Node* tests = nullptr;
   for (size_t i = 0; i < count_; i++) {
-    tests = array_of_tests_[count_ - i - 1]->add_test(tests);
+    array_of_tests_[count_ - i - 1]->set_next(tests);
+    tests = array_of_tests_[count_ - i - 1];
   }
 }
 
-Shell* ShellPointerArray::get_first_test() const
+Node* NodePointerArray::get_first_test() const
 {
   return get(0);
 }
 
-Shell* ShellPointerArray::get(size_t index) const
+Node* NodePointerArray::get(size_t index) const
 {
   if (index >= count_) {
     return nullptr;
