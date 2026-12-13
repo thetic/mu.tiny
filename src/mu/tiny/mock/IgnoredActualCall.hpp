@@ -10,7 +10,7 @@ namespace mu {
 namespace tiny {
 namespace mock {
 
-class IgnoredActualCall : public ActualCall
+class IgnoredActualCall final : public ActualCall
 {
 public:
   ActualCall& with_name(StringView /*name*/) override { return *this; }

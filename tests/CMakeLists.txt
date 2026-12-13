@@ -2,6 +2,7 @@ add_executable(mutiny_test
     main.cpp
     String.test.cpp
     StringView.test.cpp
+    format_g.test.cpp
     mock/ActualCall.test.cpp
     mock/ExpectedCall.test.cpp
     mock/FunctionComparator.test.cpp
@@ -34,6 +35,7 @@ add_executable(mutiny_test
     test/GroupNameAnonymous.test.cpp
     test/Installer.test.cpp
     test/IntMaxEqualFailure.test.cpp
+    test/jump_buffer.test.cpp
     test/JUnitOutput.test.cpp
     test/Node.test.cpp
     test/NodePointerArray.test.cpp

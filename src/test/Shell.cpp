@@ -36,12 +36,11 @@ namespace {
  * segmentation fault and instead will give an error message and also the
  * file/line of the check that was executed outside the tests.
  */
-class OutsideTestRunnerUTest : public Shell
+class OutsideTestRunnerUTest final : public Shell
 {
 public:
   static OutsideTestRunnerUTest& instance();
   Result& get_result() { return default_test_result_; }
-  ~OutsideTestRunnerUTest() override = default;
 
 private:
   OutsideTestRunnerUTest()
@@ -59,10 +58,12 @@ private:
   Result default_test_result_;
 };
 
+// Only a misbehaving stub gets here, so keep its storage off the static data of
+// every program that never does.
 OutsideTestRunnerUTest& OutsideTestRunnerUTest::instance()
 {
-  static OutsideTestRunnerUTest instance;
-  return instance;
+  static auto* const instance = new OutsideTestRunnerUTest;
+  return *instance;
 }
 
 /*

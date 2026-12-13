@@ -7,7 +7,7 @@ namespace mu {
 namespace tiny {
 namespace test {
 
-class NullPlugin : public Plugin
+class NullPlugin final : public Plugin
 {
 public:
   NullPlugin();

@@ -3,14 +3,14 @@
 #include "mu/tiny/test/CommandLineArguments.hpp"
 #include "mu/tiny/test/CompositeOutput.hpp"
 #include "mu/tiny/test/ConsoleOutput.hpp"
-#include "mu/tiny/test/JUnitOutputPlugin.hpp"
 #include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/SetPointerPlugin.hpp"
 #include "mu/tiny/test/Shell.hpp"
-#include "mu/tiny/test/TapOutputPlugin.hpp"
+
+#include "mu/tiny/String.hpp"
 
 namespace mu {
 namespace tiny {
@@ -24,20 +24,6 @@ enum MutinyExitCode : int
   exit_tests_failed = 2,
   exit_only_skipped = 3,
 };
-
-String basename_from_path(const char* path)
-{
-  if ((path == nullptr) || (*path == 0)) {
-    return "";
-  }
-  const char* base = path;
-  for (const char* p = path; *p != 0; ++p) {
-    if (*p == '/' || *p == '\\') {
-      base = p + 1;
-    }
-  }
-  return base;
-}
 } // namespace
 
 int CommandLineRunner::run_all_tests(int argc, char** argv)
@@ -62,7 +48,6 @@ CommandLineRunner::CommandLineRunner(
     Registry* registry
 )
   : registry_(registry)
-  , program_name_(argc > 0 ? basename_from_path(argv[0]) : "")
 {
   arguments_ = new CommandLineArguments(argc, argv);
 }
@@ -80,11 +65,7 @@ int CommandLineRunner::run_all_tests_main()
   Plugin* const user_plugins = registry_->get_first_plugin();
 
   SetPointerPlugin set_pointer_plugin;
-  JUnitOutputPlugin junit_plugin(program_name_);
-  TapOutputPlugin tap_plugin;
   registry_->install_plugin(&set_pointer_plugin);
-  registry_->install_plugin(&junit_plugin);
-  registry_->install_plugin(&tap_plugin);
 
   if (parse_arguments(registry_->get_first_plugin())) {
     if (arguments_->need_help()) {

@@ -86,7 +86,7 @@ functions:
    * - :c:macro:`SKIP_TEST_IF(condition, text) <SKIP_TEST_IF>`
      - skips the test with a reason if ``condition`` is true
    * - :c:macro:`TEST_PROPERTY(name, value) <TEST_PROPERTY>`
-     - attaches metadata to :doc:`JUnit output <junit-output>`
+     - attaches metadata to :doc:`JUnit output <plugins/junit-output>`
 
 Each macro also has a ``_TEXT`` variant that accepts an extra message
 string.

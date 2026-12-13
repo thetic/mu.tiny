@@ -71,7 +71,7 @@ public:
    * By default calls may arrive in any order. Call @ref strict_order() before
    * registering expectations to enforce ordering.
    */
-  virtual void strict_order();
+  void strict_order();
 
   /**
    * @brief Expect exactly one call to @p function_name.
@@ -81,7 +81,7 @@ public:
    *         mu::tiny::mock::ExpectedCall::with_parameter() and @ref
    *         mu::tiny::mock::ExpectedCall::and_return_value() constraints.
    */
-  virtual ExpectedCall& expect_one_call(StringView function_name);
+  ExpectedCall& expect_one_call(StringView function_name);
 
   /**
    * @brief Assert that @p function_name is never called.
@@ -91,7 +91,7 @@ public:
    *
    * @param function_name  Function that must not be called.
    */
-  virtual void expect_no_call(StringView function_name);
+  void expect_no_call(StringView function_name);
 
   /**
    * @brief Expect exactly @p amount calls to @p function_name.
@@ -101,10 +101,7 @@ public:
    * @return A fluent @ref ExpectedCall for chaining parameter/return
    * constraints.
    */
-  virtual ExpectedCall& expect_n_calls(
-      unsigned int amount,
-      StringView function_name
-  );
+  ExpectedCall& expect_n_calls(unsigned int amount, StringView function_name);
 
   /**
    * @brief Report that @p function_name was actually called.
@@ -117,15 +114,15 @@ public:
    * @return A fluent @ref ActualCall for supplying parameters and reading the
    *         return value.
    */
-  virtual ActualCall& actual_call(const char* function_name);
+  ActualCall& actual_call(const char* function_name);
 
   /** @return true if the last @ref actual_call() has an associated return
    * value. */
-  virtual bool has_return_value();
+  bool has_return_value();
 
   /** @return The return value of the last @ref actual_call() as a NamedValue.
    */
-  virtual NamedValue return_value();
+  NamedValue return_value();
 
   /**
    * @brief Type-safe return-value accessor template.
@@ -298,17 +295,17 @@ public:
 
   /** @brief Disable this scope; all @ref actual_call() invocations become
    * no-ops. */
-  virtual void disable();
+  void disable();
 
   /** @brief Re-enable this scope after @ref disable(). */
-  virtual void enable();
+  void enable();
 
   /**
    * @brief Enable or disable call tracing to the test output.
    *
    * @param enabled  true to print each actual call and its parameters.
    */
-  virtual void tracing(bool enabled);
+  void tracing(bool enabled);
 
   /**
    * @brief Suppress unexpected-call failures.
@@ -317,7 +314,7 @@ public:
    * expectation. Useful when testing code that uses a collaborator you
    * do not want to fully specify.
    */
-  virtual void ignore_other_calls();
+  void ignore_other_calls();
 
   /**
    * @brief Verify all expected calls were fulfilled; fail the test if not.
@@ -326,11 +323,11 @@ public:
    * assertions have run. Reports every unsatisfied expectation as a separate
    * test failure.
    */
-  virtual void check_expectations();
+  void check_expectations();
 
   /** @return true if there are registered expectations that have not been
    * called yet. */
-  virtual bool expected_calls_left();
+  bool expected_calls_left();
 
   /**
    * @brief Remove all expectations, actual calls, data, and child scopes.
@@ -339,14 +336,14 @@ public:
    * check_expectations() to leave the mock support in a clean state for the
    * next test.
    */
-  virtual void clear();
+  void clear();
 
   /**
    * @brief Choose whether unexpected call failures crash the process.
    *
    * @param should_crash true to crash on mock failure (useful with a debugger).
    */
-  virtual void crash_on_failure(bool should_crash = true);
+  void crash_on_failure(bool should_crash = true);
 
   /**
    * @brief Replace the standard failure reporter.
@@ -354,17 +351,17 @@ public:
    * @param reporter  New standard reporter; pass @c nullptr to restore the
    * default.
    */
-  virtual void set_mock_failure_standard_reporter(FailureReporter* reporter);
+  void set_mock_failure_standard_reporter(FailureReporter* reporter);
 
   /**
    * @brief Set the active failure reporter for the current call chain.
    *
    * @param active_reporter  Reporter to use; may differ from the standard one.
    */
-  virtual void set_active_reporter(FailureReporter* active_reporter);
+  void set_active_reporter(FailureReporter* active_reporter);
 
   /** @brief Restore the default comparators-and-copiers repository. */
-  virtual void set_default_comparators_and_copiers_repository();
+  void set_default_comparators_and_copiers_repository();
 
   /**
    * @brief Register a custom comparator for objects of type @p type_name.
@@ -376,7 +373,7 @@ public:
    * @ref mu::tiny::mock::ExpectedCall::with_parameter_of_type().
    * @param comparator  Comparator whose lifetime must exceed the test.
    */
-  virtual void install_comparator(
+  void install_comparator(
       StringView type_name,
       NamedValueComparator& comparator
   );
@@ -390,7 +387,7 @@ public:
    * @param type_name  Type name string.
    * @param copier     Copier whose lifetime must exceed the test.
    */
-  virtual void install_copier(StringView type_name, NamedValueCopier& copier);
+  void install_copier(StringView type_name, NamedValueCopier& copier);
 
   /**
    * @brief Install all comparators and copiers from a repository at once.
@@ -398,22 +395,22 @@ public:
    * @param repository  Repository containing the comparators and copiers to
    * install.
    */
-  virtual void install_comparators_and_copiers(
+  void install_comparators_and_copiers(
       const NamedValueComparatorsAndCopiersRepository& repository
   );
 
   /** @brief Remove all installed comparators and copiers from this scope. */
-  virtual void remove_all_comparators_and_copiers();
+  void remove_all_comparators_and_copiers();
 
 protected:
   /** @brief Create a child Support scope with the given name. */
   Support* clone(StringView mock_name);
 
   /** @brief Factory method for the actual-call object (override in tests). */
-  virtual CheckedActualCall* create_actual_call();
+  CheckedActualCall* create_actual_call();
 
   /** @brief Record a mock failure via the active failure reporter. */
-  virtual void fail_test(Failure& failure);
+  void fail_test(Failure& failure);
 
   /** @brief Increment the assertion-check count in the active Result. */
   static void count_check();

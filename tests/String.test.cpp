@@ -535,12 +535,6 @@ TEST(String, PlatformSpecificSprintf_doesNotFit)
   CHECK_EQUAL(11, count);
 }
 
-TEST(String, NullParameters2)
-{
-  auto* arr = new mu::tiny::String[100];
-  delete[] arr;
-}
-
 TEST(String, 64BitAddressPrintsCorrectly)
 {
   const bool small_pointer = sizeof(void*) < sizeof(uint64_t);

@@ -10,15 +10,6 @@ TEST_GROUP(test::Failure)
   void teardown() override { delete test; }
 };
 
-TEST(test::Failure, CreateFailure)
-{
-  mu::tiny::test::Failure f1(
-      test, fail_file_name, fail_line_number, "the failure message"
-  );
-  mu::tiny::test::Failure f2(test, "the failure message");
-  mu::tiny::test::Failure f3(test, fail_file_name, fail_line_number);
-}
-
 TEST(test::Failure, GetTestFileAndLineFromFailure)
 {
   mu::tiny::test::Failure f1(

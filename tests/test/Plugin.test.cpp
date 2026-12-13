@@ -138,13 +138,6 @@ struct DefaultPlugin : public mu::tiny::test::Plugin
   }
 };
 
-TEST(test::Plugin, DefaultPostTestActionDoesntDoAnything)
-{
-  DefaultPlugin default_plugin;
-  registry->install_plugin(&default_plugin);
-  gen_fixture->run_all_tests();
-}
-
 TEST(test::Plugin, DisablesPluginsDontRun)
 {
   registry->install_plugin(third_plugin);

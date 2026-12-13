@@ -108,7 +108,7 @@ void Plugin::enable()
   enabled_ = true;
 }
 
-bool Plugin::is_enabled()
+bool Plugin::is_enabled() const
 {
   return enabled_;
 }
