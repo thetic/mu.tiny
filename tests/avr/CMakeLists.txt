@@ -39,12 +39,6 @@ function(mutiny_add_avr_test index)
             MUTINY_HOSTED=$<BOOL:${MUTINY_HOSTED}>
     )
 
-    # __FILE__ is absolute and every test file keeps a copy of it in RAM.
-    target_compile_options(${target}
-        PRIVATE
-            -fmacro-prefix-map=${PROJECT_SOURCE_DIR}/=
-    )
-
     target_link_options(${target}
         PRIVATE
             -Wl,--gc-sections
