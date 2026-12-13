@@ -42,6 +42,21 @@ run_cmake(CrossCompilingNoEmulator)
 run_cmake(CrossCompilingNoEmulatorName)
 run_cmake(CrossCompilingWithEmulator -DCMAKE_SYSTEM_NAME=Generic)
 
+# ── Group names that must not compile ─────────────────────────────────────────
+#
+# Each case is a source file that has to fail with a recognisable error.  They
+# are compiled against the mu.tiny headers passed in MUTINY_INCLUDE_DIRS, with
+# the definitions in MUTINY_COMPILE_DEFINITIONS.
+
+set(RunCMake_SOURCE_DIR "${CMAKE_CURRENT_LIST_DIR}/compile")
+
+# `a::b` and `a :: b` hash alike, so the second group is a redefinition
+run_cmake(GroupNameSpacedDuplicate -DMUTINY_INCLUDE_DIRS=${MUTINY_INCLUDE_DIRS}
+    -DMUTINY_COMPILE_DEFINITIONS=${MUTINY_COMPILE_DEFINITIONS})
+# The C wrapper macros paste the group name, so they cannot take a qualified one
+run_cmake(GroupNameCWrapperQualified -DMUTINY_INCLUDE_DIRS=${MUTINY_INCLUDE_DIRS}
+    -DMUTINY_COMPILE_DEFINITIONS=${MUTINY_COMPILE_DEFINITIONS})
+
 # ── _mutiny_discovery.cmake script tests ───────────────────────────────────────
 #
 # The "executable" is a cmake -P script (mock_test_exe.cmake) whose stdout
