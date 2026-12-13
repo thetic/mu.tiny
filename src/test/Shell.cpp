@@ -18,7 +18,6 @@
 #include "mu/tiny/test/UintMaxEqualFailure.hpp"
 #include "mu/tiny/test/jump_buffer.hpp"
 
-#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/StringView.hpp"
 #include "mu/tiny/math.hpp"

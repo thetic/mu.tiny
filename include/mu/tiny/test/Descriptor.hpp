@@ -13,7 +13,7 @@
 #ifndef INCLUDED_MU_TINY_TEST_DESCRIPTOR_HPP
 #define INCLUDED_MU_TINY_TEST_DESCRIPTOR_HPP
 
-#include "mu/tiny/RomString.hpp"
+#include "mu/tiny/RomString.hpp" // IWYU pragma: export
 
 #include <stdint.h>
 

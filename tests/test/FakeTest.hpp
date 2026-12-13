@@ -1,7 +1,6 @@
 #ifndef INCLUDED_MU_TINY_FAKE_TEST_HPP
 #define INCLUDED_MU_TINY_FAKE_TEST_HPP
 
-#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/test.hpp"
 
 namespace {

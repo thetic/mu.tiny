@@ -5,7 +5,6 @@
 #include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
-#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/test.hpp"
 
 #include <stddef.h>

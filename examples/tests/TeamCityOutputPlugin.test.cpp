@@ -1,6 +1,5 @@
 #include "TeamCityOutputPlugin.hpp"
 
-#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/test.hpp"
 #include "mu/tiny/time.hpp"
 

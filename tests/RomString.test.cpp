@@ -1,4 +1,4 @@
-#include "mu/tiny/RomString.hpp"
+#include "mu/tiny/RomString.hpp" // IWYU pragma: keep
 
 #include "mu/tiny/test.hpp"
 

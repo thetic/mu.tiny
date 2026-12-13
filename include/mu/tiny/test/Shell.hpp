@@ -15,7 +15,6 @@
 #include "mu/tiny/test/Descriptor.hpp"
 #include "mu/tiny/test/Terminator.hpp"
 
-#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/String.hpp"
 #include "mu/tiny/export.h"
 #include "mu/tiny/features.hpp"

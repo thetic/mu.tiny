@@ -1,6 +1,5 @@
 #include "mu/tiny/test/Registry.hpp"
 
-#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/test.hpp"
 
 namespace {
