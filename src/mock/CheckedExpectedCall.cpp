@@ -2,6 +2,7 @@
 
 #include "mu/tiny/mock/NamedValueList.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/String.hpp"
 
 namespace mu {
@@ -243,11 +244,12 @@ String CheckedExpectedCall::order_to_string() const
   }
   if (initial_expected_call_order_ == final_expected_call_order_) {
     return string_from_format(
-        "expected call order: <%u> -> ", initial_expected_call_order_
+        MUTINY_ROM_CSTR("expected call order: <%u> -> "),
+        initial_expected_call_order_
     );
   }
   return string_from_format(
-      "expected calls order: <%u..%u> -> ",
+      MUTINY_ROM_CSTR("expected calls order: <%u..%u> -> "),
       initial_expected_call_order_,
       final_expected_call_order_
   );
@@ -298,12 +300,12 @@ String CheckedExpectedCall::call_to_string()
     }
 
     if (ignore_other_parameters_) {
-      str += ", other parameters are ignored";
+      str += MUTINY_ROM_STR(", other parameters are ignored");
     }
   }
 
   str += string_from_format(
-      " (expected %u call%s, called %u time%s)",
+      MUTINY_ROM_CSTR(" (expected %u call%s, called %u time%s)"),
       expected_calls_,
       (expected_calls_ == 1) ? "" : "s",
       actual_calls_,

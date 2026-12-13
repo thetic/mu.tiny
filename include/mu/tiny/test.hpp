@@ -52,14 +52,21 @@
  */
 #define TEST_GROUP(testGroup)                                                  \
   MUTINY_GROUP_BASE_DECLARATIONS;                                              \
+  template<typename T>                                                         \
+  struct MutinyGroupStorage<MUTINY_HASH(testGroup), T>                         \
+  {                                                                            \
+    static constexpr mu::tiny::test::StrippedName<sizeof(#testGroup)> name =   \
+        mu::tiny::test::strip_name<sizeof(#testGroup)>(#testGroup);            \
+  };                                                                           \
+  template<typename T>                                                         \
+  constexpr mu::tiny::test::StrippedName<sizeof(#testGroup)>                   \
+      MutinyGroupStorage<MUTINY_HASH(testGroup), T>::name;                     \
   template<>                                                                   \
   struct MutinyGroupName<MUTINY_HASH(testGroup)>                               \
   {                                                                            \
-    static const char* get() noexcept                                          \
+    static constexpr const char* get() noexcept                                \
     {                                                                          \
-      static constexpr mu::tiny::test::StrippedName<sizeof(#testGroup)> name = \
-          mu::tiny::test::strip_name<sizeof(#testGroup)>(#testGroup);          \
-      return name.text;                                                        \
+      return MutinyGroupStorage<MUTINY_HASH(testGroup), void>::name.text;      \
     }                                                                          \
   };                                                                           \
   namespace {                                                                  \

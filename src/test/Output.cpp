@@ -4,6 +4,9 @@
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Shell.hpp"
 
+#include "mu/tiny/RomString.hpp"
+#include "mu/tiny/hosted.hpp" // IWYU pragma: keep
+
 #include <stdio.h>
 
 namespace mu {
@@ -12,6 +15,7 @@ namespace test {
 
 namespace {
 
+#if MUTINY_HOSTED
 Output::File fopen_impl(const char* filename, const char* flag)
 {
 #if defined(__STDC_LIB_EXT1__) || defined(__STDC_SECURE_LIB__)
@@ -32,10 +36,24 @@ void fclose_impl(Output::File file)
 {
   ::fclose(static_cast<FILE*>(file));
 }
+#else
+Output::File fopen_impl(const char*, const char*)
+{
+  return nullptr;
+}
+
+void fputs_impl(const char*, Output::File) {}
+
+void fclose_impl(Output::File) {}
+#endif
 
 } // namespace
 
+#if MUTINY_HOSTED
 Output::File Output::stdout_ = stdout;
+#else
+Output::File Output::stdout_ = nullptr;
+#endif
 Output::FOpenFunc Output::fopen_ = fopen_impl;
 Output::FPutsFunc Output::fputs_ = fputs_impl;
 Output::FCloseFunc Output::fclose_ = fclose_impl;
@@ -169,13 +187,13 @@ void Output::print_tests_ended(const Result& result)
     print("\033[m");
   }
   if (is_failure && failure_count == 0) {
-    print(
+    print(MUTINY_ROM_CSTR(
         "\nNote: test run failed because no tests were run or skipped. "
         "Assuming "
         "something went wrong. "
         "This often happens because of linking errors or typos in test "
         "filter."
-    );
+    ));
   }
   print("\n\n");
 

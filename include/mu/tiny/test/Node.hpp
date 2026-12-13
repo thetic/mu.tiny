@@ -6,6 +6,7 @@
 #ifndef INCLUDED_MU_TINY_TEST_NODE_HPP
 #define INCLUDED_MU_TINY_TEST_NODE_HPP
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/export.h"
 
 #include <stddef.h>
@@ -30,15 +31,37 @@ public:
    * @param descriptor  Description of the test. Must outlive the node.
    */
   explicit constexpr Node(const Descriptor& descriptor) noexcept
-    : descriptor_(&descriptor)
+    : Node(descriptor, false)
   {
   }
 
-  /** @return The description of the test. */
-  const Descriptor& get_descriptor() const;
+  /**
+   * @brief A node for a descriptor that the @ref TEST macros put in ROM.
+   *
+   * @param descriptor  Description of the test, in ROM where the platform has
+   *                    a separate ROM address space. Must outlive the node.
+   */
+  static constexpr Node in_rom(const Descriptor& descriptor) noexcept
+  {
+    return Node(descriptor, MUTINY_ROM_STRINGS != 0);
+  }
+
+  /**
+   * @brief The description of the test.
+   *
+   * @param copy  Where to put the description if it has to be copied out of
+   *              ROM; unused otherwise.
+   * @return The description: the original when it is in RAM, else @p copy.
+   */
+  const Descriptor& get_descriptor(Descriptor& copy) const;
   /** @return The group the test belongs to. */
   const char* get_group() const;
-  /** @return The name of the test. */
+  /**
+   * @return The name of the test. Where names are kept in program memory, the
+   *         pointer is valid only until the next text is read from program
+   *         memory (another get_name(), RomString::c_str()); copy it to keep
+   * it.
+   */
   const char* get_name() const;
   /** @return The source file that defines the test. */
   const char* get_file() const;
@@ -61,7 +84,14 @@ public:
   size_t count_tests() const;
 
 private:
-  const Descriptor* descriptor_;
+  constexpr Node(const Descriptor& descriptor, bool in_rom) noexcept
+    : descriptor_(&descriptor)
+    , in_rom_(in_rom)
+  {
+  }
+
+  const Descriptor* const descriptor_;
+  const bool in_rom_;
   Node* next_{ nullptr };
 };
 

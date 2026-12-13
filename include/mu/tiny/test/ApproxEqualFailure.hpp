@@ -8,6 +8,7 @@
 
 #include "mu/tiny/test/Failure.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/String.hpp"
 
 #include <stdint.h>
@@ -59,7 +60,7 @@ public:
     message_ += ">";
     // v != v is true iff v is NaN (IEEE 754); always false for integral T
     if (expected != expected || actual != actual || threshold != threshold) {
-      message_ += "\n\tCannot make comparisons with Nan";
+      message_ += MUTINY_ROM_STR("\n\tCannot make comparisons with Nan");
     }
   }
 };

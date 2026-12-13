@@ -1,5 +1,6 @@
 #include "mu/tiny/time.hpp"
 
+#include "mu/tiny/hosted.hpp" // IWYU pragma: keep
 #include "mu/tiny/iso8601.hpp"
 #include "mu/tiny/test.hpp"
 
@@ -24,12 +25,13 @@ struct tm make_tm(int year, int month, int day, int hour, int min, int sec)
 {
   struct tm t;
   memset(&t, 0, sizeof(t));
-  t.tm_year = year - 1900;
-  t.tm_mon = month - 1;
-  t.tm_mday = day;
-  t.tm_hour = hour;
-  t.tm_min = min;
-  t.tm_sec = sec;
+  // The fields are narrower than int on some targets (int8_t in avr-libc).
+  t.tm_year = static_cast<decltype(t.tm_year)>(year - 1900);
+  t.tm_mon = static_cast<decltype(t.tm_mon)>(month - 1);
+  t.tm_mday = static_cast<decltype(t.tm_mday)>(day);
+  t.tm_hour = static_cast<decltype(t.tm_hour)>(hour);
+  t.tm_min = static_cast<decltype(t.tm_min)>(min);
+  t.tm_sec = static_cast<decltype(t.tm_sec)>(sec);
   return t;
 }
 
@@ -75,13 +77,14 @@ TEST(time, Iso8601OfTheUnixEpochDate)
   STRCMP_EQUAL("1970-01-01T00:00:00Z", buf);
 }
 
-TEST(time, DefaultTimeStringHasTheIso8601Shape)
+// Where there is no clock the default time string is empty.
+TEST(time, DefaultTimeStringShape)
 {
   const char* t = mu::tiny::get_time_string();
 
-  CHECK_EQUAL(20U, strlen(t));
-  const char* pattern = "dddd-dd-ddTdd:dd:ddZ";
-  for (size_t i = 0; i < 20; i++) {
+  const char* pattern = MUTINY_HOSTED ? "dddd-dd-ddTdd:dd:ddZ" : "";
+  CHECK_EQUAL(strlen(pattern), strlen(t));
+  for (size_t i = 0; i < strlen(pattern); i++) {
     if (pattern[i] == 'd') {
       CHECK(t[i] >= '0' && t[i] <= '9');
     } else {
@@ -90,16 +93,19 @@ TEST(time, DefaultTimeStringHasTheIso8601Shape)
   }
 }
 
-TEST(time, DefaultTimeStringIsUtcAndCurrent)
+// Where there is no clock the default time string is empty.
+TEST(time, DefaultTimeStringIsCurrentUtc)
 {
   time_t before = time(nullptr);
   const char* t = mu::tiny::get_time_string();
   time_t after = time(nullptr);
 
-  char expected_before[32];
-  char expected_after[32];
-  mu::tiny::write_iso_8601_utc(expected_before, utc_of(before));
-  mu::tiny::write_iso_8601_utc(expected_after, utc_of(after));
+  char expected_before[32] = "";
+  char expected_after[32] = "";
+  if (MUTINY_HOSTED) {
+    mu::tiny::write_iso_8601_utc(expected_before, utc_of(before));
+    mu::tiny::write_iso_8601_utc(expected_after, utc_of(after));
+  }
 
   // The clock may tick between the calls; accept either side.
   CHECK(strcmp(t, expected_before) == 0 || strcmp(t, expected_after) == 0);

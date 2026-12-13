@@ -2,6 +2,7 @@
 
 #include "mu/tiny/test/Shell.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/String.hpp"
 
 namespace mu {
@@ -128,7 +129,7 @@ String Failure::create_difference_at_pos_string(
   String actual_string = padding_for_preventing_out_of_bounds + actual +
                          padding_for_preventing_out_of_bounds;
   String different_string = string_from_format(
-      "difference starts at position %lu at: <",
+      MUTINY_ROM_CSTR("difference starts at position %lu at: <"),
       static_cast<unsigned long>(reported_position)
   );
 

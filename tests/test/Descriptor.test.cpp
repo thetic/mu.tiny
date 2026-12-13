@@ -29,7 +29,7 @@ TEST(test::Descriptor, AnAggregateHoldsWhatWasInitialisedInIt)
   };
 
   STRCMP_EQUAL("Group", descriptor.group);
-  STRCMP_EQUAL("name", descriptor.name);
+  STRCMP_EQUAL("name", descriptor.name.to_string().c_str());
   STRCMP_EQUAL("file.cpp", descriptor.file);
   CHECK_EQUAL(7, descriptor.line);
   CHECK(descriptor.create == make_test);
@@ -53,7 +53,8 @@ TEST(test::Descriptor, TheTestMacroDescribesTheTestItDefines)
     FAIL_TEST("the test is not registered");
     return;
   }
-  const mu::tiny::test::Descriptor& descriptor = node->get_descriptor();
+  mu::tiny::test::Descriptor copy{};
+  const mu::tiny::test::Descriptor& descriptor = node->get_descriptor(copy);
 
   STRCMP_EQUAL("test::Descriptor", descriptor.group);
   STRCMP_EQUAL(__FILE__, descriptor.file);

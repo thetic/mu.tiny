@@ -2,6 +2,7 @@
 #include "mu/tiny/test/TapOutputPlugin.hpp"
 
 #include "mu/tiny/features.hpp"
+#include "mu/tiny/help_text.hpp" // IWYU pragma: keep
 #include "mu/tiny/test.hpp"
 
 #if MUTINY_HAVE_EXCEPTIONS
@@ -427,6 +428,7 @@ TEST(test::TapOutput, parseArguments_otherArgReturnsFalse)
 
 TEST(test::TapOutput, getHelpMentionsPtap)
 {
+  SKIP_TEST_IF(!MUTINY_HELP_TEXT, "The help text is not built");
   mu::tiny::test::TapOutputPlugin p;
   STRCMP_CONTAINS("-ptap", p.get_help().c_str());
 }

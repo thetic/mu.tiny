@@ -1,11 +1,13 @@
 #include "mu/tiny/time.hpp"
 
+#include "mu/tiny/hosted.hpp" // IWYU pragma: keep
 #include "mu/tiny/iso8601.hpp"
 
 #include <stdint.h>
 #include <time.h>
 
-#ifdef _WIN32
+#if !MUTINY_HOSTED
+#elif defined(_WIN32)
 #include <windows.h>
 #elif defined(MUTINY_HAVE_GETTIMEOFDAY)
 #include <sys/time.h>
@@ -18,6 +20,9 @@ namespace {
 
 uint_least64_t get_time_in_millis_impl()
 {
+#if !MUTINY_HOSTED
+  return 0;
+#else
   constexpr uint_least64_t kilo{ 1000 };
 #ifdef _WIN32
   static LARGE_INTEGER s_frequency;
@@ -40,10 +45,14 @@ uint_least64_t get_time_in_millis_impl()
   return static_cast<uint_least64_t>(clock()) * kilo /
          static_cast<uint_least64_t>(CLOCKS_PER_SEC);
 #endif
+#endif
 }
 
 const char* get_time_string_impl()
 {
+#if !MUTINY_HOSTED
+  return "";
+#else
   time_t the_time = time(nullptr);
   constexpr size_t date_time_len{ 80 };
   static char date_time[date_time_len];
@@ -58,6 +67,7 @@ const char* get_time_string_impl()
 #endif
   write_iso_8601_utc(date_time, *tmp);
   return date_time;
+#endif
 }
 
 } // namespace

@@ -128,7 +128,7 @@ void Registry::run_all_tests(Result& result)
 
   result.tests_started();
   for (const Node* node = tests_; node != nullptr; node = node->get_next()) {
-    Shell test(node->get_descriptor());
+    Shell test(*node);
     if (run_skipped_) {
       test.set_run_skipped();
     }
@@ -322,8 +322,9 @@ void Registry::set_run_skipped()
 
 bool Registry::test_should_run(const Node* test, Result& result)
 {
-  if (match(test->get_group(), test->get_name(), group_filters_) &&
-      match(test->get_name(), test->get_name(), name_filters_)) {
+  const char* name = test->get_name();
+  if (match(test->get_group(), name, group_filters_) &&
+      match(name, name, name_filters_)) {
     return true;
   }
   result.count_filtered_out();

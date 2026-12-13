@@ -22,7 +22,8 @@ TEST(test::Node, ReportsWhatItsDescriptorSays)
 {
   mu::tiny::test::Node node(plain);
 
-  CHECK(&node.get_descriptor() == &plain);
+  mu::tiny::test::Descriptor copy{};
+  CHECK(&node.get_descriptor(copy) == &plain);
   STRCMP_EQUAL("Group", node.get_group());
   STRCMP_EQUAL("name", node.get_name());
   STRCMP_EQUAL("file.cpp", node.get_file());

@@ -1,5 +1,11 @@
+if(CMAKE_SYSTEM_PROCESSOR STREQUAL "avr")
+    add_subdirectory(avr)
+    return()
+endif()
+
 add_executable(mutiny_test
     main.cpp
+    RomString.test.cpp
     String.test.cpp
     StringView.test.cpp
     format_g.test.cpp
@@ -70,6 +76,13 @@ target_link_libraries(mutiny_test
 target_include_directories(mutiny_test
     PRIVATE
         ${PROJECT_SOURCE_DIR}/src
+)
+
+# Mirrors the library options so assertions match the build.
+target_compile_definitions(mutiny_test
+    PRIVATE
+        MUTINY_HELP_TEXT=$<BOOL:${MUTINY_HELP_TEXT}>
+        MUTINY_HOSTED=$<BOOL:${MUTINY_HOSTED}>
 )
 
 include(mu.tiny)

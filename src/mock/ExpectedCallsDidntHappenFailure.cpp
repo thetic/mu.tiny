@@ -1,5 +1,6 @@
 #include "mu/tiny/mock/ExpectedCallsDidntHappenFailure.hpp"
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/String.hpp"
 
 namespace mu {
@@ -16,7 +17,7 @@ ExpectedCallsDidntHappenFailure::ExpectedCallsDidntHappenFailure(
 )
   : Failure(test)
 {
-  message_ = "Mock Failure: Expected call WAS NOT fulfilled.\n";
+  message_ = MUTINY_ROM_STR("Mock Failure: Expected call WAS NOT fulfilled.\n");
   add_expectations_and_call_history(expectations);
 }
 

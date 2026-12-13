@@ -107,6 +107,8 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
 #define MUTINY_HASH(name) (::mu::tiny::test::hash_name(#name))
 
 #define MUTINY_GROUP_BASE_DECLARATIONS                                         \
+  template<unsigned long long, typename>                                       \
+  struct MutinyGroupStorage;                                                   \
   template<unsigned long long>                                                 \
   struct MutinyGroupBase;                                                      \
   template<unsigned long long>                                                 \
@@ -140,18 +142,20 @@ constexpr StrippedName<N> strip_name(const char* text) noexcept
     void test_body() override;                                                 \
   };                                                                           \
   namespace {                                                                  \
-  const mu::tiny::test::Descriptor MUTINY_UNIQUE(mutiny_descriptor_) = {       \
+  const char MUTINY_UNIQUE(mutiny_name_)[] MUTINY_ROM_DATA = #testName;        \
+  const mu::tiny::test::Descriptor MUTINY_UNIQUE(                              \
+      mutiny_descriptor_                                                       \
+  ) MUTINY_ROM_DATA = {                                                        \
     MutinyGroupName<MUTINY_HASH(testGroup)>::get(),                            \
-    #testName,                                                                 \
+    mu::tiny::RomString::in_rom(MUTINY_UNIQUE(mutiny_name_)),                  \
     __VA_ARGS__,                                                               \
     &MUTINY_CAT(Mutiny_, MUTINY_CAT(kind, _Test)) < MUTINY_HASH(testGroup),    \
     MUTINY_HASH(testName) > ::create,                                          \
     mu::tiny::test::Descriptor::Kind::descriptor_kind,                         \
     level                                                                      \
   };                                                                           \
-  mu::tiny::test::Node MUTINY_UNIQUE(mutiny_node_)(                            \
-      MUTINY_UNIQUE(mutiny_descriptor_)                                        \
-  );                                                                           \
+  mu::tiny::test::Node MUTINY_UNIQUE(mutiny_node_) =                           \
+      mu::tiny::test::Node::in_rom(MUTINY_UNIQUE(mutiny_descriptor_));         \
   mu::tiny::test::Installer MUTINY_UNIQUE(mutiny_installer_)(                  \
       MUTINY_UNIQUE(mutiny_node_)                                              \
   );                                                                           \

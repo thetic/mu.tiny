@@ -9,6 +9,7 @@
 #ifndef INCLUDED_MU_TINY_TEST_RESULT_HPP
 #define INCLUDED_MU_TINY_TEST_RESULT_HPP
 
+#include "mu/tiny/RomString.hpp"
 #include "mu/tiny/export.h"
 
 #include <stdint.h>
@@ -107,7 +108,7 @@ public:
    * @brief Print a very-verbose detail line.
    * @param text  Null-terminated string to print.
    */
-  void print_very_verbose(const char* text);
+  void print_very_verbose(RomString text);
 
   /** @return Total number of registered tests. */
   unsigned int get_test_count() const { return test_count_; }

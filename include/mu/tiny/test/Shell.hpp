@@ -26,6 +26,7 @@ namespace mu {
 namespace tiny {
 namespace test {
 
+class Node;
 class Failure;
 class Result;
 class Plugin;
@@ -63,15 +64,12 @@ bool approx_equal(T d1, T d2, T threshold)
 }
 
 /**
- * @brief Shell for a single test — tracks metadata and drives execution.
+ * @brief Runs a single test and receives its assertions.
  *
- * Each @ref TEST() macro instantiates a Shell subclass and registers it with
- * the @ref Registry at static initialisation time. The test runner then calls
- * @ref run_one_test() for each registered shell.
- *
- * Users interact with Shell primarily through the assertion macros
- * (@ref CHECK, @ref CHECK_EQUAL, @ref FAIL_TEST, etc.), which forward to the
- * assert_* methods of the current Shell.
+ * The @ref Registry creates a Shell for each test as it runs it, from the
+ * @ref Descriptor the @ref TEST() macro generated. Users interact with Shell
+ * primarily through the assertion macros (@ref CHECK, @ref CHECK_EQUAL, @ref
+ * FAIL_TEST, etc.), which forward to the assert_* methods of the current Shell.
  *
  * The static methods control global runner state: the currently running test,
  * the active @ref Terminator, and crash-on-failure mode.
@@ -125,6 +123,13 @@ public:
    * @param descriptor  Description of the test. Must outlive the Shell.
    */
   explicit Shell(const Descriptor& descriptor) noexcept;
+
+  /**
+   * @brief Create the shell for a registered test.
+   *
+   * @param node  The test. Its description is copied if it is in ROM.
+   */
+  explicit Shell(const Node& node) noexcept;
   /**
    * @brief Construct a Shell for a plain test with the given name and location.
    *
@@ -143,7 +148,11 @@ public:
   Shell(const Shell&) = delete;
   Shell& operator=(const Shell&) = delete;
 
-  /** @return The test name string. */
+  /**
+   * @return The test name. Where names are kept in program memory, the pointer
+   *         is valid only until the next text is read from program memory
+   *         (another get_name(), RomString::c_str()); copy it to keep it.
+   */
   const char* get_name() const;
   /** @return The group name string. */
   const char* get_group() const;
@@ -166,7 +175,7 @@ public:
   void assert_true(
       bool condition,
       const char* check_string,
-      const char* condition_string,
+      RomString condition_string,
       const char* text,
       const char* file_name,
       int_least32_t line_number,
@@ -342,7 +351,7 @@ public:
   );
 
   /** @brief Print a message only when verbose output is active. */
-  static void print_very_verbose(const char* text);
+  static void print_very_verbose(RomString text);
 
   /** @brief Invoke the registered crash function (default: abort). */
   static void crash();
@@ -393,7 +402,7 @@ private:
   void run_expected_failure_test(Plugin* plugin, Result& result);
 
   Descriptor own_descriptor_;
-  const Descriptor* descriptor_;
+  const Descriptor* const descriptor_;
   bool has_failed_;
   bool run_skipped_;
 
@@ -593,8 +602,9 @@ void check_approx(
     condition, checkString, conditionString, text, file, line                  \
 )                                                                              \
   do {                                                                         \
+    MUTINY_ROM_TEXT(mutiny_condition_, conditionString);                       \
     mu::tiny::test::Shell::get_current()->assert_true(                         \
-        (condition), checkString, conditionString, text, file, line            \
+        (condition), checkString, mutiny_condition_, text, file, line          \
     );                                                                         \
   } while (0)
 

@@ -9,6 +9,7 @@
 #include "mu/tiny/test/EqualsFailure.hpp"
 #include "mu/tiny/test/FailFailure.hpp"
 #include "mu/tiny/test/IntMaxEqualFailure.hpp"
+#include "mu/tiny/test/Node.hpp"
 #include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
@@ -31,12 +32,43 @@ namespace test {
 
 namespace {
 
+const char outside_test_name[] MUTINY_ROM_DATA =
+    "\n\t       Something is very wrong. Check this assertion and fix";
+
 /* Sometimes stubs use the mutiny assertions.
  * Its not correct to do so, but this small helper class will prevent a
  * segmentation fault and instead will give an error message and also the
  * file/line of the check that was executed outside the tests.
  */
-class OutsideTestRunnerUTest final : public Shell
+// The description of the outside test. It is built on first use, with its group
+// text copied out of ROM, so that the text takes no RAM until it is needed.
+class OutsideTestDescriptor
+{
+public:
+  OutsideTestDescriptor()
+    : group(MUTINY_ROM_STR(
+          "\n\t NOTE: Assertion happened without being in a test run "
+          "(perhaps in main?)"
+      ))
+    , descriptor{
+      group.c_str(),
+      RomString::in_rom(outside_test_name),
+      "unknown file",
+      0,
+      nullptr,
+      Descriptor::Kind::normal,
+      0,
+    }
+  {
+  }
+
+  const String group;
+  const Descriptor descriptor;
+};
+
+class OutsideTestRunnerUTest final
+  : private OutsideTestDescriptor
+  , public Shell
 {
 public:
   static OutsideTestRunnerUTest& instance();
@@ -44,13 +76,7 @@ public:
 
 private:
   OutsideTestRunnerUTest()
-    : Shell(
-          "\n\t NOTE: Assertion happened without being in a test run "
-          "(perhaps in main?)",
-          "\n\t       Something is very wrong. Check this assertion and fix",
-          "unknown file",
-          0
-      )
+    : Shell(descriptor)
     , default_test_result_(default_output_)
   {
   }
@@ -150,6 +176,14 @@ Shell::Shell(const Descriptor& descriptor) noexcept
 {
 }
 
+Shell::Shell(const Node& node) noexcept
+  : own_descriptor_()
+  , descriptor_(&node.get_descriptor(own_descriptor_))
+  , has_failed_(false)
+  , run_skipped_(false)
+{
+}
+
 Shell::Shell(
     const char* group_name,
     const char* test_name,
@@ -211,7 +245,7 @@ void Shell::run_expected_failure_test(Plugin* plugin, Result& result)
         this,
         get_file(),
         get_line_number(),
-        "XFAIL_TEST: test was expected to fail but it passed"
+        MUTINY_ROM_CSTR("XFAIL_TEST: test was expected to fail but it passed")
     ));
   }
 }
@@ -239,9 +273,13 @@ void Shell::destroy_test(Test* test)
 
 void Shell::run_one_test_in_current_process(Plugin* plugin, Result& result)
 {
-  result.print_very_verbose("\n-- before runAllPreTestAction: ");
+  result.print_very_verbose(
+      MUTINY_ROM_LITERAL("\n-- before runAllPreTestAction: ")
+  );
   plugin->run_all_pre_test_action(*this, result);
-  result.print_very_verbose("\n-- after runAllPreTestAction: ");
+  result.print_very_verbose(
+      MUTINY_ROM_LITERAL("\n-- after runAllPreTestAction: ")
+  );
 
   // save test context, so that test class can be tested
   Shell* saved_test = Shell::get_current();
@@ -255,13 +293,13 @@ void Shell::run_one_test_in_current_process(Plugin* plugin, Result& result)
 #if MUTINY_HAVE_EXCEPTIONS
   try {
 #endif
-    result.print_very_verbose("\n---- before createTest: ");
+    result.print_very_verbose(MUTINY_ROM_LITERAL("\n---- before createTest: "));
     test_to_run = create_test();
-    result.print_very_verbose("\n---- after createTest: ");
+    result.print_very_verbose(MUTINY_ROM_LITERAL("\n---- after createTest: "));
 
-    result.print_very_verbose("\n------ before runTest: ");
+    result.print_very_verbose(MUTINY_ROM_LITERAL("\n------ before runTest: "));
     test_to_run->run();
-    result.print_very_verbose("\n------ after runTest: ");
+    result.print_very_verbose(MUTINY_ROM_LITERAL("\n------ after runTest: "));
 
     set_current_test(saved_test);
     set_test_result(saved_result);
@@ -274,13 +312,17 @@ void Shell::run_one_test_in_current_process(Plugin* plugin, Result& result)
   }
 #endif
 
-  result.print_very_verbose("\n---- before destroyTest: ");
+  result.print_very_verbose(MUTINY_ROM_LITERAL("\n---- before destroyTest: "));
   destroy_test(test_to_run);
-  result.print_very_verbose("\n---- after destroyTest: ");
+  result.print_very_verbose(MUTINY_ROM_LITERAL("\n---- after destroyTest: "));
 
-  result.print_very_verbose("\n-- before runAllPostTestAction: ");
+  result.print_very_verbose(
+      MUTINY_ROM_LITERAL("\n-- before runAllPostTestAction: ")
+  );
   plugin->run_all_post_test_action(*this, result);
-  result.print_very_verbose("\n-- after runAllPostTestAction: ");
+  result.print_very_verbose(
+      MUTINY_ROM_LITERAL("\n-- after runAllPostTestAction: ")
+  );
 }
 
 String Shell::get_macro_name() const
@@ -296,7 +338,7 @@ String Shell::get_macro_name() const
 
 const char* Shell::get_name() const
 {
-  return descriptor_->name;
+  return descriptor_->name.c_str();
 }
 
 const char* Shell::get_group() const
@@ -381,7 +423,7 @@ void Shell::skip_test(
 void Shell::assert_true(
     bool condition,
     const char* check_string,
-    const char* condition_string,
+    RomString condition_string,
     const char* text,
     const char* file_name,
     int_least32_t line_number,
@@ -391,7 +433,12 @@ void Shell::assert_true(
   get_test_result()->count_check();
   if (!condition) {
     add_failure(CheckFailure(
-        this, file_name, line_number, check_string, condition_string, text
+        this,
+        file_name,
+        line_number,
+        check_string,
+        condition_string.to_string(),
+        text
     ));
     test_terminator.exit_current_test();
   }
@@ -662,7 +709,7 @@ void Shell::assert_compare(
   }
 }
 
-void Shell::print_very_verbose(const char* text)
+void Shell::print_very_verbose(RomString text)
 {
   get_test_result()->print_very_verbose(text);
 }
