@@ -268,10 +268,10 @@
 <li class="toctree-l1"><a class="reference internal" href="mocking.html">Mocking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="testing-in-c.html">Testing C Code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="command-line-reference.html">Command-Line Reference</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="plugins.html">Plugins</a><input aria-label="Toggle navigation of Plugins" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="set-pointer-plugin.html">SetPointerPlugin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="junit-output.html">JUnit XML Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tap-output.html">TAP Output</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="plugins/index.html">Plugins</a><input aria-label="Toggle navigation of Plugins" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/set-pointer-plugin.html">SetPointerPlugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/junit-output.html">JUnit XML Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/tap-output.html">TAP Output</a></li>
 </ul>
 </li>
 </ul>
@@ -687,21 +687,21 @@
     -pjunit
 
         <ul>
-          <li><a href="command-line-reference.html#cmdoption-pjunit">command line option</a>
+          <li><a href="plugins/junit-output.html#cmdoption-pjunit">command line option</a>
 </li>
         </ul></li>
         <li>
     -pjunit-file
 
         <ul>
-          <li><a href="command-line-reference.html#cmdoption-pjunit-file">command line option</a>
+          <li><a href="plugins/junit-output.html#cmdoption-pjunit-file">command line option</a>
 </li>
         </ul></li>
         <li>
     -ptap
 
         <ul>
-          <li><a href="command-line-reference.html#cmdoption-ptap">command line option</a>
+          <li><a href="plugins/tap-output.html#cmdoption-ptap">command line option</a>
 </li>
         </ul></li>
     </ul></td>
@@ -1029,7 +1029,7 @@
 </li>
           <li><a href="ctest.html#index-0-command:discover_tests">discover_tests</a>, <a href="ctest.html#index-1-command:discover_tests">[1]</a>
 </li>
-          <li><a href="ctest.html#command:mutiny_discover_tests"><strong>mutiny_discover_tests</strong></a>, <a href="ctest.html#index-0-command:mutiny_discover_tests">[1]</a>, <a href="ctest.html#index-1-command:mutiny_discover_tests">[2]</a>, <a href="ctest.html#index-2-command:mutiny_discover_tests">[3]</a>, <a href="ctest.html#index-3-command:mutiny_discover_tests">[4]</a>, <a href="ctest.html#index-4-command:mutiny_discover_tests">[5]</a>, <a href="ctest.html#index-5-command:mutiny_discover_tests">[6]</a>, <a href="ctest.html#index-6-command:mutiny_discover_tests">[7]</a>, <a href="getting-started.html#index-0-command:mutiny_discover_tests">[8]</a>, <a href="junit-output.html#index-0-command:mutiny_discover_tests">[9]</a>
+          <li><a href="ctest.html#command:mutiny_discover_tests"><strong>mutiny_discover_tests</strong></a>, <a href="ctest.html#index-0-command:mutiny_discover_tests">[1]</a>, <a href="ctest.html#index-1-command:mutiny_discover_tests">[2]</a>, <a href="ctest.html#index-2-command:mutiny_discover_tests">[3]</a>, <a href="ctest.html#index-3-command:mutiny_discover_tests">[4]</a>, <a href="ctest.html#index-4-command:mutiny_discover_tests">[5]</a>, <a href="ctest.html#index-5-command:mutiny_discover_tests">[6]</a>, <a href="ctest.html#index-6-command:mutiny_discover_tests">[7]</a>, <a href="getting-started.html#index-0-command:mutiny_discover_tests">[8]</a>, <a href="plugins/junit-output.html#index-0-command:mutiny_discover_tests">[9]</a>
 </li>
         </ul></li>
         <li>
@@ -1060,11 +1060,11 @@
 </li>
           <li><a href="command-line-reference.html#cmdoption-p">-p</a>
 </li>
-          <li><a href="command-line-reference.html#cmdoption-pjunit">-pjunit</a>
+          <li><a href="plugins/junit-output.html#cmdoption-pjunit">-pjunit</a>
 </li>
-          <li><a href="command-line-reference.html#cmdoption-pjunit-file">-pjunit-file</a>
+          <li><a href="plugins/junit-output.html#cmdoption-pjunit-file">-pjunit-file</a>
 </li>
-          <li><a href="command-line-reference.html#cmdoption-ptap">-ptap</a>
+          <li><a href="plugins/tap-output.html#cmdoption-ptap">-ptap</a>
 </li>
           <li><a href="command-line-reference.html#cmdoption-r">-r[#]</a>
 </li>
@@ -2100,7 +2100,7 @@
 </li>
         <li><a href="api/classmu_1_1tiny_1_1test_1_1Plugin.html#_CPPv4N2mu4tiny4test6Plugin8get_nextEv">mu::tiny::test::Plugin::get_next (C++ function)</a>
 </li>
-        <li><a href="api/classmu_1_1tiny_1_1test_1_1Plugin.html#_CPPv4N2mu4tiny4test6Plugin10is_enabledEv">mu::tiny::test::Plugin::is_enabled (C++ function)</a>
+        <li><a href="api/classmu_1_1tiny_1_1test_1_1Plugin.html#_CPPv4NK2mu4tiny4test6Plugin10is_enabledEv">mu::tiny::test::Plugin::is_enabled (C++ function)</a>
 </li>
         <li><a href="api/classmu_1_1tiny_1_1test_1_1Plugin.html#_CPPv4N2mu4tiny4test6Plugin19parse_all_argumentsEiPPCKc">mu::tiny::test::Plugin::parse_all_arguments (C++ function)</a>, <a href="api/classmu_1_1tiny_1_1test_1_1Plugin.html#_CPPv4N2mu4tiny4test6Plugin19parse_all_argumentsEiPPc">[1]</a>
 </li>
@@ -2509,7 +2509,7 @@
     mutiny_discover_tests
 
         <ul>
-          <li><a href="ctest.html#command:mutiny_discover_tests"><strong>command</strong></a>, <a href="ctest.html#index-0-command:mutiny_discover_tests">[1]</a>, <a href="ctest.html#index-1-command:mutiny_discover_tests">[2]</a>, <a href="ctest.html#index-2-command:mutiny_discover_tests">[3]</a>, <a href="ctest.html#index-3-command:mutiny_discover_tests">[4]</a>, <a href="ctest.html#index-4-command:mutiny_discover_tests">[5]</a>, <a href="ctest.html#index-5-command:mutiny_discover_tests">[6]</a>, <a href="ctest.html#index-6-command:mutiny_discover_tests">[7]</a>, <a href="getting-started.html#index-0-command:mutiny_discover_tests">[8]</a>, <a href="junit-output.html#index-0-command:mutiny_discover_tests">[9]</a>
+          <li><a href="ctest.html#command:mutiny_discover_tests"><strong>command</strong></a>, <a href="ctest.html#index-0-command:mutiny_discover_tests">[1]</a>, <a href="ctest.html#index-1-command:mutiny_discover_tests">[2]</a>, <a href="ctest.html#index-2-command:mutiny_discover_tests">[3]</a>, <a href="ctest.html#index-3-command:mutiny_discover_tests">[4]</a>, <a href="ctest.html#index-4-command:mutiny_discover_tests">[5]</a>, <a href="ctest.html#index-5-command:mutiny_discover_tests">[6]</a>, <a href="ctest.html#index-6-command:mutiny_discover_tests">[7]</a>, <a href="getting-started.html#index-0-command:mutiny_discover_tests">[8]</a>, <a href="plugins/junit-output.html#index-0-command:mutiny_discover_tests">[9]</a>
 </li>
         </ul></li>
         <li>
@@ -2538,7 +2538,7 @@
     MUTINY_JUNIT_REPORT
 
         <ul>
-          <li><a href="ctest.html#variable:MUTINY_JUNIT_REPORT"><strong>variable</strong></a>, <a href="junit-output.html#index-0-variable:MUTINY_JUNIT_REPORT">[1]</a>
+          <li><a href="ctest.html#variable:MUTINY_JUNIT_REPORT"><strong>variable</strong></a>, <a href="plugins/junit-output.html#index-0-variable:MUTINY_JUNIT_REPORT">[1]</a>
 </li>
         </ul></li>
         <li><a href="testing-in-c.html#c.mutiny_mock">mutiny_mock (C function)</a>
@@ -2568,7 +2568,7 @@
     MUTINY_TESTS_DETAILED
 
         <ul>
-          <li><a href="ctest.html#variable:MUTINY_TESTS_DETAILED"><strong>variable</strong></a>, <a href="ctest.html#index-0-variable:MUTINY_TESTS_DETAILED">[1]</a>, <a href="junit-output.html#index-0-variable:MUTINY_TESTS_DETAILED">[2]</a>
+          <li><a href="ctest.html#variable:MUTINY_TESTS_DETAILED"><strong>variable</strong></a>, <a href="ctest.html#index-0-variable:MUTINY_TESTS_DETAILED">[1]</a>, <a href="plugins/junit-output.html#index-0-variable:MUTINY_TESTS_DETAILED">[2]</a>
 </li>
         </ul></li>
         <li>
@@ -3055,11 +3055,11 @@
 </li>
           <li><a href="ctest.html#variable:MUTINY_EXTRA_ARGS"><strong>MUTINY_EXTRA_ARGS</strong></a>, <a href="ctest.html#index-0-variable:MUTINY_EXTRA_ARGS">[1]</a>
 </li>
-          <li><a href="ctest.html#variable:MUTINY_JUNIT_REPORT"><strong>MUTINY_JUNIT_REPORT</strong></a>, <a href="junit-output.html#index-0-variable:MUTINY_JUNIT_REPORT">[1]</a>
+          <li><a href="ctest.html#variable:MUTINY_JUNIT_REPORT"><strong>MUTINY_JUNIT_REPORT</strong></a>, <a href="plugins/junit-output.html#index-0-variable:MUTINY_JUNIT_REPORT">[1]</a>
 </li>
           <li><a href="cmake.html#variable:MUTINY_MODULE_PATH"><strong>MUTINY_MODULE_PATH</strong></a>
 </li>
-          <li><a href="ctest.html#variable:MUTINY_TESTS_DETAILED"><strong>MUTINY_TESTS_DETAILED</strong></a>, <a href="ctest.html#index-0-variable:MUTINY_TESTS_DETAILED">[1]</a>, <a href="junit-output.html#index-0-variable:MUTINY_TESTS_DETAILED">[2]</a>
+          <li><a href="ctest.html#variable:MUTINY_TESTS_DETAILED"><strong>MUTINY_TESTS_DETAILED</strong></a>, <a href="ctest.html#index-0-variable:MUTINY_TESTS_DETAILED">[1]</a>, <a href="plugins/junit-output.html#index-0-variable:MUTINY_TESTS_DETAILED">[2]</a>
 </li>
           <li><a href="cmake.html#variable:MUTINY_USE_STD_CPP_LIB"><strong>MUTINY_USE_STD_CPP_LIB</strong></a>, <a href="cmake.html#index-0-variable:MUTINY_USE_STD_CPP_LIB">[1]</a>
 </li>

@@ -43,7 +43,7 @@ Every test that uses mocks should follow this pattern:
 :cpp:func:`check_expectations() <mu::tiny::mock::Support::check_expectations>` +
 :cpp:func:`clear() <mu::tiny::mock::Support::clear>` in teardown is cleaner than
 per-test calls. :cpp:class:`SupportPlugin <mu::tiny::mock::SupportPlugin>` does this
-automatically — see :doc:`plugins`.
+automatically — see :doc:`plugins/index`.
 
 Expecting Calls
 ---------------
@@ -336,7 +336,7 @@ comparator/copier lifetime:
    reg->install_plugin(&mock_plugin);
 
 With the plugin installed, tests no longer need explicit
-:cpp:func:`check_expectations() <mu::tiny::mock::Support::check_expectations>`/:cpp:func:`clear() <mu::tiny::mock::Support::clear>` calls. See :doc:`plugins`.
+:cpp:func:`check_expectations() <mu::tiny::mock::Support::check_expectations>`/:cpp:func:`clear() <mu::tiny::mock::Support::clear>` calls. See :doc:`plugins/index`.
 
 Examples
 --------

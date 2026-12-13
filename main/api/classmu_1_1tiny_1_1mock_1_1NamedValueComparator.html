@@ -270,10 +270,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../mocking.html">Mocking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../testing-in-c.html">Testing C Code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../command-line-reference.html">Command-Line Reference</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../plugins.html">Plugins</a><input aria-label="Toggle navigation of Plugins" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="../set-pointer-plugin.html">SetPointerPlugin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../junit-output.html">JUnit XML Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tap-output.html">TAP Output</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../plugins/index.html">Plugins</a><input aria-label="Toggle navigation of Plugins" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/set-pointer-plugin.html">SetPointerPlugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/junit-output.html">JUnit XML Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/tap-output.html">TAP Output</a></li>
 </ul>
 </li>
 </ul>
@@ -623,7 +623,7 @@
 <dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4mock20NamedValueComparatorE">
 <span id="_CPPv3N2mu4tiny4mock20NamedValueComparatorE"></span><span id="_CPPv2N2mu4tiny4mock20NamedValueComparatorE"></span><span id="mu::tiny::mock::NamedValueComparator"></span><span class="target" id="classmu_1_1tiny_1_1mock_1_1NamedValueComparator"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">NamedValueComparator</span></span></span><a class="headerlink" href="#_CPPv4N2mu4tiny4mock20NamedValueComparatorE" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/mock/NamedValueComparator.hpp#L37"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Abstract interface for comparing values of a custom mock parameter type. </p>
-<p>Implement both pure virtual methods and pass an instance to <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1Support.html#classmu_1_1tiny_1_1mock_1_1Support_1a0e10f914c65f46943831f22d56fcba0e"><span class="std std-ref">mu::tiny::mock::Support::install_comparator()</span></a>. The comparator’s lifetime must extend at least as long as the test (or <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1SupportPlugin.html#classmu_1_1tiny_1_1mock_1_1SupportPlugin"><span class="std std-ref">SupportPlugin</span></a> scope). </p>
+<p>Implement both pure virtual methods and pass an instance to <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1Support.html#classmu_1_1tiny_1_1mock_1_1Support_1a8cfcbd9ba3b93730d32f455b369bd0fa"><span class="std std-ref">mu::tiny::mock::Support::install_comparator()</span></a>. The comparator’s lifetime must extend at least as long as the test (or <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1SupportPlugin.html#classmu_1_1tiny_1_1mock_1_1SupportPlugin"><span class="std std-ref">SupportPlugin</span></a> scope). </p>
 <p>Subclassed by <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1FunctionComparator.html#classmu_1_1tiny_1_1mock_1_1FunctionComparator"><span class="std std-ref">mu::tiny::mock::FunctionComparator</span></a>, <a class="reference internal" href="classmu_1_1tiny_1_1mock_1_1TypedMockComparator.html#classmu_1_1tiny_1_1mock_1_1TypedMockComparator"><span class="std std-ref">mu::tiny::mock::TypedMockComparator&lt; T &gt;</span></a></p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>

@@ -43,8 +43,6 @@ Includes
 --------
 
 
-- ``mu/tiny/String.hpp`` (:ref:`file_include_mu_tiny_String.hpp`)
-
 - ``mu/tiny/export.h``
 
 

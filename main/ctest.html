@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="CMake Integration" href="cmake.html"><link rel="prev" title="TAP Output" href="tap-output.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="CMake Integration" href="cmake.html"><link rel="prev" title="TAP Output" href="plugins/tap-output.html">
         <link rel="prefetch" href="_static/logo.png" as="image">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -270,10 +270,10 @@
 <li class="toctree-l1"><a class="reference internal" href="mocking.html">Mocking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="testing-in-c.html">Testing C Code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="command-line-reference.html">Command-Line Reference</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="plugins.html">Plugins</a><input aria-label="Toggle navigation of Plugins" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="set-pointer-plugin.html">SetPointerPlugin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="junit-output.html">JUnit XML Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tap-output.html">TAP Output</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="plugins/index.html">Plugins</a><input aria-label="Toggle navigation of Plugins" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/set-pointer-plugin.html">SetPointerPlugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/junit-output.html">JUnit XML Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/tap-output.html">TAP Output</a></li>
 </ul>
 </li>
 </ul>
@@ -681,8 +681,8 @@ as skipped instead of passed, so set it to <code class="docutils literal notrans
 <h2>Write JUnit reports<a class="headerlink" href="#write-junit-reports" title="Link to this heading">¶</a></h2>
 <p>With the <a class="reference internal" href="api/classmu_1_1tiny_1_1test_1_1JUnitOutputPlugin.html#_CPPv4N2mu4tiny4test17JUnitOutputPluginE" title="mu::tiny::test::JUnitOutputPlugin"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">JUnitOutputPlugin</span></code></a>
 installed, give each test its own report file so parallel runs don’t collide.
-<a class="reference internal" href="command-line-reference.html#cmdoption-pjunit"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit=&lt;package&gt;</span></code></a> sets the package that prefixes the class
-names, and <a class="reference internal" href="command-line-reference.html#cmdoption-pjunit-file"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit-file=&lt;name&gt;</span></code></a> names the file.  Each <code class="docutils literal notranslate"><span class="pre">::</span></code> in
+<a class="reference internal" href="plugins/junit-output.html#cmdoption-pjunit"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit=&lt;package&gt;</span></code></a> sets the package that prefixes the class
+names, and <a class="reference internal" href="plugins/junit-output.html#cmdoption-pjunit-file"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit-file=&lt;name&gt;</span></code></a> names the file.  Each <code class="docutils literal notranslate"><span class="pre">::</span></code> in
 either becomes <code class="docutils literal notranslate"><span class="pre">.</span></code>:</p>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nf">discover_tests(</span>
 <span class="w">  </span><span class="no">COMMAND</span><span class="w"> </span><span class="nb">my_tests</span>
@@ -695,7 +695,7 @@ either becomes <code class="docutils literal notranslate"><span class="pre">.</s
 </div>
 <p>This writes <code class="docutils literal notranslate"><span class="pre">my_project.mock.Support.xml</span></code> with
 <code class="docutils literal notranslate"><span class="pre">classname=&quot;my_project.mock.Support&quot;</span></code> for the group <code class="docutils literal notranslate"><span class="pre">mock::Support</span></code>.  See
-<a class="reference internal" href="junit-output.html"><span class="doc">JUnit XML Output</span></a>.</p>
+<a class="reference internal" href="plugins/junit-output.html"><span class="doc">JUnit XML Output</span></a>.</p>
 </section>
 <section id="exit-codes">
 <h2>Exit codes<a class="headerlink" href="#exit-codes" title="Link to this heading">¶</a></h2>
@@ -758,12 +758,14 @@ Default: <code class="docutils literal notranslate"><span class="pre">OFF</span>
 <dt class="sig sig-object cmake" id="variable:MUTINY_JUNIT_REPORT">
 <span class="sig-name descname"><span class="pre">MUTINY_JUNIT_REPORT</span></span><a class="headerlink" href="#variable:MUTINY_JUNIT_REPORT" title="Link to this definition">¶</a></dt>
 <dd><p>Boolean option.  When <code class="docutils literal notranslate"><span class="pre">ON</span></code>, each discovered test invocation receives
-<a class="reference internal" href="command-line-reference.html#cmdoption-pjunit"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit=&lt;package&gt;</span></code></a> and <a class="reference internal" href="command-line-reference.html#cmdoption-pjunit-file"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit-file=&lt;name&gt;</span></code></a> arguments,
+<a class="reference internal" href="plugins/junit-output.html#cmdoption-pjunit"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit=&lt;package&gt;</span></code></a> and <a class="reference internal" href="plugins/junit-output.html#cmdoption-pjunit-file"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit-file=&lt;name&gt;</span></code></a> arguments,
 so the executable emits a JUnit-format XML report named after the CTest test
 (<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.xml</span></code>, with <code class="docutils literal notranslate"><span class="pre">::</span></code> written as <code class="docutils literal notranslate"><span class="pre">.</span></code>) in the test’s working
 directory.  The package is the target name, or <code class="docutils literal notranslate"><span class="pre">NAME</span></code>.  One file is
 produced per CTest test, avoiding
-collisions when tests run in parallel.  Default: <code class="docutils literal notranslate"><span class="pre">OFF</span></code>.</p>
+collisions when tests run in parallel.  The executable must install
+<code class="docutils literal notranslate"><span class="pre">mu::tiny::test::JUnitOutputPlugin</span></code> before running the tests, or it
+rejects <code class="docutils literal notranslate"><span class="pre">-pjunit</span></code> as an unknown argument.  Default: <code class="docutils literal notranslate"><span class="pre">OFF</span></code>.</p>
 </dd></dl>
 
 <dl class="cmake variable">
@@ -844,7 +846,7 @@ CTest reports it as not run instead of finding no tests.</p>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="tap-output.html">
+          <a class="prev-page" href="plugins/tap-output.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">

@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Plugins" href="plugins.html"><link rel="prev" title="Testing C Code" href="testing-in-c.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Plugins" href="plugins/index.html"><link rel="prev" title="Testing C Code" href="testing-in-c.html">
         <link rel="prefetch" href="_static/logo.png" as="image">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -270,10 +270,10 @@
 <li class="toctree-l1"><a class="reference internal" href="mocking.html">Mocking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="testing-in-c.html">Testing C Code</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Command-Line Reference</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="plugins.html">Plugins</a><input aria-label="Toggle navigation of Plugins" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="set-pointer-plugin.html">SetPointerPlugin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="junit-output.html">JUnit XML Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tap-output.html">TAP Output</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="plugins/index.html">Plugins</a><input aria-label="Toggle navigation of Plugins" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/set-pointer-plugin.html">SetPointerPlugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/junit-output.html">JUnit XML Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/tap-output.html">TAP Output</a></li>
 </ul>
 </li>
 </ul>
@@ -685,32 +685,16 @@ an individual test.  Run a group with <a class="reference internal" href="#cmdop
 <span class="sig-name descname"><span class="pre">-p</span></span><span class="sig-prename descclassname"><span class="pre">&lt;plugin&gt;</span></span><a class="headerlink" href="#cmdoption-p" title="Link to this definition">¶</a></dt>
 <dd><p>Invoke the named plugin flag.  Each plugin registered in <code class="docutils literal notranslate"><span class="pre">main()</span></code>
 receives every <code class="docutils literal notranslate"><span class="pre">-p</span></code>-prefixed argument and may act on flags it
-recognises.</p>
+recognises.  An argument that no installed plugin recognises is an error.</p>
 </dd></dl>
 
-<dl class="std option">
-<dt class="sig sig-object std" id="cmdoption-pjunit">
-<span class="sig-name descname"><span class="pre">-pjunit</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-pjunit" title="Link to this definition">¶</a></dt>
-<dd><p>Write JUnit XML output files (requires <a class="reference internal" href="api/classmu_1_1tiny_1_1test_1_1JUnitOutputPlugin.html#_CPPv4N2mu4tiny4test17JUnitOutputPluginE" title="mu::tiny::test::JUnitOutputPlugin"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">JUnitOutputPlugin</span></code></a>).
-See <a class="reference internal" href="junit-output.html"><span class="doc">JUnit XML Output</span></a>.</p>
-</dd></dl>
-
-<dl class="std option">
-<dt class="sig sig-object std" id="cmdoption-pjunit-file">
-<span class="sig-name descname"><span class="pre">-pjunit-file</span></span><span class="sig-prename descclassname"><span class="pre">=&lt;name&gt;</span></span><a class="headerlink" href="#cmdoption-pjunit-file" title="Link to this definition">¶</a></dt>
-<dd><p>Write the JUnit XML to <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.xml</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;.xml</span></code>.  The
-package given to <a class="reference internal" href="#cmdoption-pjunit"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit</span></code></a> still prefixes the class names, and
-without one the default package is used.  Repeating the argument keeps the
-last one, and an empty <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code> is an error.</p>
-</dd></dl>
-
-<dl class="std option">
-<dt class="sig sig-object std" id="cmdoption-ptap">
-<span class="sig-name descname"><span class="pre">-ptap</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-ptap" title="Link to this definition">¶</a></dt>
-<dd><p>Write TAP version 13 output to stdout (requires <a class="reference internal" href="api/classmu_1_1tiny_1_1test_1_1TapOutputPlugin.html#_CPPv4N2mu4tiny4test15TapOutputPluginE" title="mu::tiny::test::TapOutputPlugin"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">TapOutputPlugin</span></code></a>).
-See <a class="reference internal" href="tap-output.html"><span class="doc">TAP Output</span></a>.</p>
-</dd></dl>
-
+<p>Each plugin documents its own flags:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="plugins/junit-output.html"><span class="doc">JUnit XML Output</span></a>: <a class="reference internal" href="plugins/junit-output.html#cmdoption-pjunit"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit</span></code></a> and <a class="reference internal" href="plugins/junit-output.html#cmdoption-pjunit-file"><code class="xref std std-option docutils literal notranslate"><span class="pre">-pjunit-file</span></code></a></p></li>
+<li><p><a class="reference internal" href="plugins/tap-output.html"><span class="doc">TAP Output</span></a>: <a class="reference internal" href="plugins/tap-output.html#cmdoption-ptap"><code class="xref std std-option docutils literal notranslate"><span class="pre">-ptap</span></code></a></p></li>
+</ul>
+<p>Run <code class="docutils literal notranslate"><span class="pre">./my_tests</span> <span class="pre">-h</span></code> to list the flags of the plugins installed in a given
+executable.</p>
 </section>
 <section id="exit-codes">
 <h2>Exit Codes<a class="headerlink" href="#exit-codes" title="Link to this heading">¶</a></h2>
@@ -888,7 +872,7 @@ twice. Useful for detecting order-dependent failures.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="plugins.html">
+          <a class="next-page" href="plugins/index.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>

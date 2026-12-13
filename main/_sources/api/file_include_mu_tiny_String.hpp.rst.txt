@@ -95,8 +95,6 @@ Included By
 
 - :ref:`file_include_mu_tiny_test_CommandLineArguments.hpp`
 
-- :ref:`file_include_mu_tiny_test_CommandLineRunner.hpp`
-
 - :ref:`file_include_mu_tiny_test_ComparisonFailure.hpp`
 
 - :ref:`file_include_mu_tiny_test_ContainsFailure.hpp`
@@ -200,6 +198,8 @@ Functions
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1aea35f9d8fe14d603bcc4f282bcb4e629`
 
+- :ref:`exhale_function_namespacemu_1_1tiny_1a7a1573867da5c0180b3e6f9f0e58d05c`
+
 - :ref:`exhale_function_namespacemu_1_1tiny_1a9e5aeb8f25221ede2e67ee5024322891`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1a7cda397d4ac312cd78d1a31c20199423`
@@ -229,8 +229,6 @@ Functions
 - :ref:`exhale_function_namespacemu_1_1tiny_1ab9a0f27d880a8a4cedc5a629c6d3efc8`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1ae86d1b50b8868ea87c477b6d721006a9`
-
-- :ref:`exhale_function_namespacemu_1_1tiny_1a7a1573867da5c0180b3e6f9f0e58d05c`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1aecd92e682283746c670d4d5c1ecd7062`
 

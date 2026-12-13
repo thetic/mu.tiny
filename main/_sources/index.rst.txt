@@ -14,7 +14,7 @@ and low-resource targets.
    mocking
    testing-in-c
    command-line-reference
-   plugins
+   plugins/index
 
 .. toctree::
    :maxdepth: 1

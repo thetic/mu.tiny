@@ -270,10 +270,10 @@
 <li class="toctree-l1"><a class="reference internal" href="mocking.html">Mocking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="testing-in-c.html">Testing C Code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="command-line-reference.html">Command-Line Reference</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="plugins.html">Plugins</a><input aria-label="Toggle navigation of Plugins" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="set-pointer-plugin.html">SetPointerPlugin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="junit-output.html">JUnit XML Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tap-output.html">TAP Output</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="plugins/index.html">Plugins</a><input aria-label="Toggle navigation of Plugins" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/set-pointer-plugin.html">SetPointerPlugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/junit-output.html">JUnit XML Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/tap-output.html">TAP Output</a></li>
 </ul>
 </li>
 </ul>
@@ -684,7 +684,7 @@ documenting known bugs that cannot yet be fixed.</p>
 <section id="test-property-name-value">
 <h3><code class="docutils literal notranslate"><span class="pre">TEST_PROPERTY(name,</span> <span class="pre">value)</span></code><a class="headerlink" href="#test-property-name-value" title="Link to this heading">¶</a></h3>
 <p><a class="reference internal" href="api/define_test_8h_1ab520808816db65b3eab94c6d3e54e26c.html#c.TEST_PROPERTY" title="TEST_PROPERTY"><code class="xref c c-macro docutils literal notranslate"><span class="pre">TEST_PROPERTY</span></code></a> attaches a key/value metadata pair to the currently running
-test. Emitted in <a class="reference internal" href="junit-output.html"><span class="doc">JUnit XML output</span></a> as <code class="docutils literal notranslate"><span class="pre">&lt;property&gt;</span></code> elements. Useful for
+test. Emitted in <a class="reference internal" href="plugins/junit-output.html"><span class="doc">JUnit XML output</span></a> as <code class="docutils literal notranslate"><span class="pre">&lt;property&gt;</span></code> elements. Useful for
 CI tagging (e.g. requirement IDs).</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST</span><span class="p">(</span><span class="n">MyGroup</span><span class="p">,</span><span class="w"> </span><span class="n">Requirement42</span><span class="p">)</span>
 <span class="p">{</span>
