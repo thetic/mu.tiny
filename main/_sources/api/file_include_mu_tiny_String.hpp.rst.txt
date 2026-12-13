@@ -218,6 +218,8 @@ Functions
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1abc5759d51a1cabd691bc9be3b0608447`
 
+- :ref:`exhale_function_namespacemu_1_1tiny_1a7a1573867da5c0180b3e6f9f0e58d05c`
+
 - :ref:`exhale_function_namespacemu_1_1tiny_1afc24d37f6fa341e1ec48d14ee7020a91`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1af679e1540cf9b6c5b6259085f1bdfc9a`
@@ -227,8 +229,6 @@ Functions
 - :ref:`exhale_function_namespacemu_1_1tiny_1ab9a0f27d880a8a4cedc5a629c6d3efc8`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1ae86d1b50b8868ea87c477b6d721006a9`
-
-- :ref:`exhale_function_namespacemu_1_1tiny_1a7a1573867da5c0180b3e6f9f0e58d05c`
 
 - :ref:`exhale_function_namespacemu_1_1tiny_1aecd92e682283746c670d4d5c1ecd7062`
 
