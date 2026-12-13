@@ -281,6 +281,18 @@ TEST(mock::ExpectedCall, doubleParameterNotEqualIfOutsideTolerance)
   STRCMP_CONTAINS("foo", mock_failure_string().c_str());
 }
 
+TEST(mock::ExpectedCall, theLastReturnValueSetIsTheOneReturned)
+{
+  mock().expect_one_call("foo").and_return_value(1).and_return_value(2);
+  CHECK_EQUAL(2, mock().actual_call("foo").return_value<int>());
+}
+
+TEST(mock::ExpectedCall, anExpectationWithoutAReturnValueReturnsNone)
+{
+  mock().expect_one_call("foo");
+  CHECK(!mock().actual_call("foo").has_return_value());
+}
+
 TEST(mock::ExpectedCall, expectOneStringParameterAndValue)
 {
   mock().expect_one_call("foo").with_parameter("parameter", "string");
