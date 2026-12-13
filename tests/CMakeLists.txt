@@ -47,6 +47,7 @@ add_executable(mutiny_test
     test/Result.test.cpp
     test/SetPointerPlugin.test.cpp
     test/Shell.test.cpp
+    test/ShellFailure.test.cpp
     test/StringEqualFailure.test.cpp
     test/StringEqualNoCaseFailure.test.cpp
     test/TapOutput.test.cpp
