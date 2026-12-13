@@ -1,11 +1,13 @@
 #include "mu/tiny/test/Registry.hpp"
 
+#include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/GroupLocation.hpp"
+#include "mu/tiny/test/Node.hpp"
+#include "mu/tiny/test/NodePointerArray.hpp"
 #include "mu/tiny/test/NullPlugin.hpp"
 #include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Result.hpp"
 #include "mu/tiny/test/Shell.hpp"
-#include "mu/tiny/test/ShellPointerArray.hpp"
 
 #include "mu/tiny/StringView.hpp"
 
@@ -14,10 +16,8 @@
 namespace mu {
 namespace tiny {
 namespace test {
-class Filter;
-
 namespace {
-bool end_of_group(Shell* test)
+bool end_of_group(const Node* test)
 {
   return (
       (test == nullptr) || (test->get_next() == nullptr) ||
@@ -27,44 +27,72 @@ bool end_of_group(Shell* test)
 
 // Ordered tests must keep running last and in ascending level order, so
 // shuffling and reversing apply to the unordered tests only.
-Shell* split_ordered_tests(Shell* first, Shell*& ordered_head)
+Node* split_ordered_tests(Node* first, Node*& ordered_head)
 {
-  Shell* unordered_head = nullptr;
-  Shell* unordered_tail = nullptr;
-  Shell* ordered_tail = nullptr;
+  Node* unordered_head = nullptr;
+  Node* unordered_tail = nullptr;
+  Node* ordered_tail = nullptr;
   ordered_head = nullptr;
 
   while (first != nullptr) {
-    Shell* next = first->get_next();
-    Shell*& head = first->is_ordered() ? ordered_head : unordered_head;
-    Shell*& tail = first->is_ordered() ? ordered_tail : unordered_tail;
+    Node* next = first->get_next();
+    Node*& head = first->is_ordered() ? ordered_head : unordered_head;
+    Node*& tail = first->is_ordered() ? ordered_tail : unordered_tail;
     if (tail == nullptr) {
       head = first;
     } else {
-      tail->add_test(first);
+      tail->set_next(first);
     }
     tail = first;
     first = next;
   }
   if (unordered_tail != nullptr) {
-    unordered_tail->add_test(nullptr);
+    unordered_tail->set_next(nullptr);
   }
   if (ordered_tail != nullptr) {
-    ordered_tail->add_test(nullptr);
+    ordered_tail->set_next(nullptr);
   }
   return unordered_head;
 }
 
-Shell* join_tests(Shell* unordered_head, Shell* ordered_head)
+// A test is dropped when any excluding filter matches it. Otherwise it is
+// selected when it matches any plain including filter and any including
+// group.name pair, where a kind with no filters selects everything.
+bool match(const char* target, const char* name, const Filter* filters)
+{
+  bool has_plain_filter = false;
+  bool matches_plain_filter = false;
+  bool has_pair = false;
+  bool matches_pair = false;
+  for (; filters != nullptr; filters = filters->get_next()) {
+    if (filters->is_inverted()) {
+      if (filters->excludes(target, name)) {
+        return false;
+      }
+    } else if (filters->get_paired_name_filter() != nullptr) {
+      has_pair = true;
+      matches_pair =
+          matches_pair || (filters->match(target) &&
+                           filters->get_paired_name_filter()->match(name));
+    } else {
+      has_plain_filter = true;
+      matches_plain_filter = matches_plain_filter || filters->match(target);
+    }
+  }
+  return (!has_plain_filter || matches_plain_filter) &&
+         (!has_pair || matches_pair);
+}
+
+Node* join_tests(Node* unordered_head, Node* ordered_head)
 {
   if (unordered_head == nullptr) {
     return ordered_head;
   }
-  Shell* tail = unordered_head;
+  Node* tail = unordered_head;
   while (tail->get_next() != nullptr) {
     tail = tail->get_next();
   }
-  tail->add_test(ordered_head);
+  tail->set_next(ordered_head);
   return unordered_head;
 }
 } // namespace
@@ -74,9 +102,24 @@ Registry::Registry()
 {
 }
 
-void Registry::add_test(Shell* test)
+void Registry::add_test(Node* test)
 {
-  tests_ = test->add_test(tests_);
+  Node* previous = nullptr;
+  Node* next = tests_;
+  if (test->is_ordered()) {
+    while (next != nullptr &&
+           (!next->is_ordered() || next->get_level() <= test->get_level())) {
+      previous = next;
+      next = next->get_next();
+    }
+  }
+  test->set_next(next);
+  if (previous == nullptr) {
+    tests_ = test;
+  } else {
+    previous->set_next(test);
+  }
+  last_added_test_ = test;
 }
 
 void Registry::run_all_tests(Result& result)
@@ -84,26 +127,27 @@ void Registry::run_all_tests(Result& result)
   bool group_start = true;
 
   result.tests_started();
-  for (Shell* test = tests_; test != nullptr; test = test->get_next()) {
+  for (const Node* node = tests_; node != nullptr; node = node->get_next()) {
+    Shell test(node->get_descriptor());
     if (run_skipped_) {
-      test->set_run_skipped();
+      test.set_run_skipped();
     }
 
     if (group_start) {
-      result.current_group_started(test);
+      result.current_group_started(&test);
       group_start = false;
     }
 
     result.count_test();
-    if (test_should_run(test, result)) {
-      result.current_test_started(test);
-      test->run_one_test(first_plugin_, result);
-      result.current_test_ended(test);
+    if (test_should_run(node, result)) {
+      result.current_test_started(&test);
+      test.run_one_test(first_plugin_, result);
+      result.current_test_ended(&test);
     }
 
-    if (end_of_group(test)) {
+    if (end_of_group(node)) {
       group_start = true;
-      result.current_group_ended(test);
+      result.current_group_ended(&test);
     }
   }
   result.tests_ended();
@@ -114,7 +158,7 @@ void Registry::list_test_group_names(Result& result)
 {
   String group_list;
 
-  for (Shell* test = tests_; test != nullptr; test = test->get_next()) {
+  for (Node* test = tests_; test != nullptr; test = test->get_next()) {
     String gname;
     gname += "#";
     gname += test->get_group();
@@ -137,7 +181,7 @@ void Registry::list_test_group_and_case_names(Result& result)
 {
   String unit_list;
 
-  for (Shell* test = tests_; test != nullptr; test = test->get_next()) {
+  for (Node* test = tests_; test != nullptr; test = test->get_next()) {
     if (!test_should_run(test, result)) {
       continue;
     }
@@ -169,7 +213,7 @@ void Registry::list_test_locations(Result& result)
   String units;
   String ordered_groups_listed;
 
-  for (Shell* test = tests_; test != nullptr; test = test->get_next()) {
+  for (Node* test = tests_; test != nullptr; test = test->get_next()) {
     String unit;
     String file = test->get_file();
     int_least32_t line = test->get_line_number();
@@ -246,7 +290,19 @@ void Registry::set_current_registry(Registry* registry)
 
 void Registry::un_do_last_add_test()
 {
-  tests_ = (tests_ != nullptr) ? tests_->get_next() : nullptr;
+  if (last_added_test_ == nullptr) {
+    return;
+  }
+  if (tests_ == last_added_test_) {
+    tests_ = last_added_test_->get_next();
+  } else {
+    Node* previous = tests_;
+    while (previous->get_next() != last_added_test_) {
+      previous = previous->get_next();
+    }
+    previous->set_next(last_added_test_->get_next());
+  }
+  last_added_test_ = nullptr;
 }
 
 void Registry::set_name_filters(const Filter* filters)
@@ -264,9 +320,10 @@ void Registry::set_run_skipped()
   run_skipped_ = true;
 }
 
-bool Registry::test_should_run(Shell* test, Result& result)
+bool Registry::test_should_run(const Node* test, Result& result)
 {
-  if (test->should_run(group_filters_, name_filters_)) {
+  if (match(test->get_group(), test->get_name(), group_filters_) &&
+      match(test->get_name(), test->get_name(), name_filters_)) {
     return true;
   }
   result.count_filtered_out();
@@ -303,39 +360,30 @@ int Registry::count_plugins()
   return count;
 }
 
-Shell* Registry::get_first_test()
+Node* Registry::get_first_test()
 {
   return tests_;
 }
 
 void Registry::shuffle_tests(size_t seed)
 {
-  Shell* ordered_head = nullptr;
-  ShellPointerArray array(split_ordered_tests(tests_, ordered_head));
+  Node* ordered_head = nullptr;
+  NodePointerArray array(split_ordered_tests(tests_, ordered_head));
   array.shuffle(seed);
   tests_ = join_tests(array.get_first_test(), ordered_head);
 }
 
 void Registry::reverse_tests()
 {
-  Shell* ordered_head = nullptr;
-  ShellPointerArray array(split_ordered_tests(tests_, ordered_head));
+  Node* ordered_head = nullptr;
+  NodePointerArray array(split_ordered_tests(tests_, ordered_head));
   array.reverse();
   tests_ = join_tests(array.get_first_test(), ordered_head);
 }
 
-Shell* Registry::get_test_with_next(Shell* test)
+Node* Registry::find_test_with_name(const String& name)
 {
-  Shell* current = tests_;
-  while ((current != nullptr) && current->get_next() != test) {
-    current = current->get_next();
-  }
-  return current;
-}
-
-Shell* Registry::find_test_with_name(const String& name)
-{
-  Shell* current = tests_;
+  Node* current = tests_;
   while (current != nullptr) {
     if (current->get_name() == name) {
       return current;
@@ -345,9 +393,9 @@ Shell* Registry::find_test_with_name(const String& name)
   return nullptr;
 }
 
-Shell* Registry::find_test_with_group(const String& name)
+Node* Registry::find_test_with_group(const String& name)
 {
-  Shell* current = tests_;
+  Node* current = tests_;
   while (current != nullptr) {
     if (current->get_group() == name) {
       return current;

@@ -1,5 +1,7 @@
 #include "mu/tiny/test/Registry.hpp"
 
+#include "FakeTest.hpp"
+
 #include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
@@ -8,39 +10,26 @@
 #include <stddef.h>
 
 namespace {
-const int test_line_number = 1;
 
 int get_zero()
 {
   return 0;
 }
 
-class MockTest : public mu::tiny::test::Shell
+class MockTest : public FakeTest
 {
 public:
-  MockTest(const char* group = "Group")
-    : Shell(group, "Name", "File", test_line_number)
-
+  MockTest(const char* group_name = "Group")
+    : FakeTest(group_name, "Name")
   {
   }
-  void run_one_test(
-      mu::tiny::test::Plugin* /*plugin*/,
-      mu::tiny::test::Result& /*result*/
-  ) override
-  {
-    has_run = true;
-  }
-
-  bool has_run{ false };
 };
 
-class MockOrderedTest : public mu::tiny::test::OrderedShell
+class MockOrderedTest : public FakeTest
 {
 public:
-  void run_one_test(
-      mu::tiny::test::Plugin* /*plugin*/,
-      mu::tiny::test::Result& /*result*/
-  ) override
+  MockOrderedTest()
+    : FakeTest("Group", "Name", Kind::ordered)
   {
   }
 };
@@ -671,9 +660,9 @@ SKIPPED_TEST(test::Registry, shuffleTestList)
   my_registry->add_test(test2);
   my_registry->add_test(test1);
 
-  mu::tiny::test::Shell* first_before = my_registry->get_first_test();
-  mu::tiny::test::Shell* second_before = first_before->get_next();
-  mu::tiny::test::Shell* third_before = second_before->get_next();
+  mu::tiny::test::Node* first_before = my_registry->get_first_test();
+  mu::tiny::test::Node* second_before = first_before->get_next();
+  mu::tiny::test::Node* third_before = second_before->get_next();
 
   CHECK(first_before == test1);
   CHECK(second_before == test2);
@@ -683,9 +672,9 @@ SKIPPED_TEST(test::Registry, shuffleTestList)
   // shuffle always with element at index 0: [1] 2 [3] --> [3] [2] 1 --> 2 3 1
   my_registry->shuffle_tests(0);
 
-  mu::tiny::test::Shell* first_after = my_registry->get_first_test();
-  mu::tiny::test::Shell* second_after = first_after->get_next();
-  mu::tiny::test::Shell* third_after = second_after->get_next();
+  mu::tiny::test::Node* first_after = my_registry->get_first_test();
+  mu::tiny::test::Node* second_after = first_after->get_next();
+  mu::tiny::test::Node* third_after = second_after->get_next();
 
   CHECK(first_after == test2);
   CHECK(second_after == test3);
@@ -710,6 +699,135 @@ TEST(test::Registry, reverseZeroTests)
   CHECK(nullptr == my_registry->get_first_test());
 }
 
+TEST(test::Registry, orderedTestsComeAfterTheUnorderedOnesWhicheverIsAddedFirst)
+{
+  my_registry->add_test(ordered_test);
+  my_registry->add_test(test1);
+  my_registry->add_test(test2);
+
+  CHECK(my_registry->get_first_test() == test2);
+  CHECK(test2->get_next() == test1);
+  CHECK(test1->get_next() == ordered_test);
+  CHECK(ordered_test->get_next() == nullptr);
+}
+
+TEST(test::Registry, orderedTestsAreInAscendingLevelOrderWhicheverIsAddedFirst)
+{
+  MockOrderedTest ordered_a;
+  MockOrderedTest ordered_b;
+  MockOrderedTest ordered_c;
+  ordered_a.set_level(3);
+  ordered_b.set_level(1);
+  ordered_c.set_level(2);
+
+  my_registry->add_test(&ordered_a);
+  my_registry->add_test(&ordered_b);
+  my_registry->add_test(&ordered_c);
+
+  CHECK(my_registry->get_first_test() == &ordered_b);
+  CHECK(ordered_b.get_next() == &ordered_c);
+  CHECK(ordered_c.get_next() == &ordered_a);
+  CHECK(ordered_a.get_next() == nullptr);
+}
+
+TEST(test::Registry, orderedTestsOfEqualLevelStayInRegistrationOrder)
+{
+  ordered_test->set_level(2);
+  ordered_test2->set_level(2);
+
+  my_registry->add_test(ordered_test);
+  my_registry->add_test(ordered_test2);
+
+  CHECK(my_registry->get_first_test() == ordered_test);
+  CHECK(ordered_test->get_next() == ordered_test2);
+}
+
+TEST(test::Registry, aTestAddedBetweenOrderedTestsStillComesBeforeThem)
+{
+  MockOrderedTest ordered_a;
+  ordered_a.set_level(1);
+  ordered_test->set_level(2);
+
+  my_registry->add_test(ordered_test);
+  my_registry->add_test(test1);
+  my_registry->add_test(&ordered_a);
+
+  CHECK(my_registry->get_first_test() == test1);
+  CHECK(test1->get_next() == &ordered_a);
+  CHECK(ordered_a.get_next() == ordered_test);
+}
+
+TEST(test::Registry, runsOrderedTestsInLevelOrderAfterTheOthers)
+{
+  ordered_test->set_level(2);
+  ordered_test2->set_level(1);
+  my_registry->add_test(ordered_test);
+  my_registry->add_test(test1);
+  my_registry->add_test(ordered_test2);
+
+  my_registry->run_all_tests(*result);
+
+  CHECK(test1->has_run);
+  CHECK(ordered_test->has_run);
+  CHECK(ordered_test2->has_run);
+  CHECK_EQUAL(size_t{ 3 }, my_registry->count_tests());
+}
+
+TEST(test::Registry, unDoRemovesAnOrderedTestFromTheMiddleOfTheList)
+{
+  MockOrderedTest ordered_a;
+  ordered_a.set_level(1);
+  ordered_test->set_level(2);
+  ordered_test2->set_level(3);
+  my_registry->add_test(ordered_test);
+  my_registry->add_test(ordered_test2);
+  my_registry->add_test(&ordered_a);
+
+  my_registry->un_do_last_add_test();
+
+  CHECK_EQUAL(size_t{ 2 }, my_registry->count_tests());
+  CHECK(my_registry->get_first_test() == ordered_test);
+  CHECK(ordered_test->get_next() == ordered_test2);
+}
+
+TEST(test::Registry, unDoRemovesAnOrderedTestThatFollowsAnUnorderedOne)
+{
+  my_registry->add_test(test1);
+  my_registry->add_test(test2);
+  my_registry->add_test(ordered_test);
+
+  my_registry->un_do_last_add_test();
+
+  CHECK_EQUAL(size_t{ 2 }, my_registry->count_tests());
+  CHECK(my_registry->get_first_test() == test2);
+  CHECK(test2->get_next() == test1);
+  CHECK(test1->get_next() == nullptr);
+}
+
+TEST(test::Registry, unDoTwiceRemovesOnlyTheLastTest)
+{
+  my_registry->add_test(test1);
+  my_registry->add_test(test2);
+
+  my_registry->un_do_last_add_test();
+  my_registry->un_do_last_add_test();
+
+  CHECK_EQUAL(size_t{ 1 }, my_registry->count_tests());
+  CHECK(my_registry->get_first_test() == test1);
+}
+
+TEST(test::Registry, runningCreatesAFreshShellForEachTest)
+{
+  my_registry->add_test(test1);
+  my_registry->add_test(test3);
+
+  my_registry->run_all_tests(*result);
+
+  CHECK(test1->has_run);
+  CHECK(test3->has_run);
+  CHECK(mu::tiny::test::Shell::get_current() != nullptr);
+}
+
 TEST(test::Registry, shuffleKeepsOrderedTestsLastInLevelOrder)
 {
   MockOrderedTest ordered_a;
@@ -728,7 +846,7 @@ TEST(test::Registry, shuffleKeepsOrderedTestsLastInLevelOrder)
     my_registry->shuffle_tests(seed);
 
     CHECK_EQUAL(6U, my_registry->get_first_test()->count_tests());
-    mu::tiny::test::Shell* current = my_registry->get_first_test();
+    mu::tiny::test::Node* current = my_registry->get_first_test();
     for (int i = 0; i < 4; i++) {
       CHECK(!current->is_ordered());
       current = current->get_next();

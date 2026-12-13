@@ -1,5 +1,8 @@
+#include "FakeTest.hpp"
+
 #include "mu/tiny/test/ExecFunction.hpp"
 #include "mu/tiny/test/Output.hpp"
+#include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 #include "mu/tiny/test/TestingFixture.hpp"
 
@@ -69,6 +72,18 @@ public:
     replace_output(capture);
   }
 };
+
+class FailingTest : public mu::tiny::test::Test
+{
+  void test_body() override { FAIL_TEST("expected failure"); }
+};
+
+mu::tiny::test::Test* create_failing_test(
+    const mu::tiny::test::Descriptor& /*descriptor*/
+)
+{
+  return new FailingTest;
+}
 } // namespace
 
 #define CHECK_TEST_FAILS_PROPER_WITH_TEXT(text)                                \
@@ -494,9 +509,15 @@ TEST(test::Shell, StandardExceptionIsRethrownIfEnabled)
   }
   CHECK(exception_rethrown);
   CHECK_EQUAL(size_t{ 1 }, fixture.get_failure_count());
+#if MUTINY_HAVE_RTTI
   fixture.assert_print_contains("Unexpected exception of type '");
   fixture.assert_print_contains("runtime_error");
   fixture.assert_print_contains("' was thrown: exception text");
+#else
+  fixture.assert_print_contains(
+      "Unexpected exception of unknown type was thrown"
+  );
+#endif
   CHECK_EQUAL(0, stop_after_failure);
   mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
 #else
@@ -580,6 +601,35 @@ TEST(test::Shell, TeardownStopsAfterStandardExceptionIsThrown)
 #endif
 }
 
+TEST(test::Shell, afterAnExceptionIsRethrownFailuresGoToTheTestThatCaughtIt)
+{
+#if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
+  mu::tiny::test::TestingFixture outer;
+  outer.set_test_function([] {
+    mu::tiny::test::TestingFixture inner;
+    bool initial_rethrow_exceptions =
+        mu::tiny::test::Shell::is_rethrowing_exceptions();
+    stop_after_failure = 0;
+    should_throw_exception = true;
+    mu::tiny::test::Shell::set_rethrow_exceptions(true);
+    inner.set_test_function(thrown_standard_exception_method);
+    bool rethrown = false;
+    try {
+      inner.run_all_tests();
+    } catch (const std::exception&) {
+      rethrown = true;
+    }
+    mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
+    CHECK(rethrown);
+    FAIL_TEST("reported to the test that caught the exception");
+  });
+  outer.run_all_tests();
+  CHECK_EQUAL(1U, outer.get_failure_count());
+#else
+  SKIP_TEST("Exceptions or the standard library not supported");
+#endif
+}
+
 TEST(test::Shell, TeardownStandardExceptionIsRethrownIfEnabled)
 {
 #if MUTINY_HAVE_EXCEPTIONS && MUTINY_USE_STD_CPP_LIB
@@ -598,9 +648,15 @@ TEST(test::Shell, TeardownStandardExceptionIsRethrownIfEnabled)
   }
   CHECK(exception_rethrown);
   CHECK_EQUAL(size_t{ 1 }, fixture.get_failure_count());
+#if MUTINY_HAVE_RTTI
   fixture.assert_print_contains("Unexpected exception of type '");
   fixture.assert_print_contains("runtime_error");
   fixture.assert_print_contains("' was thrown: exception text");
+#else
+  fixture.assert_print_contains(
+      "Unexpected exception of unknown type was thrown"
+  );
+#endif
   CHECK_EQUAL(0, stop_after_failure);
   mu::tiny::test::Shell::set_rethrow_exceptions(initial_rethrow_exceptions);
 #else
@@ -624,12 +680,9 @@ TEST(test::Shell, veryVebose)
   );
 }
 
-class DefaultTestShell : public mu::tiny::test::Shell
-{};
-
 TEST(test::Shell, this_test_covers_the_TestShell_createTest_and_Utest_testBody_methods)
 {
-  DefaultTestShell shell;
+  FakeTest shell("Group", "Name", FakeTest::Kind::normal, nullptr);
   fixture.add_test(&shell);
   fixture.run_all_tests();
   CHECK_EQUAL(2U, fixture.get_test_count());
@@ -637,7 +690,7 @@ TEST(test::Shell, this_test_covers_the_TestShell_createTest_and_Utest_testBody_m
 
 TEST(test::Shell, getSkipCountReturnsNumberOfSkippedTests)
 {
-  mu::tiny::test::SkippedShell skipped;
+  FakeTest skipped("Group", "Name", FakeTest::Kind::skipped);
   fixture.add_test(&skipped);
   fixture.run_all_tests();
   CHECK_EQUAL(1U, fixture.get_skip_count());
@@ -1656,4 +1709,124 @@ TEST(test::Shell, UniquePtrConversationToBool)
 #else
   SKIP_TEST("Requires the standard library and C++14");
 #endif
+}
+
+// ─── the kinds of test ───────────────────────────────────────────────────────
+
+TEST(test::Shell, aShellTakesItsDetailsFromTheDescriptor)
+{
+  const mu::tiny::test::Descriptor descriptor = {
+    "MyGroup", "MyTest", "myfile.cpp",
+    42,        nullptr,  mu::tiny::test::Descriptor::Kind::normal,
+    0,
+  };
+  mu::tiny::test::Shell shell(descriptor);
+
+  STRCMP_EQUAL("MyGroup", shell.get_group());
+  STRCMP_EQUAL("MyTest", shell.get_name());
+  STRCMP_EQUAL("myfile.cpp", shell.get_file());
+  CHECK_EQUAL(42, shell.get_line_number());
+  CHECK(!shell.is_ordered());
+}
+
+TEST(test::Shell, aShellRunsTheTestTheDescriptorCreates)
+{
+  FakeTest test("Group", "Name", FakeTest::Kind::normal, create_failing_test);
+  fixture.add_test(&test);
+  fixture.run_all_tests();
+  CHECK_EQUAL(1U, fixture.get_failure_count());
+}
+
+TEST(test::Shell, anOrderedShellIsOrdered)
+{
+  FakeTest test("Group", "Name", FakeTest::Kind::ordered);
+  mu::tiny::test::Shell shell(test);
+  CHECK(shell.is_ordered());
+}
+
+TEST(test::Shell, aSkippedTestIsCountedAndNotRun)
+{
+  FakeTest skipped("Group", "Name", FakeTest::Kind::skipped);
+  fixture.add_test(&skipped);
+  fixture.run_all_tests();
+  CHECK(!skipped.has_run);
+  CHECK_EQUAL(1U, fixture.get_skip_count());
+}
+
+TEST(test::Shell, aSkippedTestWillNotRunUnlessToldTo)
+{
+  FakeTest skipped("Group", "Name", FakeTest::Kind::skipped);
+  mu::tiny::test::Shell shell(skipped);
+  CHECK(!shell.will_run());
+  shell.set_run_skipped();
+  CHECK(shell.will_run());
+}
+
+TEST(test::Shell, aSkippedTestRunsWhenTheRegistryRunsSkippedTests)
+{
+  FakeTest skipped("Group", "Name", FakeTest::Kind::skipped);
+  fixture.add_test(&skipped);
+  fixture.get_registry()->set_run_skipped();
+  fixture.run_all_tests();
+  CHECK(skipped.has_run);
+  CHECK_EQUAL(0U, fixture.get_skip_count());
+}
+
+TEST(test::Shell, aSkippedTestIsNamedSKIPPED_TESTUnlessItRuns)
+{
+  FakeTest skipped("TestGroup", "TestName", FakeTest::Kind::skipped);
+  mu::tiny::test::Shell shell(skipped);
+  STRCMP_EQUAL(
+      "SKIPPED_TEST(TestGroup, TestName)", shell.get_formatted_name().c_str()
+  );
+  shell.set_run_skipped();
+  STRCMP_EQUAL("TEST(TestGroup, TestName)", shell.get_formatted_name().c_str());
+}
+
+TEST(test::Shell, anExpectedFailureThatFailsCountsAsARunNotAFailure)
+{
+  FakeTest xfail(
+      "Group", "Name", FakeTest::Kind::expected_failure, create_failing_test
+  );
+  fixture.add_test(&xfail);
+  fixture.run_all_tests();
+  // 2 runs: the fixture's own test, and this one
+  CHECK_EQUAL(2U, fixture.get_run_count());
+  CHECK_EQUAL(0U, fixture.get_failure_count());
+}
+
+TEST(test::Shell, anExpectedFailureThatPassesCountsAsAFailure)
+{
+  FakeTest xfail("Group", "Name", FakeTest::Kind::expected_failure);
+  fixture.add_test(&xfail);
+  fixture.run_all_tests();
+  CHECK_EQUAL(2U, fixture.get_run_count());
+  CHECK_EQUAL(1U, fixture.get_failure_count());
+}
+
+TEST(test::Shell, anExpectedFailureWillRun)
+{
+  FakeTest xfail("Group", "Name", FakeTest::Kind::expected_failure);
+  mu::tiny::test::Shell shell(xfail);
+  CHECK(shell.will_run());
+}
+
+TEST(test::Shell, anExpectedFailureIsNamedXFAIL_TEST)
+{
+  FakeTest xfail("TestGroup", "TestName", FakeTest::Kind::expected_failure);
+  mu::tiny::test::Shell shell(xfail);
+  STRCMP_EQUAL(
+      "XFAIL_TEST(TestGroup, TestName)", shell.get_formatted_name().c_str()
+  );
+}
+
+TEST(test::Shell, verboseOutputNamesAnExpectedFailureXFAIL_TEST)
+{
+  FakeTest xfail(
+      "Group", "Name", FakeTest::Kind::expected_failure, create_failing_test
+  );
+  fixture.add_test(&xfail);
+  fixture.set_output_verbose();
+  fixture.run_all_tests();
+  fixture.assert_print_contains("XFAIL_TEST");
 }

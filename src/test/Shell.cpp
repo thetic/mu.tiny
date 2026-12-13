@@ -8,10 +8,10 @@
 #include "mu/tiny/test/ContainsFailure.hpp"
 #include "mu/tiny/test/EqualsFailure.hpp"
 #include "mu/tiny/test/FailFailure.hpp"
-#include "mu/tiny/test/Filter.hpp"
 #include "mu/tiny/test/IntMaxEqualFailure.hpp"
 #include "mu/tiny/test/Plugin.hpp"
 #include "mu/tiny/test/Result.hpp"
+#include "mu/tiny/test/StringBufferOutput.hpp"
 #include "mu/tiny/test/StringEqualFailure.hpp"
 #include "mu/tiny/test/Test.hpp"
 #include "mu/tiny/test/UintMaxEqualFailure.hpp"
@@ -111,34 +111,6 @@ void (*please_crash_me_right_now)() = abort;
 Result* test_result = nullptr;
 Shell* current_test = nullptr;
 
-// A test is dropped when any excluding filter matches it. Otherwise it is
-// selected when it matches any plain including filter and any including
-// group.name pair, where a kind with no filters selects everything.
-bool match(const char* target, const char* name, const Filter* filters)
-{
-  bool has_plain_filter = false;
-  bool matches_plain_filter = false;
-  bool has_pair = false;
-  bool matches_pair = false;
-  for (; filters != nullptr; filters = filters->get_next()) {
-    if (filters->is_inverted()) {
-      if (filters->excludes(target, name)) {
-        return false;
-      }
-    } else if (filters->get_paired_name_filter() != nullptr) {
-      has_pair = true;
-      matches_pair =
-          matches_pair || (filters->match(target) &&
-                           filters->get_paired_name_filter()->match(name));
-    } else {
-      has_plain_filter = true;
-      matches_plain_filter = matches_plain_filter || filters->match(target);
-    }
-  }
-  return (!has_plain_filter || matches_plain_filter) &&
-         (!has_pair || matches_pair);
-}
-
 void set_test_result(Result* result)
 {
   test_result = result;
@@ -169,13 +141,11 @@ const Terminator* Shell::current_test_terminator_without_exceptions_ =
 
 bool Shell::rethrow_exceptions_ = false;
 
-Shell::Shell() noexcept
-  : group_("UndefinedTestGroup")
-  , name_("UndefinedTest")
-  , file_("UndefinedFile")
-  , line_number_(0)
-  , next_(nullptr)
+Shell::Shell(const Descriptor& descriptor) noexcept
+  : own_descriptor_()
+  , descriptor_(&descriptor)
   , has_failed_(false)
+  , run_skipped_(false)
 {
 }
 
@@ -185,12 +155,14 @@ Shell::Shell(
     const char* file_name,
     int_least32_t line_number
 ) noexcept
-  : group_(group_name)
-  , name_(test_name)
-  , file_(file_name)
-  , line_number_(line_number)
-  , next_(nullptr)
+  : own_descriptor_{
+    group_name,  test_name, file_name,
+    line_number, nullptr,   Descriptor::Kind::normal,
+    0,
+  }
+  , descriptor_(&own_descriptor_)
   , has_failed_(false)
+  , run_skipped_(false)
 {
 }
 
@@ -211,6 +183,33 @@ void Shell::crash()
 
 void Shell::run_one_test(Plugin* plugin, Result& result)
 {
+  if (descriptor_->kind == Descriptor::Kind::skipped && !run_skipped_) {
+    result.count_skipped();
+    return;
+  }
+
+  if (descriptor_->kind == Descriptor::Kind::expected_failure) {
+    StringBufferOutput shadow_output;
+    Result shadow_result(shadow_output);
+    run_test(plugin, shadow_result);
+
+    result.count_run();
+    if (shadow_result.get_failure_count() == 0) {
+      result.add_failure(FailFailure(
+          this,
+          get_file(),
+          get_line_number(),
+          "XFAIL_TEST: test was expected to fail but it passed"
+      ));
+    }
+    return;
+  }
+
+  run_test(plugin, result);
+}
+
+void Shell::run_test(Plugin* plugin, Result& result)
+{
   has_failed_ = false;
   result.count_run();
   HelperTestRunInfo run_info(this, plugin, &result);
@@ -219,6 +218,9 @@ void Shell::run_one_test(Plugin* plugin, Result& result)
 
 Test* Shell::create_test()
 {
+  if (descriptor_->create != nullptr) {
+    return descriptor_->create(*descriptor_);
+  }
   return new Test();
 }
 
@@ -257,6 +259,8 @@ void Shell::run_one_test_in_current_process(Plugin* plugin, Result& result)
     set_test_result(saved_result);
 #if MUTINY_HAVE_EXCEPTIONS
   } catch (...) {
+    set_current_test(saved_test);
+    set_test_result(saved_result);
     destroy_test(test_to_run);
     throw;
   }
@@ -271,44 +275,34 @@ void Shell::run_one_test_in_current_process(Plugin* plugin, Result& result)
   result.print_very_verbose("\n-- after runAllPostTestAction: ");
 }
 
-Shell* Shell::get_next() const
-{
-  return next_;
-}
-
-Shell* Shell::add_test(Shell* test)
-{
-  next_ = test;
-  return this;
-}
-
-size_t Shell::count_tests()
-{
-  return (next_ != nullptr) ? next_->count_tests() + 1 : 1;
-}
-
 String Shell::get_macro_name() const
 {
+  if (descriptor_->kind == Descriptor::Kind::skipped && !run_skipped_) {
+    return "SKIPPED_TEST";
+  }
+  if (descriptor_->kind == Descriptor::Kind::expected_failure) {
+    return "XFAIL_TEST";
+  }
   return "TEST";
 }
 
 const char* Shell::get_name() const
 {
-  return name_;
+  return descriptor_->name;
 }
 
 const char* Shell::get_group() const
 {
-  return group_;
+  return descriptor_->group;
 }
 
 String Shell::get_formatted_name() const
 {
   String formatted_name(get_macro_name());
   formatted_name += "(";
-  formatted_name += group_;
+  formatted_name += get_group();
   formatted_name += ", ";
-  formatted_name += name_;
+  formatted_name += get_name();
   formatted_name += ")";
 
   return formatted_name;
@@ -326,53 +320,27 @@ void Shell::count_check()
 
 bool Shell::will_run() const
 {
-  return true;
+  return descriptor_->kind != Descriptor::Kind::skipped || run_skipped_;
 }
 
 bool Shell::is_ordered() const
 {
-  return false;
+  return descriptor_->kind == Descriptor::Kind::ordered;
 }
 
-void Shell::set_run_skipped() {}
-
-void Shell::set_file_name(const char* file_name)
+void Shell::set_run_skipped()
 {
-  file_ = file_name;
-}
-
-void Shell::set_line_number(int_least32_t line_number)
-{
-  line_number_ = line_number;
-}
-
-void Shell::set_group_name(const char* group_name)
-{
-  group_ = group_name;
-}
-
-void Shell::set_test_name(const char* test_name)
-{
-  name_ = test_name;
+  run_skipped_ = true;
 }
 
 const char* Shell::get_file() const
 {
-  return file_;
+  return descriptor_->file;
 }
 
 int_least32_t Shell::get_line_number() const
 {
-  return line_number_;
-}
-
-bool Shell::should_run(
-    const Filter* group_filters,
-    const Filter* name_filters
-) const
-{
-  return match(group_, name_, group_filters) &&
-         match(name_, name_, name_filters);
+  return descriptor_->line;
 }
 
 void Shell::add_failure(const Failure& failure)

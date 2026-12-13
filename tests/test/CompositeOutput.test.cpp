@@ -1,3 +1,5 @@
+#include "FakeTest.hpp"
+
 #include "mu/tiny/test/CommandLineRunner.hpp"
 #include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/Registry.hpp"
@@ -79,13 +81,13 @@ TEST_GROUP(test::CompositeOutput)
 {
   mu::tiny::test::Registry registry;
   CompanionPlugin* plugin;
-  mu::tiny::test::Shell* shell;
+  FakeTest* shell;
   CompositeCapturingRunner* runner;
 
   void setup() override
   {
     plugin = new CompanionPlugin;
-    shell = new mu::tiny::test::Shell("CompGroup", "CompTest", "file.cpp", 1);
+    shell = new FakeTest("CompGroup", "CompTest");
     registry.install_plugin(plugin);
     registry.add_test(shell);
 

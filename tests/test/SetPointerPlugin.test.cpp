@@ -1,3 +1,5 @@
+#include "FakeTest.hpp"
+
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/StringBufferOutput.hpp"
 
@@ -28,14 +30,12 @@ public:
   void test_body() override { CHECK(orig_double_ptr == &stub_double); }
 };
 
-class SetDoublePointerShell : public mu::tiny::test::Shell
+mu::tiny::test::Test* create_set_double_pointer_test(
+    const mu::tiny::test::Descriptor& /*descriptor*/
+)
 {
-public:
-  mu::tiny::test::Test* create_test() override
-  {
-    return new SetDoublePointerGroup();
-  }
-};
+  return new SetDoublePointerGroup();
+}
 } // namespace
 
 TEST_GROUP(test::SetPointerPlugin)
@@ -81,28 +81,27 @@ public:
   }
 };
 
-class FunctionPointerShell : public mu::tiny::test::Shell
+mu::tiny::test::Test* create_function_pointer_test(
+    const mu::tiny::test::Descriptor& /*descriptor*/
+)
 {
-public:
-  mu::tiny::test::Test* create_test() override
-  {
-    return new FunctionPointerGroup();
-  }
-};
+  return new FunctionPointerGroup();
+}
 
 TEST(test::SetPointerPlugin, installTwoFunctionPointer)
 {
-  auto* tst = new FunctionPointerShell();
+  FakeTest tst(
+      "Group", "Name", FakeTest::Kind::normal, create_function_pointer_test
+  );
 
   fp1 = orig_func1;
   fp2 = orig_func2;
-  my_registry->add_test(tst);
+  my_registry->add_test(&tst);
   my_registry->run_all_tests(*result);
   CHECK(fp1 == orig_func1);
   CHECK(fp2 == orig_func2);
   CHECK_EQUAL(size_t{ 0 }, result->get_failure_count());
   CHECK_EQUAL(size_t{ 2 }, result->get_check_count());
-  delete tst;
 }
 
 class MaxFunctionPointerGroup : public mu::tiny::test::Test
@@ -122,32 +121,33 @@ public:
   }
 };
 
-class MaxFunctionPointerShell : public mu::tiny::test::Shell
+class MaxFunctionPointerTest : public FakeTest
 {
 public:
   int num_of_fp_sets;
-  MaxFunctionPointerShell(int num)
-    : num_of_fp_sets(num)
+  MaxFunctionPointerTest(int num)
+    : FakeTest("Group", "Name", Kind::normal, create)
+    , num_of_fp_sets(num)
   {
   }
 
-  mu::tiny::test::Test* create_test() override
+private:
+  static mu::tiny::test::Test* create(const Descriptor& descriptor)
   {
-    return new MaxFunctionPointerGroup(num_of_fp_sets);
+    return new MaxFunctionPointerGroup(
+        static_cast<const MaxFunctionPointerTest&>(descriptor).num_of_fp_sets
+    );
   }
 };
 
 TEST(test::SetPointerPlugin, installTooMuchFunctionPointer)
 {
-  auto* tst = new MaxFunctionPointerShell(
-      mu::tiny::test::SetPointerPlugin::max_set + 1
-  );
-  my_registry->add_test(tst);
+  MaxFunctionPointerTest tst(mu::tiny::test::SetPointerPlugin::max_set + 1);
+  my_registry->add_test(&tst);
 
   my_registry->run_all_tests(*result);
 
   CHECK_EQUAL(size_t{ 1 }, result->get_failure_count());
-  delete tst;
 }
 
 XFAIL_TEST(test::SetPointerPlugin, tooManyPtrSets)
@@ -159,11 +159,12 @@ XFAIL_TEST(test::SetPointerPlugin, tooManyPtrSets)
 
 TEST(test::SetPointerPlugin, doublePointer)
 {
-  auto* doubletst = new SetDoublePointerShell();
-  my_registry->add_test(doubletst);
+  FakeTest doubletst(
+      "Group", "Name", FakeTest::Kind::normal, create_set_double_pointer_test
+  );
+  my_registry->add_test(&doubletst);
   my_registry->run_all_tests(*result);
 
   CHECK(orig_double_ptr == &orig_double);
   CHECK_EQUAL(size_t{ 1 }, result->get_check_count());
-  delete doubletst;
 }

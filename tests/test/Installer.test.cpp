@@ -1,3 +1,4 @@
+#include "FakeTest.hpp"
 
 #include "mu/tiny/test/Registry.hpp"
 
@@ -5,66 +6,47 @@
 
 #include <stddef.h>
 
-namespace {
-class InstallerShell : public mu::tiny::test::Shell
-{};
-} // namespace
-
 TEST_GROUP(test::Installer)
 {
   mu::tiny::test::Registry registry;
-  InstallerShell shell;
-  InstallerShell other_shell;
+  FakeTest test;
+  FakeTest other_test;
 
   void setup() override { registry.set_current_registry(&registry); }
   void teardown() override { registry.set_current_registry(nullptr); }
 };
 
-TEST(test::Installer, RegistersTheShellInTheCurrentRegistry)
+TEST(test::Installer, RegistersTheTestInTheCurrentRegistry)
 {
-  mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 42);
+  mu::tiny::test::Installer installer(test);
 
   CHECK_EQUAL(size_t{ 1 }, registry.count_tests());
-  CHECK(registry.get_first_test() == &shell);
+  CHECK(registry.get_first_test() == &test);
 }
 
-TEST(test::Installer, SetsTheNameAndLocationOfTheShell)
+TEST(test::Installer, TheLastInstalledTestComesFirst)
 {
-  mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 42);
-
-  STRCMP_EQUAL("group", shell.get_group());
-  STRCMP_EQUAL("test", shell.get_name());
-  STRCMP_EQUAL("file.cpp", shell.get_file());
-  CHECK_EQUAL(42, shell.get_line_number());
-}
-
-TEST(test::Installer, TheLastInstalledShellComesFirst)
-{
-  mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 1);
-  mu::tiny::test::Installer other_installer(
-      other_shell, "group", "other", "file.cpp", 2
-  );
+  mu::tiny::test::Installer installer(test);
+  mu::tiny::test::Installer other_installer(other_test);
 
   CHECK_EQUAL(size_t{ 2 }, registry.count_tests());
-  CHECK(registry.get_first_test() == &other_shell);
+  CHECK(registry.get_first_test() == &other_test);
 }
 
-TEST(test::Installer, UnDoRemovesTheLastInstalledShell)
+TEST(test::Installer, UnDoRemovesTheLastInstalledTest)
 {
-  mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 1);
-  mu::tiny::test::Installer other_installer(
-      other_shell, "group", "other", "file.cpp", 2
-  );
+  mu::tiny::test::Installer installer(test);
+  mu::tiny::test::Installer other_installer(other_test);
 
   mu::tiny::test::Installer::un_do();
 
   CHECK_EQUAL(size_t{ 1 }, registry.count_tests());
-  CHECK(registry.get_first_test() == &shell);
+  CHECK(registry.get_first_test() == &test);
 }
 
-TEST(test::Installer, UnDoOfTheOnlyShellEmptiesTheRegistry)
+TEST(test::Installer, UnDoOfTheOnlyTestEmptiesTheRegistry)
 {
-  mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 1);
+  mu::tiny::test::Installer installer(test);
 
   mu::tiny::test::Installer::un_do();
 
@@ -78,10 +60,10 @@ TEST(test::Installer, LeavesTheDefaultRegistryAloneWhileAnotherIsCurrent)
   mu::tiny::test::Registry* default_registry =
       mu::tiny::test::Registry::get_current_registry();
   const size_t default_count = default_registry->count_tests();
-  mu::tiny::test::Shell* default_first = default_registry->get_first_test();
+  mu::tiny::test::Node* default_first = default_registry->get_first_test();
   registry.set_current_registry(&registry);
 
-  mu::tiny::test::Installer installer(shell, "group", "test", "file.cpp", 1);
+  mu::tiny::test::Installer installer(test);
   mu::tiny::test::Installer::un_do();
 
   CHECK_EQUAL(default_count, default_registry->count_tests());

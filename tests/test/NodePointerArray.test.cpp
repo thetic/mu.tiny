@@ -1,3 +1,5 @@
+#include "FakeTest.hpp"
+
 #include "mu/tiny/test.hpp"
 
 namespace {
@@ -12,20 +14,20 @@ int get_one()
 }
 } // namespace
 
-TEST_GROUP(test::ShellPointerArray)
+TEST_GROUP(test::NodePointerArray)
 {
-  mu::tiny::test::Shell* test0;
-  mu::tiny::test::Shell* test1;
-  mu::tiny::test::Shell* test2;
+  FakeTest* test0;
+  FakeTest* test1;
+  FakeTest* test2;
 
   void setup() override
   {
-    test0 = new mu::tiny::test::SkippedShell();
-    test1 = new mu::tiny::test::SkippedShell();
-    test2 = new mu::tiny::test::SkippedShell();
+    test0 = new FakeTest();
+    test1 = new FakeTest();
+    test2 = new FakeTest();
 
-    test0->add_test(test1);
-    test1->add_test(test2);
+    test0->set_next(test1);
+    test1->set_next(test2);
   }
 
   void teardown() override
@@ -36,44 +38,44 @@ TEST_GROUP(test::ShellPointerArray)
   }
 };
 
-TEST(test::ShellPointerArray, empty)
+TEST(test::NodePointerArray, empty)
 {
-  mu::tiny::test::ShellPointerArray tests(nullptr);
+  mu::tiny::test::NodePointerArray tests(nullptr);
   tests.shuffle(0);
   CHECK(nullptr == tests.get_first_test());
 }
 
-TEST(test::ShellPointerArray, testsAreInOrder)
+TEST(test::NodePointerArray, testsAreInOrder)
 {
-  mu::tiny::test::ShellPointerArray tests(test0);
+  mu::tiny::test::NodePointerArray tests(test0);
   CHECK(tests.get(0) == test0);
   CHECK(tests.get(1) == test1);
   CHECK(tests.get(2) == test2);
 }
 
-TEST(test::ShellPointerArray, relinkingTestsWillKeepThemTheSameWhenNothingWasDone)
+TEST(test::NodePointerArray, relinkingTestsWillKeepThemTheSameWhenNothingWasDone)
 {
-  mu::tiny::test::ShellPointerArray tests(test0);
+  mu::tiny::test::NodePointerArray tests(test0);
   tests.relink_tests_in_order();
   CHECK(tests.get(0) == test0);
   CHECK(tests.get(1) == test1);
   CHECK(tests.get(2) == test2);
 }
 
-TEST(test::ShellPointerArray, firstTestisNotTheFirstTestWithSeed1234)
+TEST(test::NodePointerArray, firstTestisNotTheFirstTestWithSeed1234)
 {
   MUTINY_PTR_SET(mu::tiny::test::rand, get_zero);
 
-  mu::tiny::test::ShellPointerArray tests(test0);
+  mu::tiny::test::NodePointerArray tests(test0);
   tests.shuffle(1234);
   CHECK(tests.get_first_test() != test0);
 }
 
-TEST(test::ShellPointerArray, ShuffleListTestWithRandomAlwaysReturningZero)
+TEST(test::NodePointerArray, ShuffleListTestWithRandomAlwaysReturningZero)
 {
   MUTINY_PTR_SET(mu::tiny::test::rand, get_zero);
 
-  mu::tiny::test::ShellPointerArray tests(test0);
+  mu::tiny::test::NodePointerArray tests(test0);
   tests.shuffle(3);
   CHECK(tests.get(0) == test1);
   CHECK(tests.get(1) == test2);
@@ -82,22 +84,22 @@ TEST(test::ShellPointerArray, ShuffleListTestWithRandomAlwaysReturningZero)
 
 // swaps with 4 mod 3 (1) then 4 mod 2 (0): 1, [2], [0] --> [1], [0], 2 --> 0,
 // 1, 2
-TEST(test::ShellPointerArray, ShuffleListTestWithRandomAlwaysReturningOne)
+TEST(test::NodePointerArray, ShuffleListTestWithRandomAlwaysReturningOne)
 {
   MUTINY_PTR_SET(mu::tiny::test::rand, get_one);
 
-  mu::tiny::test::ShellPointerArray tests(test0);
+  mu::tiny::test::NodePointerArray tests(test0);
   tests.shuffle(3);
   CHECK(tests.get(0) == test0);
   CHECK(tests.get(1) == test2);
   CHECK(tests.get(2) == test1);
 }
 
-TEST(test::ShellPointerArray, reverse)
+TEST(test::NodePointerArray, reverse)
 {
   MUTINY_PTR_SET(mu::tiny::test::rand, get_one);
 
-  mu::tiny::test::ShellPointerArray tests(test0);
+  mu::tiny::test::NodePointerArray tests(test0);
   tests.reverse();
   CHECK(tests.get(0) == test2);
   CHECK(tests.get(1) == test1);

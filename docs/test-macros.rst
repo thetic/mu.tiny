@@ -113,9 +113,9 @@ Ordered Tests
 
 Normally *mu::tiny* runs tests in an unspecified order (registration order,
 possibly shuffled with :option:`-s [seed]`).
-:cpp:class:`OrderedShell <mu::tiny::test::OrderedShell>` lets you assign a
-numeric level to selected tests so they run in level order, independent of the
-registration order of all other tests.
+:c:macro:`TEST_ORDERED` lets you assign a numeric level to selected tests so
+they run in level order, independent of the registration order of all other
+tests.
 
 ``TEST_ORDERED(group, name, level)``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

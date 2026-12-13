@@ -3,9 +3,10 @@
  * @brief Global collection of tests that can be discovered, filtered, and run.
  *
  * Used by @ref mu::tiny::test::CommandLineRunner to drive the test suite.
- * Tests are registered into the Registry by @ref mu::tiny::test::Shell
+ * Tests are registered into the Registry as @ref mu::tiny::test::Node
  * instances (via @ref mu::tiny::test::Installer) and executed via @ref
- * mu::tiny::test::Plugin hooks.
+ * mu::tiny::test::Plugin hooks. The Registry creates a @ref
+ * mu::tiny::test::Shell for each test as it runs it.
  */
 
 #ifndef INCLUDED_MU_TINY_TEST_REGISTRY_HPP
@@ -20,7 +21,7 @@ namespace mu {
 namespace tiny {
 namespace test {
 
-class Shell;
+class Node;
 class Result;
 class Plugin;
 class Filter;
@@ -42,10 +43,14 @@ public:
   virtual ~Registry() = default;
 
   /**
-   * @brief Append @p test to the registered test list.
-   * @param test  Shell to register.
+   * @brief Register @p test.
+   *
+   * Unordered tests go first, the newest first. Ordered tests follow them in
+   * ascending level order, those of equal level in registration order.
+   *
+   * @param test  The test to register. Must outlive the registry.
    */
-  virtual void add_test(Shell* test);
+  virtual void add_test(Node* test);
 
   /** @brief Remove the most recently added test (used by
    * @ref Installer::un_do()). */
@@ -146,28 +151,21 @@ public:
   virtual int count_plugins();
 
   /** @return The first registered test, or nullptr. */
-  virtual Shell* get_first_test();
-
-  /**
-   * @brief Return the test after @p test in registration order.
-   * @param test  Current test.
-   * @return The next test, or nullptr.
-   */
-  virtual Shell* get_test_with_next(Shell* test);
+  virtual Node* get_first_test();
 
   /**
    * @brief Find the first test whose name matches @p name.
    * @param name  Test name to search for.
-   * @return The matching Shell, or nullptr.
+   * @return The matching test, or nullptr.
    */
-  virtual Shell* find_test_with_name(const String& name);
+  virtual Node* find_test_with_name(const String& name);
 
   /**
    * @brief Find the first test in the group named @p name.
    * @param name  Group name to search for.
-   * @return The matching Shell, or nullptr.
+   * @return The matching test, or nullptr.
    */
-  virtual Shell* find_test_with_group(const String& name);
+  virtual Node* find_test_with_group(const String& name);
 
   /**
    * @return The process-wide current registry (used by the @ref TEST() macro
@@ -188,9 +186,10 @@ public:
   void set_run_skipped();
 
 private:
-  bool test_should_run(Shell* test, Result& result);
+  bool test_should_run(const Node* test, Result& result);
 
-  Shell* tests_{ nullptr };
+  Node* tests_{ nullptr };
+  Node* last_added_test_{ nullptr };
   const Filter* name_filters_{ nullptr };
   const Filter* group_filters_{ nullptr };
   Plugin* first_plugin_;

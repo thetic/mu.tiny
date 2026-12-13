@@ -18,8 +18,8 @@ namespace test {
 /**
  * @brief Abstract base class for a single runnable test.
  *
- * The @ref TEST() macro generates a subclass of @ref Shell (which extends
- * @ref Test) that overrides @ref test_body() with the test code.
+ * The @ref TEST() macro generates a subclass of Test that overrides @ref
+ * test_body() with the test code, and a @ref Descriptor that creates it.
  * @ref setup() and @ref teardown() are called by @ref run() before and after
  * @ref test_body(), respectively.
  */

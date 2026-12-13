@@ -1,7 +1,8 @@
 #include "mu/tiny/test/TestingFixture.hpp"
 
 #include "mu/tiny/test/ExecFunction.hpp"
-#include "mu/tiny/test/ExecFunctionShell.hpp"
+#include "mu/tiny/test/ExecFunctionDescriptor.hpp"
+#include "mu/tiny/test/Node.hpp"
 #include "mu/tiny/test/Output.hpp"
 #include "mu/tiny/test/Registry.hpp"
 #include "mu/tiny/test/Result.hpp"
@@ -29,12 +30,13 @@ TestingFixture::TestingFixture()
 {
   output_ = new StringBufferOutput();
   result_ = new Result(*output_);
-  gen_test_ = new ExecFunctionShell();
+  gen_descriptor_ = new ExecFunctionDescriptor();
+  gen_node_ = new Node(*gen_descriptor_);
   registry_ = new Registry();
   owns_exec_function_ = false;
 
   registry_->set_current_registry(registry_);
-  registry_->add_test(gen_test_);
+  registry_->add_test(gen_node_);
 
   line_of_code_executed_after_check_ = false;
 }
@@ -53,17 +55,18 @@ TestingFixture::~TestingFixture()
   delete registry_;
   delete result_;
   delete output_;
-  delete gen_test_;
+  delete gen_node_;
+  delete gen_descriptor_;
 }
 
 void TestingFixture::clear_exec_function()
 {
-  if ((gen_test_->test_function != nullptr) && owns_exec_function_) {
-    delete gen_test_->test_function;
+  if ((gen_descriptor_->test_function != nullptr) && owns_exec_function_) {
+    delete gen_descriptor_->test_function;
   }
 }
 
-void TestingFixture::add_test(Shell* test)
+void TestingFixture::add_test(Node* test)
 {
   registry_->add_test(test);
 }
@@ -72,7 +75,8 @@ void TestingFixture::set_test_function(void (*test_function)())
 {
   clear_exec_function();
 
-  gen_test_->test_function = new ExecFunctionWithoutParameters(test_function);
+  gen_descriptor_->test_function =
+      new ExecFunctionWithoutParameters(test_function);
   owns_exec_function_ = true;
 }
 
@@ -80,19 +84,19 @@ void TestingFixture::set_test_function(ExecFunction* test_function)
 {
   clear_exec_function();
 
-  gen_test_->test_function = test_function;
+  gen_descriptor_->test_function = test_function;
 
   owns_exec_function_ = false;
 }
 
 void TestingFixture::set_setup(void (*setup_function)())
 {
-  gen_test_->setup = setup_function;
+  gen_descriptor_->setup = setup_function;
 }
 
 void TestingFixture::set_teardown(void (*teardown_function)())
 {
-  gen_test_->teardown = teardown_function;
+  gen_descriptor_->teardown = teardown_function;
 }
 
 void TestingFixture::install_plugin(Plugin* plugin)
@@ -143,7 +147,7 @@ Registry* TestingFixture::get_registry()
 
 bool TestingFixture::has_test_failed()
 {
-  return gen_test_->has_failed();
+  return gen_descriptor_->has_failed;
 }
 
 void TestingFixture::assert_print_contains(const String& contains)
