@@ -663,6 +663,81 @@ TEST(mock::NamedValue, ComparatorAndCopierAttachedViaDefaultRepository)
   CHECK_EQUAL(&copier, named.get_copier());
 }
 
+TEST(mock::NamedValue, AMovedObjectValueKeepsItsComparatorAndCopier)
+{
+  IntComparator comparator;
+  IntCopier copier;
+  mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
+  repository.install_comparator("int_obj", comparator);
+  repository.install_copier("int_obj", copier);
+  mu::tiny::mock::NamedValue::set_default_comparators_and_copiers_repository(
+      &repository
+  );
+
+  int obj = 5;
+  mu::tiny::mock::NamedValue named("v");
+  named.set_object_pointer("int_obj", &obj);
+  mu::tiny::mock::NamedValue moved(
+      static_cast<mu::tiny::mock::NamedValue&&>(named)
+  );
+  CHECK_EQUAL(&comparator, moved.get_comparator());
+  CHECK_EQUAL(&copier, moved.get_copier());
+}
+
+TEST(mock::NamedValue, ADoubleHasNoSizeComparatorOrCopier)
+{
+  value->set_value(1.5, 0.25);
+  CHECK_EQUAL(size_t{ 0 }, value->get_size());
+  CHECK_EQUAL(nullptr, value->get_comparator());
+  CHECK_EQUAL(nullptr, value->get_copier());
+  CHECK_APPROX(1.5, value->get_value<double>(), 0.0);
+  CHECK_APPROX(0.25, value->get_double_tolerance(), 0.0);
+}
+
+TEST(mock::NamedValue, AnObjectReusedAsADoubleHoldsTheDouble)
+{
+  IntComparator comparator;
+  IntCopier copier;
+  mu::tiny::mock::NamedValueComparatorsAndCopiersRepository repository;
+  repository.install_comparator("int_obj", comparator);
+  repository.install_copier("int_obj", copier);
+  mu::tiny::mock::NamedValue::set_default_comparators_and_copiers_repository(
+      &repository
+  );
+
+  int obj = 5;
+  value->set_object_pointer("int_obj", &obj);
+  value->set_value(2.5, 0.5);
+  CHECK_APPROX(2.5, value->get_value<double>(), 0.0);
+  CHECK_APPROX(0.5, value->get_double_tolerance(), 0.0);
+}
+
+TEST(mock::NamedValue, ASizedValueReusedAsAnObjectLosesItsSize)
+{
+  int obj = 5;
+  value->set_size(7);
+  value->set_object_pointer("int_obj", &obj);
+  CHECK_EQUAL(size_t{ 0 }, value->get_size());
+}
+
+TEST(mock::NamedValue, ASizedValueHasNoComparatorOrCopier)
+{
+  value->set_size(7);
+  CHECK_EQUAL(nullptr, value->get_comparator());
+  CHECK_EQUAL(nullptr, value->get_copier());
+}
+
+TEST(mock::NamedValue, AnObjectWithoutADefaultRepositoryHasNoComparatorOrCopier)
+{
+  mu::tiny::mock::NamedValue::set_default_comparators_and_copiers_repository(
+      nullptr
+  );
+  int obj = 5;
+  value->set_object_pointer("int_obj", &obj);
+  CHECK_EQUAL(nullptr, value->get_comparator());
+  CHECK_EQUAL(nullptr, value->get_copier());
+}
+
 TEST(mock::NamedValue, ObjectPointerAlsoLooksUpComparatorAndCopier)
 {
   IntComparator comparator;

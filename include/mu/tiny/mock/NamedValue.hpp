@@ -212,6 +212,16 @@ private:
   String name_;
   StringView type_;
   bool is_const_object_{ false };
+  // What, if anything, goes with the value besides its type: the size of a
+  // memory buffer or the comparator and copier of an object. A value needs at
+  // most one of them, so they share the storage of extra_.
+  enum class Extra : unsigned char
+  {
+    none,
+    size,
+    comparator_and_copier,
+  };
+  Extra extra_kind_{ Extra::none };
   union
   {
     bool bool_value;
@@ -235,10 +245,17 @@ private:
     void* object_pointer_value;
     const void* output_pointer_value;
   } value_;
-  size_t size_{ 0 };
-  NamedValueComparator* comparator_{ nullptr };
-  NamedValueCopier* copier_{ nullptr };
+  union
+  {
+    size_t size;
+    struct
+    {
+      NamedValueComparator* comparator;
+      NamedValueCopier* copier;
+    } object;
+  } extra_{};
   static NamedValueComparatorsAndCopiersRepository* default_repository_;
+  void set_comparator_and_copier(StringView type);
   static bool equals_cross_int_long(
       const NamedValue& a,
       const NamedValue& b,
