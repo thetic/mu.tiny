@@ -4,11 +4,15 @@
 # program on the host.
 #
 # A program's static data must fit in RAM beside the heap and the stack, and
-# its flash image in 64 KiB; the linker and a post-build check reject one that
-# does not.  When a program grows too large, move a
-# file into another one.  Tests that are not listed here do not run on AVR:
+# the initial values of its data in the first 64 KiB of flash (see
+# lowdata_script.cmake); the linker rejects one that does not.  When a program
+# grows too large, move a file into another one.  Tests that are not listed here do not run on AVR:
 # several are too large for the RAM even on their own, or run out of heap while
 # they run, and mock/mock.test.c.cpp needs about 10 KB of static data.
+include(${CMAKE_CURRENT_SOURCE_DIR}/lowdata_script.cmake)
+set(lowdata_script ${CMAKE_CURRENT_BINARY_DIR}/avr6_lowdata.x)
+mutiny_avr_lowdata_script(${lowdata_script})
+
 function(mutiny_add_avr_test index)
     set(target mutiny_test_avr_${index})
     add_executable(${target} main.cpp ${ARGN})
@@ -39,17 +43,9 @@ function(mutiny_add_avr_test index)
     target_link_options(${target}
         PRIVATE
             -Wl,--gc-sections
+            -Wl,-T,${lowdata_script}
     )
-
-    # QEMU cannot run a flash image larger than 64 KiB; see the script.
-    add_custom_command(TARGET ${target} POST_BUILD
-        COMMAND ${CMAKE_OBJCOPY} -O binary -R .eeprom
-            $<TARGET_FILE:${target}> ${target}.bin
-        COMMAND ${CMAKE_COMMAND}
-            -D IMAGE=${target}.bin -D NAME=${target}
-            -P ${CMAKE_CURRENT_SOURCE_DIR}/check_flash_size.cmake
-        VERBATIM
-    )
+    set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS ${lowdata_script})
 
     add_test(NAME mu::tiny::avr::${index} COMMAND ${target})
 endfunction()
@@ -147,4 +143,8 @@ mutiny_add_avr_test(14
 mutiny_add_avr_test(15
     ../test/FailFailure.test.cpp
     ../test/GroupNameAnonymous.test.cpp
+)
+
+mutiny_add_avr_test(16
+    ../mock/NamedValue.test.cpp
 )
