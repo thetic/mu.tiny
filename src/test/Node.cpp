@@ -13,14 +13,10 @@ namespace test {
 
 const Descriptor& Node::get_descriptor(Descriptor& copy) const
 {
-#if MUTINY_ROM_STRINGS
   if (in_rom_) {
-    memcpy_P(&copy, descriptor_, sizeof(copy));
+    copy_from_rom(&copy, descriptor_, sizeof(copy));
     return copy;
   }
-#else
-  static_cast<void>(copy);
-#endif
   return *descriptor_;
 }
 

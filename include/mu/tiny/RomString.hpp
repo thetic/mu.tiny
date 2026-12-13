@@ -8,6 +8,8 @@
 
 #include "mu/tiny/String.hpp"
 
+#include <string.h>
+
 /**
  * @def MUTINY_ROM_STRINGS
  * @brief 1 where string literals occupy RAM and program memory is a separate
@@ -211,6 +213,21 @@ inline String RomString::to_string() const
   }
 #endif
   return String(text_);
+}
+
+/**
+ * @brief Copy bytes out of program memory.
+ *
+ * Where program memory is a separate address space this reads the source from
+ * it; everywhere else it is memcpy().
+ */
+inline void copy_from_rom(void* destination, const void* source, size_t size)
+{
+#if MUTINY_ROM_STRINGS
+  memcpy_P(destination, source, size);
+#else
+  memcpy(destination, source, size);
+#endif
 }
 
 } // namespace tiny

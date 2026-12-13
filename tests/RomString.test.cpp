@@ -89,3 +89,13 @@ TEST(RomString, RomCstrIsTheTextWhereverItIsKept)
 {
   STRCMP_EQUAL("a C string", MUTINY_ROM_CSTR("a C string"));
 }
+
+TEST(RomString, CopyFromRomCopiesBytesWhereverTheyAreKept)
+{
+  char copy[sizeof(long_rom_text)] = {};
+  mu::tiny::copy_from_rom(copy, long_rom_text, sizeof(long_rom_text));
+  STRCMP_EQUAL(
+      "longer than one sixteen byte chunk, so it is copied in several pieces",
+      copy
+  );
+}
