@@ -2,6 +2,7 @@
 #include "mu/tiny/features.hpp"
 #include "mu/tiny/test.hpp"
 
+#include <float.h>
 #include <limits.h>
 #include <math.h>
 #include <stdarg.h>
@@ -888,9 +889,24 @@ TEST(String, CapacityGrowsToFitReserve)
 TEST(String, DecimalExtremes)
 {
   STRCMP_EQUAL("0", mu::tiny::string_from(0).c_str());
-  STRCMP_EQUAL("-2147483648", mu::tiny::string_from(INT_MIN).c_str());
-  STRCMP_EQUAL("2147483647", mu::tiny::string_from(INT_MAX).c_str());
-  STRCMP_EQUAL("4294967295", mu::tiny::string_from(UINT_MAX).c_str());
+  STRCMP_EQUAL(
+      "-2147483648",
+      mu::tiny::string_from(static_cast<long>(-2147483647L - 1)).c_str()
+  );
+  STRCMP_EQUAL("2147483647", mu::tiny::string_from(2147483647L).c_str());
+  STRCMP_EQUAL("4294967295", mu::tiny::string_from(4294967295UL).c_str());
+  STRCMP_EQUAL(
+      mu::tiny::string_from(static_cast<long long>(INT_MIN)).c_str(),
+      mu::tiny::string_from(INT_MIN).c_str()
+  );
+  STRCMP_EQUAL(
+      mu::tiny::string_from(static_cast<long long>(INT_MAX)).c_str(),
+      mu::tiny::string_from(INT_MAX).c_str()
+  );
+  STRCMP_EQUAL(
+      mu::tiny::string_from(static_cast<unsigned long long>(UINT_MAX)).c_str(),
+      mu::tiny::string_from(UINT_MAX).c_str()
+  );
   STRCMP_EQUAL(
       "-9223372036854775808",
       mu::tiny::string_from((-9223372036854775807LL - 1)).c_str()
@@ -911,7 +927,10 @@ TEST(String, DecimalExtremes)
 TEST(String, HexUsesTheWidthOfTheType)
 {
   STRCMP_EQUAL("0", mu::tiny::hex_string_from(0U).c_str());
-  STRCMP_EQUAL("ffffffff", mu::tiny::hex_string_from(-1).c_str());
+  STRCMP_EQUAL(
+      sizeof(int) == 2 ? "ffff" : "ffffffff",
+      mu::tiny::hex_string_from(-1).c_str()
+  );
   STRCMP_EQUAL("ffffffffffffffff", mu::tiny::hex_string_from(-1LL).c_str());
   STRCMP_EQUAL(
       "ff", mu::tiny::hex_string_from(static_cast<signed char>(-1)).c_str()
@@ -996,7 +1015,9 @@ TEST(String, FormatIntegerFlagsWidthAndPrecision)
       "12", string_from_format("%zu", static_cast<size_t>(12)).c_str()
   );
   STRCMP_EQUAL("-1", string_from_format("%hhd", 255).c_str());
-  STRCMP_EQUAL("65535", string_from_format("%hu", 0x1ffff).c_str());
+  STRCMP_EQUAL(
+      "65535", string_from_format("%hu", static_cast<int>(0x1ffff)).c_str()
+  );
 }
 
 TEST(String, FormatTextConversions)
@@ -1035,19 +1056,23 @@ TEST(String, FormatGeneralFloatingPoint)
   STRCMP_EQUAL("0.0001", string_from_format("%g", 0.0001).c_str());
   STRCMP_EQUAL("1e-05", string_from_format("%g", 0.00001).c_str());
   STRCMP_EQUAL("1.23457e+08", string_from_format("%g", 123456789.0).c_str());
+  STRCMP_EQUAL("   1.5|", string_from_format("%6g|", 1.5).c_str());
+  STRCMP_EQUAL("1.5   |", string_from_format("%-6g|", 1.5).c_str());
+  STRCMP_EQUAL("-001.5", string_from_format("%06g", -1.5).c_str());
+}
+
+TEST(String, FormatGeneralFloatingPointOfA64BitDouble)
+{
+  SKIP_TEST_IF(DBL_MANT_DIG != 53, "The values are those of a 64-bit double");
+  using mu::tiny::string_from_format;
+  STRCMP_EQUAL("1.79769e+308", string_from_format("%g", DBL_MAX).c_str());
   STRCMP_EQUAL(
-      "1.79769e+308", string_from_format("%g", 1.7976931348623157e308).c_str()
-  );
-  STRCMP_EQUAL(
-      "4.94066e-324", string_from_format("%g", 4.9406564584124654e-324).c_str()
+      "4.94066e-324", string_from_format("%g", ldexp(1.0, -1074)).c_str()
   );
   STRCMP_EQUAL("0.10000000000000001", string_from_format("%.17g", 0.1).c_str());
   STRCMP_EQUAL(
       "9.9999999999999992e+22", string_from_format("%.17g", 1e23).c_str()
   );
-  STRCMP_EQUAL("   1.5|", string_from_format("%6g|", 1.5).c_str());
-  STRCMP_EQUAL("1.5   |", string_from_format("%-6g|", 1.5).c_str());
-  STRCMP_EQUAL("-001.5", string_from_format("%06g", -1.5).c_str());
 }
 
 TEST(String, FormatGeneralFloatingPointRoundsHalfToEvenOnExactTies)
@@ -1086,7 +1111,9 @@ TEST(String, FormatSizeAndPtrdiffModifiersCoverTheFullRangeOfTheirTypes)
 TEST(String, FormatLengthModifiers)
 {
   using mu::tiny::string_from_format;
-  STRCMP_EQUAL("-1", string_from_format("%hd", 65535).c_str());
+  STRCMP_EQUAL(
+      "-1", string_from_format("%hd", static_cast<int>(65535)).c_str()
+  );
   STRCMP_EQUAL("255", string_from_format("%hhu", 0x1ff).c_str());
   STRCMP_EQUAL("-5", string_from_format("%ld", -5L).c_str());
   STRCMP_EQUAL(
