@@ -89,7 +89,7 @@ TEST_GROUP(test::CompositeOutput)
     plugin = new CompanionPlugin;
     shell = new FakeTest("CompGroup", "CompTest");
     registry.install_plugin(plugin);
-    registry.add_test(shell);
+    registry.add_test(&shell->node);
 
     const char* argv[] = { "tests.exe", "-vv", "-c" };
     runner = new CompositeCapturingRunner(3, argv, &registry);

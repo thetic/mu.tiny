@@ -114,7 +114,7 @@ int run_failing_tests(unsigned int failures, int argc, const char* const* argv)
   auto** shells = new FailingShell*[failures];
   for (unsigned int i = 0; i < failures; ++i) {
     shells[i] = new FailingShell;
-    failing_registry.add_test(shells[i]);
+    failing_registry.add_test(&shells[i]->node);
   }
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
       argc, argv, &failing_registry
@@ -167,11 +167,11 @@ TEST_GROUP(test::CommandLineRunner)
   void setup() override
   {
     test1 = new FakeTest("group1", "test1", FakeTest::Kind::normal, nullptr);
-    test1->set_file_name("file1");
+    test1->file = "file1";
     test2 = new FakeTest("group2", "test2", FakeTest::Kind::normal, nullptr);
-    test2->set_file_name("file2");
-    test2->set_line_number(2);
-    registry.add_test(test1);
+    test2->file = "file2";
+    test2->line = 2;
+    registry.add_test(&test1->node);
     plugin_counting_plugin =
         new DummyPluginWhichCountsThePlugins("PluginCountingPlugin", &registry);
   }
@@ -237,7 +237,7 @@ TEST(test::CommandLineRunner, ReturnsZeroPrintsHelpOnHelp)
 {
   const char* argv[] = { "tests.exe", "-h" };
   TestExecutionVerifierShell verifier_test;
-  registry.add_test(&verifier_test);
+  registry.add_test(&verifier_test.node);
   TestExecutionVerifier::was_run_ = false;
 
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
@@ -259,7 +259,7 @@ TEST(test::CommandLineRunner, ReturnsOnePrintsHelpOnHelpWithInvalidArg)
 {
   const char* argv[] = { "tests.exe", "-h", "-invalid" };
   TestExecutionVerifierShell verifier_test;
-  registry.add_test(&verifier_test);
+  registry.add_test(&verifier_test.node);
   TestExecutionVerifier::was_run_ = false;
 
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
@@ -327,7 +327,7 @@ TEST(test::CommandLineRunner, defaultTestsAreRunInOrderTheyAreInRepository)
 {
   const char* argv[] = { "tests.exe", "-v" };
 
-  registry.add_test(test2);
+  registry.add_test(&test2->node);
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
       2, argv, &registry
   );
@@ -343,7 +343,7 @@ TEST(test::CommandLineRunner, testsCanBeRunInReverseOrder)
 {
   const char* argv[] = { "tests.exe", "-v", "-b" };
 
-  registry.add_test(test2);
+  registry.add_test(&test2->node);
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
       3, argv, &registry
   );
@@ -465,7 +465,7 @@ TEST(test::CommandLineRunner, randomShuffleSeedIsPrintedAndRandFuncIsExercised)
   // more than 1 item in test list ensures that shuffle algorithm calls rand_()
   auto* another_test =
       new FakeTest("group", "test2", FakeTest::Kind::normal, nullptr);
-  registry.add_test(another_test);
+  registry.add_test(&another_test->node);
 
   const char* argv[] = { "tests.exe", "-s" };
   mu::tiny::String text = run_and_get_output(2, argv);
@@ -599,7 +599,7 @@ TEST(test::CommandLineRunner, SkippedTestWillBeSkippedIfNoOptionSpecified)
 {
   mu::tiny::test::Registry skipped_registry;
   RunSkippedShell run_skipped_test("group", "test");
-  skipped_registry.add_test(&run_skipped_test);
+  skipped_registry.add_test(&run_skipped_test.node);
   DummyPluginWhichCountsThePlugins skipped_plugin(
       "PluginCountingPlugin", &skipped_registry
   );
@@ -619,7 +619,7 @@ int run_only_a_skipped_test(int argc, const char* const* argv)
 {
   mu::tiny::test::Registry skipped_registry;
   RunSkippedShell run_skipped_test("group", "test");
-  skipped_registry.add_test(&run_skipped_test);
+  skipped_registry.add_test(&run_skipped_test.node);
   CommandLineTestRunnerWithStringBufferOutput command_line_test_runner(
       argc, argv, &skipped_registry
   );
@@ -663,7 +663,7 @@ TEST(test::CommandLineRunner, SkippedTestWillGetRunIfOptionSpecified)
 {
   mu::tiny::test::Registry skipped_registry;
   RunSkippedShell run_skipped_test("group", "test");
-  skipped_registry.add_test(&run_skipped_test);
+  skipped_registry.add_test(&run_skipped_test.node);
   DummyPluginWhichCountsThePlugins skipped_plugin(
       "PluginCountingPlugin", &skipped_registry
   );

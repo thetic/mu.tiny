@@ -18,35 +18,35 @@ TEST_GROUP(test::Installer)
 
 TEST(test::Installer, RegistersTheTestInTheCurrentRegistry)
 {
-  mu::tiny::test::Installer installer(test);
+  mu::tiny::test::Installer installer(test.node);
 
   CHECK_EQUAL(size_t{ 1 }, registry.count_tests());
-  CHECK(registry.get_first_test() == &test);
+  CHECK(registry.get_first_test() == &test.node);
 }
 
 TEST(test::Installer, TheLastInstalledTestComesFirst)
 {
-  mu::tiny::test::Installer installer(test);
-  mu::tiny::test::Installer other_installer(other_test);
+  mu::tiny::test::Installer installer(test.node);
+  mu::tiny::test::Installer other_installer(other_test.node);
 
   CHECK_EQUAL(size_t{ 2 }, registry.count_tests());
-  CHECK(registry.get_first_test() == &other_test);
+  CHECK(registry.get_first_test() == &other_test.node);
 }
 
 TEST(test::Installer, UnDoRemovesTheLastInstalledTest)
 {
-  mu::tiny::test::Installer installer(test);
-  mu::tiny::test::Installer other_installer(other_test);
+  mu::tiny::test::Installer installer(test.node);
+  mu::tiny::test::Installer other_installer(other_test.node);
 
   mu::tiny::test::Installer::un_do();
 
   CHECK_EQUAL(size_t{ 1 }, registry.count_tests());
-  CHECK(registry.get_first_test() == &test);
+  CHECK(registry.get_first_test() == &test.node);
 }
 
 TEST(test::Installer, UnDoOfTheOnlyTestEmptiesTheRegistry)
 {
-  mu::tiny::test::Installer installer(test);
+  mu::tiny::test::Installer installer(test.node);
 
   mu::tiny::test::Installer::un_do();
 
@@ -63,7 +63,7 @@ TEST(test::Installer, LeavesTheDefaultRegistryAloneWhileAnotherIsCurrent)
   mu::tiny::test::Node* default_first = default_registry->get_first_test();
   registry.set_current_registry(&registry);
 
-  mu::tiny::test::Installer installer(test);
+  mu::tiny::test::Installer installer(test.node);
   mu::tiny::test::Installer::un_do();
 
   CHECK_EQUAL(default_count, default_registry->count_tests());

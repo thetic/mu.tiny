@@ -96,7 +96,7 @@ TEST(test::SetPointerPlugin, installTwoFunctionPointer)
 
   fp1 = orig_func1;
   fp2 = orig_func2;
-  my_registry->add_test(&tst);
+  my_registry->add_test(&tst.node);
   my_registry->run_all_tests(*result);
   CHECK(fp1 == orig_func1);
   CHECK(fp2 == orig_func2);
@@ -143,7 +143,7 @@ private:
 TEST(test::SetPointerPlugin, installTooMuchFunctionPointer)
 {
   MaxFunctionPointerTest tst(mu::tiny::test::SetPointerPlugin::max_set + 1);
-  my_registry->add_test(&tst);
+  my_registry->add_test(&tst.node);
 
   my_registry->run_all_tests(*result);
 
@@ -162,7 +162,7 @@ TEST(test::SetPointerPlugin, doublePointer)
   FakeTest doubletst(
       "Group", "Name", FakeTest::Kind::normal, create_set_double_pointer_test
   );
-  my_registry->add_test(&doubletst);
+  my_registry->add_test(&doubletst.node);
   my_registry->run_all_tests(*result);
 
   CHECK(orig_double_ptr == &orig_double);

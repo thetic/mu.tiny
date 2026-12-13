@@ -683,7 +683,7 @@ TEST(test::Shell, veryVebose)
 TEST(test::Shell, this_test_covers_the_TestShell_createTest_and_Utest_testBody_methods)
 {
   FakeTest shell("Group", "Name", FakeTest::Kind::normal, nullptr);
-  fixture.add_test(&shell);
+  fixture.add_test(&shell.node);
   fixture.run_all_tests();
   CHECK_EQUAL(2U, fixture.get_test_count());
 }
@@ -691,7 +691,7 @@ TEST(test::Shell, this_test_covers_the_TestShell_createTest_and_Utest_testBody_m
 TEST(test::Shell, getSkipCountReturnsNumberOfSkippedTests)
 {
   FakeTest skipped("Group", "Name", FakeTest::Kind::skipped);
-  fixture.add_test(&skipped);
+  fixture.add_test(&skipped.node);
   fixture.run_all_tests();
   CHECK_EQUAL(1U, fixture.get_skip_count());
 }
@@ -1732,7 +1732,7 @@ TEST(test::Shell, aShellTakesItsDetailsFromTheDescriptor)
 TEST(test::Shell, aShellRunsTheTestTheDescriptorCreates)
 {
   FakeTest test("Group", "Name", FakeTest::Kind::normal, create_failing_test);
-  fixture.add_test(&test);
+  fixture.add_test(&test.node);
   fixture.run_all_tests();
   CHECK_EQUAL(1U, fixture.get_failure_count());
 }
@@ -1747,7 +1747,7 @@ TEST(test::Shell, anOrderedShellIsOrdered)
 TEST(test::Shell, aSkippedTestIsCountedAndNotRun)
 {
   FakeTest skipped("Group", "Name", FakeTest::Kind::skipped);
-  fixture.add_test(&skipped);
+  fixture.add_test(&skipped.node);
   fixture.run_all_tests();
   CHECK(!skipped.has_run);
   CHECK_EQUAL(1U, fixture.get_skip_count());
@@ -1765,7 +1765,7 @@ TEST(test::Shell, aSkippedTestWillNotRunUnlessToldTo)
 TEST(test::Shell, aSkippedTestRunsWhenTheRegistryRunsSkippedTests)
 {
   FakeTest skipped("Group", "Name", FakeTest::Kind::skipped);
-  fixture.add_test(&skipped);
+  fixture.add_test(&skipped.node);
   fixture.get_registry()->set_run_skipped();
   fixture.run_all_tests();
   CHECK(skipped.has_run);
@@ -1788,7 +1788,7 @@ TEST(test::Shell, anExpectedFailureThatFailsCountsAsARunNotAFailure)
   FakeTest xfail(
       "Group", "Name", FakeTest::Kind::expected_failure, create_failing_test
   );
-  fixture.add_test(&xfail);
+  fixture.add_test(&xfail.node);
   fixture.run_all_tests();
   // 2 runs: the fixture's own test, and this one
   CHECK_EQUAL(2U, fixture.get_run_count());
@@ -1798,7 +1798,7 @@ TEST(test::Shell, anExpectedFailureThatFailsCountsAsARunNotAFailure)
 TEST(test::Shell, anExpectedFailureThatPassesCountsAsAFailure)
 {
   FakeTest xfail("Group", "Name", FakeTest::Kind::expected_failure);
-  fixture.add_test(&xfail);
+  fixture.add_test(&xfail.node);
   fixture.run_all_tests();
   CHECK_EQUAL(2U, fixture.get_run_count());
   CHECK_EQUAL(1U, fixture.get_failure_count());
@@ -1825,7 +1825,7 @@ TEST(test::Shell, verboseOutputNamesAnExpectedFailureXFAIL_TEST)
   FakeTest xfail(
       "Group", "Name", FakeTest::Kind::expected_failure, create_failing_test
   );
-  fixture.add_test(&xfail);
+  fixture.add_test(&xfail.node);
   fixture.set_output_verbose();
   fixture.run_all_tests();
   fixture.assert_print_contains("XFAIL_TEST");
