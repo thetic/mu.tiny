@@ -6,9 +6,14 @@
 # A program's static data must fit in RAM beside the heap and the stack, and
 # the initial values of its data in the first 64 KiB of flash (see
 # lowdata_script.cmake); the linker rejects one that does not.  When a program
-# grows too large, move a file into another one.  Tests that are not listed here do not run on AVR:
-# several are too large for the RAM even on their own, or run out of heap while
-# they run, and mock/mock.test.c.cpp needs about 10 KB of static data.
+# grows too large, move a file into another one.
+#
+# Tests that are not listed here do not run on AVR, each on its own: their
+# string literals and test objects leave too little of the 8 KiB of RAM for the
+# heap.  That is String, test/Shell, test/JUnitOutput, test/CommandLineRunner,
+# mock/ExpectedCall, mock/Support and mock/mock.test.c.cpp, which also needs
+# about 10 KB of static data.  String.test.cpp does not compile for a 32-bit
+# double either.
 include(${CMAKE_CURRENT_SOURCE_DIR}/lowdata_script.cmake)
 set(lowdata_script ${CMAKE_CURRENT_BINARY_DIR}/avr6_lowdata.x)
 mutiny_avr_lowdata_script(${lowdata_script})
@@ -152,4 +157,9 @@ mutiny_add_avr_test(16
 mutiny_add_avr_test(17
     ../mock/MockFailureReporter.cpp
     ../mock/SupportPlugin.test.cpp
+)
+
+mutiny_add_avr_test(18
+    ../mock/ActualCall.test.cpp
+    ../mock/MockFailureReporter.cpp
 )
