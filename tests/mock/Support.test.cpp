@@ -888,3 +888,37 @@ TEST(mock::Support, supportReturnValueOrDefaultFallback)
   mock().actual_call("foo");
   CHECK_EQUAL(fallback, mock().return_value_or_default<uint32_t>(fallback));
 }
+
+// ---------------------------------------------------------------------------
+// set_data / get_data with long long, unsigned long long, and fixed-width
+// ---------------------------------------------------------------------------
+
+TEST(mock::Support, setDataLongLong)
+{
+  long long expected = 0x7FFFAAAAFFFFAAAALL;
+  mock().set_data("data", expected);
+  CHECK_EQUAL(expected, mock().get_data("data").get_value<long long>());
+}
+
+TEST(mock::Support, setDataUnsignedLongLong)
+{
+  unsigned long long expected = 0xFFFFAAAAFFFFAAAAULL;
+  mock().set_data("data", expected);
+  CHECK_EQUAL(
+      expected, mock().get_data("data").get_value<unsigned long long>()
+  );
+}
+
+TEST(mock::Support, setDataInt64RetrieveViaTemplate)
+{
+  int64_t expected = -4000000000LL;
+  mock().set_data("data", expected);
+  CHECK_EQUAL(expected, mock().get_data("data").get_value<int64_t>());
+}
+
+TEST(mock::Support, setDataUint32RetrieveViaTemplate)
+{
+  uint32_t expected = 0xDEADBEEF;
+  mock().set_data("data", expected);
+  CHECK_EQUAL(expected, mock().get_data("data").get_value<uint32_t>());
+}
