@@ -95,6 +95,11 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_test_Descriptor.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_test_EqualsFailure.hpp.rst
 
 .. toctree::
@@ -121,11 +126,6 @@ Files
    :maxdepth: 5
 
    file_include_mu_tiny_mock_ExpectedParameterDidntHappenFailure.hpp.rst
-
-.. toctree::
-   :maxdepth: 5
-
-   file_include_mu_tiny_test_ExpectFailShell.hpp.rst
 
 .. toctree::
    :maxdepth: 5
@@ -230,6 +230,16 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_include_mu_tiny_test_Node.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_include_mu_tiny_test_NodePointerArray.hpp.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_include_mu_tiny_mock_NoWayToCompareCustomTypeFailure.hpp.rst
 
 .. toctree::
@@ -241,16 +251,6 @@ Files
    :maxdepth: 5
 
    file_include_mu_tiny_test_ordered.hpp.rst
-
-.. toctree::
-   :maxdepth: 5
-
-   file_include_mu_tiny_test_OrderedInstaller.hpp.rst
-
-.. toctree::
-   :maxdepth: 5
-
-   file_include_mu_tiny_test_OrderedShell.hpp.rst
 
 .. toctree::
    :maxdepth: 5
@@ -281,16 +281,6 @@ Files
    :maxdepth: 5
 
    file_include_mu_tiny_test_Shell.hpp.rst
-
-.. toctree::
-   :maxdepth: 5
-
-   file_include_mu_tiny_test_ShellPointerArray.hpp.rst
-
-.. toctree::
-   :maxdepth: 5
-
-   file_include_mu_tiny_test_SkippedShell.hpp.rst
 
 .. toctree::
    :maxdepth: 5

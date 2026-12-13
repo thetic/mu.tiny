@@ -33,7 +33,7 @@ Includes
 
 - ``mu/tiny/String.hpp`` (:ref:`file_include_mu_tiny_String.hpp`)
 
-- ``mu/tiny/test/ExpectFailShell.hpp`` (:ref:`file_include_mu_tiny_test_ExpectFailShell.hpp`)
+- ``mu/tiny/test/Descriptor.hpp`` (:ref:`file_include_mu_tiny_test_Descriptor.hpp`)
 
 - ``mu/tiny/test/Failure.hpp`` (:ref:`file_include_mu_tiny_test_Failure.hpp`)
 
@@ -43,6 +43,10 @@ Includes
 
 - ``mu/tiny/test/Installer.hpp`` (:ref:`file_include_mu_tiny_test_Installer.hpp`)
 
+- ``mu/tiny/test/Node.hpp`` (:ref:`file_include_mu_tiny_test_Node.hpp`)
+
+- ``mu/tiny/test/NodePointerArray.hpp`` (:ref:`file_include_mu_tiny_test_NodePointerArray.hpp`)
+
 - ``mu/tiny/test/Plugin.hpp`` (:ref:`file_include_mu_tiny_test_Plugin.hpp`)
 
 - ``mu/tiny/test/Result.hpp`` (:ref:`file_include_mu_tiny_test_Result.hpp`)
@@ -50,10 +54,6 @@ Includes
 - ``mu/tiny/test/SetPointerPlugin.hpp`` (:ref:`file_include_mu_tiny_test_SetPointerPlugin.hpp`)
 
 - ``mu/tiny/test/Shell.hpp`` (:ref:`file_include_mu_tiny_test_Shell.hpp`)
-
-- ``mu/tiny/test/ShellPointerArray.hpp`` (:ref:`file_include_mu_tiny_test_ShellPointerArray.hpp`)
-
-- ``mu/tiny/test/SkippedShell.hpp`` (:ref:`file_include_mu_tiny_test_SkippedShell.hpp`)
 
 - ``mu/tiny/test/Test.hpp`` (:ref:`file_include_mu_tiny_test_Test.hpp`)
 

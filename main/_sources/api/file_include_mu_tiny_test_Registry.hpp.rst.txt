@@ -22,7 +22,7 @@ Definition (``include/mu/tiny/test/Registry.hpp``)
 Detailed Description
 --------------------
 
-Used by :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1CommandLineRunner` to drive the test suite. Tests are registered into the Registry by :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Shell` instances (via :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Installer`) and executed via :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Plugin` hooks. 
+Used by :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1CommandLineRunner` to drive the test suite. Tests are registered into the Registry as :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Node` instances (via :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Installer`) and executed via :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Plugin` hooks. The Registry creates a :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Shell` for each test as it runs it. 
 
 
 

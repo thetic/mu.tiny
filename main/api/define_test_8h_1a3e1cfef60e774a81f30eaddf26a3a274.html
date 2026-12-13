@@ -289,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny.html">Namespace mu::tiny</a></li>
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny__mock.html">Namespace mu::tiny::mock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny__test.html">Namespace mu::tiny::test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structmu_1_1tiny_1_1test_1_1Descriptor.html">Struct Descriptor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockActualCall.html">Struct MutinyMockActualCall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockExpectedCall.html">Struct MutinyMockExpectedCall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockSupport.html">Struct MutinyMockSupport</a></li>
@@ -332,7 +333,6 @@
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1CrashingTerminatorWithoutExceptions.html">Class CrashingTerminatorWithoutExceptions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1EqualsFailure.html">Class EqualsFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ExecFunction.html">Class ExecFunction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ExpectFailShell.html">Class ExpectFailShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1FailedException.html">Class FailedException</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1FailFailure.html">Class FailFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Failure.html">Class Failure</a></li>
@@ -342,17 +342,15 @@
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Installer.html">Class Installer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1IntMaxEqualFailure.html">Class IntMaxEqualFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1JUnitOutputPlugin.html">Class JUnitOutputPlugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Node.html">Class Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1NodePointerArray.html">Class NodePointerArray</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1NormalTerminator.html">Class NormalTerminator</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedInstaller.html">Class OrderedInstaller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedShell.html">Class OrderedShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Output.html">Class Output</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Plugin.html">Class Plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Registry.html">Class Registry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Result.html">Class Result</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1SetPointerPlugin.html">Class SetPointerPlugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Shell.html">Class Shell</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ShellPointerArray.html">Class ShellPointerArray</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1SkippedShell.html">Class SkippedShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringBufferOutput.html">Class StringBufferOutput</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringEqualFailure.html">Class StringEqualFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringEqualNoCaseFailure.html">Class StringEqualNoCaseFailure</a></li>
@@ -613,7 +611,7 @@
 <h2>Define Documentation<a class="headerlink" href="#define-documentation" title="Link to this heading">¶</a></h2>
 <dl class="cpp macro">
 <dt class="sig sig-object cpp" id="c.CHECK">
-<span class="target" id="test_8h_1a3e1cfef60e774a81f30eaddf26a3a274"></span><span class="sig-name descname"><span class="n"><span class="pre">CHECK</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">condition</span></span><span class="sig-paren">)</span><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/Shell.hpp#L600"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="target" id="test_8h_1a3e1cfef60e774a81f30eaddf26a3a274"></span><span class="sig-name descname"><span class="n"><span class="pre">CHECK</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">condition</span></span><span class="sig-paren">)</span><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/Shell.hpp#L578"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Fail if <code class="docutils literal notranslate"><span class="pre">condition</span></code> is zero (false). </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

@@ -1,8 +1,8 @@
 
-.. _file_include_mu_tiny_test_ShellPointerArray.hpp:
+.. _file_include_mu_tiny_test_NodePointerArray.hpp:
 
-File ShellPointerArray.hpp
-==========================
+File NodePointerArray.hpp
+=========================
 
 |exhale_lsh| :ref:`Parent directory <dir_include_mu_tiny_test>` (``include/mu/tiny/test``)
 
@@ -10,11 +10,11 @@ File ShellPointerArray.hpp
 
 
 
-Array-of-Shell-pointers helper for shuffling and reversing tests. 
+Array-of-Node-pointers helper for shuffling and reversing tests. 
 
 
-Definition (``include/mu/tiny/test/ShellPointerArray.hpp``)
------------------------------------------------------------
+Definition (``include/mu/tiny/test/NodePointerArray.hpp``)
+----------------------------------------------------------
 
 
 
@@ -61,7 +61,7 @@ Classes
 -------
 
 
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1ShellPointerArray`
+- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1NodePointerArray`
 
 
 Variables

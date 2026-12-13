@@ -39,6 +39,8 @@ Includes
 
 - ``mu/tiny/test/ApproxEqualFailure.hpp`` (:ref:`file_include_mu_tiny_test_ApproxEqualFailure.hpp`)
 
+- ``mu/tiny/test/Descriptor.hpp`` (:ref:`file_include_mu_tiny_test_Descriptor.hpp`)
+
 - ``mu/tiny/test/Terminator.hpp`` (:ref:`file_include_mu_tiny_test_Terminator.hpp`)
 
 - ``stddef.h``
@@ -52,12 +54,6 @@ Included By
 
 
 - :ref:`file_include_mu_tiny_test.hpp`
-
-- :ref:`file_include_mu_tiny_test_ExpectFailShell.hpp`
-
-- :ref:`file_include_mu_tiny_test_OrderedShell.hpp`
-
-- :ref:`file_include_mu_tiny_test_SkippedShell.hpp`
 
 
 

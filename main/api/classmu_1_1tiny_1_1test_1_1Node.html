@@ -3,11 +3,11 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Class OrderedShell" href="classmu_1_1tiny_1_1test_1_1OrderedShell.html"><link rel="prev" title="Class NormalTerminator" href="classmu_1_1tiny_1_1test_1_1NormalTerminator.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Class NodePointerArray" href="classmu_1_1tiny_1_1test_1_1NodePointerArray.html"><link rel="prev" title="Class JUnitOutputPlugin" href="classmu_1_1tiny_1_1test_1_1JUnitOutputPlugin.html">
         <link rel="prefetch" href="../_static/logo.png" as="image">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Class OrderedInstaller - mu::tiny</title>
+        <title>Class Node - mu::tiny</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=7cde69a9" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -289,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny.html">Namespace mu::tiny</a></li>
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny__mock.html">Namespace mu::tiny::mock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny__test.html">Namespace mu::tiny::test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structmu_1_1tiny_1_1test_1_1Descriptor.html">Struct Descriptor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockActualCall.html">Struct MutinyMockActualCall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockExpectedCall.html">Struct MutinyMockExpectedCall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockSupport.html">Struct MutinyMockSupport</a></li>
@@ -332,7 +333,6 @@
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1CrashingTerminatorWithoutExceptions.html">Class CrashingTerminatorWithoutExceptions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1EqualsFailure.html">Class EqualsFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ExecFunction.html">Class ExecFunction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ExpectFailShell.html">Class ExpectFailShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1FailedException.html">Class FailedException</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1FailFailure.html">Class FailFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Failure.html">Class Failure</a></li>
@@ -342,17 +342,15 @@
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Installer.html">Class Installer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1IntMaxEqualFailure.html">Class IntMaxEqualFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1JUnitOutputPlugin.html">Class JUnitOutputPlugin</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Class Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1NodePointerArray.html">Class NodePointerArray</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1NormalTerminator.html">Class NormalTerminator</a></li>
-<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Class OrderedInstaller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedShell.html">Class OrderedShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Output.html">Class Output</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Plugin.html">Class Plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Registry.html">Class Registry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Result.html">Class Result</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1SetPointerPlugin.html">Class SetPointerPlugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Shell.html">Class Shell</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ShellPointerArray.html">Class ShellPointerArray</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1SkippedShell.html">Class SkippedShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringBufferOutput.html">Class StringBufferOutput</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringEqualFailure.html">Class StringEqualFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringEqualNoCaseFailure.html">Class StringEqualNoCaseFailure</a></li>
@@ -582,12 +580,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/thetic/mu.tiny/blob/main/docs/api/classmu_1_1tiny_1_1test_1_1OrderedInstaller.rst?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/thetic/mu.tiny/blob/main/docs/api/classmu_1_1tiny_1_1test_1_1Node.rst?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/thetic/mu.tiny/edit/main/docs/api/classmu_1_1tiny_1_1test_1_1OrderedInstaller.rst" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/thetic/mu.tiny/edit/main/docs/api/classmu_1_1tiny_1_1test_1_1Node.rst" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -604,42 +602,130 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="class-orderedinstaller">
-<span id="exhale-class-classmu-1-1tiny-1-1test-1-1orderedinstaller"></span><h1>Class OrderedInstaller<a class="headerlink" href="#class-orderedinstaller" title="Link to this heading">¶</a></h1>
+          <section id="class-node">
+<span id="exhale-class-classmu-1-1tiny-1-1test-1-1node"></span><h1>Class Node<a class="headerlink" href="#class-node" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p>Defined in <a class="reference internal" href="file_include_mu_tiny_test_OrderedInstaller.hpp.html#file-include-mu-tiny-test-orderedinstaller-hpp"><span class="std std-ref">File OrderedInstaller.hpp</span></a></p></li>
+<li><p>Defined in <a class="reference internal" href="file_include_mu_tiny_test_Node.hpp.html#file-include-mu-tiny-test-node-hpp"><span class="std std-ref">File Node.hpp</span></a></p></li>
 </ul>
 <section id="class-documentation">
 <h2>Class Documentation<a class="headerlink" href="#class-documentation" title="Link to this heading">¶</a></h2>
 <dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test16OrderedInstallerE">
-<span id="_CPPv3N2mu4tiny4test16OrderedInstallerE"></span><span id="_CPPv2N2mu4tiny4test16OrderedInstallerE"></span><span id="mu::tiny::test::OrderedInstaller"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1OrderedInstaller"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">OrderedInstaller</span></span></span><a class="headerlink" href="#_CPPv4N2mu4tiny4test16OrderedInstallerE" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/OrderedInstaller.hpp#L25"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Registers an <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedShell.html#classmu_1_1tiny_1_1test_1_1OrderedShell"><span class="std std-ref">OrderedShell</span></a> into the sorted ordered-test list. </p>
-<p>Instantiated once per TEST_ORDERED declaration as a namespace-scope static. Users do not interact with this class directly. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test4NodeE">
+<span id="_CPPv3N2mu4tiny4test4NodeE"></span><span id="_CPPv2N2mu4tiny4test4NodeE"></span><span id="mu::tiny::test::Node"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Node</span></span></span><a class="headerlink" href="#_CPPv4N2mu4tiny4test4NodeE" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/Node.hpp#L26"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>A registered test: a <a class="reference internal" href="structmu_1_1tiny_1_1test_1_1Descriptor.html#structmu_1_1tiny_1_1test_1_1Descriptor"><span class="std std-ref">Descriptor</span></a> and the next test in line. </p>
+<p>Constant-initialisable, so a static one needs no code to run at startup. The <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Installer.html#classmu_1_1tiny_1_1test_1_1Installer"><span class="std std-ref">Installer</span></a> registers it. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test16OrderedInstaller16OrderedInstallerER12OrderedShellPKcPKcPKc13int_least32_ti">
-<span id="_CPPv3N2mu4tiny4test16OrderedInstaller16OrderedInstallerER12OrderedShellPKcPKcPKc13int_least32_ti"></span><span id="_CPPv2N2mu4tiny4test16OrderedInstaller16OrderedInstallerER12OrderedShellPKcPKcPKc13int_least32_ti"></span><span id="mu::tiny::test::OrderedInstaller::OrderedInstaller__OrderedShellR.cCP.cCP.cCP.int_least32_t.i"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1OrderedInstaller_1aef9c9ae366d9a93a373a31ca1e813878"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">OrderedInstaller</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedShell.html#_CPPv4N2mu4tiny4test12OrderedShellE" title="mu::tiny::test::OrderedShell"><span class="n"><span class="pre">OrderedShell</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">test</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">group_name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">test_name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">file_name</span></span>, <span class="n"><span class="pre">int_least32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">line_number</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">level</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N2mu4tiny4test16OrderedInstaller16OrderedInstallerER12OrderedShellPKcPKcPKc13int_least32_ti" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Register <code class="docutils literal notranslate"><span class="pre">test</span></code> in the ordered list at the appropriate position. </p>
-<dl class="field-list simple">
+<dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test4Node4NodeERK10Descriptor">
+<span id="_CPPv3N2mu4tiny4test4Node4NodeERK10Descriptor"></span><span id="_CPPv2N2mu4tiny4test4Node4NodeERK10Descriptor"></span><span id="mu::tiny::test::Node::Node__DescriptorCRCE"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node_1ad4a6a8cc21db864b60df221d50f9615f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Node</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="structmu_1_1tiny_1_1test_1_1Descriptor.html#_CPPv4N2mu4tiny4test10DescriptorE" title="mu::tiny::test::Descriptor"><span class="n"><span class="pre">Descriptor</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">descriptor</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N2mu4tiny4test4Node4NodeERK10Descriptor" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>test</strong> – The shell to register. </p></li>
-<li><p><strong>group_name</strong> – <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Test.html#classmu_1_1tiny_1_1test_1_1Test"><span class="std std-ref">Test</span></a> group name string. </p></li>
-<li><p><strong>test_name</strong> – <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Test.html#classmu_1_1tiny_1_1test_1_1Test"><span class="std std-ref">Test</span></a> name string. </p></li>
-<li><p><strong>file_name</strong> – Source file path. </p></li>
-<li><p><strong>line_number</strong> – Source line number. </p></li>
-<li><p><strong>level</strong> – Execution level; lower values run first. </p></li>
-</ul>
+<dd class="field-odd"><p><strong>descriptor</strong> – Description of the test. Must outlive the node. </p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test16OrderedInstallerD0Ev">
-<span id="_CPPv3N2mu4tiny4test16OrderedInstallerD0Ev"></span><span id="_CPPv2N2mu4tiny4test16OrderedInstallerD0Ev"></span><span id="mu::tiny::test::OrderedInstaller::~OrderedInstaller"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1OrderedInstaller_1aab8ad250e1865a4063517e1b1831ec50"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~OrderedInstaller</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N2mu4tiny4test16OrderedInstallerD0Ev" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/OrderedInstaller.hpp#L46"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd></dd></dl>
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test4Node14get_descriptorEv">
+<span id="_CPPv3NK2mu4tiny4test4Node14get_descriptorEv"></span><span id="_CPPv2NK2mu4tiny4test4Node14get_descriptorEv"></span><span id="mu::tiny::test::Node::get_descriptorC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node_1aef672cd65d514f7c387f28ee654867d7"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="structmu_1_1tiny_1_1test_1_1Descriptor.html#_CPPv4N2mu4tiny4test10DescriptorE" title="mu::tiny::test::Descriptor"><span class="n"><span class="pre">Descriptor</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_descriptor</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test4Node14get_descriptorEv" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The description of the test. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test4Node9get_groupEv">
+<span id="_CPPv3NK2mu4tiny4test4Node9get_groupEv"></span><span id="_CPPv2NK2mu4tiny4test4Node9get_groupEv"></span><span id="mu::tiny::test::Node::get_groupC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node_1ac2082bd802f0f6d1b4cc0a51cf63ed8b"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_group</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test4Node9get_groupEv" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The group the test belongs to. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test4Node8get_nameEv">
+<span id="_CPPv3NK2mu4tiny4test4Node8get_nameEv"></span><span id="_CPPv2NK2mu4tiny4test4Node8get_nameEv"></span><span id="mu::tiny::test::Node::get_nameC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node_1ac23cf7e2302c402dff049b95c36b8102"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_name</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test4Node8get_nameEv" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name of the test. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test4Node8get_fileEv">
+<span id="_CPPv3NK2mu4tiny4test4Node8get_fileEv"></span><span id="_CPPv2NK2mu4tiny4test4Node8get_fileEv"></span><span id="mu::tiny::test::Node::get_fileC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node_1a8030ea7d0264f4fcf01ec317a92e2e2d"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_file</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test4Node8get_fileEv" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The source file that defines the test. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test4Node15get_line_numberEv">
+<span id="_CPPv3NK2mu4tiny4test4Node15get_line_numberEv"></span><span id="_CPPv2NK2mu4tiny4test4Node15get_line_numberEv"></span><span id="mu::tiny::test::Node::get_line_numberC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node_1acb762b85cea0c4d2f1fae6d4013955da"></span><span class="n"><span class="pre">int_least32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_line_number</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test4Node15get_line_numberEv" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The line of the definition. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test4Node10is_orderedEv">
+<span id="_CPPv3NK2mu4tiny4test4Node10is_orderedEv"></span><span id="_CPPv2NK2mu4tiny4test4Node10is_orderedEv"></span><span id="mu::tiny::test::Node::is_orderedC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node_1ad37c46d476038b95b327b287a3fc935f"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_ordered</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test4Node10is_orderedEv" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if the test is ordered. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test4Node9get_levelEv">
+<span id="_CPPv3NK2mu4tiny4test4Node9get_levelEv"></span><span id="_CPPv2NK2mu4tiny4test4Node9get_levelEv"></span><span id="mu::tiny::test::Node::get_levelC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node_1a37887390c3446a670b545b6d05dcf3bc"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_level</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test4Node9get_levelEv" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The position of an ordered test among the others. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test4Node8get_nextEv">
+<span id="_CPPv3NK2mu4tiny4test4Node8get_nextEv"></span><span id="_CPPv2NK2mu4tiny4test4Node8get_nextEv"></span><span id="mu::tiny::test::Node::get_nextC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node_1a3fba4cdecfd4692cbc4c15c48bde837c"></span><a class="reference internal" href="#_CPPv4N2mu4tiny4test4NodeE" title="mu::tiny::test::Node"><span class="n"><span class="pre">Node</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">get_next</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test4Node8get_nextEv" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The next test in the registry, or nullptr. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test4Node8set_nextEP4Node">
+<span id="_CPPv3N2mu4tiny4test4Node8set_nextEP4Node"></span><span id="_CPPv2N2mu4tiny4test4Node8set_nextEP4Node"></span><span id="mu::tiny::test::Node::set_next__NodeP"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node_1ae58e4ad02e7f43d744c7d0c86431e151"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_next</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N2mu4tiny4test4NodeE" title="mu::tiny::test::Node"><span class="n"><span class="pre">Node</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">next</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test4Node8set_nextEP4Node" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Set the test that follows this one. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>next</strong> – The next test, or nullptr. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK2mu4tiny4test4Node11count_testsEv">
+<span id="_CPPv3NK2mu4tiny4test4Node11count_testsEv"></span><span id="_CPPv2NK2mu4tiny4test4Node11count_testsEv"></span><span id="mu::tiny::test::Node::count_testsC"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Node_1af40d670bf596a076ecdc8079ff2e98b1"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">count_tests</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK2mu4tiny4test4Node11count_testsEv" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The number of tests from this one to the end of the list. </p>
+</dd>
+</dl>
+</dd></dl>
 
 </div>
 </dd></dl>
@@ -652,23 +738,23 @@
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="classmu_1_1tiny_1_1test_1_1OrderedShell.html">
+          <a class="next-page" href="classmu_1_1tiny_1_1test_1_1NodePointerArray.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Class OrderedShell</div>
+                <div class="title">Class NodePointerArray</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="classmu_1_1tiny_1_1test_1_1NormalTerminator.html">
+          <a class="prev-page" href="classmu_1_1tiny_1_1test_1_1JUnitOutputPlugin.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Class NormalTerminator</div>
+                <div class="title">Class JUnitOutputPlugin</div>
                 
               </div>
             </a>
@@ -705,11 +791,20 @@
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Class OrderedInstaller</a><ul>
+<li><a class="reference internal" href="#">Class Node</a><ul>
 <li><a class="reference internal" href="#class-documentation">Class Documentation</a><ul>
-<li><a class="reference internal" href="#_CPPv4N2mu4tiny4test16OrderedInstallerE"><code class="docutils literal notranslate"><span class="pre">mu::tiny::test::OrderedInstaller</span></code></a><ul>
-<li><a class="reference internal" href="#_CPPv4N2mu4tiny4test16OrderedInstaller16OrderedInstallerER12OrderedShellPKcPKcPKc13int_least32_ti"><code class="docutils literal notranslate"><span class="pre">OrderedInstaller()</span></code></a></li>
-<li><a class="reference internal" href="#_CPPv4N2mu4tiny4test16OrderedInstallerD0Ev"><code class="docutils literal notranslate"><span class="pre">~OrderedInstaller()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N2mu4tiny4test4NodeE"><code class="docutils literal notranslate"><span class="pre">mu::tiny::test::Node</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N2mu4tiny4test4Node4NodeERK10Descriptor"><code class="docutils literal notranslate"><span class="pre">Node()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test4Node14get_descriptorEv"><code class="docutils literal notranslate"><span class="pre">get_descriptor()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test4Node9get_groupEv"><code class="docutils literal notranslate"><span class="pre">get_group()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test4Node8get_nameEv"><code class="docutils literal notranslate"><span class="pre">get_name()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test4Node8get_fileEv"><code class="docutils literal notranslate"><span class="pre">get_file()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test4Node15get_line_numberEv"><code class="docutils literal notranslate"><span class="pre">get_line_number()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test4Node10is_orderedEv"><code class="docutils literal notranslate"><span class="pre">is_ordered()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test4Node9get_levelEv"><code class="docutils literal notranslate"><span class="pre">get_level()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test4Node8get_nextEv"><code class="docutils literal notranslate"><span class="pre">get_next()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N2mu4tiny4test4Node8set_nextEP4Node"><code class="docutils literal notranslate"><span class="pre">set_next()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK2mu4tiny4test4Node11count_testsEv"><code class="docutils literal notranslate"><span class="pre">count_tests()</span></code></a></li>
 </ul>
 </li>
 </ul>

@@ -289,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny.html">Namespace mu::tiny</a></li>
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny__mock.html">Namespace mu::tiny::mock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny__test.html">Namespace mu::tiny::test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structmu_1_1tiny_1_1test_1_1Descriptor.html">Struct Descriptor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockActualCall.html">Struct MutinyMockActualCall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockExpectedCall.html">Struct MutinyMockExpectedCall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockSupport.html">Struct MutinyMockSupport</a></li>
@@ -332,7 +333,6 @@
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1CrashingTerminatorWithoutExceptions.html">Class CrashingTerminatorWithoutExceptions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1EqualsFailure.html">Class EqualsFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ExecFunction.html">Class ExecFunction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ExpectFailShell.html">Class ExpectFailShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1FailedException.html">Class FailedException</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1FailFailure.html">Class FailFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Failure.html">Class Failure</a></li>
@@ -342,17 +342,15 @@
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Installer.html">Class Installer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1IntMaxEqualFailure.html">Class IntMaxEqualFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1JUnitOutputPlugin.html">Class JUnitOutputPlugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Node.html">Class Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1NodePointerArray.html">Class NodePointerArray</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1NormalTerminator.html">Class NormalTerminator</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedInstaller.html">Class OrderedInstaller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedShell.html">Class OrderedShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Output.html">Class Output</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Plugin.html">Class Plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Registry.html">Class Registry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Result.html">Class Result</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1SetPointerPlugin.html">Class SetPointerPlugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Shell.html">Class Shell</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ShellPointerArray.html">Class ShellPointerArray</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1SkippedShell.html">Class SkippedShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringBufferOutput.html">Class StringBufferOutput</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringEqualFailure.html">Class StringEqualFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringEqualNoCaseFailure.html">Class StringEqualNoCaseFailure</a></li>
@@ -620,17 +618,17 @@
 <h2>Includes<a class="headerlink" href="#includes" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/String.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_String.hpp.html#file-include-mu-tiny-string-hpp"><span class="std std-ref">File String.hpp</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/ExpectFailShell.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_ExpectFailShell.hpp.html#file-include-mu-tiny-test-expectfailshell-hpp"><span class="std std-ref">File ExpectFailShell.hpp</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/Descriptor.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_Descriptor.hpp.html#file-include-mu-tiny-test-descriptor-hpp"><span class="std std-ref">File Descriptor.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/Failure.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_Failure.hpp.html#file-include-mu-tiny-test-failure-hpp"><span class="std std-ref">File Failure.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/GroupLocation.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_GroupLocation.hpp.html#file-include-mu-tiny-test-grouplocation-hpp"><span class="std std-ref">File GroupLocation.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/GroupName.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_GroupName.hpp.html#file-include-mu-tiny-test-groupname-hpp"><span class="std std-ref">File GroupName.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/Installer.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_Installer.hpp.html#file-include-mu-tiny-test-installer-hpp"><span class="std std-ref">File Installer.hpp</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/Node.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_Node.hpp.html#file-include-mu-tiny-test-node-hpp"><span class="std std-ref">File Node.hpp</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/NodePointerArray.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_NodePointerArray.hpp.html#file-include-mu-tiny-test-nodepointerarray-hpp"><span class="std std-ref">File NodePointerArray.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/Plugin.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_Plugin.hpp.html#file-include-mu-tiny-test-plugin-hpp"><span class="std std-ref">File Plugin.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/Result.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_Result.hpp.html#file-include-mu-tiny-test-result-hpp"><span class="std std-ref">File Result.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/SetPointerPlugin.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_SetPointerPlugin.hpp.html#file-include-mu-tiny-test-setpointerplugin-hpp"><span class="std std-ref">File SetPointerPlugin.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/Shell.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_Shell.hpp.html#file-include-mu-tiny-test-shell-hpp"><span class="std std-ref">File Shell.hpp</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/ShellPointerArray.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_ShellPointerArray.hpp.html#file-include-mu-tiny-test-shellpointerarray-hpp"><span class="std std-ref">File ShellPointerArray.hpp</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/SkippedShell.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_SkippedShell.hpp.html#file-include-mu-tiny-test-skippedshell-hpp"><span class="std std-ref">File SkippedShell.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/Test.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_Test.hpp.html#file-include-mu-tiny-test-test-hpp"><span class="std std-ref">File Test.hpp</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/test/ordered.hpp</span></code> (<a class="reference internal" href="file_include_mu_tiny_test_ordered.hpp.html#file-include-mu-tiny-test-ordered-hpp"><span class="std std-ref">File ordered.hpp</span></a>)</p></li>
 </ul>

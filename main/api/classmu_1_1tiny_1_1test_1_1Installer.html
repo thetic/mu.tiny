@@ -289,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny.html">Namespace mu::tiny</a></li>
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny__mock.html">Namespace mu::tiny::mock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny__test.html">Namespace mu::tiny::test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structmu_1_1tiny_1_1test_1_1Descriptor.html">Struct Descriptor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockActualCall.html">Struct MutinyMockActualCall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockExpectedCall.html">Struct MutinyMockExpectedCall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockSupport.html">Struct MutinyMockSupport</a></li>
@@ -332,7 +333,6 @@
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1CrashingTerminatorWithoutExceptions.html">Class CrashingTerminatorWithoutExceptions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1EqualsFailure.html">Class EqualsFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ExecFunction.html">Class ExecFunction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ExpectFailShell.html">Class ExpectFailShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1FailedException.html">Class FailedException</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1FailFailure.html">Class FailFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Failure.html">Class Failure</a></li>
@@ -342,17 +342,15 @@
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Class Installer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1IntMaxEqualFailure.html">Class IntMaxEqualFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1JUnitOutputPlugin.html">Class JUnitOutputPlugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Node.html">Class Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1NodePointerArray.html">Class NodePointerArray</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1NormalTerminator.html">Class NormalTerminator</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedInstaller.html">Class OrderedInstaller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedShell.html">Class OrderedShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Output.html">Class Output</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Plugin.html">Class Plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Registry.html">Class Registry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Result.html">Class Result</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1SetPointerPlugin.html">Class SetPointerPlugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Shell.html">Class Shell</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ShellPointerArray.html">Class ShellPointerArray</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1SkippedShell.html">Class SkippedShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringBufferOutput.html">Class StringBufferOutput</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringEqualFailure.html">Class StringEqualFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringEqualNoCaseFailure.html">Class StringEqualNoCaseFailure</a></li>
@@ -613,32 +611,20 @@
 <h2>Class Documentation<a class="headerlink" href="#class-documentation" title="Link to this heading">¶</a></h2>
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test9InstallerE">
-<span id="_CPPv3N2mu4tiny4test9InstallerE"></span><span id="_CPPv2N2mu4tiny4test9InstallerE"></span><span id="mu::tiny::test::Installer"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Installer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Installer</span></span></span><a class="headerlink" href="#_CPPv4N2mu4tiny4test9InstallerE" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/Installer.hpp#L29"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Registers a <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Shell.html#classmu_1_1tiny_1_1test_1_1Shell"><span class="std std-ref">Shell</span></a> with the current <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Registry.html#classmu_1_1tiny_1_1test_1_1Registry"><span class="std std-ref">Registry</span></a> at construction time. </p>
-<p>The <a class="reference internal" href="define_test_8hpp_1a13fb650bc56807117ccc8c53d4c957c9.html#test_8h_1a387737a52be7d4ade8c76832ec677100"><span class="std std-ref">TEST()</span></a> and <a class="reference internal" href="define_test_8hpp_1a109b3c7ca51a87da0abc0a229663d7fd.html#test_8hpp_1a109b3c7ca51a87da0abc0a229663d7fd"><span class="std std-ref">TEST_GROUP()</span></a> macros create static <a class="reference internal" href="#classmu_1_1tiny_1_1test_1_1Installer"><span class="std std-ref">Installer</span></a> instances to auto-register each test shell before main() runs. Call <a class="reference internal" href="#classmu_1_1tiny_1_1test_1_1Installer_1a3d2709ae691eaa8d10c773520b75b2d8"><span class="std std-ref">un_do()</span></a> to remove a shell that was registered by mistake (used internally by <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1TestingFixture.html#classmu_1_1tiny_1_1test_1_1TestingFixture"><span class="std std-ref">TestingFixture</span></a>). </p>
+<span id="_CPPv3N2mu4tiny4test9InstallerE"></span><span id="_CPPv2N2mu4tiny4test9InstallerE"></span><span id="mu::tiny::test::Installer"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Installer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Installer</span></span></span><a class="headerlink" href="#_CPPv4N2mu4tiny4test9InstallerE" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/Installer.hpp#L26"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Registers a <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Node.html#classmu_1_1tiny_1_1test_1_1Node"><span class="std std-ref">Node</span></a> with the current <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Registry.html#classmu_1_1tiny_1_1test_1_1Registry"><span class="std std-ref">Registry</span></a> at construction time. </p>
+<p>The <a class="reference internal" href="define_test_8hpp_1a13fb650bc56807117ccc8c53d4c957c9.html#test_8h_1a387737a52be7d4ade8c76832ec677100"><span class="std std-ref">TEST()</span></a> macros create a static <a class="reference internal" href="#classmu_1_1tiny_1_1test_1_1Installer"><span class="std std-ref">Installer</span></a> for each test to register it before main() runs. Call <a class="reference internal" href="#classmu_1_1tiny_1_1test_1_1Installer_1a3d2709ae691eaa8d10c773520b75b2d8"><span class="std std-ref">un_do()</span></a> to remove a test that was registered by mistake. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test9Installer9InstallerER5ShellPKcPKcPKc13int_least32_t">
-<span id="_CPPv3N2mu4tiny4test9Installer9InstallerER5ShellPKcPKcPKc13int_least32_t"></span><span id="_CPPv2N2mu4tiny4test9Installer9InstallerER5ShellPKcPKcPKc13int_least32_t"></span><span id="mu::tiny::test::Installer::Installer__ShellR.cCP.cCP.cCP.int_least32_t"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Installer_1ad311c7736f739a22de6e4e41e02c4488"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Installer</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Shell.html#_CPPv4N2mu4tiny4test5ShellE" title="mu::tiny::test::Shell"><span class="n"><span class="pre">Shell</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">shell</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">group_name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">test_name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">file_name</span></span>, <span class="n"><span class="pre">int_least32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">line_number</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N2mu4tiny4test9Installer9InstallerER5ShellPKcPKcPKc13int_least32_t" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Register <code class="docutils literal notranslate"><span class="pre">shell</span></code> with the current <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Registry.html#classmu_1_1tiny_1_1test_1_1Registry"><span class="std std-ref">Registry</span></a>. </p>
-<dl class="field-list simple">
+<dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test9Installer9InstallerER4Node">
+<span id="_CPPv3N2mu4tiny4test9Installer9InstallerER4Node"></span><span id="_CPPv2N2mu4tiny4test9Installer9InstallerER4Node"></span><span id="mu::tiny::test::Installer::Installer__NodeR"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Installer_1a01685a5033fdd2d9ecf1b2abf4a80088"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Installer</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Node.html#_CPPv4N2mu4tiny4test4NodeE" title="mu::tiny::test::Node"><span class="n"><span class="pre">Node</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">node</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N2mu4tiny4test9Installer9InstallerER4Node" title="Link to this definition">¶</a><br /></dt>
+<dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>shell</strong> – The test shell to register. </p></li>
-<li><p><strong>group_name</strong> – Name of the test group. </p></li>
-<li><p><strong>test_name</strong> – Name of the individual test case. </p></li>
-<li><p><strong>file_name</strong> – Source file where the test is defined. </p></li>
-<li><p><strong>line_number</strong> – Line number of the test definition. </p></li>
-</ul>
+<dd class="field-odd"><p><strong>node</strong> – The test to register. Must outlive the registry. </p>
 </dd>
 </dl>
 </dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test9InstallerD0Ev">
-<span id="_CPPv3N2mu4tiny4test9InstallerD0Ev"></span><span id="_CPPv2N2mu4tiny4test9InstallerD0Ev"></span><span id="mu::tiny::test::Installer::~Installer"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Installer_1acbd9a870fa881baf1ca4586f02c800a7"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~Installer</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N2mu4tiny4test9InstallerD0Ev" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/Installer.hpp#L48"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd></dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test9Installer9InstallerERK9Installer">
@@ -655,8 +641,8 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N2mu4tiny4test9Installer5un_doEv">
-<span id="_CPPv3N2mu4tiny4test9Installer5un_doEv"></span><span id="_CPPv2N2mu4tiny4test9Installer5un_doEv"></span><span id="mu::tiny::test::Installer::un_do"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Installer_1a3d2709ae691eaa8d10c773520b75b2d8"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">un_do</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test9Installer5un_doEv" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/Installer.hpp#L53"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Remove the associated shell from the <a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Registry.html#classmu_1_1tiny_1_1test_1_1Registry"><span class="std std-ref">Registry</span></a>. </p>
+<span id="_CPPv3N2mu4tiny4test9Installer5un_doEv"></span><span id="_CPPv2N2mu4tiny4test9Installer5un_doEv"></span><span id="mu::tiny::test::Installer::un_do"></span><span class="target" id="classmu_1_1tiny_1_1test_1_1Installer_1a3d2709ae691eaa8d10c773520b75b2d8"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">un_do</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2mu4tiny4test9Installer5un_doEv" title="Link to this definition">¶</a><br /><a class="reference external" href="https://github.com/thetic/mu.tiny/blob/main/include/mu/tiny/test/Installer.hpp#L37"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Remove the most recently registered test from the registry. </p>
 </dd></dl>
 
 </div>
@@ -726,8 +712,7 @@
 <li><a class="reference internal" href="#">Class Installer</a><ul>
 <li><a class="reference internal" href="#class-documentation">Class Documentation</a><ul>
 <li><a class="reference internal" href="#_CPPv4N2mu4tiny4test9InstallerE"><code class="docutils literal notranslate"><span class="pre">mu::tiny::test::Installer</span></code></a><ul>
-<li><a class="reference internal" href="#_CPPv4N2mu4tiny4test9Installer9InstallerER5ShellPKcPKcPKc13int_least32_t"><code class="docutils literal notranslate"><span class="pre">Installer()</span></code></a></li>
-<li><a class="reference internal" href="#_CPPv4N2mu4tiny4test9InstallerD0Ev"><code class="docutils literal notranslate"><span class="pre">~Installer()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N2mu4tiny4test9Installer9InstallerER4Node"><code class="docutils literal notranslate"><span class="pre">Installer()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N2mu4tiny4test9Installer9InstallerERK9Installer"><code class="docutils literal notranslate"><span class="pre">Installer()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N2mu4tiny4test9InstalleraSERK9Installer"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
 <li><a class="reference internal" href="#_CPPv4N2mu4tiny4test9Installer5un_doEv"><code class="docutils literal notranslate"><span class="pre">un_do()</span></code></a></li>

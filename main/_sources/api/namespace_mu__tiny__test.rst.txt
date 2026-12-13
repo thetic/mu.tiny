@@ -10,6 +10,8 @@ Classes
 -------
 
 
+- :ref:`exhale_struct_structmu_1_1tiny_1_1test_1_1Descriptor`
+
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1ApproxEqualFailure`
 
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1BinaryEqualFailure`
@@ -36,8 +38,6 @@ Classes
 
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1ExecFunction`
 
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1ExpectFailShell`
-
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1FailedException`
 
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1FailFailure`
@@ -56,11 +56,11 @@ Classes
 
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1JUnitOutputPlugin`
 
+- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Node`
+
+- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1NodePointerArray`
+
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1NormalTerminator`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1OrderedInstaller`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1OrderedShell`
 
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Output`
 
@@ -73,10 +73,6 @@ Classes
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1SetPointerPlugin`
 
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1Shell`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1ShellPointerArray`
-
-- :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1SkippedShell`
 
 - :ref:`exhale_class_classmu_1_1tiny_1_1test_1_1StringBufferOutput`
 

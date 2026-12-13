@@ -1,0 +1,17 @@
+.. _exhale_struct_structmu_1_1tiny_1_1test_1_1Descriptor:
+
+Struct Descriptor
+=================
+
+- Defined in :ref:`file_include_mu_tiny_test_Descriptor.hpp`
+
+
+Struct Documentation
+--------------------
+
+
+.. doxygenstruct:: mu::tiny::test::Descriptor
+   :project: mu::tiny
+   :members:
+   :protected-members:
+   :undoc-members:

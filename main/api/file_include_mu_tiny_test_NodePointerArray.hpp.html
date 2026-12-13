@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.png" as="image">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>File OrderedInstaller.hpp - mu::tiny</title>
+        <title>File NodePointerArray.hpp - mu::tiny</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=7cde69a9" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -289,6 +289,7 @@
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny.html">Namespace mu::tiny</a></li>
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny__mock.html">Namespace mu::tiny::mock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="namespace_mu__tiny__test.html">Namespace mu::tiny::test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structmu_1_1tiny_1_1test_1_1Descriptor.html">Struct Descriptor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockActualCall.html">Struct MutinyMockActualCall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockExpectedCall.html">Struct MutinyMockExpectedCall</a></li>
 <li class="toctree-l2"><a class="reference internal" href="structMutinyMockSupport.html">Struct MutinyMockSupport</a></li>
@@ -332,7 +333,6 @@
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1CrashingTerminatorWithoutExceptions.html">Class CrashingTerminatorWithoutExceptions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1EqualsFailure.html">Class EqualsFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ExecFunction.html">Class ExecFunction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ExpectFailShell.html">Class ExpectFailShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1FailedException.html">Class FailedException</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1FailFailure.html">Class FailFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Failure.html">Class Failure</a></li>
@@ -342,17 +342,15 @@
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Installer.html">Class Installer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1IntMaxEqualFailure.html">Class IntMaxEqualFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1JUnitOutputPlugin.html">Class JUnitOutputPlugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Node.html">Class Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1NodePointerArray.html">Class NodePointerArray</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1NormalTerminator.html">Class NormalTerminator</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedInstaller.html">Class OrderedInstaller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedShell.html">Class OrderedShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Output.html">Class Output</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Plugin.html">Class Plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Registry.html">Class Registry</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Result.html">Class Result</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1SetPointerPlugin.html">Class SetPointerPlugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1Shell.html">Class Shell</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1ShellPointerArray.html">Class ShellPointerArray</a></li>
-<li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1SkippedShell.html">Class SkippedShell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringBufferOutput.html">Class StringBufferOutput</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringEqualFailure.html">Class StringEqualFailure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1StringEqualNoCaseFailure.html">Class StringEqualNoCaseFailure</a></li>
@@ -582,12 +580,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/thetic/mu.tiny/blob/main/docs/api/file_include_mu_tiny_test_OrderedInstaller.hpp.rst?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/thetic/mu.tiny/blob/main/docs/api/file_include_mu_tiny_test_NodePointerArray.hpp.rst?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/thetic/mu.tiny/edit/main/docs/api/file_include_mu_tiny_test_OrderedInstaller.hpp.rst" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/thetic/mu.tiny/edit/main/docs/api/file_include_mu_tiny_test_NodePointerArray.hpp.rst" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -604,25 +602,29 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="file-orderedinstaller-hpp">
-<span id="file-include-mu-tiny-test-orderedinstaller-hpp"></span><h1>File OrderedInstaller.hpp<a class="headerlink" href="#file-orderedinstaller-hpp" title="Link to this heading">¶</a></h1>
+          <section id="file-nodepointerarray-hpp">
+<span id="file-include-mu-tiny-test-nodepointerarray-hpp"></span><h1>File NodePointerArray.hpp<a class="headerlink" href="#file-nodepointerarray-hpp" title="Link to this heading">¶</a></h1>
 <p>↰ <a class="reference internal" href="dir_include_mu_tiny_test.html#dir-include-mu-tiny-test"><span class="std std-ref">Parent directory</span></a> (<code class="docutils literal notranslate"><span class="pre">include/mu/tiny/test</span></code>)</p>
-<p>Registers an OrderedShell into the sorted ordered-test list.</p>
-<section id="definition-include-mu-tiny-test-orderedinstaller-hpp">
-<h2>Definition (<code class="docutils literal notranslate"><span class="pre">include/mu/tiny/test/OrderedInstaller.hpp</span></code>)<a class="headerlink" href="#definition-include-mu-tiny-test-orderedinstaller-hpp" title="Link to this heading">¶</a></h2>
-<p><a class="extlink-source reference external" href="https://github.com/thetic/mu.tiny/tree/main/include/mu/tiny/test/OrderedInstaller.hpp">View source on GitHub</a></p>
+<p>Array-of-Node-pointers helper for shuffling and reversing tests.</p>
+<section id="definition-include-mu-tiny-test-nodepointerarray-hpp">
+<h2>Definition (<code class="docutils literal notranslate"><span class="pre">include/mu/tiny/test/NodePointerArray.hpp</span></code>)<a class="headerlink" href="#definition-include-mu-tiny-test-nodepointerarray-hpp" title="Link to this heading">¶</a></h2>
+<p><a class="extlink-source reference external" href="https://github.com/thetic/mu.tiny/tree/main/include/mu/tiny/test/NodePointerArray.hpp">View source on GitHub</a></p>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading">¶</a></h2>
+<p>Used by mu::tiny::test::Registry::shuffle_tests() and mu::tiny::test::Registry::reverse_tests().</p>
 </section>
 <section id="includes">
 <h2>Includes<a class="headerlink" href="#includes" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">mu/tiny/export.h</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">stdint.h</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stddef.h</span></code></p></li>
 </ul>
 </section>
 <section id="included-by">
 <h2>Included By<a class="headerlink" href="#included-by" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="file_include_mu_tiny_test_ordered.hpp.html#file-include-mu-tiny-test-ordered-hpp"><span class="std std-ref">File ordered.hpp</span></a></p></li>
+<li><p><a class="reference internal" href="file_include_mu_tiny_test.hpp.html#file-include-mu-tiny-test-hpp"><span class="std std-ref">File test.hpp</span></a></p></li>
 </ul>
 </section>
 <section id="namespaces">
@@ -636,7 +638,13 @@
 <section id="classes">
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1OrderedInstaller.html#exhale-class-classmu-1-1tiny-1-1test-1-1orderedinstaller"><span class="std std-ref">Class OrderedInstaller</span></a></p></li>
+<li><p><a class="reference internal" href="classmu_1_1tiny_1_1test_1_1NodePointerArray.html#exhale-class-classmu-1-1tiny-1-1test-1-1nodepointerarray"><span class="std std-ref">Class NodePointerArray</span></a></p></li>
+</ul>
+</section>
+<section id="variables">
+<h2>Variables<a class="headerlink" href="#variables" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="variable_namespacemu_1_1tiny_1_1test_1a49a896bbdddfbc735f4aa0fb1786037e.html#exhale-variable-namespacemu-1-1tiny-1-1test-1a49a896bbdddfbc735f4aa0fb1786037e"><span class="std std-ref">Variable mu::tiny::test::rand</span></a></p></li>
 </ul>
 </section>
 </section>
@@ -681,12 +689,14 @@
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">File OrderedInstaller.hpp</a><ul>
-<li><a class="reference internal" href="#definition-include-mu-tiny-test-orderedinstaller-hpp">Definition (<code class="docutils literal notranslate"><span class="pre">include/mu/tiny/test/OrderedInstaller.hpp</span></code>)</a></li>
+<li><a class="reference internal" href="#">File NodePointerArray.hpp</a><ul>
+<li><a class="reference internal" href="#definition-include-mu-tiny-test-nodepointerarray-hpp">Definition (<code class="docutils literal notranslate"><span class="pre">include/mu/tiny/test/NodePointerArray.hpp</span></code>)</a></li>
+<li><a class="reference internal" href="#detailed-description">Detailed Description</a></li>
 <li><a class="reference internal" href="#includes">Includes</a></li>
 <li><a class="reference internal" href="#included-by">Included By</a></li>
 <li><a class="reference internal" href="#namespaces">Namespaces</a></li>
 <li><a class="reference internal" href="#classes">Classes</a></li>
+<li><a class="reference internal" href="#variables">Variables</a></li>
 </ul>
 </li>
 </ul>
