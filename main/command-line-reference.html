@@ -619,7 +619,7 @@ plugin-provided flags).</p>
 </dd></dl>
 
 <p>Each flag prints one entry per line, so the output can be parsed by line, for
-example by CMake’s <span class="target" id="index-0-command:cmake:command:discover_tests"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/command/discover_tests.html#command:discover_tests" title="(in CMake v4.5.1)"><code class="xref cmake cmake-command docutils literal notranslate"><span class="pre">discover_tests</span></code></a>
+example by CMake’s <span class="target" id="index-0-command:cmake:command:discover_tests"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/command/discover_tests.html#command:discover_tests" title="(in CMake v4.5.2)"><code class="xref cmake cmake-command docutils literal notranslate"><span class="pre">discover_tests</span></code></a>
 (see <a class="reference internal" href="ctest.html"><span class="doc">Registering Tests with CTest</span></a>).</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-lg">
@@ -706,7 +706,7 @@ for example a filter that matches nothing.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">2</span></code> if any test failed.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">3</span></code> if the run executed no tests and skipped at least one (see
 <a class="reference internal" href="api/define_test_8h_1a235cffa951470b7e037566c4f8f201f6.html#c.SKIPPED_TEST" title="SKIPPED_TEST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">SKIPPED_TEST</span></code></a>).  Pass <code class="docutils literal notranslate"><span class="pre">3</span></code> as the
-<span class="target" id="index-0-prop_test:cmake:prop_test:SKIP_RETURN_CODE"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/prop_test/SKIP_RETURN_CODE.html#prop_test:SKIP_RETURN_CODE" title="(in CMake v4.5.1)"><code class="xref cmake cmake-prop_test docutils literal notranslate"><span class="pre">SKIP_RETURN_CODE</span></code></a> property
+<span class="target" id="index-0-prop_test:cmake:prop_test:SKIP_RETURN_CODE"></span><a class="reference external" href="https://cmake.org/cmake/help/latest/prop_test/SKIP_RETURN_CODE.html#prop_test:SKIP_RETURN_CODE" title="(in CMake v4.5.2)"><code class="xref cmake cmake-prop_test docutils literal notranslate"><span class="pre">SKIP_RETURN_CODE</span></code></a> property
 so CTest reports the test as skipped; <code class="docutils literal notranslate"><span class="pre">mutiny_discover_tests</span></code> always does
 this.  A run that executes any test is unaffected, and so is a run that fails
 or that selected no tests.  A run with <code class="docutils literal notranslate"><span class="pre">-rs</span></code> runs the skipped tests, so it
